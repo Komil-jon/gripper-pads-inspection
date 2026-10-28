@@ -63,9 +63,11 @@ Resume a full run with `--resume path/to/last.pt` and the original data/settings
 
 ## Colab
 
-Open `notebooks/train_colab.ipynb`. Select GPU and upload the latest GitHub source ZIP plus `Gripper_dataset_v1_600_images.zip`. The repository is private, so this avoids embedding a GitHub token in the notebook. The notebook uses local VM storage for data/training and periodically backs up model files to Drive.
+Open `notebooks/train_colab.ipynb`. In Google Drive, create **My Drive/FYP/inputs** and upload the original `Gripper_dataset_v1_600_images.zip` and the current `Gripper_CV_code.zip` there, without extracting or renaming them. The code ZIP is supplied alongside the notebook; it contains the Git-tracked CV source, not the large dataset or model checkpoints. Do not use the older `Gripper_repository_ready.zip`.
 
-**Run all trains both full models by default**, after the short benchmarks. Set `RUN_FULL_TRAINING=False` for benchmark only. It also evaluates the synthetic diagnostic test split and exports a sample overlay. The notebook has been syntax checked; it has not been executed in Colab here.
+Select a GPU runtime, choose Run all and approve the Drive mount. No GitHub token or public sharing is required. The notebook checks the dataset SHA-256, copies both ZIPs to the VM and extracts them locally. It saves checkpoints under **My Drive/FYP/runs/<run ID>** every five epochs and at completion, along with source provenance and final evaluation outputs.
+
+**Run all trains both full models by default**, after three-epoch benchmarks. Set `RUN_FULL_TRAINING=False` for benchmark only. The notebook is syntax and local-setup checked; it has not been executed in Colab here. Do not use Run all to resume an interrupted run: it creates a fresh run. For a detector resumed in a new VM, restore its original absolute data/output paths (recorded inside the checkpoint settings) or adapt them before starting; a new timestamped notebook setup alone does not restore those old paths.
 
 ## Evaluate and predict
 
