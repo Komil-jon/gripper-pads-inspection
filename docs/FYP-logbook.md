@@ -75,3 +75,13 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - No model trained yet. Reviewed training options; a small detector plus crop-based U-Net is the proposed route, pending my model choice.
 - [Evidence: dataset validation](dataset_validation_v1.json), [mask format](mask-format.md), [training options](training-options.md).
 - Next: label a real-image subset, reserve independent test captures, and verify one physical CAD dimension before camera-to-laser calibration.
+
+### CV implementation — later on 28 October
+- Approved the detector-plus-U-Net route. GitHub access now works; uploaded the prepared source, examples and logbook while preserving the initial repository commit.
+- Added YOLO11n training and a U-Net with an ImageNet-pretrained ResNet-18 encoder. Kept component/contact outputs independent so their masks can overlap.
+- Added crop/padding logic, bitmap masks, checkpoint saving/resumption, prediction overlays and full-image evaluation using detected or ground-truth boxes.
+- Nine data/loss tests passed. Tiny CPU runs completed for both models; checked U-Net resumption and checkpoint backups. These ran in the hosted environment, not on my Mac or Colab.
+- The first encoder-weight download failed in the hosted proxy setup. Switched to the official Torchvision ImageNet checkpoint and verified loading/training.
+- Smoke predictions are not yet useful performance results. Full training and evaluation on independent real images remain to be done.
+- Prepared a Colab notebook with three-epoch timing benchmarks, optional Drive backups and full-run cells. Notebook syntax checked; no Colab session run yet.
+- Training-time ranges for my M4 and Colab are estimates. Next: run the benchmark on the actual hardware, then train and inspect real-image failures.

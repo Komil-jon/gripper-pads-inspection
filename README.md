@@ -12,7 +12,7 @@ Current work: detect selected fingertip designs and localise their visible conta
 - 12-scene pilot reviewed, then 600 synthetic images generated at 1024 × 768.
 - 910 target instances, 91 per design; 738 visible contact masks; 90 negative scenes.
 - All image/mask files and COCO annotation round trips checked.
-- No model trained and no real-world accuracy result yet.
+- Two-stage training/inference code implemented and tiny CPU smoke-tested. Full training on the owner’s Mac/Colab and real-world evaluation are still pending.
 
 ## Read first
 
@@ -22,7 +22,11 @@ Current work: detect selected fingertip designs and localise their visible conta
 - [Dataset location and preparation](data/README.md)
 - [Validation results](docs/dataset_validation_v1.json)
 
-The proposed model is a small pretrained YOLO detector plus a compact crop-based U-Net. This is a recommendation for review, not a recorded final model choice.
+The owner approved proceeding with a pretrained YOLO11n detector plus a ResNet-18-encoder U-Net. Both training stages, inference and full-resolution evaluation are implemented. Tiny smoke-test checkpoints are development checks, not project performance results.
+
+[Run locally or on Colab](docs/running-training.md) · [Colab notebook](notebooks/train_colab.ipynb)
+
+[Open in Colab](https://colab.research.google.com/github/Komil-jon/gripper-pads-inspection/blob/main/notebooks/train_colab.ipynb) — private-repository access may require signing in to GitHub; the notebook uses ZIP uploads for source/data.
 
 ![Dataset label examples](docs/dataset_preview.jpg)
 

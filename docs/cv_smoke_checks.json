@@ -1,0 +1,32 @@
+{
+  "date": "28 October 2026",
+  "environment": "Hosted Linux CPU; not the owner Mac and not Colab",
+  "unit_tests_passed": 9,
+  "detector": {
+    "model": "YOLO11n official pretrained checkpoint",
+    "training_images": 2,
+    "validation_images": 2,
+    "epochs": 1,
+    "image_size": 128,
+    "training_completed": true,
+    "checkpoint_backup_checked": true
+  },
+  "segmenter": {
+    "model": "U-Net with ImageNet ResNet18 encoder from Torchvision",
+    "training_crops": 8,
+    "validation_crops": 8,
+    "image_size": 256,
+    "initial_epochs": 1,
+    "resume_completed_epoch": 2,
+    "training_completed": true,
+    "optimizer_resume_checked": true,
+    "checkpoint_backup_checked": true
+  },
+  "oracle_full_resolution_evaluation_executed": true,
+  "full_pipeline_prediction_executed": true,
+  "full_experiment_completed": false,
+  "mac_execution_verified": false,
+  "colab_execution_verified": false,
+  "meaning": "Execution and data-path checks only. Tiny sample sizes and insufficient training make these unsuitable as accuracy/performance evidence.",
+  "detected_full_resolution_evaluation_executed": true
+}
