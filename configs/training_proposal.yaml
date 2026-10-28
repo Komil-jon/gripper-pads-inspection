@@ -1,5 +1,5 @@
-# Proposed starting configuration. No training has been executed.
-status: proposed
+# Starting configuration. Tiny development training checks only; full experiments pending.
+status: approved_for_initial_implementation
 stage_1:
   task: detect
   model: yolo11n.pt

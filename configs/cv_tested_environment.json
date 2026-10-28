@@ -1,0 +1,8 @@
+{
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "ultralytics": "8.4.191",
+  "segmentation-models-pytorch": "0.6.0",
+  "numpy": "2.3.5",
+  "Pillow": "12.3.0"
+}

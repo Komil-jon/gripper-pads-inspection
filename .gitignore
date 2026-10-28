@@ -19,3 +19,6 @@ checkpoints/
 *.zip
 data/source_parity_check/
 mask_previews/
+data/detector_smoke/
+*.cache
+training_smoke_data/
