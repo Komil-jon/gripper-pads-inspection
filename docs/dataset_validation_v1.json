@@ -1,0 +1,230 @@
+{
+  "date": "28 October 2026",
+  "images": 600,
+  "resolution": [
+    1024,
+    768
+  ],
+  "annotations": 1648,
+  "components_total": 1499,
+  "target_instances_total": 910,
+  "component_count_range": [
+    0,
+    6
+  ],
+  "actual_zero_target_images": 90,
+  "fully_occluded_or_offscreen_target_instances": 0,
+  "visible_target_instances_under_100_pixels": 0,
+  "components_touching_image_edge": 0,
+  "splits": {
+    "test_synthetic": 60,
+    "train": 480,
+    "val_synthetic": 60
+  },
+  "scenario_counts": {
+    "single": 120,
+    "backside": 60,
+    "stack": 60,
+    "hardware": 60,
+    "pair": 120,
+    "mixed": 150,
+    "empty": 30
+  },
+  "camera_elevation_counts": {
+    "45.0": 131,
+    "10.0": 38,
+    "90.0": 234,
+    "60.0": 133,
+    "30.0": 64
+  },
+  "target_design_counts": {
+    "1": 91,
+    "2": 91,
+    "3": 91,
+    "4": 91,
+    "5": 91,
+    "6": 91,
+    "7": 91,
+    "8": 91,
+    "9": 91,
+    "10": 91
+  },
+  "target_design_visible_counts": {
+    "1": 91,
+    "2": 91,
+    "3": 91,
+    "4": 91,
+    "5": 91,
+    "6": 91,
+    "7": 91,
+    "8": 91,
+    "9": 91,
+    "10": 91
+  },
+  "target_design_contact_visible_counts": {
+    "1": 75,
+    "2": 71,
+    "3": 80,
+    "4": 74,
+    "5": 75,
+    "6": 67,
+    "7": 76,
+    "8": 73,
+    "9": 75,
+    "10": 72
+  },
+  "colours_by_design": {
+    "1": {
+      "white": 40,
+      "grey": 35,
+      "dark": 16
+    },
+    "2": {
+      "grey": 53,
+      "white": 27,
+      "dark": 11
+    },
+    "3": {
+      "white": 28,
+      "grey": 54,
+      "dark": 9
+    },
+    "4": {
+      "white": 22,
+      "dark": 18,
+      "grey": 51
+    },
+    "5": {
+      "grey": 42,
+      "dark": 19,
+      "white": 30
+    },
+    "6": {
+      "grey": 43,
+      "dark": 17,
+      "white": 31
+    },
+    "7": {
+      "dark": 18,
+      "white": 28,
+      "grey": 45
+    },
+    "8": {
+      "grey": 41,
+      "white": 32,
+      "dark": 18
+    },
+    "9": {
+      "white": 33,
+      "grey": 45,
+      "dark": 13
+    },
+    "10": {
+      "grey": 50,
+      "dark": 18,
+      "white": 23
+    }
+  },
+  "background_groups_by_design": {
+    "1": {
+      "0": 21,
+      "2": 20,
+      "3": 12,
+      "1": 10,
+      "5": 12,
+      "4": 16
+    },
+    "2": {
+      "0": 14,
+      "2": 15,
+      "1": 16,
+      "4": 21,
+      "3": 14,
+      "5": 11
+    },
+    "3": {
+      "0": 15,
+      "2": 17,
+      "5": 12,
+      "4": 18,
+      "1": 13,
+      "3": 16
+    },
+    "4": {
+      "2": 15,
+      "4": 22,
+      "1": 15,
+      "3": 14,
+      "0": 8,
+      "5": 17
+    },
+    "5": {
+      "2": 19,
+      "0": 14,
+      "5": 15,
+      "4": 17,
+      "3": 19,
+      "1": 7
+    },
+    "6": {
+      "5": 15,
+      "2": 13,
+      "1": 19,
+      "3": 13,
+      "4": 17,
+      "0": 14
+    },
+    "7": {
+      "4": 18,
+      "3": 13,
+      "1": 12,
+      "5": 18,
+      "0": 14,
+      "2": 16
+    },
+    "8": {
+      "0": 17,
+      "2": 19,
+      "3": 17,
+      "4": 17,
+      "1": 16,
+      "5": 5
+    },
+    "9": {
+      "0": 13,
+      "4": 18,
+      "1": 17,
+      "2": 18,
+      "3": 13,
+      "5": 12
+    },
+    "10": {
+      "4": 13,
+      "2": 18,
+      "1": 15,
+      "0": 15,
+      "3": 14,
+      "5": 16
+    }
+  },
+  "checks": {
+    "all_images_decode": true,
+    "all_masks_decode": true,
+    "ids_and_parent_links_valid": true,
+    "all_coco_rle_masks_round_trip_exact": true,
+    "areas_and_bboxes_match": true,
+    "negative_labels_empty": true,
+    "all_designs_all_colours_all_background_groups": true,
+    "target_design_counts_differ_by_at_most_one": true,
+    "no_unintended_nonstack_footprint_intersections": true,
+    "all_rgb_file_hashes_unique": true
+  },
+  "limitations": [
+    "No model training or real-world accuracy measurement.",
+    "Synthetic diagnostic splits share the known STL designs and texture sources.",
+    "Two photographed floor texture sources plus four procedural groups, not six independently photographed environments.",
+    "Stack positions are constructed with nonintersecting height bounds, not simulated mechanical stability.",
+    "Scale conversion is inferred and still needs a physical dimension check.",
+    "Blender re-renderer syntax checked only; not executed here."
+  ]
+}

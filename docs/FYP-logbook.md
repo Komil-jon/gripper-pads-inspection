@@ -1,0 +1,77 @@
+# FYP logbook
+Komiljon Kosimov | Supervisor: Prof Edward Stewart
+
+Dates follow the saved notes; exact work times were not recorded. Earlier meeting dates still need confirmation.
+
+## Earlier supervisor discussion (date unconfirmed)
+- Compared two ideas: robot slip/grip adjustment, and condition assessment using a camera plus another sensor.
+- Edd preferred condition assessment as the more feasible FYP; robotic handling could follow once inspection works.
+- Edd suggested a rotating base with laser scanning, or a positioning machine to build a 3D point cloud.
+- I proposed using the camera to locate possible scratches/cracks, then scanning those areas instead of the whole object.
+- Edd advised documenting work between meetings, including failed attempts. Applying engineering principles matters more than downloading a working demo.
+- [Initial discussion slides](https://plans.eternal.uz/#library&file=file_52a931817f0d03ec99bafd589994225e)
+
+## 13 October 2026
+- Broadened the application from 3D-printed inserts to clamping/gripper components, including silicone contact pads.
+- Proposed classifying components as usable, needing review or needing replacement by comparing damage measurements with a physical test.
+- Need to establish whether visible damage actually reduces grip/holding performance before setting severity thresholds.
+- Prepared an email draft asking Edd when I could see the scanner and learn its setup.
+- Still need its model and measurement specifications; the reported accuracy/unit is unconfirmed.
+- Concern: printed layer lines could be mistaken for damage. Material and specimen type remain undecided.
+
+## 15 October 2026
+- Prepared risk-assessment and ethics drafts using the supplied templates; asked for the original fonts/layout to be preserved.
+- Started the logbook and gathered the course logbook guidance.
+- Forms still need review; project plan remains to be completed.
+- Need equipment access/training details and the final test procedure to finish the paperwork.
+
+## 16 October 2026
+- Prepared a three-slide update covering the inspection idea, draft paperwork and questions for Edd.
+- Uploaded both presentations and the Markdown logbook to the FYP project in Eternal.
+- No experimental results yet: camera-to-scanner mapping, surface scans and functional testing are still to be done.
+- Next: see the scanner, choose one component/material, and check whether camera-visible defects can be measured by it.
+- Need to agree a repeatable functional test and how its results will define the three condition categories.
+- [Progress slides](https://plans.eternal.uz/#library&file=file_0cf9137ac49d84cb7cc5dd055a22427b)
+
+## 20 October 2026
+- Planned initial silicone/resin blocks with different surface textures; PLA is another option. Material and final component are still undecided.
+- Considered flat, grooved/textured and V-shaped contact surfaces; start with a few specimens before printing batches.
+- Discussed scratches, sliding wear and repeated loading to create damage. UV ageing of PLA is exploratory; visible cracks are not guaranteed.
+- Proposed CV stages: locate the specimen, isolate its surface, then identify suspected scratches/cracks for laser inspection. Customise and evaluate the method on my specimens.
+- Need to separate damage from layer lines and intended texture, and compare measurements with a physical performance test.
+- Printing and damage tests are planned; no new experimental results recorded.
+
+### Next steps
+- Confirm printer/material options and the scanner's resolution and surface compatibility.
+- Choose one geometry/material; make a small pilot with intact controls and record the damage conditions.
+- Capture before/after images and scans; check defect visibility before expanding the dataset or training the model.
+
+## 21 October 2026
+- Revised the Gantt chart towards the supplied weekly-grid example, keeping Poppins and the purple/sage palette; added milestone and deliverable columns.
+- Prepared a seven-word title and 95-word summary for the Week 4 pack.
+- Kept the supplied risk and ethics form layouts. Edd still needs to confirm the final ethics question and review/sign the risk assessment.
+- Next: review the pack with Edd on 22 October; confirm the Canvas submission cutoff and scanner access.
+
+
+## 23 October 2026
+- Edd suggested a short management reflection comparing the original plan with what changed, why, and what I learned from mistakes. Keep a record as the project develops.
+- Edd usually skims appendices; refer to important supporting material from the main report.
+- Discussed load testing with a screw clamp. A spring clamp or actuated robotic gripper could be alternatives; need a way to apply and measure force repeatably. No fixture chosen yet.
+- Edd advised against giving pretrained vision a third of the project coverage. Explain my own contribution, modifications, experiments and analysis.
+- I am leaning towards replaceable pads on automated robotic grippers: inspection could be useful where operators are not continuously present. This is a preferred direction, not a final application decision.
+- Next: look at common pad shapes and textures before designing a small printed pilot. Choose the mounting and load-measurement method before scaling up.
+
+## 28 October 2026
+- Have 100 initial phone scenes. Plan another 50–100 after the Flexible 50A prints, with mixed components and backgrounds.
+- Started with fingertip detection and visible contact-surface localisation; damage detection comes later.
+- Supplied ten target STL designs and five related hardware designs. Confirmed the proposed contact faces on all ten targets.
+- Reviewed a 12-scene synthetic pilot and approved expansion. Asked for less ideal materials/backgrounds and variable part counts and poses.
+- Used AI-assisted rendering scripts to produce 600 labelled scenes at 1024 × 768: 910 target instances, 91 per design, and 90 negative scenes.
+- Kept whole-component and contact masks separate and linked by instance ID. Checked all image/mask files and the COCO annotation round trip.
+- The first render pass had an incorrect dark background material; corrected it before export. Added roughness, print-like texture, exposure and background variation.
+- The mask PNGs look black because instance IDs are small values, not display colours. Keep these originals for training; added separate colour previews.
+- Blender is installed on my Mac. The delivered images were rendered with Pyrender/EGL; the optional Blender scripts have not been run on my Mac.
+- Created the gripper-pads-inspection GitHub repository. Upload is currently blocked because the connected account cannot access it.
+- No model trained yet. Reviewed training options; a small detector plus crop-based U-Net is the proposed route, pending my model choice.
+- [Evidence: dataset validation](dataset_validation_v1.json), [mask format](mask-format.md), [training options](training-options.md).
+- Next: label a real-image subset, reserve independent test captures, and verify one physical CAD dimension before camera-to-laser calibration.

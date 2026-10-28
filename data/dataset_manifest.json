@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "created": "28 October 2026",
+  "archive": "Gripper_dataset_v1_600_images.zip",
+  "sha256": "83278993e5140400e1880895f719b6e3806c031e9f6bde25daddee7bfc135111",
+  "images": 600,
+  "resolution": [
+    1024,
+    768
+  ],
+  "target_instances": 910,
+  "target_designs": 10,
+  "negative_scenes": 90,
+  "annotation_format": "COCO uncompressed RLE plus 8-bit instance PNGs",
+  "renderer": "Pyrender/EGL",
+  "training_started": false
+}
