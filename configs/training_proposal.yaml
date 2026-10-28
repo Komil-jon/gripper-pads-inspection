@@ -1,0 +1,28 @@
+# Proposed starting configuration. No training has been executed.
+status: proposed
+stage_1:
+  task: detect
+  model: yolo11n.pt
+  classes: [target_fingertip]
+  image_size: 768
+  batch: 4
+  max_epochs: 100
+  patience: 20
+  device: auto
+  seed: 42
+stage_2:
+  architecture: Unet
+  encoder: resnet18
+  encoder_weights: imagenet
+  crop_size: 256
+  crop_margin_fraction: 0.10
+  output_channels: [component, contact_surface]
+  activation: independent_sigmoid
+  loss: binary_cross_entropy_plus_dice
+  training_box_jitter: true
+  include_hidden_contact_examples: true
+  notes: Start with oracle crops, then evaluate using detector crops; explicitly measure extra-object leakage in overlapping crops.
+evaluation:
+  synthetic_splits_are_diagnostic: true
+  real_test_set_required: true
+  compare: [synthetic_only, real_only, synthetic_then_real_finetune]
