@@ -1,7 +1,7 @@
 """Merge synthetic data and frozen real splits without training on held-out photos."""
 
 from pathlib import Path
-import argparse, collections, json, os, shutil
+import argparse, collections, json, os, shutil, copy
 
 
 def copy_or_link(source, target):
@@ -12,15 +12,21 @@ def copy_or_link(source, target):
         shutil.copy2(source, target)
 
 
-def build(synthetic, real, output):
+def build(synthetic, real, output, real_train_repeat=1):
+    if not 1 <= real_train_repeat <= 10:
+        raise ValueError("real_train_repeat must be in 1..10")
     if output.exists() and any(output.iterdir()):
         raise FileExistsError("Use a new empty output folder")
     output.mkdir(parents=True, exist_ok=True)
     images = []
     annotations = []
     used = set()
+    real_info = {}
     for source, domain in [(synthetic, "synthetic"), (real, "real")]:
         coco = json.loads((source / "annotations_coco.json").read_text())
+        if domain == "real":
+            approved = all(im.get("annotation_status") == "approved" for im in coco["images"])
+            real_info = {"annotation_status": "Owner manually reviewed/corrected" if approved else "Draft/partially reviewed", "source_info": coco.get("info", {})}
         for im in coco["images"]:
             if im["id"] in used:
                 raise ValueError("Image IDs collide")
@@ -47,11 +53,35 @@ def build(synthetic, real, output):
             an = dict(an)
             an["id"] = len(annotations) + 1
             annotations.append(an)
+    # Extra aliases are training exposures, never extra independent photographs.
+    originals = [im for im in images if im["domain"] == "real" and im["split"] == "train"]
+    by_image = collections.defaultdict(list)
+    for an in annotations:
+        by_image[an["image_id"]].append(an)
+    next_image_id = max(used) + 1
+    for repeat in range(2, real_train_repeat + 1):
+        for original in originals:
+            im = copy.deepcopy(original)
+            oldstem = Path(im["file_name"]).stem
+            stem = f"{oldstem}__repeat_{repeat}"
+            im.update(id=next_image_id, source_image_id=original["id"], repeat_index=repeat,
+                      file_name=f"images/{stem}.jpg")
+            next_image_id += 1
+            for before, after in [(original["file_name"], im["file_name"]), *[(f"{kind}/{oldstem}.png", f"{kind}/{stem}.png") for kind in ["all_components", "target_instances", "contact_instances"]]]:
+                copy_or_link(output / before, output / after)
+            images.append(im)
+            for original_ann in by_image[original["id"]]:
+                an = copy.deepcopy(original_ann)
+                an.update(id=len(annotations)+1, image_id=im["id"])
+                annotations.append(an)
     splits = collections.Counter(im["split"] for im in images)
     coco = {
         "info": {
-            "description": "Synthetic v1 + real v1 draft, frozen splits; 28 October 2026",
-            "real_annotation_status": "Assistant-drafted; not independently human audited",
+            "description": "Synthetic v1 + real labels; frozen splits preserved",
+            "real_annotation_status": real_info["annotation_status"],
+            "real_source_info": real_info["source_info"],
+            "real_train_repeat": real_train_repeat,
+            "unique_real_training_images": len(originals),
             "training": "Synthetic train plus real train only. val_real selects adapted checkpoints; test_real is held out.",
             "limits": "Same capture session and reused physical specimens; no unseen-specimen/material accuracy claim.",
         },
@@ -66,7 +96,7 @@ def build(synthetic, real, output):
         json.dumps(coco, separators=(",", ":"))
     )
     (output / "dataset_report.json").write_text(
-        json.dumps({"images": len(images), "splits": dict(splits)}, indent=2)
+        json.dumps({"images_including_training_aliases": len(images), "splits": dict(splits), "real_train_repeat": real_train_repeat, "unique_real_training_images": len(originals)}, indent=2)
     )
     for split in splits:
         (output / f"{split}.txt").write_text(
@@ -87,5 +117,6 @@ if __name__ == "__main__":
     p.add_argument("--synthetic", type=Path, required=True)
     p.add_argument("--real", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--real-train-repeat", type=int, default=1)
     a = p.parse_args()
-    build(a.synthetic, a.real, a.output)
+    build(a.synthetic, a.real, a.output, a.real_train_repeat)

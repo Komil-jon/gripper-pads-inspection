@@ -75,3 +75,9 @@ Install dependencies and a selected checkpoint pair first, as documented. Image 
 ```bash
 bash Start_label_editor.command
 ```
+
+## Train with the manually corrected labels
+
+[Reviewed-label training guide](docs/reviewed-training.md) · [New Colab notebook](notebooks/train_reviewed_colab.ipynb)
+
+All 100 real photos are owner-approved. The next candidate uses clean synthetic starting weights, train-only real-photo reweighting and validation contact-Dice selection. It re-evaluates both earlier model pairs on the corrected test labels. This new training has not been executed by the assistant.
