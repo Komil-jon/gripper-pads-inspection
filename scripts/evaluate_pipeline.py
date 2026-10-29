@@ -41,7 +41,9 @@ def main():
     rows = []
     hidden = hidden_fp = 0
     negative_images = negative_with_detections = 0
-    for im in images:
+    for index, im in enumerate(images, 1):
+        before_body = body_counts.copy()
+        before_contact = contact_counts.copy()
         image = Image.open(a.dataset / im["file_name"]).convert("RGB")
         stem = Path(im["file_name"]).stem
         gt = anns[im["id"]]
@@ -103,10 +105,14 @@ def main():
                 "gt_count": len(gt),
                 "pred_count": len(pred),
                 "matched": len(matches),
+                "component_counts_tp_fp_fn": (body_counts - before_body).tolist(),
+                "contact_counts_tp_fp_fn": (contact_counts - before_contact).tolist(),
             }
         )
+        print(f"Evaluated {index}/{len(images)}: {stem}", flush=True)
     result = {
         "split": a.split,
+        "annotation_provenance": data.get("info", {}),
         "mode": "oracle_boxes" if a.oracle_boxes else "detected_boxes",
         "image_count": len(images),
         "detection_at_confidence": a.conf,

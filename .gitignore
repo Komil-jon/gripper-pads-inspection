@@ -22,3 +22,8 @@ mask_previews/
 data/detector_smoke/
 *.cache
 training_smoke_data/
+
+data/real_v1/
+data/real_mask_cache/
+data/mixed_v2/
+data/detector_mixed/

@@ -48,3 +48,11 @@ The original PNGs store integer instance IDs. Coloured previews are for viewing 
 `scripts/render_in_blender.py` is an optional native Blender re-renderer. It was syntax checked but has not been executed on the owner's Mac. It requires the source assets and the full scene plan/metadata in the locations described in `data/README.md`. Do not mix new Blender images with masks from the delivered EGL render.
 
 The generated scene plan, material variations and scripts were prepared with AI assistance; the owner supplied the CAD/real images, reviewed the contact faces and approved the pilot. This log records the actual scope and checks without claiming training or physical validation that has not occurred.
+
+
+## Real photographs, comparison and live demo
+
+- [Real dataset/protocol](docs/real-data-experiment.md): 100 assistant-drafted photo labels, frozen layout splits and 13 review-only cases.
+- [Measured baseline results](docs/real-baseline-results.md): synthetic versus held-out real performance; real scores remain provisional pending independent label review.
+- [Laptop camera demo](docs/webcam-demo.md): uses the trained models locally; no camera frames are uploaded.
+- [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. Full mixed adaptation has not been run yet.

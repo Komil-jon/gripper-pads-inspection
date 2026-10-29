@@ -1,0 +1,12 @@
+{
+  "source_run": "20261028_184429_507931",
+  "detector_source_drive_id": "1PBtIleNpLAcRHkIE2VoeQd1lM_ZCOJ9j",
+  "unet_source_drive_id": "1c1ba5UiftRs8gjGmyIgFmGs076GY9OAN",
+  "unet_best_epoch": 62,
+  "training": "synthetic only",
+  "unet_config_portable_resave": true,
+  "weights_sha256": {
+    "detector.pt": "b25a8f51689b878c450240a0d6a7b7c5b099651043480c513c08813009fcad62",
+    "unet.pt": "b8ac1dc4add220e282e1be271f451163169b1d92e297c22cf6fde176b9c49a2a"
+  }
+}
