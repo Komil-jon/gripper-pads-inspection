@@ -21,6 +21,7 @@ def main():
     p.add_argument("--resume", type=Path)
     p.add_argument("--no-pretrained", action="store_true")
     p.add_argument("--backup-dir", type=Path)
+    p.add_argument("--lr", type=float)
     a = p.parse_args()
     device = choose_device(a.device)
     dev = "0" if device.type == "cuda" else str(device)
@@ -63,6 +64,9 @@ def main():
     model.add_callback("on_train_end", lambda trainer: backup(trainer, True))
     model.add_callback("on_train_epoch_start", begin)
     model.add_callback("on_fit_epoch_end", end)
+    learning_rate_options = (
+        {"lr0": a.lr, "optimizer": "AdamW"} if a.lr is not None else {}
+    )
     model.train(
         data=str(a.data.resolve()),
         epochs=a.epochs,
@@ -84,6 +88,7 @@ def main():
         mosaic=0.5,
         mixup=0.0,
         close_mosaic=10,
+        **learning_rate_options,
     )
 
 

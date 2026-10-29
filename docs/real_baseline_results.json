@@ -1,0 +1,64 @@
+{
+  "baseline_run": "20261028_184429_507931",
+  "real_test_images": 17,
+  "real_test_target_instances": 50,
+  "label_status": "AI-assisted draft; not independently human audited",
+  "detector_confidence": 0.25,
+  "matching_box_IoU": 0.5,
+  "real_detected": {
+    "detections": {
+      "tp": 40,
+      "fp": 15,
+      "fn": 10,
+      "precision": 0.7272727272727273,
+      "recall": 0.8
+    },
+    "component": {
+      "tp": 2526936,
+      "fp": 681746,
+      "fn": 2015769,
+      "iou": 0.4836749354142665,
+      "dice": 0.6519958299076023,
+      "precision": 0.7875308304157284,
+      "recall": 0.556262403127652
+    },
+    "contact": {
+      "tp": 1064672,
+      "fp": 708415,
+      "fn": 1722354,
+      "iou": 0.3045887486013925,
+      "dice": 0.4669498321642468,
+      "precision": 0.6004623574590531,
+      "recall": 0.3820100709501813
+    },
+    "negative_images": 2,
+    "negative_images_with_detections": 1
+  },
+  "real_oracle": {
+    "component": {
+      "tp": 4382361,
+      "fp": 105051,
+      "fn": 160344,
+      "iou": 0.9428982502523798,
+      "dice": 0.9706100153519606,
+      "precision": 0.9765898473329393,
+      "recall": 0.9647029688258427
+    },
+    "contact": {
+      "tp": 2591037,
+      "fp": 670245,
+      "fn": 195989,
+      "iou": 0.749445733354429,
+      "dice": 0.8567807724077544,
+      "precision": 0.7944841936391885,
+      "recall": 0.9296780869643843
+    }
+  },
+  "synthetic_detected": {
+    "detection_precision": 0.91,
+    "detection_recall": 0.978494623655914,
+    "component_IoU": 0.8121588001336337,
+    "contact_IoU": 0.6982867008918439
+  },
+  "scope": "One held-out layout split within one session and reused specimens; provisional agreement with draft labels, not deployment accuracy. No mixed-model training completed yet."
+}

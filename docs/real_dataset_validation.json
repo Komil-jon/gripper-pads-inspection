@@ -1,0 +1,37 @@
+{
+  "images": 100,
+  "resolution": [
+    1536,
+    2048
+  ],
+  "splits": {
+    "train_real": 56,
+    "test_real": 17,
+    "review_only": 13,
+    "val_real": 14
+  },
+  "counts": {
+    "components": 273,
+    "target_instances": 232,
+    "not_visible_contact_instances": 109,
+    "zero_target_images": 10,
+    "visible_contact_instances": 123,
+    "hardware": 41
+  },
+  "checks": {
+    "all_images_match_prepared_source_hashes": true,
+    "all_instance_masks_nested": true,
+    "all_rle_round_trips_exact": true,
+    "no_exact_duplicate_prepared_images": true,
+    "no_eligible_layout_group_crosses_splits": true
+  },
+  "independently_human_verified": false,
+  "limitations": {
+    "description": "Real gripper photographs with assistant-drafted labels; 28 October 2026",
+    "label_quality": "AI-assisted draft; no independent human audit yet",
+    "contact_rule": "Visible confirmed CAD contact face only; do not infer hidden surfaces",
+    "split_scope": "Grouped by manually assigned conservative layout families. Same session, backgrounds and physical specimens recur; this does not measure unseen-specimen/material generalisation.",
+    "review_only": "Excluded from training, validation and scored test sets",
+    "source_archive_sha256": "501b51ad22e3b90189d190d1f4f93532e56f8aadc41fdf736a914753681a2dce"
+  }
+}

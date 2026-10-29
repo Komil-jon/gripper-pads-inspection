@@ -85,3 +85,18 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Smoke predictions are not yet useful performance results. Full training and evaluation on independent real images remain to be done.
 - Prepared a Colab notebook with three-epoch timing benchmarks, optional Drive backups and full-run cells. Notebook syntax checked; no Colab session run yet.
 - Training-time ranges for my M4 and Colab are estimates. Next: run the benchmark on the actual hardware, then train and inspect real-image failures.
+
+
+### Colab baseline and real photos — 28–29 October 2026
+- Ran the synthetic-only training in Colab. Saved run: 20261028_184429_507931; checkpoints and evaluation files are in Drive.
+- Synthetic diagnostic test (60 images): detector precision 91.0%, recall 97.8%; end-to-end body IoU 81.2%, contact IoU 69.8%. These are not real-photo accuracy or mAP.
+- Uploaded the full 100-photo ZIP from my Mac. Eternal initially exposed only 58 cloud copies; used Drive to access the complete set.
+- The original ZIP exceeded the download tool's 256 MiB limit. Ran a CPU preparation notebook: 100 upright images, 1536 × 2048, with mappings to untouched originals.
+- Created AI-assisted draft labels for 273 components: 232 target fingertips and 41 related hardware parts. Reviewed source/overlay views; corrected frame-shaped hardware and back-facing contact labels. These labels still need an independent human check.
+- Kept 13 difficult images for correction rather than training/scoring them. Froze 56 real train, 14 validation and 17 test images by conservative layout families. Same session/backgrounds and physical specimens still recur.
+- Tested the synthetic model on the 17 real test photos: 40 correct detections, 15 false detections, 10 misses; precision 72.7%, recall 80.0%, body IoU 48.4%, contact IoU 30.5%. Provisional agreement with draft masks.
+- With correct boxes supplied, real body/contact IoU became 94.3%/74.9%. Object localisation is a major source of the end-to-end errors.
+- Prepared the combined archive: 600 synthetic + 100 real photos, but only 480 synthetic + 56 real enter training. Added a 30-epoch adaptation/comparison notebook; full adaptation has not run.
+- Added a local camera demo and tested three saved-video frames on CPU. Mac camera operation and M4 speed remain untested. Fixed a Python-version-specific path object in the saved U-Net checkpoint and supplied portable demo weights.
+- Eleven tests passed. A tiny one-epoch mixed-data check verified initial-checkpoint loading, the real validation split and backups; its scores are not project results.
+- Next: review/correct the real masks, run mixed adaptation, compare the frozen real test scores, and try the local camera demo. Damage detection, laser calibration and functional grip tests are still pending.

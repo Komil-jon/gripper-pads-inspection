@@ -3,6 +3,7 @@ import numpy as np, torch
 from PIL import Image
 from .data import crop_bounds, letterbox, image_tensor, restore_probabilities
 from .model import build_model, choose_device
+from .checkpoints import load_checkpoint
 
 
 class PadInspector:
@@ -12,7 +13,7 @@ class PadInspector:
         self.device = choose_device(device)
         self.threshold = threshold
         self.conf = conf
-        checkpoint = torch.load(segmenter, map_location=self.device, weights_only=False)
+        checkpoint = load_checkpoint(segmenter, self.device)
         self.model = build_model(False).to(self.device)
         self.model.load_state_dict(checkpoint["model"])
         self.model.eval()

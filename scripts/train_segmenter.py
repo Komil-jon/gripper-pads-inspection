@@ -7,6 +7,7 @@ from torch.utils.data import DataLoader
 from gripper_cv.data import PadCropDataset
 from gripper_cv.model import build_model, segmentation_loss, choose_device
 from gripper_cv.metrics import counts, scores
+from gripper_cv.checkpoints import load_checkpoint
 
 
 def sync(device):
@@ -30,7 +31,11 @@ def main():
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--limit", type=int)
     p.add_argument("--no-pretrained", action="store_true")
-    p.add_argument("--resume", type=Path)
+    start_weights = p.add_mutually_exclusive_group()
+    start_weights.add_argument("--resume", type=Path)
+    start_weights.add_argument("--init-checkpoint", type=Path)
+    p.add_argument("--lr", type=float, default=1e-3)
+    p.add_argument("--val-split", default="val_synthetic")
     p.add_argument("--backup-dir", type=Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
@@ -43,7 +48,7 @@ def main():
         a.dataset, "train", a.size, True, include_hardware=True, limit=a.limit
     )
     val = PadCropDataset(
-        a.dataset, "val_synthetic", a.size, False, include_hardware=True, limit=a.limit
+        a.dataset, a.val_split, a.size, False, include_hardware=True, limit=a.limit
     )
     loaders = [
         DataLoader(
@@ -55,14 +60,19 @@ def main():
         )
         for i, d in enumerate([train, val])
     ]
-    model = build_model(pretrained=not a.no_pretrained and not a.resume).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+    model = build_model(
+        pretrained=not a.no_pretrained and not a.resume and not a.init_checkpoint
+    ).to(device)
+    if a.init_checkpoint:
+        ck = load_checkpoint(a.init_checkpoint, device)
+        model.load_state_dict(ck["model"])
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     best = -1.0
     bad = 0
     start = 0
     history = []
     if a.resume:
-        ck = torch.load(a.resume, map_location=device, weights_only=False)
+        ck = load_checkpoint(a.resume, device)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["optimizer"])
         start = ck["epoch"]
@@ -77,6 +87,7 @@ def main():
         "training_crops": len(train),
         "validation_crops": len(val),
     }
+    config = json.loads(json.dumps(config, default=str))
     (a.output / "config.json").write_text(json.dumps(config, default=str, indent=2))
     for epoch in range(start, a.epochs):
         sync(device)
