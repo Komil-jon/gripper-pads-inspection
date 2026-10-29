@@ -43,7 +43,12 @@ def main():
     p.add_argument("--segmenter", type=Path, default=Path("weights/unet.pt"))
     p.add_argument("--source", default="0", help="Camera index, or a local video file")
     p.add_argument("--device", default="auto")
-    p.add_argument("--conf", type=float, default=0.25)
+    p.add_argument(
+        "--conf",
+        type=float,
+        default=0.5,
+        help="Demo starting point; validate on real validation images",
+    )
     p.add_argument("--width", type=int, default=960)
     p.add_argument("--detector-only", action="store_true")
     p.add_argument(
@@ -59,6 +64,8 @@ def main():
     )
     p.add_argument("--threads", type=int, default=4)
     a = p.parse_args()
+    if not 0 <= a.conf <= 1:
+        p.error("--conf must be in [0, 1]")
     import torch
 
     torch.set_num_threads(a.threads)
@@ -135,7 +142,7 @@ def main():
             )
             cv2.putText(
                 shown,
-                f"{stage} | {len(predictions)} pads | inference {elapsed*1000:.0f} ms",
+                f"{stage} | {len(predictions)} pads | conf {a.conf:.2f} | {elapsed*1000:.0f} ms",
                 (10, 23),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.52,
