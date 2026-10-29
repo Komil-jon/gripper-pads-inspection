@@ -17,6 +17,11 @@ Use only checkpoints you trust. For the original baseline, download `detector/be
 
 ## Live camera
 
+See [model selection](model-selection.md) for the latest reviewed-v2 weights bundle,
+Finder selection with `bash Start_webcam.command --choose-model`, and loading a
+different run with `--model-dir`. No checkpoint renaming is needed when selecting
+an extracted Colab run folder.
+
 ```bash
 python scripts/webcam_demo.py --conf 0.5
 ```
@@ -52,3 +57,4 @@ EXIF orientation is applied before inference. Coordinates always refer to the ex
 `machine_mapping.calibrated` and `laser_command_ready` remain **false**. There is no physical-unit transform, depth estimate or machine connection. For a fixed known surface plane, camera calibration/undistortion and registration to the scanner plane could support a homography; surfaces at different heights or angles need height/pose-aware mapping or 3D registration. Validate mapping error against a reference grid before targeting. The full visible contact mask is an inspection region, not a crack prediction.
 
 Development checks: 13 unit tests, including exact-mask RLE round trips and empty outputs, plus actual saved-photo inference/JSON/preview readback. Actual Mac camera capture and scanner integration still require hardware testing.
+
