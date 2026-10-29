@@ -29,3 +29,6 @@ data/mixed_v2/
 data/detector_mixed/
 
 outputs/
+
+data/real_v1_review_edits/
+*_editor_data/
