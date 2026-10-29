@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image
 from gripper_cv.inference import PadInspector, instance_maps
+from gripper_cv.model_selection import pair_from_directory, choose_directory, describe_pair
 
 
 def render_overlay(frame, predictions, show_masks=True):
@@ -41,6 +42,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--detector", type=Path, default=Path("weights/detector.pt"))
     p.add_argument("--segmenter", type=Path, default=Path("weights/unet.pt"))
+    model_source = p.add_mutually_exclusive_group()
+    model_source.add_argument("--model-dir", type=Path,
+                              help="Extracted Colab run or weights folder; use both models from it")
+    model_source.add_argument("--choose-model", action="store_true",
+                              help="Choose a trained run/weights folder (Finder on Mac)")
     p.add_argument("--source", default="0", help="Camera index, or a local video file")
     p.add_argument("--device", default="auto")
     p.add_argument(
@@ -66,12 +72,24 @@ def main():
     a = p.parse_args()
     if not 0 <= a.conf <= 1:
         p.error("--conf must be in [0, 1]")
+    try:
+        if a.model_dir or a.choose_model:
+            a.detector, a.segmenter = pair_from_directory(
+                a.model_dir if a.model_dir else choose_directory()
+            )
+    except (ValueError, OSError) as error:
+        p.error(str(error))
     import torch
 
     torch.set_num_threads(a.threads)
     for f in [a.detector, a.segmenter]:
         if not f.is_file():
-            p.error(f"Missing model: {f}. Put your trained checkpoints in weights/.")
+            p.error(
+                f"Missing model: {f}. Download/extract the reviewed-model weights "
+                "into this project, or use --choose-model / --model-dir /path/to/run. "
+                "See docs/model-selection.md. No retraining is required."
+            )
+    describe_pair(a.detector, a.segmenter)
     inspector = PadInspector(a.segmenter, a.detector, a.device, conf=a.conf)
     source = int(a.source) if a.source.isdigit() else a.source
     backend = (
@@ -209,3 +227,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
