@@ -122,3 +122,14 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Edits autosave separately from the original dataset; export rebuilds ID masks and COCO annotations. The 56/14/17/13 split stays unchanged.
 - Four backend tests passed. Checked a full 100-photo export: all 355 COCO masks round-trip exactly. Browser interaction checked through a preview fixture; actual Mac launcher remains to be tried.
 - Next: review the contact faces, export the corrected version, then compare both models again against the same corrected labels.
+
+
+### Corrected dataset and next training run — 29 October 2026
+
+- Finished manually reviewing/correcting all 100 real photos and exported Gripper_real_v1_reviewed.zip. All images and objects are marked approved.
+- Corrected contact masks in 77 photos and target-body masks in 34. Export now contains 237 target fingertips, 41 hardware instances and 137 visible contact surfaces.
+- Validated original image hashes, exact COCO/PNG agreement, areas, boxes, mask nesting and the frozen 56/14/17/13 split. The corrected test has 53 target instances; old draft-label scores cannot be reused.
+- Prepared a fresh Colab run from the synthetic-only checkpoints, with real training photos repeated four times, up to 50 epochs and validation-based early stopping. Repetition gives 704 training exposures from 536 unique images; it adds no new photographs.
+- Select U-Net checkpoints by contact Dice; select detector confidence on validation images before evaluating the held-out test. Re-evaluate the synthetic baseline, old mixed model and new candidate against the same corrected labels.
+- Dataset building and detection export checked locally; three new preparation/threshold-counting tests passed. Full GPU training is not running in the assistant environment; the new Colab notebook is prepared for execution.
+- Next: run the reviewed-label notebook, inspect the three-model comparison and then test the chosen checkpoint pair with the laptop camera.

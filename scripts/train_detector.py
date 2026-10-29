@@ -22,6 +22,7 @@ def main():
     p.add_argument("--no-pretrained", action="store_true")
     p.add_argument("--backup-dir", type=Path)
     p.add_argument("--lr", type=float)
+    p.add_argument("--patience", type=int, default=20)
     a = p.parse_args()
     device = choose_device(a.device)
     dev = "0" if device.type == "cuda" else str(device)
@@ -65,7 +66,7 @@ def main():
     model.add_callback("on_train_epoch_start", begin)
     model.add_callback("on_fit_epoch_end", end)
     learning_rate_options = (
-        {"lr0": a.lr, "optimizer": "AdamW"} if a.lr is not None else {}
+        {"lr0": a.lr, "optimizer": "AdamW", "warmup_bias_lr": 0.0} if a.lr is not None else {}
     )
     model.train(
         data=str(a.data.resolve()),
@@ -78,7 +79,7 @@ def main():
         project=str(a.output.parent.resolve()),
         name=a.output.name,
         exist_ok=True,
-        patience=20,
+        patience=a.patience,
         pretrained=not a.no_pretrained,
         resume=bool(a.resume),
         amp=device.type == "cuda",

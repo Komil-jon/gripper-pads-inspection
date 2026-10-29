@@ -36,6 +36,7 @@ def main():
     start_weights.add_argument("--init-checkpoint", type=Path)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--val-split", default="val_synthetic")
+    p.add_argument("--selection-metric", choices=["mean_dice", "contact_dice"], default="mean_dice")
     p.add_argument("--backup-dir", type=Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
@@ -75,6 +76,8 @@ def main():
         ck = load_checkpoint(a.resume, device)
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["optimizer"])
+        if ck.get("config", {}).get("selection_metric", "mean_dice") != a.selection_metric:
+            raise ValueError("Resume must use the same checkpoint-selection metric")
         start = ck["epoch"]
         best = ck["best"]
         bad = ck.get("bad_epochs", 0)
@@ -136,7 +139,9 @@ def main():
         duration = time.perf_counter() - t0
         cs = scores(contact)
         bs = scores(component)
-        value = np.mean([v for v in [cs["dice"], bs["dice"]] if v is not None])
+        value = cs["dice"] if a.selection_metric == "contact_dice" else np.mean([v for v in [cs["dice"], bs["dice"]] if v is not None])
+        if value is None:
+            raise ValueError("No validation contact pixels for checkpoint selection")
         improved = value > best
         if improved:
             best = float(value)
