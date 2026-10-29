@@ -100,3 +100,14 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Added a local camera demo and tested three saved-video frames on CPU. Mac camera operation and M4 speed remain untested. Fixed a Python-version-specific path object in the saved U-Net checkpoint and supplied portable demo weights.
 - Eleven tests passed. A tiny one-epoch mixed-data check verified initial-checkpoint loading, the real validation split and backups; its scores are not project results.
 - Next: review/correct the real masks, run mixed adaptation, compare the frozen real test scores, and try the local camera demo. Damage detection, laser calibration and functional grip tests are still pending.
+
+
+### Camera demo and stationary inspection — 29 October 2026
+
+- I see many false positives in pad detection. Contact-surface prediction looks reasonable when the correct pad is detected; improving detection is the priority.
+- I am running the new mixed-data Colab comparison. Results are still pending.
+- Keep camera/video and still-image inspection in one GitHub project, using the same installed detector/U-Net pair.
+- Added triggered camera capture or photo input exporting pad/contact boxes, outlines, centroids and exact masks as JSON, tied to the saved upright image and checkpoint hashes.
+- JSON uses image pixels. Camera-to-scanner calibration is still needed before locating a physical scan region; no machine commands are generated.
+- Try a more selective confidence for the demo, then choose it on validation data. Collect actual camera false positives/empty scenes as hard negatives and review the drafted real labels.
+- Development verification: 13 unit tests passed; saved-photo inference and JSON/preview readback checked. Mac camera capture and scanner mapping remain untested.

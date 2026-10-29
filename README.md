@@ -4,15 +4,14 @@ BEng final-year project: camera-guided inspection of robotic gripper components,
 
 Current work: detect selected fingertip designs and localise their visible contact surfaces. Crack/scratch assessment, camera-to-laser mapping and functional severity thresholds are later stages.
 
-## Status — 28 October 2026
+## Status — 29 October 2026
 
-- Approximately 100 initial phone scenes acquired; real-image annotations are still needed.
-- Ten target CAD designs and five related hardware designs supplied.
-- Contact surfaces reviewed and confirmed by the project owner.
-- 12-scene pilot reviewed, then 600 synthetic images generated at 1024 × 768.
-- 910 target instances, 91 per design; 738 visible contact masks; 90 negative scenes.
-- All image/mask files and COCO annotation round trips checked.
-- Two-stage training/inference code implemented and tiny CPU smoke-tested. Full training on the owner’s Mac/Colab and real-world evaluation are still pending.
+- Completed synthetic baseline: YOLO11n detection and U-Net body/contact segmentation.
+- 100 real photos have assistant-drafted labels: 56 train, 14 validation, 17 test, 13 review-only.
+- Provisional real baseline: 72.7% detection precision, 80.0% recall, 30.5% end-to-end contact IoU at confidence 0.25. Correct-box contact IoU is 74.9%.
+- Mixed-data adaptation is currently running on the owner's Colab; results are not yet reported.
+- Laptop demo shows many false positives according to the owner; detection is the current priority.
+- Live camera and stationary-photo JSON interfaces share the same project and chosen model pair. Camera-to-laser mapping and defect assessment are not implemented.
 
 ## Read first
 
@@ -22,7 +21,7 @@ Current work: detect selected fingertip designs and localise their visible conta
 - [Dataset location and preparation](data/README.md)
 - [Validation results](docs/dataset_validation_v1.json)
 
-The owner approved proceeding with a pretrained YOLO11n detector plus a ResNet-18-encoder U-Net. Both training stages, inference and full-resolution evaluation are implemented. Tiny smoke-test checkpoints are development checks, not project performance results.
+The owner approved proceeding with a pretrained YOLO11n detector plus a ResNet-18-encoder U-Net. Both training stages, inference and full-resolution evaluation are implemented. Earlier tiny smoke-test checkpoints were development checks; completed baseline results are linked below.
 
 [Run locally or on Colab](docs/running-training.md) · [Colab notebook](notebooks/train_colab.ipynb)
 
@@ -55,4 +54,16 @@ The generated scene plan, material variations and scripts were prepared with AI 
 - [Real dataset/protocol](docs/real-data-experiment.md): 100 assistant-drafted photo labels, frozen layout splits and 13 review-only cases.
 - [Measured baseline results](docs/real-baseline-results.md): synthetic versus held-out real performance; real scores remain provisional pending independent label review.
 - [Laptop camera demo](docs/webcam-demo.md): uses the trained models locally; no camera frames are uploaded.
-- [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. Full mixed adaptation has not been run yet.
+- [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. The owner is running mixed adaptation; results are pending.
+
+## Run the downloaded project
+
+[One-project setup, live camera and still-image JSON](docs/local-project.md) · [Reduce false positives](docs/detector-improvement.md)
+
+```bash
+python scripts/webcam_demo.py --conf 0.5
+python scripts/inspect_image.py --camera 0 --output outputs/inspection.json
+python scripts/inspect_image.py --image photo.jpg --output outputs/inspection.json
+```
+
+Install dependencies and a selected checkpoint pair first, as documented. Image coordinates are pixels; scanner coordinates are explicitly uncalibrated.
