@@ -1,12 +1,36 @@
 # Laptop camera demonstration
 
-All demo code is in the main GitHub project. Follow [one-project setup](local-project.md) to install a selected pair of checkpoints into `weights/`. A separate demo ZIP is optional and no longer the recommended workflow.
+The supplied `Gripper_webcam_demo.zip` contains the code and both trained checkpoints from synthetic run `20261028_184429_507931`. The U-Net checkpoint has been re-saved with portable configuration values. Original Drive checkpoints are preserved.
 
-1. Download/clone the repository and install the weights as described above.
-2. In Terminal inside that project, run `bash Start_webcam.command --conf 0.5`.
-3. Allow Camera access when macOS asks. Close other apps using the camera if it cannot open.
+1. Unzip the package on your Mac.
+2. In Terminal, change to the extracted `Gripper_webcam_demo` folder.
+3. Run `bash Start_webcam.command`.
+4. Allow Camera access when macOS asks. Close other apps using the camera if it cannot open.
 
 The launcher creates a local Python environment and installs dependencies on first use. Python 3.11 or 3.12 is recommended. First setup requires internet; ordinary inference runs locally. No frames are uploaded. Nothing is recorded unless `--save` is explicitly supplied.
+
+The webcam dependencies require Python 3.10 or newer; the launcher automatically
+selects Python 3.10-3.13. It checks an existing `.venv` before reusing it, including
+when the label editor created that environment with an older Python. An incompatible
+environment is preserved as `.venv.backup-<date>-<process>` before replacement;
+datasets, annotations and model weights are unaffected. It only replaces the
+environment after finding a compatible interpreter. Changed requirements trigger
+dependency installation again.
+
+If Terminal reports Python 3.9 or `No matching distribution found for
+segmentation-models-pytorch==0.6.0`, update the project launcher and use:
+
+```bash
+conda create -n gripper-cv python=3.12 -y
+conda activate gripper-cv
+bash Start_webcam.command --conf 0.5
+```
+
+For another Python installation, set its executable explicitly, for example
+`GRIPPER_PYTHON=/opt/homebrew/bin/python3.12 bash Start_webcam.command`.
+The override selects Python when creating/replacing an incompatible environment;
+an already compatible project environment is reused. Do not downgrade the pinned
+segmentation package to work around Python 3.9.
 
 The window shows detector boxes/confidence, blue predicted fingertip masks and orange predicted contact surfaces. Press **d** for detector-only/full-pipeline mode, **m** for masks, **q** or Escape to quit. The millisecond readout is measured inference time, not camera capture FPS. This does not detect scratches/cracks or assess condition.
 
