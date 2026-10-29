@@ -9,7 +9,7 @@ Current work: detect selected fingertip designs and localise their visible conta
 - Completed synthetic baseline: YOLO11n detection and U-Net body/contact segmentation.
 - 100 real photos have assistant-drafted labels: 56 train, 14 validation, 17 test, 13 review-only.
 - Provisional real baseline: 72.7% detection precision, 80.0% recall, 30.5% end-to-end contact IoU at confidence 0.25. Correct-box contact IoU is 74.9%.
-- Mixed-data adaptation is currently running on the owner's Colab; results are not yet reported.
+- Mixed-data adaptation completed. On the same 17 real test images: detection precision 89.1%, recall 82.0%, end-to-end contact IoU 48.4% at confidence 0.25; still provisional against drafted labels.
 - Laptop demo shows many false positives according to the owner; detection is the current priority.
 - Live camera and stationary-photo JSON interfaces share the same project and chosen model pair. Camera-to-laser mapping and defect assessment are not implemented.
 
@@ -54,7 +54,7 @@ The generated scene plan, material variations and scripts were prepared with AI 
 - [Real dataset/protocol](docs/real-data-experiment.md): 100 assistant-drafted photo labels, frozen layout splits and 13 review-only cases.
 - [Measured baseline results](docs/real-baseline-results.md): synthetic versus held-out real performance; real scores remain provisional pending independent label review.
 - [Laptop camera demo](docs/webcam-demo.md): uses the trained models locally; no camera frames are uploaded.
-- [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. The owner is running mixed adaptation; results are pending.
+- [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. Mixed adaptation completed; real labels are now being prepared for owner review.
 
 ## Run the downloaded project
 
@@ -67,3 +67,11 @@ python scripts/inspect_image.py --image photo.jpg --output outputs/inspection.js
 ```
 
 Install dependencies and a selected checkpoint pair first, as documented. Image coordinates are pixels; scanner coordinates are explicitly uncalibrated.
+
+## Review and correct the real labels
+
+[Open the label-editor guide](docs/label-editor.md). Existing labels load automatically from your labelled dataset ZIP. Approve correct objects, or correct contact surfaces with closed polygons, movable vertices, brush/eraser, zoom/pan and undo. Edits save locally; export regenerates training masks and COCO annotations while preserving the split.
+
+```bash
+bash Start_label_editor.command
+```

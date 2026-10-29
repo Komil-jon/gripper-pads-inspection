@@ -111,3 +111,14 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - JSON uses image pixels. Camera-to-scanner calibration is still needed before locating a physical scan region; no machine commands are generated.
 - Try a more selective confidence for the demo, then choose it on validation data. Collect actual camera false positives/empty scenes as hard negatives and review the drafted real labels.
 - Development verification: 13 unit tests passed; saved-photo inference and JSON/preview readback checked. Mac camera capture and scanner mapping remain untested.
+
+
+### Real-label review interface — 29 October 2026
+
+- Finished the second Colab run. Mixed-data model: 41 correct detections, 5 false positives, 9 misses on the same 17 test photos; precision 89.1%, recall 82.0%, contact IoU 48.4% at confidence 0.25. Scores still use draft labels.
+- On inspecting the annotations, most object/body labels look fine but many contact-surface labels need correction. This is separate from the earlier observation about model predictions.
+- I want to tick correct labels and edit the wrong surfaces myself, without asking for each change.
+- Added a local editor in the same GitHub project: per-object/image approval, closed polygons with movable points, add/subtract regions, brush/eraser, zoom/pan and undo.
+- Edits autosave separately from the original dataset; export rebuilds ID masks and COCO annotations. The 56/14/17/13 split stays unchanged.
+- Four backend tests passed. Checked a full 100-photo export: all 355 COCO masks round-trip exactly. Browser interaction checked through a preview fixture; actual Mac launcher remains to be tried.
+- Next: review the contact faces, export the corrected version, then compare both models again against the same corrected labels.
