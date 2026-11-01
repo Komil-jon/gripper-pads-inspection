@@ -162,3 +162,12 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Prepared an AI-assisted Android capture app and Mac detector service. The app suggests designs/materials/views and exports original JPEGs, exact-frame predictions, my outcome tags and metadata for later manual labelling.
 - Six Python tests, task-progression tests and a browser/fake-camera flow passed. Android APK built and signature/assets checked; actual A55 camera, Wi-Fi pairing and phone export remain untested.
 - Next: check five trial captures and their exported files, then collect/label the new development photos. Keep a separate ordinary capture session for final testing; do not require every failure-search shot to fail.
+
+### App trials and visual capture guides — 1 November 2026
+
+- Tried the Android app: a photo returned zero detections across the available thresholds. Detection improved greatly with added flashlight illumination; the particular missed image still needs examining.
+- Clarified portrait framing: width three, height four. Native captures are 3000 × 4000; changed the live preview and its inference crop to the same ratio.
+- Found the native camera forced the light off. Added a continuous-torch switch for native preview/stills, recorded the setting, and clarified server filtering versus the display threshold. Default display threshold remains 0.25.
+- Requested a visual reference for each of the 200 tasks. Prepared CAD-based layout/view illustrations and optional positioning outlines; I will position the pads and tilt the camera myself. These guides are not measured poses or annotations.
+- Eight Python tests, preview/diagnostic tests and the browser capture flow passed; APK builds and update signature verified. Native guide/torch operation on the A55 still needs checking.
+- Next: try the updated app, compare the same placements with/without added light, then collect the planned photos plus useful failures. Send the originals for initial pad/contact-surface labels and review them manually before training.

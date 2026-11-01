@@ -52,6 +52,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         web.setBackgroundColor(Color.rgb(19,23,30));
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
+        web.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
@@ -71,7 +72,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 String name=uri.getPath().replaceFirst("^/assets/", "");
                 if (name.contains("..") || !name.matches("[a-zA-Z0-9_./-]+")) return response("text/plain", "Not found");
                 try {
-                    String mime=name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":name.endsWith(".json")?"application/json":name.endsWith(".png")?"image/png":"text/html";
+                    String mime=name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":name.endsWith(".json")?"application/json":name.endsWith(".png")?"image/png":name.endsWith(".jpg")?"image/jpeg":"text/html";
                     return new WebResourceResponse(mime,"UTF-8",getAssets().open(name));
                 } catch(IOException e) { return response("text/plain", "Not found"); }
             }
@@ -151,11 +152,11 @@ public final class MainActivity extends Activity implements SensorEventListener 
         @JavascriptInterface public String getState(){try{return new String(Files.readAllBytes(new File(getFilesDir(),"state.json").toPath()),StandardCharsets.UTF_8);}catch(Exception e){return "{}";}}
         @JavascriptInterface public void saveState(String state){try{new JSONObject(state);atomicWrite(new File(getFilesDir(),"state.json"),state.getBytes(StandardCharsets.UTF_8));}catch(Exception e){callback("nativeNotice",error("Could not save progress"));}}
         @JavascriptInterface public double getTilt(){return tilt;}
-        @JavascriptInterface public void captureStill(String id){runOnUiThread(()->{
+        @JavascriptInterface public void captureStill(String id,String guide){runOnUiThread(()->{
             if(stillRequestId!=null)return;
             stillRequestId=id;
             if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},10);finishStill(error("Allow camera permission, then retry capture."));return;}
-            web.evaluateJavascript("window.pauseCamera && window.pauseCamera()",ignored->{startActivityForResult(new Intent(MainActivity.this,StillCameraActivity.class),21);});
+            web.evaluateJavascript("window.pauseCamera && window.pauseCamera()",ignored->{startActivityForResult(new Intent(MainActivity.this,StillCameraActivity.class).putExtra("scene_guide",guide),21);});
         });}
         @JavascriptInterface public void predict(String id,String image){
             if(image.length()>16*1024*1024){JSONObject e=error("Image too large");try{e.put("request_id",id);}catch(JSONException ignored){}callback("nativePrediction",e);return;}
@@ -233,6 +234,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 }}
                 add(z,"manifest.csv",index.toString().getBytes(StandardCharsets.UTF_8));
                 try(InputStream in=getAssets().open("capture_plan.json")){add(z,"capture_plan.json",read(in,4*1024*1024).getBytes(StandardCharsets.UTF_8));}
+                try(InputStream in=getAssets().open("scene_guides.json")){add(z,"scene_guides.json",read(in,4*1024*1024).getBytes(StandardCharsets.UTF_8));}
                 File state=new File(getFilesDir(),"state.json");if(state.isFile())add(z,"collection_state.json",Files.readAllBytes(state.toPath()));
                 add(z,"README.txt",("Original captured JPEG photos and unlabelled capture records. Camera metadata identifies native stills versus older preview frames. Predictions are NOT annotations. Coordinates: top-left pixel origin, xyxy boxes on each saved frame. Frames in the same capture session/sequence must stay in one data split. This 200-task guided collection is development data, not an independent final test. Translucency is recorded as a material property; never remove failures to inflate scores. App export contains no pairing token.\n").getBytes(StandardCharsets.UTF_8));
             }

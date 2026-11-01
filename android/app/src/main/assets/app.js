@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const bridge=window.AndroidCapture;
-let plan,state={},records=[],task=null,stream=null,review=null,busy=false,liveBusy=false;
+let sceneGuides=null,plan,state={},records=[],task=null,stream=null,review=null,busy=false,liveBusy=false;
 const pending=new Map();
 let stillPending=null;
 const hasStillCamera=()=>typeof bridge.captureStill==='function';
@@ -24,7 +24,8 @@ function renderTask(){
   $('angle').textContent=task.camera_angle;
   $('yaw').textContent='Suggested in-plane rotation: '+task.suggested_yaw_degrees+'°; choose positions yourself.';
   $('lightHint').textContent='Suggested: '+task.lighting+'. '+task.scale_hint;
-  $('taskPads').replaceChildren();for(const item of task.items){const p=label(item.pad_id),div=document.createElement('div');div.className='pad';const img=document.createElement('img');img.src=p.reference;img.alt=p.name;img.onerror=()=>img.style.display='none';const b=document.createElement('b');b.textContent=item.pad_id+' · '+item.material;const s=document.createElement('span');s.textContent=p.name;div.append(img,b,s);$('taskPads').append(div);}
+  $('taskPads').replaceChildren();for(const [itemIndex,item] of task.items.entries()){const p=label(item.pad_id),div=document.createElement('div');div.className='pad';const img=document.createElement('img');img.src=p.reference;img.alt=p.name;img.onerror=()=>img.style.display='none';const b=document.createElement('b');b.textContent=(itemIndex+1)+' · '+item.pad_id+' · '+item.material;const s=document.createElement('span');s.textContent=p.name;div.append(img,b,s);$('taskPads').append(div);}
+  const guide=sceneGuides&&sceneGuides.tasks[task.task_id];if(guide){$('angle').textContent='Suggested camera tilt: about '+guide.camera_tilt_degrees+'° from overhead';$('yaw').textContent='Rotate and position the parts to resemble the guide; small natural differences are welcome.';$('lightHint').textContent='Suggested: '+task.lighting+'. Match the approximate part size in the guide; leave a border around every component.';}SceneGuide.reference($('sceneReference'),guide);$('guideHint').textContent=guide?'Match the approximate size, position and view; colours are illustrative. Target camera tilt '+guide.camera_tilt_degrees+'° from overhead; contact faces up. Small natural variations are welcome.':task.camera_angle;SceneGuide.draw($('liveGuide'),guide,$('showGuide').checked);
   $('capture').disabled=(!stream&&!hasStillCamera())||busy;$('extra').disabled=(!stream&&!hasStillCamera())||busy;
 }
 function renderCoverage(){
@@ -37,19 +38,19 @@ function renderCoverage(){
     if(!done.has(t.task_id)){const b=document.createElement('button');b.textContent='Open';b.onclick=()=>{if(review)return show('Save or retake the current frame first.');delete state.skipped[t.task_id];persist();task=t;renderTask();tab('collect');};row.append(b);} $('queue').append(row);}
 }
 async function startCamera(){
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1440},height:{ideal:1920},aspectRatio:{ideal:0.75}},audio:false});$('video').srcObject=stream;await $('video').play();$('cameraEmpty').style.display='none';$('cameraState').textContent='LIVE PREVIEW · NOT THE SAVED STILL';$('startCamera').textContent='Restart camera';renderTask();}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1440},height:{ideal:1920},aspectRatio:{ideal:0.75}},audio:false});$('video').srcObject=stream;await $('video').play();$('cameraEmpty').style.display='none';$('cameraState').textContent='PREVIEW · 3:4';$('startCamera').textContent='Restart camera';renderTask();}
   catch(e){show('Camera unavailable. Allow Android camera permission, update Android System WebView, then tap Start camera again.');}
 }
 window.pauseCamera=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('live').checked=false;$('cameraState').textContent='CAMERA PAUSED';$('capture').disabled=!hasStillCamera()||busy;$('extra').disabled=!hasStillCamera()||busy;};
 function frame(maxSide){
   const v=$('video');if(!v.videoWidth||!v.videoHeight)throw Error('Camera is not ready');
-  const scale=Math.min(1,maxSide/Math.max(v.videoWidth,v.videoHeight)),canvas=document.createElement('canvas');
-  canvas.width=Math.round(v.videoWidth*scale);canvas.height=Math.round(v.videoHeight*scale);canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);
+  const crop=CapturePlanner.portraitCrop(v.videoWidth,v.videoHeight,maxSide),canvas=document.createElement('canvas');
+  canvas.width=crop.width;canvas.height=crop.height;canvas.getContext('2d').drawImage(v,crop.x,crop.y,crop.cropWidth,crop.cropHeight,0,0,canvas.width,canvas.height);
   let phoneTilt=null;try{const t=bridge.getTilt();if(Number.isFinite(t))phoneTilt=t;}catch(_){}
-  return {jpeg:canvas.toDataURL('image/jpeg',0.94),width:canvas.width,height:canvas.height,captured_at:new Date().toISOString(),phone_tilt:phoneTilt,stream_width:v.videoWidth,stream_height:v.videoHeight,settings:stream.getVideoTracks()[0].getSettings()};
+  return {jpeg:canvas.toDataURL('image/jpeg',0.94),width:canvas.width,height:canvas.height,captured_at:new Date().toISOString(),phone_tilt:phoneTilt,stream_width:v.videoWidth,stream_height:v.videoHeight,settings:{...stream.getVideoTracks()[0].getSettings(),preview_crop:crop,aspect_ratio:'3:4 portrait'}};
 }
 function stillPhoto(){
-  return new Promise((resolve,reject)=>{const requestId='still-'+id();stillPending={requestId,resolve,reject};bridge.captureStill(requestId);});
+  return new Promise((resolve,reject)=>{const requestId='still-'+id();stillPending={requestId,resolve,reject};bridge.captureStill(requestId,JSON.stringify(sceneGuides&&sceneGuides.tasks[task.task_id]||{}));});
 }
 window.nativeStill=async result=>{
   if(!stillPending||stillPending.requestId!==result.request_id)return;const pending=stillPending;stillPending=null;
@@ -64,12 +65,18 @@ window.nativeStill=async result=>{
 function predict(image,kind){
   const requestId=kind+'-'+id();return new Promise(resolve=>{
     const timer=setTimeout(()=>{pending.delete(requestId);resolve({error:'Prediction timed out',request_id:requestId});},35000);
-    pending.set(requestId,{resolve,timer});bridge.predict(requestId,image.jpeg);
+    pending.set(requestId,{resolve,timer,width:image.width,height:image.height});bridge.predict(requestId,image.jpeg);
   });
 }
-window.nativePrediction=result=>{const p=pending.get(result.request_id);if(p){clearTimeout(p.timer);pending.delete(result.request_id);p.resolve(result);}};
+window.nativePrediction=result=>{const p=pending.get(result.request_id);if(p){clearTimeout(p.timer);pending.delete(result.request_id);p.resolve(CapturePlanner.validatePrediction(result,p.width,p.height));}};
 function countVisible(result){return (result.predictions||[]).filter(p=>p.confidence>=Number($('confidence').value)).length;}
-function predictionText(result){return result.error?'No prediction: '+result.error:countVisible(result)+' detections at display threshold '+$('confidence').value+' · '+Math.round(result.inference_ms)+' ms';}
+function predictionText(result){return CapturePlanner.predictionSummary(result,Number($('confidence').value));}
+function renderDiagnostics(result){
+  const parts=[];if(review)parts.push(review.image.width+' × '+review.image.height+' px · width 3 : height 4');
+  if(review&&review.image.settings&&typeof review.image.settings.torch_enabled==='boolean')parts.push('Phone torch '+(review.image.settings.torch_enabled?'ON':'OFF'));
+  if(result.model){parts.push('Model '+(result.model.name||'detector')+' · SHA '+String(result.model.sha256||'unknown').slice(0,12));}
+  $('reviewDiagnostics').textContent=parts.join(' · ');
+}
 function drawBoxes(result){const c=$('boxes');if(!review)return;c.width=review.image.width;c.height=review.image.height;const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.lineWidth=Math.max(2,c.width/350);ctx.font=Math.max(16,c.width/45)+'px sans-serif';
   for(const p of result.predictions||[]){if(p.confidence<Number($('confidence').value))continue;const [x1,y1,x2,y2]=p.bbox_xyxy;ctx.strokeStyle='#9ce6c0';ctx.fillStyle='#9ce6c0';ctx.strokeRect(x1,y1,x2-x1,y2-y1);ctx.fillText(p.confidence.toFixed(2),x1,Math.max(22,y1-7));}
 }
@@ -79,13 +86,14 @@ async function capture(extra){
   try{
     // Native 12 MP stills are independent of the low-resolution live preview.
     if(!hasStillCamera())throw Error('Install Gripper Capture 0.2.0 for native 12 MP still capture.');
-    const image=await stillPhoto();review={image,extra,task:JSON.parse(JSON.stringify(task)),prediction:{error:'Not evaluated'}};
+    const image=await stillPhoto();review={image,extra,guide:sceneGuides&&sceneGuides.tasks[task.task_id],task:JSON.parse(JSON.stringify(task)),prediction:{error:'Not evaluated'}};
     $('frozen').src=image.jpeg;$('frozen').style.display='block';$('video').style.visibility='hidden';$('boxes').width=image.width;$('boxes').height=image.height;
     $('predictionStatus').textContent='Analysing this captured frame…';
     review.prediction=await predict(image,'capture');
+    if(!review.prediction.error&&(review.prediction.width!==image.width||review.prediction.height!==image.height))review.prediction={error:'Prediction dimensions do not match this photo. Save as Not evaluated and retry the connection.'};
     $('predictionStatus').textContent=predictionText(review.prediction);
     $('lastFrame').src=image.jpeg;$('lastFrame').style.display='block';
-    $('reviewPrediction').textContent=predictionText(review.prediction);$('reviewTask').textContent=task.task_id+' · '+task.background+' · '+(extra?'Extra example':task.kind.replaceAll('_',' '));$('reviewConfidence').value=$('confidence').value;$('reviewConfText').textContent=Number($('confidence').value).toFixed(2);$('cameraCard').classList.add('hidden');$('taskCard').classList.add('hidden');$('review').classList.remove('hidden');$('outcome').value=review.prediction.error?'not_evaluated':'';
+    $('reviewPrediction').textContent=predictionText(review.prediction);renderDiagnostics(review.prediction);$('reviewTask').textContent=task.task_id+' · '+task.background+' · '+(extra?'Extra example':task.kind.replaceAll('_',' '));$('reviewConfidence').value=$('confidence').value;$('reviewConfText').textContent=Number($('confidence').value).toFixed(2);$('cameraCard').classList.add('hidden');$('taskCard').classList.add('hidden');$('review').classList.remove('hidden');$('outcome').value=review.prediction.error?'not_evaluated':'';
     $('actualCount').value=String(task.items.length);$('confirmed').checked=false;$('lowConfidence').checked=false;$('notes').value='';renderActualItems(task.items);drawBoxes(review.prediction);
     $('save').textContent=extra?'Save extra example':'Save & next';$('review').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){show(e.message);review=null;}
@@ -108,7 +116,8 @@ function save(){
     session_id:state.session_id,sequence_id:state.session_id+'-'+review.task.background,collection_role:'development',
     captured_at_utc:review.image.captured_at,saved_at_utc:new Date().toISOString(),background:review.task.background,
     background_description:state.backgrounds[review.task.background]||review.task.background,planned_task:review.task,
-    actual_items:items,actual_target_count:items.length,actual_lighting:state.lighting||'normal_lab',
+    scene_guide:review.guide,guide_manifest_sha256:sceneGuides&&sceneGuides.guide_sha256,actual_items:items,actual_target_count:items.length,actual_lighting:state.lighting||'normal_lab',
+    phone_torch_enabled:typeof review.image.settings.torch_enabled==='boolean'?review.image.settings.torch_enabled:null,
     contact_faces_up_expected:true,phone_tilt_from_horizontal_degrees:measuredTilt,tilt_reference:'gravity; assumes a horizontal specimen table; approximate, uncalibrated',
     width:review.image.width,height:review.image.height,camera_stream_width:review.image.stream_width,camera_stream_height:review.image.stream_height,
     camera_settings:review.image.settings,outcome,low_confidence:$('lowConfidence').checked,notes:$('notes').value.trim(),
@@ -135,6 +144,7 @@ async function liveTick(){
 async function init(){
   if(!bridge){show('Android bridge unavailable. This page is the bundled Android UI, not a standalone browser app.');return;}
   plan=await (await fetch('capture_plan.json')).json();
+  sceneGuides=await (await fetch('scene_guides.json')).json();if(sceneGuides.plan_sha256!==plan.plan_sha256)throw Error('Scene guide version does not match the capture plan');
   try{state=JSON.parse(bridge.getState());}catch(_){state={};}
   state.session_id=state.session_id||'session-'+id();state.skipped=state.skipped||{};state.backgrounds=state.backgrounds||{};state.lighting=state.lighting||'normal_lab';
   refreshRecords();const config=JSON.parse(bridge.getConfig());$('server').value=config.server||'';$('token').value=config.token||'';
@@ -144,6 +154,7 @@ async function init(){
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
   $('pair').onclick=()=>{bridge.setConfig($('server').value,$('token').value);show('Connection saved. Start the camera and try a capture.');};
   $('saveSetup').onclick=()=>{for(const b of plan.backgrounds)state.backgrounds[b]=$('bg-'+b).value.trim();state.lighting=$('lighting').value;persist();renderTask();show('Collection setup saved.');};
+  $('showGuide').onchange=()=>renderTask();
   $('lighting').onchange=()=>{state.lighting=$('lighting').value;persist();};
   $('startCamera').onclick=()=>{if(stream)pauseCamera();startCamera();};$('capture').onclick=()=>capture(false);$('extra').onclick=()=>capture(true);$('retake').onclick=clearReview;$('save').onclick=save;
   $('actualCount').onchange=()=>{renderActualItems(actualItems());$('confirmed').checked=false;};
