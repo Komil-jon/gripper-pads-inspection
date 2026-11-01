@@ -7,9 +7,9 @@ Current work: detect selected fingertip designs and localise their visible conta
 
 ## Android guided collection — 1 November 2026
 
-[Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. Version 0.2.0 captures native 12 MP stills at 3000 × 4000 (portrait 3:4). The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
+[Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. Version 0.3.0 includes a CAD-based visual arrangement guide for every task, optional camera positioning outlines, portrait live preview and a native torch control. It captures native 12 MP stills at 3000 × 4000 (portrait 3:4). The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
 
-Run `bash Start_capture_server.command`, then pair its URL/token in the Android app. [Download the development APK](https://drive.google.com/file/d/1Hs4FHmIzBO_uazxdJSSOVrPGQ05Z7l19/view). Android source is in `android/`; the guide explains setup, exports and the five-capture phone check.
+Run `bash Start_capture_server.command`, then pair its URL/token in the Android app. [Download the development APK](https://drive.google.com/file/d/1THzJzliFwSzzPimOhHGPzRYfBzCEQHBx/view). Android source is in `android/`; the guide explains setup, exports and the five-capture phone check.
 
 ## Status — 29 October 2026
 

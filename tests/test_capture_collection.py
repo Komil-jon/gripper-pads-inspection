@@ -25,6 +25,17 @@ class CapturePlanTests(unittest.TestCase):
         p=ROOT/'android/app/src/main/assets/capture_plan.json'
         self.assertEqual(json.loads(p.read_text()),plan_module.build_plan())
 
+class SceneGuideTests(unittest.TestCase):
+    def test_all_tasks_have_unclipped_matching_guides(self):
+        p=plan_module.build_plan();manifest=json.loads((ROOT/'android/app/src/main/assets/scene_guides.json').read_text());guides=manifest['tasks']
+        self.assertEqual(set(guides),{t['task_id'] for t in p['tasks']});self.assertEqual(manifest['plan_sha256'],p['plan_sha256'])
+        for task in p['tasks']:
+            guide=guides[task['task_id']];targets=[i for i in guide['items'] if i['role']=='target'];self.assertEqual([(i['pad_id'],i['material']) for i in targets],[(i['pad_id'],i['material']) for i in task['items']]);self.assertTrue(guide['guide_only']);self.assertFalse(guide['measured_pose'])
+            r=guide['rect'];self.assertEqual(r['width']*4,r['height']*3)
+            with Image.open(ROOT/'android/app/src/main/assets'/guide['asset']) as image:self.assertEqual(image.size,(r['atlas_width'],r['atlas_height']))
+            for i in guide['items']:
+                for u,v in i['outline_uv']:self.assertTrue(0<u<1 and 0<v<1)
+
 class CaptureApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

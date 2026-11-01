@@ -15,3 +15,14 @@ const all=plan.tasks.map(t=>({task_id:t.task_id,background:t.background,actual_i
 assert.equal(planner.nextTask(plan,{skipped:{}},all),null);
 assert.equal(planner.coverage(plan,all).completed,200);
 console.log('PASS: task progression, skip/reopen, extras, deduplication and completion.');
+for(const [w,h] of [[1920,1080],[1080,1920],[1440,1920],[640,480]]){
+ const c=planner.portraitCrop(w,h,1280);assert.equal(c.width*4,c.height*3);assert(c.width<=1280&&c.height<=1280);assert(c.x>=0&&c.y>=0);assert(c.x+c.cropWidth<=w+1e-6&&c.y+c.cropHeight<=h+1e-6);assert(c.width<=c.cropWidth&&c.height<=c.cropHeight);
+}
+assert.match(planner.predictionSummary({predictions:[],settings:{minimum_confidence:0.05}},0.05),/0 boxes returned.*0.05/);
+assert.match(planner.predictionSummary({predictions:[{confidence:0.15}],inference_ms:10},0.25),/0 shown.*1 returned.*0.15/);
+assert.match(planner.predictionSummary({error:'Offline'},0.25),/No prediction: Offline/);
+console.log('PASS: portrait preview crop matches 3:4 without distortion/upscaling; server-floor and display filtering diagnostics.');
+
+assert.match(planner.validatePrediction({width:3000,height:4000},3000,4000).error,/Incompatible detector response/);
+assert.match(planner.validatePrediction({error:'Offline'},3000,4000).error,/Offline/);
+console.log('PASS: missing prediction fields are unavailable, never silently zero detections.');

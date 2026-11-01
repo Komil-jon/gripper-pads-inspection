@@ -1,8 +1,8 @@
 # Gripper Capture — Android data collection
 
-Version 0.2.0 · 1 November 2026
+Version 0.3.0 · 1 November 2026
 
-Update 0.2.0 replaces the original video-frame capture with a native 12 MP still camera. Install over 0.1.0; the application ID and signing key are unchanged. Export existing data before updating as a backup.
+Update 0.3.0 adds CAD-based arrangement guides for all 200 tasks, a portrait 3:4 live view, continuous-torch control in the native camera, recorded torch state and clearer zero-box diagnostics. The previous update 0.2.0 replaces the original video-frame capture with a native 12 MP still camera. Install over 0.1.0; the application ID and signing key are unchanged. Export existing data before updating as a backup.
 
 A guided collection app for Komiljon’s gripper-pad detector. The Android phone owns the photos and collection record; the existing trained detector runs on the Mac over the same private Wi-Fi. This first version does **not** perform on-device ML or contact-surface segmentation. Its guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
 
@@ -40,6 +40,22 @@ Place the pad randomly within the view with margin around it. Rotate it in-plane
 
 Include the cloudy/translucent Flexible 50A prints: they are part of the intended material range. Record their genuine difficult cases. Start with diffuse light and a contrasting matte background, then include ordinary inspection lighting across the other backgrounds. Do not judge quality from colour alone or remove failed translucent examples to improve a score. Ten new prints should have stable physical IDs; use A/B copy identifiers for multiple copies of one design, e.g. `FLEX-P01-A`.
 
+## Visual guide for each task
+
+Every task has a portrait reference illustration rendered from the supplied CAD models and the approved contact-face orientation. It suggests the actual task’s pad/material combination, in-plane rotations, positions, relative scale and a target camera tilt (usually 5° overhead or 20° for the mild oblique cases). Pair/triple layouts preserve relative CAD dimensions, use different arrangements, and keep the components inside the frame. Negative tasks show an empty scene or related non-target hardware.
+
+Open **Suggested arrangement & view** to see the reference. **Show suggested positioning outlines** overlays approximate silhouettes on the live preview. The native 12 MP camera has its own **Position guide** switch and **Show example** button. Its caption shows the target tilt and approximate current gravity tilt. You move/tilt the phone and position the pads yourself: the app does not estimate object pose or require detection before taking a photo.
+
+Match the general arrangement, with small natural differences. Colours are illustrative; this is not a photo-realistic appearance target or calibrated camera pose. If the hardware shown is unavailable, use a related non-target item and record it in notes, or skip. The optional overlays are views over the camera: they are not drawn into the original saved JPEG or sent to the detector. Guide geometry is never used as a ground-truth annotation.
+
+Extra failure-search shots can depart from the reference to explore realistic views. Keep these distinct from the planned ordinary shots. Scene guide identifiers and the guide-manifest hash are saved with each capture; `scene_guides.json` is included in the ZIP so the intended scene can be reconstructed.
+
+Rebuild the bundled guide illustrations (optional, original STL files required):
+```sh
+python -m pip install -r requirements-guides.txt
+python scripts/build_scene_guides.py --models /path/to/STLs --contacts configs/confirmed_contact_faces.json
+```
+
 ## Each capture
 
 - Follow the suggested task, then tap **Open 12 MP camera**, frame the pads and press **Capture 12 MP**. It takes a native still and sends **that exact JPEG** for inference, even if live preview was already running.
@@ -47,7 +63,13 @@ Include the cloudy/translucent Flexible 50A prints: they are part of the intende
 - Check the actual count, design, material and physical copy IDs. Confirm the actual-items checkbox. Add a short useful note for difficult cases. Save advances the plan; Retake discards the unsaved frame.
 - Failure-search tasks do not require failure. Save success if no realistic failure is found. Use **extra example** for an additional failure or a normal successful comparison; extras do not advance the 200-task count.
 
-Live feedback runs periodically through the Mac, not at guaranteed real-time frame rate. Its separate thumbnail is the last analysed frame; live boxes are deliberately not overlaid on a newer moving view. Frozen capture boxes align to the saved frame. The display threshold defaults to 0.25; candidates down to 0.05 are retained in JSON for later analysis. A score is not a calibrated probability of correctness.
+Live feedback runs periodically through the Mac, not at guaranteed real-time frame rate. Its separate thumbnail is the last analysed frame; live boxes are deliberately not overlaid on a newer moving view. Frozen capture boxes align to the saved frame. The display threshold defaults to 0.25; candidates down to the server minimum (normally 0.05) are retained in JSON. If the server returns zero candidates, lowering the display slider cannot recover boxes discarded upstream. The review screen now shows this distinction, the model name/hash and actual photo dimensions. A connection error is displayed as unavailable, not as zero detections.
+
+Both live view and review use a **width 3 : height 4** portrait frame. If the browser stream is another ratio, live view uses a centred crop and sends the identical crop for its preview prediction. This does not crop or shrink the saved native still. Browser preview and the native camera can still differ in field of view and exposure; judge a saved photo using its own predictions.
+
+The native camera has a **Torch** checkbox (where available). It applies continuous light to both native preview and the still exposure, remembers the choice, and records the selected camera torch setting in `camera_settings.torch_enabled` and the top-level capture metadata. Earlier builds forced the torch off; the phone’s quick-settings flashlight state was not a guarantee of the native exposure lighting. Check this control before a with/without-light comparison. The optional browser preview does not set or promise the native torch state.
+
+For detection, start with fixed, diffuse illumination and a contrasting matte background. Avoid clipped bright patches on white resin and glare on cloudy Flexible 50A. Save representative failure scenes as well as successful examples. A useful pilot is the same ten pad setups with ordinary lab lighting and then added light, keeping distance, pose, background, checkpoint and threshold fixed. Keep paired images in the same data split. Later scratch/crack inspection may need a different illumination geometry. A score is not a calibrated probability of correctness.
 
 ## Export and labelling later
 
