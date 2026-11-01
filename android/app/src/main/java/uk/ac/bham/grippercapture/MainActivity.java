@@ -39,6 +39,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
     private File captures;
     private SensorManager sensors;
     private volatile double tilt = Double.NaN;
+    private String stillRequestId=null;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -63,6 +64,10 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 Uri uri=r.getUrl();
                 if (!"https".equals(uri.getScheme()) || !"appassets.androidplatform.net".equals(uri.getHost()))
                     return response("text/plain", "External navigation blocked");
+                if("/capture/current.jpg".equals(uri.getPath())) {
+                    try {return new WebResourceResponse("image/jpeg",null,200,"OK",Collections.singletonMap("Cache-Control","no-store"),new FileInputStream(new File(getCacheDir(),"capture12mp.jpg")));}
+                    catch(IOException e){return response("text/plain","No captured still");}
+                }
                 String name=uri.getPath().replaceFirst("^/assets/", "");
                 if (name.contains("..") || !name.matches("[a-zA-Z0-9_./-]+")) return response("text/plain", "Not found");
                 try {
@@ -146,6 +151,12 @@ public final class MainActivity extends Activity implements SensorEventListener 
         @JavascriptInterface public String getState(){try{return new String(Files.readAllBytes(new File(getFilesDir(),"state.json").toPath()),StandardCharsets.UTF_8);}catch(Exception e){return "{}";}}
         @JavascriptInterface public void saveState(String state){try{new JSONObject(state);atomicWrite(new File(getFilesDir(),"state.json"),state.getBytes(StandardCharsets.UTF_8));}catch(Exception e){callback("nativeNotice",error("Could not save progress"));}}
         @JavascriptInterface public double getTilt(){return tilt;}
+        @JavascriptInterface public void captureStill(String id){runOnUiThread(()->{
+            if(stillRequestId!=null)return;
+            stillRequestId=id;
+            if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},10);finishStill(error("Allow camera permission, then retry capture."));return;}
+            web.evaluateJavascript("window.pauseCamera && window.pauseCamera()",ignored->{startActivityForResult(new Intent(MainActivity.this,StillCameraActivity.class),21);});
+        });}
         @JavascriptInterface public void predict(String id,String image){
             if(image.length()>16*1024*1024){JSONObject e=error("Image too large");try{e.put("request_id",id);}catch(JSONException ignored){}callback("nativePrediction",e);return;}
             worker.execute(() -> {
@@ -165,6 +176,10 @@ public final class MainActivity extends Activity implements SensorEventListener 
                     if(bytes.length<4||(bytes[0]&255)!=255||(bytes[1]&255)!=216)throw new IOException("Expected a JPEG frame");
                     JSONObject m=new JSONObject(metadata);
                     String hash=sha(bytes);
+                    if(m.optJSONObject("camera_settings")!=null&&"Camera2 TEMPLATE_STILL_CAPTURE".equals(m.optJSONObject("camera_settings").optString("capture_api"))){
+                        android.graphics.BitmapFactory.Options bounds=new android.graphics.BitmapFactory.Options();bounds.inJustDecodeBounds=true;android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
+                        if(!CaptureSizePolicy.exactOutput(bounds.outWidth,bounds.outHeight)||!hash.equals(sha(Files.readAllBytes(new File(getCacheDir(),"capture12mp.jpg").toPath()))))throw new IOException("Native still must remain 3000 × 4000 and match the captured original");
+                    }
                     JSONObject prediction=m.optJSONObject("prediction");
                     if(prediction!=null&&!prediction.has("error")&&!hash.equals(prediction.optString("image_sha256")))throw new IOException("Prediction does not belong to this captured image; retry capture");
                     String id="cap_"+UUID.randomUUID().toString();
@@ -192,8 +207,16 @@ public final class MainActivity extends Activity implements SensorEventListener 
     }
     private void add(ZipOutputStream z,String name,byte[] bytes)throws IOException{z.putNextEntry(new ZipEntry(name));z.write(bytes);z.closeEntry();}
     private static String csv(String s){return "\""+s.replace("\"","\"\"")+"\"";}
+    private void finishStill(JSONObject result){try{result.put("request_id",stillRequestId);}catch(JSONException ignored){}stillRequestId=null;callback("nativeStill",result);}
     @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
         super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode==21){
+            if(resultCode!=RESULT_OK){JSONObject e=error(data!=null?data.getStringExtra("error"):"Capture cancelled");try{e.put("cancelled",resultCode==RESULT_CANCELED);}catch(JSONException ignored){}finishStill(e);return;}
+            worker.execute(()->{try{
+                JSONObject result=new JSONObject(new String(Files.readAllBytes(new File(getCacheDir(),"capture12mp.json").toPath()),StandardCharsets.UTF_8));
+                result.put("photo_url",ORIGIN+"/capture/current.jpg?v="+System.currentTimeMillis());finishStill(result);
+            }catch(Exception e){finishStill(error("Could not read captured 12 MP photo"));}});return;
+        }
         if(requestCode!=20||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
         Uri dest=data.getData();
         worker.execute(() -> {
@@ -211,7 +234,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 add(z,"manifest.csv",index.toString().getBytes(StandardCharsets.UTF_8));
                 try(InputStream in=getAssets().open("capture_plan.json")){add(z,"capture_plan.json",read(in,4*1024*1024).getBytes(StandardCharsets.UTF_8));}
                 File state=new File(getFilesDir(),"state.json");if(state.isFile())add(z,"collection_state.json",Files.readAllBytes(state.toPath()));
-                add(z,"README.txt",("Original JPEG video frames and unlabelled capture records. Predictions are NOT annotations. Coordinates: top-left pixel origin, xyxy boxes on each saved frame. Frames in the same capture session/sequence must stay in one data split. This 200-task guided collection is development data, not an independent final test. Translucency is recorded as a material property; never remove failures to inflate scores. App export contains no pairing token.\n").getBytes(StandardCharsets.UTF_8));
+                add(z,"README.txt",("Original captured JPEG photos and unlabelled capture records. Camera metadata identifies native stills versus older preview frames. Predictions are NOT annotations. Coordinates: top-left pixel origin, xyxy boxes on each saved frame. Frames in the same capture session/sequence must stay in one data split. This 200-task guided collection is development data, not an independent final test. Translucency is recorded as a material property; never remove failures to inflate scores. App export contains no pairing token.\n").getBytes(StandardCharsets.UTF_8));
             }
                 JSONObject result=new JSONObject();result.put("exported",count);callback("nativeExported",result);
             }catch(Exception e){callback("nativeExported",error("Export failed: "+e.getMessage()));}

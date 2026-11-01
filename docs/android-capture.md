@@ -1,6 +1,8 @@
 # Gripper Capture — Android data collection
 
-Version 0.1.0 · 1 November 2026
+Version 0.2.0 · 1 November 2026
+
+Update 0.2.0 replaces the original video-frame capture with a native 12 MP still camera. Install over 0.1.0; the application ID and signing key are unchanged. Export existing data before updating as a backup.
 
 A guided collection app for Komiljon’s gripper-pad detector. The Android phone owns the photos and collection record; the existing trained detector runs on the Mac over the same private Wi-Fi. This first version does **not** perform on-device ML or contact-surface segmentation. Its guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
 
@@ -12,7 +14,7 @@ A guided collection app for Komiljon’s gripper-pad detector. The Android phone
    bash Start_capture_server.command
    ```
    Or select a checkpoint: `bash Start_capture_server.command --detector /absolute/path/to/best.pt`. Python 3.12 is recommended. First launch installs detector dependencies; it does not install the surface segmenter. Keep the terminal open. Allow incoming local connections if macOS asks.
-3. Install the supplied debug APK on your Android phone. Allow installation for the browser/files app only if Android asks. Open **Gripper Capture**, allow camera permission, and use the rear camera. The APK is a development build, not a Play Store release.
+3. Install the supplied debug APK on your Android phone. Allow installation for the browser/files app only if Android asks. Open **Gripper Capture**, allow camera permission, and tap **Open 12 MP camera**. The native rear-camera screen has a portrait 3:4 view and its own shutter. The APK is a development build, not a Play Store release.
 4. Put phone and Mac on the same trusted Wi-Fi. In **Setup & pads**, enter the server URL and token printed by the Mac. Use the Mac’s Wi-Fi address, not `localhost`. Guest/university networks may isolate devices; use a private hotspot/network if necessary. The service uses a bearer token over local HTTP; do not expose its port to the internet.
 5. Match P01–P10 thumbnails/names to your prints. Name B1–B4 after four actual backgrounds, e.g. light plain bench, dark matte sheet, textured wood, and a realistic patterned bench. Keep the physical backgrounds consistent. Set the actual lighting used.
 6. Take five trial images: a grey pad, a PLA pad, a Flexible 50A pad, a pair, and a negative. Review the frozen frame, predictions and actual items. Export a ZIP and inspect it on the Mac **before** committing to all 200 shots.
@@ -40,7 +42,7 @@ Include the cloudy/translucent Flexible 50A prints: they are part of the intende
 
 ## Each capture
 
-- Follow the suggested task, then tap **Capture & inspect**. It freezes a fresh image and sends **that exact JPEG** for inference, even if live preview was already running.
+- Follow the suggested task, then tap **Open 12 MP camera**, frame the pads and press **Capture 12 MP**. It takes a native still and sends **that exact JPEG** for inference, even if live preview was already running.
 - Choose Success, Missed pad(s), False positive(s), Both, Duplicate, Unsure, or Not evaluated. Low confidence is a separate checkbox. Success means all actual targets detected without extra detections at the recorded display threshold. For a negative, success means zero detections.
 - Check the actual count, design, material and physical copy IDs. Confirm the actual-items checkbox. Add a short useful note for difficult cases. Save advances the plan; Retake discards the unsaved frame.
 - Failure-search tasks do not require failure. Save success if no realistic failure is found. Use **extra example** for an additional failure or a normal successful comparison; extras do not advance the 200-task count.
@@ -51,12 +53,12 @@ Live feedback runs periodically through the Mac, not at guaranteed real-time fra
 
 Export ZIP uses Android’s file picker: save to Downloads, Drive or another provider you choose. The app itself does not automatically upload to a cloud service.
 
-- `images/<capture_id>.jpg`: unannotated original captured JPEG video frame, without burned-in boxes.
+- `images/<capture_id>.jpg`: unannotated original captured JPEG photo, without burned-in boxes.
 - `metadata/<capture_id>.json`: planned/actual items, session/sequence, UTC date, background, actual lighting, approximate tilt, stream/capture dimensions, camera settings, model identity/SHA/settings, raw predictions, display threshold, your tag and notes.
 - `manifest.csv`: one row per photo with paths and IDs.
 - `capture_plan.json`, `collection_state.json`: reproducible plan and saved progress/skips. Pairing token is excluded.
 
-These are JPEGs from the rear-camera video stream (requested 1920×1080, actual resolution recorded), not full-resolution still-camera sensor images. Inspect sharpness and pixel size in trial captures. There are no ground-truth boxes/masks yet. Human outcome tags and model predictions are **not** detection labels. Review and annotate all target instances later, including negative frames, using the project editor. Keep original exports unchanged.
+Saved photos are **3000 × 4000 pixels: 12 MP, portrait 3:4**, from Camera2 still capture, independent of the optional lower-resolution live preview. The app selects a rear-camera 4:3 JPEG mode between 12 and 13.5 MP, corrects orientation, and only downsamples if the native mode is slightly larger than exactly 12 MP (e.g. 4080×3060). It never enlarges a lower-resolution frame or crops a different aspect ratio. If no compatible mode is exposed, capture fails with an explanation. Metadata records native/output dimensions and any rotation, downsampling or JPEG re-encoding. Existing upright 3000×4000 camera JPEG bytes are preserved. These are processed JPEG photos, not RAW; Camera2 processing can differ from the Samsung stock camera app. Inspect sharpness/framing in trial captures. There are no ground-truth boxes/masks yet. Human outcome tags and model predictions are **not** detection labels. Review and annotate all target instances later, including negative frames, using the project editor. Keep original exports unchanged.
 
 Check an export with:
 ```sh
@@ -82,4 +84,4 @@ It requires JDK 17 tools on PATH, Python 3 and Android build-tools 35.0.0. Use t
 
 ## Validation status
 
-Automated checks cover plan balance/progression, authenticated prediction requests, exact-frame hashes and prediction provenance, plus export validation. A successful APK build does not establish phone-camera quality, Wi-Fi connectivity, detector accuracy, or Android file-picker behaviour. Test those with the five trial captures above on the actual phone before collecting the full dataset. This app changes acquisition, not the detector weights; improvements depend on subsequent human annotation and retraining.
+Automated checks cover plan balance/progression, authenticated prediction requests including a full 3000×4000 image, exact-frame hashes and prediction provenance, export validation, the native size policy, and the 12 MP still-to-review UI bridge using a fixture. Both the APK and camera classes compile. Native Camera2 operation remains untested on the A55. A successful APK build does not establish phone-camera quality, Wi-Fi connectivity, detector accuracy, or Android file-picker behaviour. Test those with the five trial captures above on the actual phone before collecting the full dataset. This app changes acquisition, not the detector weights; improvements depend on subsequent human annotation and retraining.
