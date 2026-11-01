@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
-from gripper_cv.coordinates import atomic_json, file_sha256, make_record
+from gripper_cv.coordinates import atomic_json, file_sha256, make_record, mask_geometry
 from gripper_cv.inference import PadInspector
-from webcam_demo import render_overlay
+from webcam_demo import add_damage_scores, render_damage, render_overlay
 
 
 def capture_frame(index):
@@ -44,6 +44,25 @@ def capture_frame(index):
         cv2.destroyAllWindows()
 
 
+def damage_record(result):
+    if result is None:
+        return {"status": "not_scored", "reason": "no contact surface large enough to score"}
+    peak = np.unravel_index(int(np.argmax(result["heatmap"])), result["heatmap"].shape)
+    above = (
+        result["heatmap"] >= result["threshold"] if result["threshold"] else None
+    )
+    return {
+        "status": "flagged" if result["flagged"] else "within_normal" if result["threshold"] else "no_threshold",
+        "score": result["score"],
+        "threshold": result["threshold"],
+        "normalised_score": result["normalised_score"],
+        "scored_patch_cells": result["scored_cells"],
+        "peak_xy_px": [int(peak[1]), int(peak[0])],
+        "region_above_threshold": mask_geometry(above) if above is not None and above.any() else None,
+        "review_required": True,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -61,6 +80,9 @@ def main():
     parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--damage-model", type=Path, default=Path("weights/damage.pt"),
+                        help="Stage-3 surface damage model; used when the file exists")
+    parser.add_argument("--no-damage", action="store_true")
     args = parser.parse_args()
     if not 0 <= args.conf <= 1 or not 0 <= args.threshold <= 1:
         parser.error("Thresholds must be in [0, 1]")
@@ -85,8 +107,15 @@ def main():
         threshold=args.threshold,
         conf=args.conf,
     )
+    damage = None
+    if not args.no_damage and args.damage_model.is_file():
+        from gripper_cv.anomaly import SurfaceDamageModel
+
+        damage = SurfaceDamageModel.load(args.damage_model, inspector.device)
     started = time.perf_counter()
     predictions = inspector.predict(image)
+    if damage is not None:
+        add_damage_scores(damage, image, predictions)
     elapsed = time.perf_counter() - started
     inspection_id = uuid.uuid4().hex
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -99,6 +128,8 @@ def main():
     shown = render_overlay(
         cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR), predictions
     )
+    if damage is not None:
+        shown = render_damage(shown, predictions)
     if not cv2.imwrite(str(overlay), shown):
         raise RuntimeError("Cannot write preview image")
     record = make_record(
@@ -122,6 +153,15 @@ def main():
         args.conf,
         args.threshold,
     )
+    if damage is not None:
+        record["model"]["damage_model_file"] = args.damage_model.name
+        record["model"]["damage_model_sha256"] = file_sha256(args.damage_model)
+        record["model"]["damage_threshold_source"] = damage.info.get("threshold_source")
+        for obj, prediction in zip(record["objects"], predictions):
+            obj["surface_damage"] = damage_record(prediction.get("damage"))
+        record["limitations"].append(
+            "surface_damage scores dissimilarity to stored undamaged surfaces; it is not a crack/scratch classification, probability or severity."
+        )
     record["inference_seconds"] = elapsed
     atomic_json(args.output, record)
     print(f"{len(predictions)} detections; JSON: {args.output}; preview: {overlay}")

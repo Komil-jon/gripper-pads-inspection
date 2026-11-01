@@ -1,4 +1,5 @@
-"""Local camera/video demo. Blue = fingertip; orange = predicted contact surface."""
+"""Local camera/video demo. Blue = fingertip; orange = predicted contact surface;
+red heat = surface unlike the undamaged examples (optional damage stage)."""
 
 from pathlib import Path
 import argparse, json, platform, sys, time
@@ -38,6 +39,41 @@ def render_overlay(frame, predictions, show_masks=True):
     return out
 
 
+def render_damage(out, predictions):
+    """Red heat where a contact surface differs from the stored undamaged ones."""
+    out = out.copy()
+    for p in predictions:
+        d = p.get("damage")
+        if not d:
+            continue
+        heat = d["heatmap"]
+        scale = d["threshold"] or float(heat.max()) or 1.0
+        alpha = np.clip((heat / scale - 0.5) / 0.5, 0, 1) * 0.75
+        region = alpha > 0
+        if region.any():
+            red = np.array([30, 30, 235], np.float32)
+            a = alpha[region][:, None]
+            out[region] = ((1 - a) * out[region] + a * red).astype("uint8")
+        x1, y1, x2, y2 = np.round(p["box"]).astype(int)
+        if d["normalised_score"] is None:
+            text, colour = f"surface {d['score']:.2f} (no threshold)", (200, 200, 200)
+        elif d["flagged"]:
+            text, colour = f"CHECK surface {d['normalised_score']:.2f}", (40, 40, 240)
+        else:
+            text, colour = f"surface OK {d['normalised_score']:.2f}", (60, 200, 60)
+        y = min(out.shape[0] - 6, y2 + 18)
+        cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
+                    (0, 0, 0), 4)
+        cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
+                    colour, 2)
+    return out
+
+
+def add_damage_scores(damage, image, predictions):
+    for p in predictions:
+        p["damage"] = damage.score_surface(image, p["contact"])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--detector", type=Path, default=Path("weights/detector.pt"))
@@ -69,6 +105,13 @@ def main():
         help="Optional annotated MP4; nothing is recorded unless requested",
     )
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument(
+        "--damage-model",
+        type=Path,
+        default=Path("weights/damage.pt"),
+        help="Stage-3 surface damage model; used automatically when the file exists",
+    )
+    p.add_argument("--no-damage", action="store_true", help="Do not load the damage stage")
     a = p.parse_args()
     if not 0 <= a.conf <= 1:
         p.error("--conf must be in [0, 1]")
@@ -91,6 +134,18 @@ def main():
             )
     describe_pair(a.detector, a.segmenter)
     inspector = PadInspector(a.segmenter, a.detector, a.device, conf=a.conf)
+    damage = None
+    if not a.no_damage and a.damage_model.is_file():
+        from gripper_cv.anomaly import SurfaceDamageModel
+
+        damage = SurfaceDamageModel.load(a.damage_model, inspector.device)
+        print(
+            f"Damage model: {a.damage_model} (material {damage.info.get('material')}, "
+            f"threshold {damage.threshold}; {damage.info.get('threshold_source')})",
+            flush=True,
+        )
+    elif not a.no_damage:
+        print(f"No damage model at {a.damage_model}; damage stage off.", flush=True)
     source = int(a.source) if a.source.isdigit() else a.source
     backend = (
         cv2.CAP_AVFOUNDATION
@@ -107,10 +162,11 @@ def main():
         capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
     writer = None
     show_masks, detector_only = True, a.detector_only
+    damage_on = damage is not None
     durations = []
     frames = 0
     print(
-        "Local demo; no camera frames are uploaded. q/Esc: quit; m: masks; d: detector only / full pipeline.",
+        "Local demo; no camera frames are uploaded. q/Esc: quit; m: masks; d: detector only / full pipeline; x: damage stage on/off.",
         flush=True,
     )
     try:
@@ -151,12 +207,20 @@ def main():
                 ]
             else:
                 predictions = inspector.predict(image)
+                if damage_on:
+                    add_damage_scores(damage, image, predictions)
             elapsed = time.perf_counter() - started
             durations.append(elapsed)
             shown = render_overlay(frame, predictions, show_masks and not detector_only)
+            if damage_on and not detector_only:
+                shown = render_damage(shown, predictions)
             cv2.rectangle(shown, (0, 0), (shown.shape[1], 59), (25, 25, 25), -1)
             stage = (
-                "Detector only" if detector_only else "Detector + contact segmentation"
+                "Detector only"
+                if detector_only
+                else "Detector + contact + damage"
+                if damage_on
+                else "Detector + contact segmentation"
             )
             cv2.putText(
                 shown,
@@ -169,7 +233,7 @@ def main():
             )
             cv2.putText(
                 shown,
-                "Blue: pad   Orange: predicted contact | q quit  m masks  d stages",
+                "Blue: pad  Orange: contact  Red: unlike good surface | q m d x",
                 (10, 47),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.46,
@@ -200,6 +264,8 @@ def main():
                     show_masks = not show_masks
                 if key == ord("d"):
                     detector_only = not detector_only
+                if key == ord("x") and damage is not None:
+                    damage_on = not damage_on
             if a.max_frames and frames >= a.max_frames:
                 break
     finally:
@@ -218,7 +284,8 @@ def main():
                     float(np.median(timing) * 1000) if timing else None
                 ),
                 "recording_requested": bool(a.save),
-                "note": "Inference timing is not camera capture FPS. This demo does not detect defects or certify surface condition.",
+                "damage_stage_loaded": damage is not None,
+                "note": "Inference timing is not camera capture FPS. Damage scores flag surfaces unlike the stored undamaged examples; they do not certify condition or measure severity.",
             },
             indent=2,
         )
