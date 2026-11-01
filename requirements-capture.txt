@@ -1,0 +1,4 @@
+-r requirements-data.txt
+torch>=2.6,<3
+torchvision>=0.21,<1
+ultralytics==8.4.191

@@ -4,6 +4,13 @@ BEng final-year project: camera-guided inspection of robotic gripper components,
 
 Current work: detect selected fingertip designs and localise their visible contact surfaces. Crack/scratch assessment, camera-to-laser mapping and functional severity thresholds are later stages.
 
+
+## Android guided collection — 1 November 2026
+
+[Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
+
+Run `bash Start_capture_server.command`, then pair its URL/token in the Android app. [Download the development APK](https://drive.google.com/file/d/1kxHwpFkIISGKOCm9BIIM3gJyIcJMndUc/view). Android source is in `android/`; the guide explains setup, exports and the five-capture phone check.
+
 ## Status — 29 October 2026
 
 - Completed synthetic baseline: YOLO11n detection and U-Net body/contact segmentation.
@@ -81,3 +88,4 @@ bash Start_label_editor.command
 [Reviewed-label training guide](docs/reviewed-training.md) · [New Colab notebook](notebooks/train_reviewed_colab.ipynb)
 
 All 100 real photos are owner-approved. The next candidate uses clean synthetic starting weights, train-only real-photo reweighting and validation contact-Dice selection. It re-evaluates both earlier model pairs on the corrected test labels. This new training has not been executed by the assistant.
+

@@ -1,0 +1,225 @@
+package uk.ac.bham.grippercapture;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.widget.EditText;
+import android.os.Build;
+import android.graphics.Insets;
+import android.view.WindowInsets;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Base64;
+import android.webkit.*;
+import org.json.*;
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.zip.*;
+
+/** Local bundled UI, Android camera permission/storage, and private-LAN inference. */
+public final class MainActivity extends Activity implements SensorEventListener {
+    private static final String ORIGIN = "https://appassets.androidplatform.net";
+    private WebView web;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private SharedPreferences settings;
+    private File captures;
+    private SensorManager sensors;
+    private volatile double tilt = Double.NaN;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        settings = getSharedPreferences("pairing", MODE_PRIVATE);
+        captures = new File(getFilesDir(), "captures"); captures.mkdirs();
+        sensors = (SensorManager)getSystemService(SENSOR_SERVICE);
+        getWindow().setStatusBarColor(Color.rgb(19,23,30));
+        getWindow().setNavigationBarColor(Color.rgb(19,23,30));
+        web = new WebView(this);
+        web.setBackgroundColor(Color.rgb(19,23,30));
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        web.getSettings().setAllowFileAccess(false);
+        web.getSettings().setAllowContentAccess(false);
+        web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        web.addJavascriptInterface(new Bridge(), "AndroidCapture");
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                return !r.getUrl().toString().startsWith(ORIGIN + "/assets/");
+            }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri uri=r.getUrl();
+                if (!"https".equals(uri.getScheme()) || !"appassets.androidplatform.net".equals(uri.getHost()))
+                    return response("text/plain", "External navigation blocked");
+                String name=uri.getPath().replaceFirst("^/assets/", "");
+                if (name.contains("..") || !name.matches("[a-zA-Z0-9_./-]+")) return response("text/plain", "Not found");
+                try {
+                    String mime=name.endsWith(".js")?"application/javascript":name.endsWith(".css")?"text/css":name.endsWith(".json")?"application/json":name.endsWith(".png")?"image/png":"text/html";
+                    return new WebResourceResponse(mime,"UTF-8",getAssets().open(name));
+                } catch(IOException e) { return response("text/plain", "Not found"); }
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onJsPrompt(WebView view,String url,String message,String defaultValue,JsPromptResult result) {
+                EditText input=new EditText(MainActivity.this); input.setText(defaultValue);
+                new AlertDialog.Builder(MainActivity.this).setTitle(message).setView(input)
+                    .setPositiveButton("Save",(d,w)->result.confirm(input.getText().toString()))
+                    .setNegativeButton("Cancel",(d,w)->result.cancel()).setOnCancelListener(d->result.cancel()).show();
+                return true;
+            }
+            @Override public void onPermissionRequest(PermissionRequest request) {
+                runOnUiThread(() -> {
+                    if (request.getOrigin().toString().equals(ORIGIN + "/") || request.getOrigin().toString().equals(ORIGIN)) {
+                        if(checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED) {
+                            for(String resource:request.getResources()) if(resource.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) {
+                                request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE}); return;
+                            }
+                        }
+                    }
+                    request.deny();
+                });
+            }
+        });
+        if(Build.VERSION.SDK_INT>=30) web.setOnApplyWindowInsetsListener((v,insets)->{
+            Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
+            v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
+        });
+        setContentView(web);
+        if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{Manifest.permission.CAMERA},10);
+        web.loadUrl(ORIGIN + "/assets/index.html");
+    }
+    private WebResourceResponse response(String mime,String value) { return new WebResourceResponse(mime,"UTF-8",new ByteArrayInputStream(value.getBytes(StandardCharsets.UTF_8))); }
+    private void callback(String function,JSONObject value) {
+        runOnUiThread(() -> { if(web!=null) web.evaluateJavascript("window."+function+"("+value.toString()+")",null); });
+    }
+    private static JSONObject error(String message) { JSONObject o=new JSONObject();try{o.put("error",message);}catch(JSONException ignored){}return o; }
+    private static String sha(byte[] bytes) throws Exception {
+        StringBuilder b=new StringBuilder();for(byte v:MessageDigest.getInstance("SHA-256").digest(bytes))b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();
+    }
+    private static String read(InputStream stream,int limit) throws IOException {
+        ByteArrayOutputStream b=new ByteArrayOutputStream(); byte[] buffer=new byte[8192];int n;
+        while((n=stream.read(buffer))!=-1){if(b.size()+n>limit)throw new IOException("Response too large");b.write(buffer,0,n);}return b.toString("UTF-8");
+    }
+    private static void atomicWrite(File target,byte[] bytes) throws IOException {
+        File temp=new File(target.getParentFile(),target.getName()+".tmp");
+        try(FileOutputStream out=new FileOutputStream(temp)){out.write(bytes);out.getFD().sync();}
+        if(!temp.renameTo(target))throw new IOException("Could not commit file");
+    }
+    private JSONObject request(String body) throws Exception {
+        String base=settings.getString("server","").trim();
+        if(base.isEmpty())throw new IOException("Pair the Mac server, or save without predictions.");
+        URL url=new URL(base+"/predict");
+        if(!(url.getProtocol().equals("http")||url.getProtocol().equals("https")) || url.getUserInfo()!=null)throw new IOException("Invalid server URL");
+        HttpURLConnection c=(HttpURLConnection)url.openConnection();
+        c.setInstanceFollowRedirects(false);c.setConnectTimeout(5000);c.setReadTimeout(30000);
+        c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");
+        c.setRequestProperty("Authorization","Bearer "+settings.getString("token",""));
+        try {
+            try(OutputStream out=c.getOutputStream()){out.write(body.getBytes(StandardCharsets.UTF_8));}
+            int status=c.getResponseCode();
+            if(status!=200)throw new IOException("Inference server returned "+status+". Check server, model and pairing token.");
+            try(InputStream in=c.getInputStream()){return new JSONObject(read(in,2*1024*1024));}
+        } finally {c.disconnect();}
+    }
+    public final class Bridge {
+        @JavascriptInterface public String getConfig(){return new JSONObject(settings.getAll()).toString();}
+        @JavascriptInterface public void setConfig(String server,String token){
+            try {
+                URL u=new URL(server.trim());
+                if(!(u.getProtocol().equals("http")||u.getProtocol().equals("https"))||u.getUserInfo()!=null||u.getQuery()!=null||u.getRef()!=null)throw new Exception();
+                settings.edit().putString("server",server.trim().replaceAll("/+$", "")).putString("token",token.trim()).apply();
+            }catch(Exception e){callback("nativeNotice",error("Use a server URL such as http://192.168.1.20:8766"));}
+        }
+        @JavascriptInterface public String getState(){try{return new String(Files.readAllBytes(new File(getFilesDir(),"state.json").toPath()),StandardCharsets.UTF_8);}catch(Exception e){return "{}";}}
+        @JavascriptInterface public void saveState(String state){try{new JSONObject(state);atomicWrite(new File(getFilesDir(),"state.json"),state.getBytes(StandardCharsets.UTF_8));}catch(Exception e){callback("nativeNotice",error("Could not save progress"));}}
+        @JavascriptInterface public double getTilt(){return tilt;}
+        @JavascriptInterface public void predict(String id,String image){
+            if(image.length()>16*1024*1024){JSONObject e=error("Image too large");try{e.put("request_id",id);}catch(JSONException ignored){}callback("nativePrediction",e);return;}
+            worker.execute(() -> {
+                JSONObject result;
+                try{JSONObject q=new JSONObject();q.put("request_id",id);q.put("image_base64",image);result=request(q.toString());}
+                catch(Exception e){result=error(e.getMessage()==null?"Prediction failed":e.getMessage());}
+                try{result.put("request_id",id);}catch(JSONException ignored){}
+                callback("nativePrediction",result);
+            });
+        }
+        @JavascriptInterface public void saveCapture(String image,String metadata){
+            worker.execute(() -> {
+                File staging=null;
+                try{
+                    if(image.length()>16*1024*1024)throw new IOException("Image too large");
+                    byte[] bytes=Base64.decode(image.substring(image.indexOf(',')+1),Base64.DEFAULT);
+                    if(bytes.length<4||(bytes[0]&255)!=255||(bytes[1]&255)!=216)throw new IOException("Expected a JPEG frame");
+                    JSONObject m=new JSONObject(metadata);
+                    String hash=sha(bytes);
+                    JSONObject prediction=m.optJSONObject("prediction");
+                    if(prediction!=null&&!prediction.has("error")&&!hash.equals(prediction.optString("image_sha256")))throw new IOException("Prediction does not belong to this captured image; retry capture");
+                    String id="cap_"+UUID.randomUUID().toString();
+                    m.put("capture_id",id);m.put("image_path","images/"+id+".jpg");m.put("image_sha256",hash);m.put("annotation_status","unlabelled");
+                    staging=new File(captures,".pending_"+id);if(!staging.mkdir())throw new IOException("Could not create capture");
+                    atomicWrite(new File(staging,"image.jpg"),bytes);
+                    atomicWrite(new File(staging,"metadata.json"),m.toString(2).getBytes(StandardCharsets.UTF_8));
+                    if(!staging.renameTo(new File(captures,id)))throw new IOException("Could not commit capture");
+                    callback("nativeSaved",m);
+                }catch(Exception e){
+                    if(staging!=null&&staging.exists()){File[] files=staging.listFiles();if(files!=null)for(File f:files)f.delete();staging.delete();}
+                    callback("nativeSaved",error(e.getMessage()==null?"Saving failed":e.getMessage()));
+                }
+            });
+        }
+        @JavascriptInterface public String savedCaptures(){
+            JSONArray rows=new JSONArray();File[] dirs=captures.listFiles();
+            if(dirs!=null)for(File d:dirs)if(d.getName().startsWith("cap_"))try{rows.put(new JSONObject(new String(Files.readAllBytes(new File(d,"metadata.json").toPath()),StandardCharsets.UTF_8)));}catch(Exception ignored){}
+            return rows.toString();
+        }
+        @JavascriptInterface public void exportDataset(){runOnUiThread(() -> {
+            Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("application/zip");
+            intent.putExtra(Intent.EXTRA_TITLE,"Gripper_capture_"+System.currentTimeMillis()+".zip");startActivityForResult(intent,20);
+        });}
+    }
+    private void add(ZipOutputStream z,String name,byte[] bytes)throws IOException{z.putNextEntry(new ZipEntry(name));z.write(bytes);z.closeEntry();}
+    private static String csv(String s){return "\""+s.replace("\"","\"\"")+"\"";}
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode!=20||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
+        Uri dest=data.getData();
+        worker.execute(() -> {
+            int count=0;
+            try {
+            try(OutputStream stream=getContentResolver().openOutputStream(dest);ZipOutputStream z=new ZipOutputStream(stream)){
+                StringBuilder index=new StringBuilder("capture_id,image_path,image_sha256,task_id,session_id,background,outcome,low_confidence,actual_items,metadata_path\n");
+                File[] dirs=captures.listFiles();if(dirs!=null){Arrays.sort(dirs,Comparator.comparing(File::getName));for(File d:dirs)if(d.getName().startsWith("cap_")){
+                    JSONObject m=new JSONObject(new String(Files.readAllBytes(new File(d,"metadata.json").toPath()),StandardCharsets.UTF_8));String id=m.getString("capture_id");
+                    add(z,"images/"+id+".jpg",Files.readAllBytes(new File(d,"image.jpg").toPath()));
+                    add(z,"metadata/"+id+".json",m.toString(2).getBytes(StandardCharsets.UTF_8));
+                    for(String key:new String[]{"capture_id","image_path","image_sha256","task_id","session_id","background","outcome","low_confidence","actual_items"})index.append(csv(m.optString(key))).append(',');
+                    index.append(csv("metadata/"+id+".json")).append('\n');count++;
+                }}
+                add(z,"manifest.csv",index.toString().getBytes(StandardCharsets.UTF_8));
+                try(InputStream in=getAssets().open("capture_plan.json")){add(z,"capture_plan.json",read(in,4*1024*1024).getBytes(StandardCharsets.UTF_8));}
+                File state=new File(getFilesDir(),"state.json");if(state.isFile())add(z,"collection_state.json",Files.readAllBytes(state.toPath()));
+                add(z,"README.txt",("Original JPEG video frames and unlabelled capture records. Predictions are NOT annotations. Coordinates: top-left pixel origin, xyxy boxes on each saved frame. Frames in the same capture session/sequence must stay in one data split. This 200-task guided collection is development data, not an independent final test. Translucency is recorded as a material property; never remove failures to inflate scores. App export contains no pairing token.\n").getBytes(StandardCharsets.UTF_8));
+            }
+                JSONObject result=new JSONObject();result.put("exported",count);callback("nativeExported",result);
+            }catch(Exception e){callback("nativeExported",error("Export failed: "+e.getMessage()));}
+        });
+    }
+    @Override protected void onResume(){super.onResume();Sensor s=sensors.getDefaultSensor(Sensor.TYPE_GRAVITY);if(s!=null)sensors.registerListener(this,s,SensorManager.SENSOR_DELAY_UI);}
+    @Override protected void onPause(){if(web!=null)web.evaluateJavascript("window.pauseCamera && window.pauseCamera()",null);sensors.unregisterListener(this);super.onPause();}
+    @Override protected void onDestroy(){worker.shutdown();if(web!=null){web.removeJavascriptInterface("AndroidCapture");web.destroy();web=null;}super.onDestroy();}
+    @Override public void onSensorChanged(SensorEvent e){double x=e.values[0],y=e.values[1],z=e.values[2],g=Math.sqrt(x*x+y*y+z*z);if(g>0)tilt=Math.toDegrees(Math.acos(Math.min(1,Math.abs(z)/g)));}
+    @Override public void onAccuracyChanged(Sensor s,int accuracy){}
+}
