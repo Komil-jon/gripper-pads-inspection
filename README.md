@@ -12,6 +12,15 @@ Current work: detect selected fingertip designs and localise their visible conta
 - v3 installs alongside reviewed-v2 in `weights/v3/`; demo confidence 0.75.
 - Next: capture a fresh session on the final uniform background and keep part of it as an independent test.
 
+## Surface damage stage (scratches/cracks) — 1 November 2026
+
+[Stage 3 guide](docs/surface-damage.md): PatchCore anomaly detection on the predicted contact surface only, learned from undamaged pads. Stages 1–2 are unchanged. Build `weights/damage.pt`, then photograph scratched/cracked spare prints to set the threshold. The webcam demo and still-image JSON then show red heat and an OK/CHECK label per pad. Accuracy on real damaged pads has not been measured yet.
+
+```bash
+python scripts/build_damage_model.py --dataset /path/to/Gripper_real_v1_reviewed
+python scripts/evaluate_damage.py --good data/damage/calib/good --damaged data/damage/calib/damaged --set-threshold
+```
+
 ## Android guided collection — 1 November 2026
 
 [Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. Version 0.3.0 includes a CAD-based visual arrangement guide for every task, optional camera positioning outlines, portrait live preview and a native torch control. It captures native 12 MP stills at 3000 × 4000 (portrait 3:4). The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
@@ -25,7 +34,7 @@ Run `bash Start_capture_server.command`, then pair its URL/token in the Android 
 - Provisional real baseline: 72.7% detection precision, 80.0% recall, 30.5% end-to-end contact IoU at confidence 0.25. Correct-box contact IoU is 74.9%.
 - Mixed-data adaptation completed. On the same 17 real test images: detection precision 89.1%, recall 82.0%, end-to-end contact IoU 48.4% at confidence 0.25; still provisional against drafted labels.
 - Laptop demo shows many false positives according to the owner; detection is the current priority.
-- Live camera and stationary-photo JSON interfaces share the same project and chosen model pair. Camera-to-laser mapping and defect assessment are not implemented.
+- Live camera and stationary-photo JSON interfaces share the same project and chosen model pair. Camera-to-laser mapping is not implemented; an unvalidated surface-damage stage was added on 1 November 2026.
 
 ## Read first
 

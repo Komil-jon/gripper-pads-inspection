@@ -164,6 +164,15 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Next: check five trial captures and their exported files, then collect/label the new development photos. Keep a separate ordinary capture session for final testing; do not require every failure-search shot to fail.
 
 
+### Surface damage stage — 1 November 2026
+
+- I want scratch/crack detection on the contact surfaces as a pipeline stage after pad detection and contact segmentation, tried on my webcam. I will scratch a few spare prints for it.
+- Chose PatchCore anomaly detection over pretrained crack detectors. Those are trained on concrete, roads or steel and would confuse print layer lines with damage. Supervised scratch detection would need labelled damaged photos I don't have yet.
+- PatchCore learns only from undamaged contact surfaces, stored at four rotations. It scores only patches inside the eroded contact mask, so background and hardware are ignored. Stages 1–2 are unchanged.
+- Added a build script (reviewed-dataset masks and/or undamaged webcam frames), a good-versus-damaged evaluation with threshold selection, webcam red heat with OK/CHECK labels, and `surface_damage` in the inspection JSON.
+- Development checks used a randomly initialised backbone on synthetic textures; they cover code paths, not accuracy. Real performance is unmeasured.
+- Next: build `weights/damage.pt` from the reviewed photos and webcam frames of good pads. Then photograph scratched/cracked prints (one per photo, all materials), set the threshold and confirm on a separate session.
+
 ### Second real batch drafted — 3 November 2026
 
 - Collected 98 guided Android photos (native 12 MP, B1 brownish towel and B2 blue towel, natural light). T017 and T026 were skipped because those pads are not printed yet.
