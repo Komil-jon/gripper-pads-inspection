@@ -133,3 +133,32 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Select U-Net checkpoints by contact Dice; select detector confidence on validation images before evaluating the held-out test. Re-evaluate the synthetic baseline, old mixed model and new candidate against the same corrected labels.
 - Dataset building and detection export checked locally; three new preparation/threshold-counting tests passed. Full GPU training is not running in the assistant environment; the new Colab notebook is prepared for execution.
 - Next: run the reviewed-label notebook, inspect the three-model comparison and then test the chosen checkpoint pair with the laptop camera.
+
+
+### Training results and demo setup — 29 October 2026
+
+- Finished the reviewed-label Colab run and compared all three models on the same 17 corrected real test photos.
+- Latest model: 44 correct detections, 4 false detections and 9 misses; precision 91.7%, recall 83.0%, contact IoU 60.1% at confidence 0.25.
+- Contact IoU reached 90.9% with correct object boxes. Detection and box placement remain the main limitation.
+- Confidence 0.75 reduced false detections but missed 20 of 53 fingertips. A higher threshold is not automatically better.
+- Webcam startup first failed because of Python 3.9, then missing model files. Launcher fixes, the reviewed-v2 weights and model-folder selection are available; successful live operation is still unconfirmed.
+- Keep the test-set limitations clear: small, same-session data; several training settings changed together.
+
+## 30 October 2026
+
+- Started printing flexible-resin specimens and checked washing, drying, support-removal and curing requirements. Finished specimens and their performance still need checking.
+
+## 1 November 2026
+
+- Prepared the Supervisor Meeting 2 progress response and logbook evidence. Keep completed work separate from ongoing tests.
+- Next: test the camera demo, capture flexible specimens and difficult non-target scenes, and investigate remaining false detections.
+- Next: agree a repeatable damage/load test and try camera/laser inspection on a small damaged-specimen pilot. Calibration and condition-severity thresholds are still pending.
+
+
+### Guided Android collection — 1 November 2026
+
+- Have ten new Flexible 50A prints, alongside PLA and grey-resin specimens. Flexible prints look cloudy/translucent; include them and record difficult cases.
+- Planned 200 new photos across four backgrounds, mainly contact-face-up: 120 single-pad scenes, 36 pairs, 12 triples, 20 negatives and 12 realistic failure searches. Extra failure/success examples can be saved separately.
+- Prepared an AI-assisted Android capture app and Mac detector service. The app suggests designs/materials/views and exports original JPEGs, exact-frame predictions, my outcome tags and metadata for later manual labelling.
+- Six Python tests, task-progression tests and a browser/fake-camera flow passed. Android APK built and signature/assets checked; actual A55 camera, Wi-Fi pairing and phone export remain untested.
+- Next: check five trial captures and their exported files, then collect/label the new development photos. Keep a separate ordinary capture session for final testing; do not require every failure-search shot to fail.

@@ -6,7 +6,7 @@ __pycache__/
 venv/
 .env
 .env.*
-assets/
+/assets/
 data/synthetic_v1/
 data/prepared_detection/
 datasets/
@@ -33,3 +33,14 @@ outputs/
 
 data/real_v1_review_edits/
 *_editor_data/
+
+# Android collection app and private capture records
+.capture-server-token
+android/.gradle/
+android/**/build/
+android/local.properties
+*.keystore
+*.jks
+*.apk
+data/android_captures/
+

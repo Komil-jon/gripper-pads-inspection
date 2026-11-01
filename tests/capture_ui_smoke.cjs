@@ -1,0 +1,24 @@
+/* Optional: npm install --no-save playwright; npx playwright install chromium.
+   Exercises bundled UI with a fake camera/bridge. Not an Android hardware test. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+let pw;try{pw=require('playwright');}catch(e){pw=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright');}
+const root=path.resolve(__dirname,'../android/app/src/main/assets');
+const server=http.createServer((req,res)=>{const name=decodeURIComponent(req.url.split('?')[0]);const p=path.resolve(root,'.'+name);if(!p.startsWith(root+path.sep)){res.writeHead(403).end();return;}try{const ext=path.extname(p);res.setHeader('Content-Type',({'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png'})[ext]||'text/plain');res.end(fs.readFileSync(p));}catch(e){res.writeHead(404).end();}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const opts={headless:true,args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']};if(process.env.CHROME_PATH)opts.executablePath=process.env.CHROME_PATH;const browser=await pw.chromium.launch(opts);try{const context=await browser.newContext({viewport:{width:390,height:844},permissions:['camera']});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{
+  window.mockRows=[];window.mockState={};window.mockOffline=false;
+  const hash=async data=>{const bytes=Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0));return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');};
+  window.AndroidCapture={getState:()=>JSON.stringify(window.mockState),saveState:s=>{window.mockState=JSON.parse(s);},getConfig:()=>JSON.stringify({server:'http://mock:8766',token:'test'}),setConfig:()=>{},savedCaptures:()=>JSON.stringify(window.mockRows),getTilt:()=>7,
+   predict:async(id,data)=>{if(window.mockOffline)return window.nativePrediction({request_id:id,error:'Offline fixture'});const img=new Image();img.src=data;await img.decode();window.nativePrediction({request_id:id,status:'ok',image_sha256:await hash(data),width:img.width,height:img.height,inference_ms:12,predictions:[{bbox_xyxy:[20,20,150,150],confidence:0.73,class_id:0,class_name:'target_fingertip'}],model:{sha256:'fixture-model'},settings:{minimum_confidence:0.05}});},
+   saveCapture:async(data,metadata)=>{const m=JSON.parse(metadata);m.capture_id='fixture-'+window.mockRows.length;m.image_sha256=await hash(data);window.mockRows.push(m);window.nativeSaved(m);},exportDataset:()=>window.nativeExported({exported:window.mockRows.length})};
+ });
+ await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');await page.waitForFunction(()=>document.querySelector('#progress').textContent==='0 / 200');
+ await page.click('[data-tab=coverage]');await page.locator('#queue .queueRow').nth(1).getByRole('button',{name:'Open'}).click();
+ await page.click('#startCamera');await page.waitForFunction(()=>!document.querySelector('#capture').disabled);await page.click('#capture');await page.waitForFunction(()=>!document.querySelector('#review').classList.contains('hidden'));
+ await page.selectOption('#outcome','success');await page.check('#confirmed');
+ if(process.env.SCREENSHOT_PATH)await page.screenshot({path:process.env.SCREENSHOT_PATH,fullPage:true});
+ await page.click('#save');await page.waitForFunction(()=>window.mockRows.length===1);const first=await page.evaluate(()=>window.mockRows[0]);assert.equal(first.actual_target_count,1);assert.equal(first.image_sha256,first.prediction.image_sha256);assert.equal(first.phone_tilt_from_horizontal_degrees,7);assert.equal(first.annotation_status,'unlabelled');
+ await page.evaluate(()=>window.mockOffline=true);await page.click('#capture');await page.waitForFunction(()=>!document.querySelector('#review').classList.contains('hidden'));await page.selectOption('#outcome','success');await page.check('#confirmed');await page.click('#save');assert.equal(await page.evaluate(()=>window.mockRows.length),1);
+ await page.selectOption('#outcome','not_evaluated');await page.click('#save');await page.waitForFunction(()=>window.mockRows.length===2);assert.equal(await page.evaluate(()=>window.mockRows[1].outcome),'not_evaluated');
+ await page.click('[data-tab=setup]');assert.equal(await page.locator('#catalog .entry').count(),10);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);console.log('PASS: camera/frozen capture, actual items, exact-frame provenance, offline safeguards, progress, catalogue, mobile width.');
+ }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

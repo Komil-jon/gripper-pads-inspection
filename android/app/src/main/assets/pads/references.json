@@ -1,0 +1,72 @@
+[
+  {
+    "pad_id": "P01",
+    "source_scene": "syn_0001",
+    "filename": "2F-140-flat-overmolded-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P02",
+    "source_scene": "syn_0433",
+    "filename": "2F-140-silicone-pad-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P03",
+    "source_scene": "syn_0380",
+    "filename": "2F-140-v-grooved-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P04",
+    "source_scene": "syn_0117",
+    "filename": "2F-85-flat-overmolded-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P05",
+    "source_scene": "syn_0520",
+    "filename": "2F-85-silicone-pad-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P06",
+    "source_scene": "syn_0041",
+    "filename": "2F-85-v-grooved-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P07",
+    "source_scene": "syn_0394",
+    "filename": "hand-e-aluminum-fingers.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P08",
+    "source_scene": "syn_0592",
+    "filename": "hand-e-flat-rubber-overmolded-fingertips(1).stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P09",
+    "source_scene": "syn_0507",
+    "filename": "hand-e-rubber-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  },
+  {
+    "pad_id": "P10",
+    "source_scene": "syn_0441",
+    "filename": "hand-e-v-groove-fingertips.stl",
+    "instance_id": 1,
+    "note": "Geometry reference cropped from existing synthetic dataset; colours are not material identification."
+  }
+]

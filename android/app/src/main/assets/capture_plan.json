@@ -1,0 +1,4270 @@
+{
+  "schema_version": 1,
+  "plan_id": "gripper-dev-200-v1-20261101",
+  "seed": 20261101,
+  "materials": [
+    "PLA",
+    "Grey resin",
+    "Flexible 50A"
+  ],
+  "backgrounds": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "catalog": [
+    {
+      "pad_id": "P01",
+      "name": "2F-140 flat",
+      "filename": "2F-140-flat-overmolded-fingertips.stl",
+      "reference": "pads/P01.png"
+    },
+    {
+      "pad_id": "P02",
+      "name": "2F-140 silicone design",
+      "filename": "2F-140-silicone-pad-fingertips.stl",
+      "reference": "pads/P02.png"
+    },
+    {
+      "pad_id": "P03",
+      "name": "2F-140 V-groove",
+      "filename": "2F-140-v-grooved-fingertips.stl",
+      "reference": "pads/P03.png"
+    },
+    {
+      "pad_id": "P04",
+      "name": "2F-85 flat",
+      "filename": "2F-85-flat-overmolded-fingertips.stl",
+      "reference": "pads/P04.png"
+    },
+    {
+      "pad_id": "P05",
+      "name": "2F-85 silicone design",
+      "filename": "2F-85-silicone-pad-fingertips.stl",
+      "reference": "pads/P05.png"
+    },
+    {
+      "pad_id": "P06",
+      "name": "2F-85 V-groove",
+      "filename": "2F-85-v-grooved-fingertips.stl",
+      "reference": "pads/P06.png"
+    },
+    {
+      "pad_id": "P07",
+      "name": "Hand-E aluminium design",
+      "filename": "hand-e-aluminum-fingers.stl",
+      "reference": "pads/P07.png"
+    },
+    {
+      "pad_id": "P08",
+      "name": "Hand-E flat overmoulded",
+      "filename": "hand-e-flat-rubber-overmolded-fingertips(1).stl",
+      "reference": "pads/P08.png"
+    },
+    {
+      "pad_id": "P09",
+      "name": "Hand-E rubber design",
+      "filename": "hand-e-rubber-fingertips.stl",
+      "reference": "pads/P09.png"
+    },
+    {
+      "pad_id": "P10",
+      "name": "Hand-E V-groove",
+      "filename": "hand-e-v-groove-fingertips.stl",
+      "reference": "pads/P10.png"
+    }
+  ],
+  "assumption": "Ten designs available in each material; verify catalogue against your physical prints and record actual items or skip with a reason.",
+  "scope": "Mostly contact-face-up stationary inspection. Ordinary successes and difficult examples. No surface masks required. Not an independent final test.",
+  "counts": {
+    "single": 120,
+    "pair": 36,
+    "triple": 12,
+    "negative": 20,
+    "failure_search": 12
+  },
+  "tasks": [
+    {
+      "task_id": "T001",
+      "background": "B1",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Empty background: no target pads. Save even if the detector correctly finds nothing.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T002",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T003",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T004",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T005",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T006",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P03",
+          "specimen_id": "RESIN-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T007",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T008",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T009",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T010",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T011",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T012",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T013",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T014",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T015",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T016",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T017",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T018",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T019",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T020",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T021",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T022",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T023",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T024",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T025",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T026",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T027",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T028",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T029",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T030",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T031",
+      "background": "B1",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T032",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        },
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T033",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T034",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T035",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T036",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T037",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T038",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T039",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T040",
+      "background": "B1",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T041",
+      "background": "B1",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T042",
+      "background": "B1",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T043",
+      "background": "B1",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T044",
+      "background": "B1",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Empty workspace with a realistic shadow.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T045",
+      "background": "B1",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T046",
+      "background": "B1",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T047",
+      "background": "B1",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T048",
+      "background": "B1",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T049",
+      "background": "B1",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T050",
+      "background": "B1",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T051",
+      "background": "B2",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Empty background: no target pads. Save even if the detector correctly finds nothing.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T052",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T053",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P03",
+          "specimen_id": "RESIN-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T054",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T055",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T056",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T057",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T058",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T059",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T060",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T061",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T062",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T063",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T064",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T065",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T066",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T067",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T068",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T069",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T070",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T071",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T072",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T073",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T074",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T075",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T076",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T077",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T078",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T079",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T080",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T081",
+      "background": "B2",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T082",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        },
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T083",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T084",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T085",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T086",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T087",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T088",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T089",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T090",
+      "background": "B2",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T091",
+      "background": "B2",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T092",
+      "background": "B2",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T093",
+      "background": "B2",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T094",
+      "background": "B2",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Empty workspace with a realistic shadow.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T095",
+      "background": "B2",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T096",
+      "background": "B2",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T097",
+      "background": "B2",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T098",
+      "background": "B2",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T099",
+      "background": "B2",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T100",
+      "background": "B2",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T101",
+      "background": "B3",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Empty background: no target pads. Save even if the detector correctly finds nothing.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T102",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T103",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T104",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T105",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T106",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T107",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T108",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T109",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T110",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T111",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T112",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T113",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T114",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T115",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T116",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T117",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T118",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T119",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T120",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T121",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T122",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T123",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T124",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T125",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T126",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T127",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T128",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T129",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T130",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P03",
+          "specimen_id": "RESIN-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T131",
+      "background": "B3",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T132",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        },
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T133",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T134",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T135",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P03",
+          "specimen_id": "RESIN-P03-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T136",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T137",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T138",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T139",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T140",
+      "background": "B3",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T141",
+      "background": "B3",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T142",
+      "background": "B3",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T143",
+      "background": "B3",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T144",
+      "background": "B3",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Empty workspace with a realistic shadow.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T145",
+      "background": "B3",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T146",
+      "background": "B3",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T147",
+      "background": "B3",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T148",
+      "background": "B3",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T149",
+      "background": "B3",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T150",
+      "background": "B3",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T151",
+      "background": "B4",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Empty background: no target pads. Save even if the detector correctly finds nothing.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T152",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P01",
+          "specimen_id": "PLA-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T153",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T154",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T155",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T156",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T157",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P06",
+          "specimen_id": "FLEX-P06-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T158",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P02",
+          "specimen_id": "PLA-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T159",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T160",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T161",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T162",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T163",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T164",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T165",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P09",
+          "specimen_id": "RESIN-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T166",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T167",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T168",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P03",
+          "specimen_id": "RESIN-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T169",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T170",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T171",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T172",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T173",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T174",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T175",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T176",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T177",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T178",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T179",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T180",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T181",
+      "background": "B4",
+      "kind": "single",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P08",
+          "specimen_id": "FLEX-P08-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T182",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P10",
+          "specimen_id": "PLA-P10-A"
+        },
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 135,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T183",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P05",
+          "specimen_id": "RESIN-P05-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T184",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P02",
+          "specimen_id": "FLEX-P02-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P07",
+          "specimen_id": "FLEX-P07-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T185",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P06",
+          "specimen_id": "RESIN-P06-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T186",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P04",
+          "specimen_id": "PLA-P04-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Mild oblique: about 15-25 degrees off overhead",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T187",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P05",
+          "specimen_id": "PLA-P05-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P10",
+          "specimen_id": "FLEX-P10-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T188",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P06",
+          "specimen_id": "PLA-P06-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P09",
+          "specimen_id": "FLEX-P09-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T189",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P07",
+          "specimen_id": "RESIN-P07-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P01",
+          "specimen_id": "FLEX-P01-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T190",
+      "background": "B4",
+      "kind": "pair",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P08",
+          "specimen_id": "RESIN-P08-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 2,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T191",
+      "background": "B4",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P07",
+          "specimen_id": "PLA-P07-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P10",
+          "specimen_id": "RESIN-P10-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P03",
+          "specimen_id": "FLEX-P03-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 0,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T192",
+      "background": "B4",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P08",
+          "specimen_id": "PLA-P08-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P01",
+          "specimen_id": "RESIN-P01-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P04",
+          "specimen_id": "FLEX-P04-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T193",
+      "background": "B4",
+      "kind": "triple",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P09",
+          "specimen_id": "PLA-P09-A"
+        },
+        {
+          "material": "Grey resin",
+          "pad_id": "P02",
+          "specimen_id": "RESIN-P02-A"
+        },
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 3,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 270,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T194",
+      "background": "B4",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 45,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Empty workspace with a realistic shadow.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T195",
+      "background": "B4",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T196",
+      "background": "B4",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T197",
+      "background": "B4",
+      "kind": "negative",
+      "items": [],
+      "expected_target_count": 0,
+      "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+      "suggested_yaw_degrees": 90,
+      "lighting": "Normal inspection light",
+      "instruction": "No target pads. Place related non-target hardware/distractors in view. Do not add a target pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T198",
+      "background": "B4",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "PLA",
+          "pad_id": "P03",
+          "specimen_id": "PLA-P03-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 180,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T199",
+      "background": "B4",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Grey resin",
+          "pad_id": "P04",
+          "specimen_id": "RESIN-P04-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 225,
+      "lighting": "Normal inspection light",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    },
+    {
+      "task_id": "T200",
+      "background": "B4",
+      "kind": "failure_search",
+      "items": [
+        {
+          "material": "Flexible 50A",
+          "pad_id": "P05",
+          "specimen_id": "FLEX-P05-A"
+        }
+      ],
+      "expected_target_count": 1,
+      "camera_angle": "Explore realistic views up to 30 degrees off overhead; keep the contact face up",
+      "suggested_yaw_degrees": 315,
+      "lighting": "Slightly changed shadow/light direction",
+      "instruction": "Look for a realistic miss, false detection or low confidence. Save a representative scene; if none occurs, record success/no failure found. Do not force blur or hide the whole pad.",
+      "scale_hint": "Single pad: roughly 30-55% of frame width; pairs/triples: whole components visible with margin.",
+      "collection_role": "development",
+      "requires_failure": false
+    }
+  ],
+  "plan_sha256": "ca54955d3565a5db6e14cff1b4c027425544862031a38a89f97c482a1af7eb5a"
+}
