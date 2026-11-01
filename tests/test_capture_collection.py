@@ -47,6 +47,10 @@ class CaptureApiTests(unittest.TestCase):
         self.assertEqual((r['width'],r['height']),(64,48));self.assertEqual(r['request_id'],'frame-1')
         self.assertEqual(r['annotation_status'],'unlabelled');self.assertEqual(r['model']['sha256'],'test-model')
         self.assertEqual(r['predictions'][0]['bbox_xyxy'],[1.,2.,10.,12.])
+    def test_full_12mp_portrait_frame_is_not_resized_by_api(self):
+        b=io.BytesIO();Image.new('RGB',(3000,4000),(120,140,160)).save(b,format='JPEG');raw=b.getvalue()
+        status,r=self.request('/predict',{'request_id':'12mp','image_base64':base64.b64encode(raw).decode()})
+        self.assertEqual(status,200);self.assertEqual((r['width'],r['height']),(3000,4000));self.assertEqual(r['image_sha256'],hashlib.sha256(raw).hexdigest())
     def test_unauthorised_request_does_not_reach_detector(self):
         n=len(self.calls);status,_=self.request('/predict',{},token='wrong');self.assertEqual(status,401);self.assertEqual(len(self.calls),n)
     def test_invalid_image_and_missing_request_id_rejected(self):

@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id);
 const bridge=window.AndroidCapture;
 let plan,state={},records=[],task=null,stream=null,review=null,busy=false,liveBusy=false;
 const pending=new Map();
+let stillPending=null;
+const hasStillCamera=()=>typeof bridge.captureStill==='function';
 const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 const show=(message)=>{ $('notice').textContent=message;$('notice').style.display='block';clearTimeout(show.timer);show.timer=setTimeout(()=>$('notice').style.display='none',6500); };
 function persist(){if(bridge)bridge.saveState(JSON.stringify(state));}
@@ -23,7 +25,7 @@ function renderTask(){
   $('yaw').textContent='Suggested in-plane rotation: '+task.suggested_yaw_degrees+'°; choose positions yourself.';
   $('lightHint').textContent='Suggested: '+task.lighting+'. '+task.scale_hint;
   $('taskPads').replaceChildren();for(const item of task.items){const p=label(item.pad_id),div=document.createElement('div');div.className='pad';const img=document.createElement('img');img.src=p.reference;img.alt=p.name;img.onerror=()=>img.style.display='none';const b=document.createElement('b');b.textContent=item.pad_id+' · '+item.material;const s=document.createElement('span');s.textContent=p.name;div.append(img,b,s);$('taskPads').append(div);}
-  $('capture').disabled=!stream||busy;$('extra').disabled=!stream||busy;
+  $('capture').disabled=(!stream&&!hasStillCamera())||busy;$('extra').disabled=(!stream&&!hasStillCamera())||busy;
 }
 function renderCoverage(){
   const c=CapturePlanner.coverage(plan,records);$('coverageSummary').textContent=c.completed+' of 200 planned scenes saved, '+c.extras+' extra examples, '+Object.keys(state.skipped||{}).length+' skipped.';
@@ -35,10 +37,10 @@ function renderCoverage(){
     if(!done.has(t.task_id)){const b=document.createElement('button');b.textContent='Open';b.onclick=()=>{if(review)return show('Save or retake the current frame first.');delete state.skipped[t.task_id];persist();task=t;renderTask();tab('collect');};row.append(b);} $('queue').append(row);}
 }
 async function startCamera(){
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});$('video').srcObject=stream;await $('video').play();$('cameraEmpty').style.display='none';$('cameraState').textContent='REAR CAMERA';$('startCamera').textContent='Restart camera';renderTask();}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1440},height:{ideal:1920},aspectRatio:{ideal:0.75}},audio:false});$('video').srcObject=stream;await $('video').play();$('cameraEmpty').style.display='none';$('cameraState').textContent='LIVE PREVIEW · NOT THE SAVED STILL';$('startCamera').textContent='Restart camera';renderTask();}
   catch(e){show('Camera unavailable. Allow Android camera permission, update Android System WebView, then tap Start camera again.');}
 }
-window.pauseCamera=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('live').checked=false;$('cameraState').textContent='CAMERA PAUSED';$('capture').disabled=true;$('extra').disabled=true;};
+window.pauseCamera=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('live').checked=false;$('cameraState').textContent='CAMERA PAUSED';$('capture').disabled=!hasStillCamera()||busy;$('extra').disabled=!hasStillCamera()||busy;};
 function frame(maxSide){
   const v=$('video');if(!v.videoWidth||!v.videoHeight)throw Error('Camera is not ready');
   const scale=Math.min(1,maxSide/Math.max(v.videoWidth,v.videoHeight)),canvas=document.createElement('canvas');
@@ -46,6 +48,19 @@ function frame(maxSide){
   let phoneTilt=null;try{const t=bridge.getTilt();if(Number.isFinite(t))phoneTilt=t;}catch(_){}
   return {jpeg:canvas.toDataURL('image/jpeg',0.94),width:canvas.width,height:canvas.height,captured_at:new Date().toISOString(),phone_tilt:phoneTilt,stream_width:v.videoWidth,stream_height:v.videoHeight,settings:stream.getVideoTracks()[0].getSettings()};
 }
+function stillPhoto(){
+  return new Promise((resolve,reject)=>{const requestId='still-'+id();stillPending={requestId,resolve,reject};bridge.captureStill(requestId);});
+}
+window.nativeStill=async result=>{
+  if(!stillPending||stillPending.requestId!==result.request_id)return;const pending=stillPending;stillPending=null;
+  if(result.error){pending.reject(Error(result.error));return;}
+  try{
+    if(result.width!==3000||result.height!==4000)throw Error('Expected a 3000 × 4000 native still');
+    const response=await fetch(result.photo_url,{cache:'no-store'});if(!response.ok)throw Error('Could not read captured JPEG');
+    const blob=await response.blob();const jpeg=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});
+    pending.resolve({...result,jpeg,stream_width:null,stream_height:null});
+  }catch(e){pending.reject(e);}
+};
 function predict(image,kind){
   const requestId=kind+'-'+id();return new Promise(resolve=>{
     const timer=setTimeout(()=>{pending.delete(requestId);resolve({error:'Prediction timed out',request_id:requestId});},35000);
@@ -62,9 +77,9 @@ async function capture(extra){
   if(!task||busy||review)return;
   busy=true;$('live').checked=false;renderTask();
   try{
-    // Live feedback is deliberately a separate analysed thumbnail. This request
-    // always analyses the exact full frame that will be saved.
-    const image=frame(2560);review={image,extra,task:JSON.parse(JSON.stringify(task)),prediction:{error:'Not evaluated'}};
+    // Native 12 MP stills are independent of the low-resolution live preview.
+    if(!hasStillCamera())throw Error('Install Gripper Capture 0.2.0 for native 12 MP still capture.');
+    const image=await stillPhoto();review={image,extra,task:JSON.parse(JSON.stringify(task)),prediction:{error:'Not evaluated'}};
     $('frozen').src=image.jpeg;$('frozen').style.display='block';$('video').style.visibility='hidden';$('boxes').width=image.width;$('boxes').height=image.height;
     $('predictionStatus').textContent='Analysing this captured frame…';
     review.prediction=await predict(image,'capture');
@@ -99,7 +114,7 @@ function save(){
     camera_settings:review.image.settings,outcome,low_confidence:$('lowConfidence').checked,notes:$('notes').value.trim(),
     extra_capture:review.extra,no_failure_found:review.task.kind==='failure_search'&&outcome==='success',
     prediction_status:review.prediction.error?'unavailable':'ok',prediction:review.prediction,display_confidence:Number($('confidence').value),
-    device_user_agent:navigator.userAgent,annotation_status:'unlabelled',capture_format:'JPEG frame from rear-camera video stream; not a RAW sensor image'};
+    device_user_agent:navigator.userAgent,annotation_status:'unlabelled',capture_format:'Native Camera2 JPEG still; upright 3000 × 4000 pixels (12 MP), portrait 3:4; no upscaling; not RAW'};
   busy=true;$('save').disabled=true;bridge.saveCapture(review.image.jpeg,JSON.stringify(metadata));
 }
 window.nativeSaved=result=>{
