@@ -44,3 +44,8 @@ android/local.properties
 *.apk
 data/android_captures/
 
+
+# Real batch 2 (large; kept out of Git)
+data/real_v2/
+data/real_v2_work/
+data/_to_delete/

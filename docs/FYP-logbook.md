@@ -163,6 +163,16 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Six Python tests, task-progression tests and a browser/fake-camera flow passed. Android APK built and signature/assets checked; actual A55 camera, Wi-Fi pairing and phone export remain untested.
 - Next: check five trial captures and their exported files, then collect/label the new development photos. Keep a separate ordinary capture session for final testing; do not require every failure-search shot to fail.
 
+
+### Second real batch drafted — 3 November 2026
+
+- Collected 98 guided Android photos (native 12 MP, B1 brownish towel and B2 blue towel, natural light). T017 and T026 were skipped because those pads are not printed yet.
+- My own tags on the app's live detections: 33 success, 39 missed pad, 13 false positive, 10 both, 3 uncertain. The reviewed-v2 model performs much worse on the new scenes than its 17-image test suggested, especially on translucent Flexible 50A.
+- The assistant drafted labels for all 98 photos: a box drawn for every object by visual inspection (each photo's pad count matches my capture tags: 118 pads plus 6 non-target parts in negative scenes), MobileSAM body masks, and contact faces from the reviewed-v2 U-Net. Where the U-Net failed (78 of 118 pads), the contact face is approximated by shrinking the body mask. Those photos are flagged in the editor.
+- Images are resized from 3000 × 4000 to 1536 × 2048, as in real_v1. Split: 77 train / 21 held out as test_real_v2 (stratified by material). Single session, so test_real_v2 is a development check, not a final test.
+- Labels are AI drafts and need my review in the label editor before training. Dataset: data/real_v2 (not in Git).
+- Next: review in the editor (`bash Start_label_editor.command --dataset data/real_v2`), export Gripper_real_v2_reviewed.zip, run notebooks/train_v3_colab.ipynb and compare against reviewed-v2 on test_real and test_real_v2.
+
 ### App trials and visual capture guides — 1 November 2026
 
 - Tried the Android app: a photo returned zero detections across the available thresholds. Detection improved greatly with added flashlight illumination; the particular missed image still needs examining.
