@@ -54,6 +54,7 @@ class Store:
         self.root=Path(dataset).resolve();self.edits=Path(edits).resolve();self.lock=threading.Lock()
         self.coco=json.loads((self.root/'annotations_coco.json').read_text())
         self.images={Path(i['file_name']).stem:i for i in self.coco['images']}
+        self.tag=self.root.name if self.root.name.startswith('real_v') and self.root.name[6:].isdigit() else 'real_v1'
         self.fingerprint=hashlib.sha256((self.root/'annotations_coco.json').read_bytes()).hexdigest()
         self.edits.mkdir(parents=True,exist_ok=True)
         marker=self.edits/'dataset.json'
@@ -104,7 +105,7 @@ class Store:
             r=self.load(stem)
             result.append({'stem':stem,'split':im['split'],'status':r['status'],'objects':len(r['objects']),
                            'reviewed':sum(o['reviewed'] for o in r['objects']),'warning':r.get('draft_warning')})
-        return {'images':result,'fingerprint':self.fingerprint,'edits_folder':str(self.edits)}
+        return {'images':result,'fingerprint':self.fingerprint,'edits_folder':str(self.edits),'export_name':f'Gripper_{self.tag}_reviewed.zip'}
 
     def export(self):
         # Freeze all revisions while building a consistent archive snapshot.
@@ -128,17 +129,17 @@ class Store:
                         if ann:coco['annotations'].append(ann)
                 meta={'scene_id':stem,'objects':[{**o,'body_pixels':int((allmap==o['instance_id']).sum()),'contact_pixels':int((contact==o['instance_id']).sum()),'contact_visibility':'visible' if (contact==o['instance_id']).any() else 'not_visible','contact_polygon':[]} for o in r['objects']],
                       'annotation_status':r['status'],'note':r['note'],'original_split_preserved':im['split']}
-                prefix='real_v1_reviewed/'
+                prefix=f'{self.tag}_reviewed/'
                 z.writestr(prefix+im['file_name'],(self.root/im['file_name']).read_bytes())
                 z.writestr(prefix+f'all_components/{stem}.png',png_bytes(allmap))
                 z.writestr(prefix+f'target_instances/{stem}.png',png_bytes(body))
                 z.writestr(prefix+f'contact_instances/{stem}.png',png_bytes(contact))
                 z.writestr(prefix+f'metadata/{stem}.json',json.dumps(meta,indent=2))
                 report['images'].append({'stem':stem,'status':r['status'],'revision':r['revision'],'note':r['note'],'split':im['split']})
-            z.writestr('real_v1_reviewed/annotations_coco.json',json.dumps(coco))
-            z.writestr('real_v1_reviewed/review_manifest.json',json.dumps(report,indent=2))
-            for name in ['source_manifest.json','train_real.txt','val_real.txt','test_real.txt','review_only.txt']:
-                if (self.root/name).exists():z.writestr('real_v1_reviewed/'+name,(self.root/name).read_bytes())
+            z.writestr(f'{self.tag}_reviewed/annotations_coco.json',json.dumps(coco))
+            z.writestr(f'{self.tag}_reviewed/review_manifest.json',json.dumps(report,indent=2))
+            for name in ['source_manifest.json','train_real.txt','val_real.txt','test_real.txt','test_real_v2.txt','review_only.txt']:
+                if (self.root/name).exists():z.writestr(f'{self.tag}_reviewed/'+name,(self.root/name).read_bytes())
         return out.getvalue()
 
 
@@ -159,7 +160,7 @@ def make_handler(store):
                     if url.path=='/api/image':return self.send(path.read_bytes(),'image/jpeg')
                     image=Image.open(path);image.thumbnail((96,96));b=io.BytesIO();image.save(b,format='JPEG');return self.send(b.getvalue(),'image/jpeg')
                 if url.path=='/api/export':
-                    data=store.export();self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition','attachment; filename="Gripper_real_v1_reviewed.zip"');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
+                    data=store.export();self.send_response(200);self.send_header('Content-Type','application/zip');self.send_header('Content-Disposition',f'attachment; filename="Gripper_{store.tag}_reviewed.zip"');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
                 if url.path in ('/','/app.js','/style.css'):
                     name={'/':'index.html','/app.js':'app.js','/style.css':'style.css'}[url.path];mime={'index.html':'text/html; charset=utf-8','app.js':'text/javascript','style.css':'text/css'}[name]
                     return self.send((static/name).read_bytes(),mime)
@@ -199,8 +200,9 @@ def resolve_dataset(path):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dataset',required=True,type=Path);p.add_argument('--edits',type=Path,default=Path('data/real_v1_review_edits'));p.add_argument('--port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');p.add_argument('--host',default='127.0.0.1',choices=['127.0.0.1','0.0.0.0'],help='Use default local binding on your laptop; 0.0.0.0 is only for managed preview')
-    a=p.parse_args();store=Store(resolve_dataset(a.dataset),a.edits)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dataset',required=True,type=Path);p.add_argument('--edits',type=Path,default=None,help='Defaults to data/<dataset tag>_review_edits, e.g. data/real_v2_review_edits');p.add_argument('--port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');p.add_argument('--host',default='127.0.0.1',choices=['127.0.0.1','0.0.0.0'],help='Use default local binding on your laptop; 0.0.0.0 is only for managed preview')
+    a=p.parse_args();root=resolve_dataset(a.dataset);tag=root.name if root.name.startswith('real_v') and root.name[6:].isdigit() else 'real_v1'
+    store=Store(root,a.edits or Path(f'data/{tag}_review_edits'))
     server=ThreadingHTTPServer((a.host,a.port),make_handler(store));url=f'http://127.0.0.1:{a.port}'
     print(f'Label editor: {url}\nEdits: {store.edits}\nOriginal dataset preserved. Ctrl+C stops the server.',flush=True)
     if not a.no_browser:webbrowser.open(url)

@@ -13,6 +13,7 @@ def copy_or_link(source, target):
 
 
 def build(synthetic, real, output, real_train_repeat=1):
+    reals = real if isinstance(real, (list, tuple)) else [real]
     if not 1 <= real_train_repeat <= 10:
         raise ValueError("real_train_repeat must be in 1..10")
     if output.exists() and any(output.iterdir()):
@@ -21,12 +22,13 @@ def build(synthetic, real, output, real_train_repeat=1):
     images = []
     annotations = []
     used = set()
-    real_info = {}
-    for source, domain in [(synthetic, "synthetic"), (real, "real")]:
+    real_info = {"annotation_status": [], "source_info": []}
+    for source, domain in [(synthetic, "synthetic"), *[(r, "real") for r in reals]]:
         coco = json.loads((source / "annotations_coco.json").read_text())
         if domain == "real":
             approved = all(im.get("annotation_status") == "approved" for im in coco["images"])
-            real_info = {"annotation_status": "Owner manually reviewed/corrected" if approved else "Draft/partially reviewed", "source_info": coco.get("info", {})}
+            real_info["annotation_status"].append("Owner manually reviewed/corrected" if approved else "Draft/partially reviewed")
+            real_info["source_info"].append(coco.get("info", {}))
         for im in coco["images"]:
             if im["id"] in used:
                 raise ValueError("Image IDs collide")
@@ -53,6 +55,8 @@ def build(synthetic, real, output, real_train_repeat=1):
             an = dict(an)
             an["id"] = len(annotations) + 1
             annotations.append(an)
+    if len(reals) == 1:  # keep the single-dataset report format unchanged
+        real_info = {k: v[0] for k, v in real_info.items()}
     # Extra aliases are training exposures, never extra independent photographs.
     originals = [im for im in images if im["domain"] == "real" and im["split"] == "train"]
     by_image = collections.defaultdict(list)
@@ -115,7 +119,7 @@ def build(synthetic, real, output, real_train_repeat=1):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--synthetic", type=Path, required=True)
-    p.add_argument("--real", type=Path, required=True)
+    p.add_argument("--real", type=Path, nargs="+", required=True, help="One or more real datasets (e.g. real_v1 reviewed and real_v2 reviewed)")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--real-train-repeat", type=int, default=1)
     a = p.parse_args()
