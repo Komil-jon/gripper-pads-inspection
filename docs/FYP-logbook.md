@@ -210,3 +210,12 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Added `scripts/score_good_surfaces.py`, a false-alarm check on held-out undamaged pads that works before any damaged photos exist, and `notebooks/build_damage_colab.ipynb` to build the Wide-ResNet-50 model on a GPU.
 - The pretrained backbone cannot be downloaded in the assistant environment, so only code paths were checked there (random backbone). Real scores come from the Colab run.
 - Next: run the notebook. Then scratch/crack spare prints of each material, photograph them with matching undamaged pads, set the threshold with `evaluate_damage.py`, and confirm on a separate session.
+
+
+### First PatchCore damage model — 4 November 2026
+
+- Run damage_20261104_005919 (Colab T4): Wide-ResNet-50 memory bank from 129 undamaged contact surfaces in 82 real_v1 + real_v2 train/val photos, at four rotations (9,740 patches after a 10% coreset). The provisional threshold of 2.87 is the highest score among 34 held-out undamaged surfaces.
+- False-alarm check on held-out undamaged test pads: test_real 0/28 flagged (max 2.79); test_real_v2 1/24 flagged (4%, max 2.97).
+- The one false alarm is a Flexible 50A pad whose internal infill shows through the translucent contact face. Flexible 50A surfaces score highest on average (2.71, vs about 2.4–2.5 for PLA and grey resin).
+- Undamaged scores sit in a narrow band (2.15–2.97), so real damage has to score clearly above about 3 to be separable. Catch rate is still unmeasured: no damaged prints photographed yet.
+- Next: scratch/crack spare prints of each material, photograph them with matching undamaged pads, run evaluate_damage.py --set-threshold, then confirm on a separate session. If Flexible 50A keeps causing false alarms, build a separate Flexible 50A model.

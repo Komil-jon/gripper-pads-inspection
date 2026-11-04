@@ -1,0 +1,292 @@
+{
+  "surfaces": 24,
+  "threshold": 2.867703914642334,
+  "false_alarms": 1,
+  "false_alarm_rate": 0.041666666666666664,
+  "score_percentiles": {
+    "50": 2.5134705305099487,
+    "90": 2.797457718849182,
+    "95": 2.8385935187339784,
+    "99": 2.943918514251709,
+    "100": 2.97357177734375
+  },
+  "assumption": "Every surface scored here was undamaged; flagged = false alarm.",
+  "rows": [
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_113d541d-62d4-446b-a6e1-f9880f71a0b1.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Flexible 50A"
+      ],
+      "score": 2.97357177734375,
+      "normalised": 1.0369172919703673
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_292e630b-b84e-4868-877a-87db820d055a.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Flexible 50A"
+      ],
+      "score": 2.454021692276001,
+      "normalised": 0.8557444440989549
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_60194d8f-4dbf-4b25-afe5-f3323a047b73.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.25833797454834,
+      "normalised": 0.7875073723676262
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_670eeedd-e987-4b91-875a-a9cd52db87de.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Flexible 50A"
+      ],
+      "score": 2.5341739654541016,
+      "normalised": 0.8836944262323431
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_6a483c23-946f-40fe-954f-c76f0bf8c652.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA",
+        "Grey resin"
+      ],
+      "score": 2.3901822566986084,
+      "normalised": 0.8334829284482519
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_6a483c23-946f-40fe-954f-c76f0bf8c652.jpg",
+      "instance_id": 2,
+      "materials": [
+        "PLA",
+        "Grey resin"
+      ],
+      "score": 2.3403842449188232,
+      "normalised": 0.8161178122221592
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_7acf37ce-ad92-4cf7-bf5b-10b36dad427c.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.630403995513916,
+      "normalised": 0.9172508996075996
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_820001ab-5af1-42b6-a214-800f590e4c76.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.211318254470825,
+      "normalised": 0.7711110771164204
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_9494ac4e-0346-4a57-9b33-ed7808f39410.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA"
+      ],
+      "score": 2.2657761573791504,
+      "normalised": 0.7901011488006923
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_b6b52f7a-ce66-425f-934c-a7a83304d4b3.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Flexible 50A"
+      ],
+      "score": 2.804304361343384,
+      "normalised": 0.9778918761538681
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_ba7afce2-4e51-4b07-9a9b-4962861a1139.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA",
+        "Flexible 50A"
+      ],
+      "score": 2.7383933067321777,
+      "normalised": 0.9549079640858655
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_ba7afce2-4e51-4b07-9a9b-4962861a1139.jpg",
+      "instance_id": 2,
+      "materials": [
+        "PLA",
+        "Flexible 50A"
+      ],
+      "score": 2.781482219696045,
+      "normalised": 0.9699335435202895
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_baa754aa-063a-4228-884b-7337addf7fd2.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.5592401027679443,
+      "normalised": 0.8924352649172075
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_c38e06c4-f1bd-4e9c-ac99-a2d20a428497.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.6738195419311523,
+      "normalised": 0.9323903797315968
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_dc1de21c-0cfa-4416-8e23-3a1f4fdff4d0.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Flexible 50A"
+      ],
+      "score": 2.7786378860473633,
+      "normalised": 0.9689416929899197
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_dfb4ddcb-8220-4e3f-bbb1-b85ebedce433.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA"
+      ],
+      "score": 2.056824207305908,
+      "normalised": 0.7172372980362025
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_e24f899f-ff12-4890-9751-137a6d483d8e.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA"
+      ],
+      "score": 2.4285831451416016,
+      "normalised": 0.8468737420001393
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin",
+        "Flexible 50A"
+      ],
+      "score": 2.1239635944366455,
+      "normalised": 0.7406495432083513
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209.jpg",
+      "instance_id": 2,
+      "materials": [
+        "Grey resin",
+        "Flexible 50A"
+      ],
+      "score": 2.492767095565796,
+      "normalised": 0.8692553937796256
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_f9eb2f17-dd4d-4cd1-a267-7e7308552775.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA"
+      ],
+      "score": 2.844644546508789,
+      "normalised": 0.9919589438728995
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_fb407404-a238-45c6-82c0-45fdea320017.jpg",
+      "instance_id": 1,
+      "materials": [
+        "Grey resin"
+      ],
+      "score": 2.5906081199645996,
+      "normalised": 0.9033736386581268
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_fc714048-e0c6-4367-9b9b-750ba76928fb.jpg",
+      "instance_id": 1,
+      "materials": [
+        "PLA",
+        "Grey resin",
+        "Flexible 50A"
+      ],
+      "score": 2.116266965866089,
+      "normalised": 0.7379656438939004
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_fc714048-e0c6-4367-9b9b-750ba76928fb.jpg",
+      "instance_id": 2,
+      "materials": [
+        "PLA",
+        "Grey resin",
+        "Flexible 50A"
+      ],
+      "score": 2.322624921798706,
+      "normalised": 0.8099249402769633
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "split": "test_real_v2",
+      "image": "images/cap_fc714048-e0c6-4367-9b9b-750ba76928fb.jpg",
+      "instance_id": 3,
+      "materials": [
+        "PLA",
+        "Grey resin",
+        "Flexible 50A"
+      ],
+      "score": 2.5673000812530518,
+      "normalised": 0.8952458683564097
+    }
+  ]
+}
