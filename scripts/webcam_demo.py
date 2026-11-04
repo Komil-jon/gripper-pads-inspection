@@ -1,5 +1,9 @@
-"""Local camera/video demo. Blue = fingertip; orange = predicted contact surface;
-red heat = surface unlike the undamaged examples (optional damage stage)."""
+"""Local camera/video demo of the three-stage pipeline.
+
+Blue = pad (stage 1), orange = predicted contact surface (stage 2), red heat and
+OK/CHECK = surface unlike the stored undamaged examples (stage 3).
+Keys: q/Esc quit, s save JSON + pictures, m masks, d detector only, x damage on/off,
++/- confidence."""
 
 from pathlib import Path
 import argparse, json, platform, sys, time
@@ -8,65 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import cv2
 import numpy as np
 from PIL import Image
-from gripper_cv.inference import PadInspector, instance_maps
-from gripper_cv.model_selection import pair_from_directory, choose_directory, describe_pair
-
-
-def render_overlay(frame, predictions, show_masks=True):
-    out = frame.copy()
-    if show_masks:
-        body, contact = instance_maps(predictions, (frame.shape[1], frame.shape[0]))
-        foreground = body > 0
-        out[foreground] = (
-            0.6 * out[foreground] + 0.4 * np.array([245, 170, 20])
-        ).astype("uint8")
-        foreground = contact > 0
-        out[foreground] = (
-            0.4 * out[foreground] + 0.6 * np.array([25, 130, 255])
-        ).astype("uint8")
-    for p in predictions:
-        x1, y1, x2, y2 = np.round(p["box"]).astype(int)
-        cv2.rectangle(out, (x1, y1), (x2, y2), (245, 170, 20), 2)
-        cv2.putText(
-            out,
-            f"pad {p['score']:.2f}",
-            (max(0, x1), max(18, y1 - 7)),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (245, 220, 40),
-            2,
-        )
-    return out
-
-
-def render_damage(out, predictions):
-    """Red heat where a contact surface differs from the stored undamaged ones."""
-    out = out.copy()
-    for p in predictions:
-        d = p.get("damage")
-        if not d:
-            continue
-        heat = d["heatmap"]
-        scale = d["threshold"] or float(heat.max()) or 1.0
-        alpha = np.clip((heat / scale - 0.5) / 0.5, 0, 1) * 0.75
-        region = alpha > 0
-        if region.any():
-            red = np.array([30, 30, 235], np.float32)
-            a = alpha[region][:, None]
-            out[region] = ((1 - a) * out[region] + a * red).astype("uint8")
-        x1, y1, x2, y2 = np.round(p["box"]).astype(int)
-        if d["normalised_score"] is None:
-            text, colour = f"surface {d['score']:.2f} (no threshold)", (200, 200, 200)
-        elif d["flagged"]:
-            text, colour = f"CHECK surface {d['normalised_score']:.2f}", (40, 40, 240)
-        else:
-            text, colour = f"surface OK {d['normalised_score']:.2f}", (60, 200, 60)
-        y = min(out.shape[0] - 6, y2 + 18)
-        cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
-                    (0, 0, 0), 4)
-        cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, 0.55,
-                    colour, 2)
-    return out
+from gripper_cv.model_selection import choose_directory
+from gripper_cv.pipeline import InspectionPipeline, render_damage, render_overlay  # noqa: F401 (re-exported)
 
 
 def add_damage_scores(damage, image, predictions):
@@ -76,21 +23,17 @@ def add_damage_scores(damage, image, predictions):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--detector", type=Path, default=Path("weights/detector.pt"))
-    p.add_argument("--segmenter", type=Path, default=Path("weights/unet.pt"))
+    p.add_argument("--detector", type=Path)
+    p.add_argument("--segmenter", type=Path)
     model_source = p.add_mutually_exclusive_group()
     model_source.add_argument("--model-dir", type=Path,
-                              help="Extracted Colab run or weights folder; use both models from it")
+                              help="Model folder (default: weights/active.json, else weights/)")
     model_source.add_argument("--choose-model", action="store_true",
                               help="Choose a trained run/weights folder (Finder on Mac)")
     p.add_argument("--source", default="0", help="Camera index, or a local video file")
     p.add_argument("--device", default="auto")
-    p.add_argument(
-        "--conf",
-        type=float,
-        default=0.5,
-        help="Demo starting point; validate on real validation images",
-    )
+    p.add_argument("--conf", type=float,
+                   help="Detector confidence (default: the model's recommended value)")
     p.add_argument("--width", type=int, default=960)
     p.add_argument("--detector-only", action="store_true")
     p.add_argument(
@@ -105,47 +48,26 @@ def main():
         help="Optional annotated MP4; nothing is recorded unless requested",
     )
     p.add_argument("--threads", type=int, default=4)
-    p.add_argument(
-        "--damage-model",
-        type=Path,
-        default=Path("weights/damage.pt"),
-        help="Stage-3 surface damage model; used automatically when the file exists",
-    )
+    p.add_argument("--damage-model", type=Path,
+                   help="Stage-3 model (default: damage.pt in the model folder, else weights/damage.pt)")
+    p.add_argument("--snapshots", type=Path, default=Path("outputs/webcam"),
+                   help="Where the s key saves JSON + source + overlay")
     p.add_argument("--no-damage", action="store_true", help="Do not load the damage stage")
     a = p.parse_args()
-    if not 0 <= a.conf <= 1:
+    if a.conf is not None and not 0 <= a.conf <= 1:
         p.error("--conf must be in [0, 1]")
-    try:
-        if a.model_dir or a.choose_model:
-            a.detector, a.segmenter = pair_from_directory(
-                a.model_dir if a.model_dir else choose_directory()
-            )
-    except (ValueError, OSError) as error:
-        p.error(str(error))
     import torch
 
     torch.set_num_threads(a.threads)
-    for f in [a.detector, a.segmenter]:
-        if not f.is_file():
-            p.error(
-                f"Missing model: {f}. Download/extract the reviewed-model weights "
-                "into this project, or use --choose-model / --model-dir /path/to/run. "
-                "See docs/model-selection.md. No retraining is required."
-            )
-    describe_pair(a.detector, a.segmenter)
-    inspector = PadInspector(a.segmenter, a.detector, a.device, conf=a.conf)
-    damage = None
-    if not a.no_damage and a.damage_model.is_file():
-        from gripper_cv.anomaly import SurfaceDamageModel
-
-        damage = SurfaceDamageModel.load(a.damage_model, inspector.device)
-        print(
-            f"Damage model: {a.damage_model} (material {damage.info.get('material')}, "
-            f"threshold {damage.threshold}; {damage.info.get('threshold_source')})",
-            flush=True,
-        )
-    elif not a.no_damage:
-        print(f"No damage model at {a.damage_model}; damage stage off.", flush=True)
+    try:
+        model_dir = choose_directory() if a.choose_model else a.model_dir
+        pipeline = InspectionPipeline.from_args(model_dir, a.detector, a.segmenter, a.damage_model,
+                                                a.conf, not a.no_damage, a.device)
+    except (ValueError, OSError) as error:
+        p.error(f"{error} Install weights with scripts/install_weights.py; see docs/webcam-demo.md.")
+    print(pipeline.describe(), flush=True)
+    inspector, damage = pipeline.inspector, pipeline.damage
+    from inspect_image import save_inspection
     source = int(a.source) if a.source.isdigit() else a.source
     backend = (
         cv2.CAP_AVFOUNDATION
@@ -166,7 +88,7 @@ def main():
     durations = []
     frames = 0
     print(
-        "Local demo; no camera frames are uploaded. q/Esc: quit; m: masks; d: detector only / full pipeline; x: damage stage on/off.",
+        "Local demo; no camera frames are uploaded. q/Esc quit | s save JSON + pictures | m masks | d detector only | x damage on/off | +/- confidence",
         flush=True,
     )
     try:
@@ -188,7 +110,7 @@ def main():
                         if inspector.device.type == "cuda"
                         else str(inspector.device)
                     ),
-                    conf=a.conf,
+                    conf=pipeline.conf,
                     imgsz=768,
                     max_det=20,
                     verbose=False,
@@ -206,14 +128,11 @@ def main():
                     )
                 ]
             else:
-                predictions = inspector.predict(image)
-                if damage_on:
-                    add_damage_scores(damage, image, predictions)
+                predictions = pipeline.predict(image, damage=damage_on)
             elapsed = time.perf_counter() - started
             durations.append(elapsed)
-            shown = render_overlay(frame, predictions, show_masks and not detector_only)
-            if damage_on and not detector_only:
-                shown = render_damage(shown, predictions)
+            shown = pipeline.draw(frame, predictions, show_masks and not detector_only,
+                                  damage_on and not detector_only)
             cv2.rectangle(shown, (0, 0), (shown.shape[1], 59), (25, 25, 25), -1)
             stage = (
                 "Detector only"
@@ -224,7 +143,7 @@ def main():
             )
             cv2.putText(
                 shown,
-                f"{stage} | {len(predictions)} pads | conf {a.conf:.2f} | {elapsed*1000:.0f} ms",
+                f"{stage} | {len(predictions)} pads | conf {pipeline.conf:.2f} | {elapsed*1000:.0f} ms",
                 (10, 23),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.52,
@@ -233,7 +152,7 @@ def main():
             )
             cv2.putText(
                 shown,
-                "Blue: pad  Orange: contact  Red: unlike good surface | q m d x",
+                "Blue: pad  Orange: contact  Red: unlike good surface | q s m d x +/-",
                 (10, 47),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.46,
@@ -266,6 +185,17 @@ def main():
                     detector_only = not detector_only
                 if key == ord("x") and damage is not None:
                     damage_on = not damage_on
+                if key in (ord("+"), ord("=")):
+                    pipeline.conf = min(0.95, pipeline.conf + 0.05)
+                if key in (ord("-"), ord("_")):
+                    pipeline.conf = max(0.05, pipeline.conf - 0.05)
+                if key == ord("s"):
+                    # Re-run on the unannotated frame so the JSON matches the saved picture exactly.
+                    name = a.snapshots / f"webcam_{time.strftime('%Y%m%d_%H%M%S')}.json"
+                    record, overlay_path = save_inspection(
+                        pipeline, image, name, {"camera_source": str(a.source)})
+                    print(f"Saved {name} ({record['summary']['pads']} pads, "
+                          f"{record['summary']['verdict']}) + {overlay_path.name}", flush=True)
             if a.max_frames and frames >= a.max_frames:
                 break
     finally:
