@@ -219,3 +219,13 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - The one false alarm is a Flexible 50A pad whose internal infill shows through the translucent contact face. Flexible 50A surfaces score highest on average (2.71, vs about 2.4–2.5 for PLA and grey resin).
 - Undamaged scores sit in a narrow band (2.15–2.97), so real damage has to score clearly above about 3 to be separable. Catch rate is still unmeasured: no damaged prints photographed yet.
 - Next: scratch/crack spare prints of each material, photograph them with matching undamaged pads, run evaluate_damage.py --set-threshold, then confirm on a separate session. If Flexible 50A keeps causing false alarms, build a separate Flexible 50A model.
+
+
+### Three-stage pipeline in the demo, JSON and an HTTP API — 4 November 2026
+
+- Moved detection, contact segmentation and PatchCore damage into one shared pipeline (`src/gripper_cv/pipeline.py`). The webcam demo, still-image JSON export and a new local HTTP API all use it, so they give the same results.
+- Models now live in the project: `install_weights.py --activate v3` makes v3 (with its damage.pt and recommended confidence 0.75) the default. reviewed-v2 stays in `weights/` as a fallback.
+- Webcam: `s` saves the current frame as JSON + source + overlay; `+`/`−` change the confidence live.
+- HTTP API (`Start_inspection_server.command`, 127.0.0.1:8770): POST a photo, get the inspection JSON with the annotated picture inside. Every JSON now has a summary with a verdict (surfaces_ok / check_surface / no_pads...).
+- Checked end to end with the v3 models on a real triple-pad photo: 3/3 pads, all stages ran. The damage stage in that check used a random-backbone stand-in, because the pretrained backbone cannot be downloaded in the assistant environment, so those damage scores mean nothing. 44 tests pass.
+- Next: try it on the Mac with the real damage.pt, then photograph damaged prints to set the threshold.

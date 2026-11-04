@@ -79,18 +79,18 @@ The generated scene plan, material variations and scripts were prepared with AI 
 - [Laptop camera demo](docs/webcam-demo.md): uses the trained models locally; no camera frames are uploaded.
 - [Mixed-data Colab comparison](notebooks/compare_real_mixed.ipynb): adapts a copy of the completed synthetic baseline, then evaluates the same real test set. Mixed adaptation completed; real labels are now being prepared for owner review.
 
-## Run the downloaded project
+## Run the three-stage pipeline (webcam, JSON, HTTP API)
 
-[One-project setup, live camera and still-image JSON](docs/local-project.md) · [Reduce false positives](docs/detector-improvement.md)
+[Full guide](docs/inspection-api.md): detector → contact surface → PatchCore damage, shared by all three entry points.
 
 ```bash
-bash Start_webcam.command --model-dir weights/v3 --conf 0.75   # v3
-python scripts/webcam_demo.py --conf 0.5
-python scripts/inspect_image.py --camera 0 --output outputs/inspection.json
-python scripts/inspect_image.py --image photo.jpg --output outputs/inspection.json
+python3 scripts/install_weights.py --run-dir runs/v3_20261103_215402_853144 --name v3 --damage runs/damage_20261104_005919/damage.pt --activate
+bash Start_webcam.command                       # live; s saves JSON + pictures
+python3 scripts/inspect_image.py --image photo.jpg --output outputs/photo.json
+bash Start_inspection_server.command            # POST photos to http://127.0.0.1:8770/inspect
 ```
 
-Install dependencies and a selected checkpoint pair first, as documented. Image coordinates are pixels; scanner coordinates are explicitly uncalibrated.
+Image coordinates are pixels; scanner coordinates are explicitly uncalibrated.
 
 ## Review and correct the real labels
 
