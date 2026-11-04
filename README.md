@@ -5,6 +5,13 @@ BEng final-year project: camera-guided inspection of robotic gripper components,
 Current work: detect selected fingertip designs and localise their visible contact surfaces. Crack/scratch assessment, camera-to-laser mapping and functional severity thresholds are later stages.
 
 
+## Status — 3 November 2026
+
+- Collected a second real batch of 98 guided Android photos (real_v2, Flexible 50A plus two towel backgrounds). Labels were drafted by the assistant and reviewed/approved by the owner.
+- Trained **v3** on synthetic + real_v1 + real_v2. On 21 held-out real_v2 photos, v3 found 24/24 pads (reviewed-v2: 9/24, 0/12 Flexible 50A) with contact IoU 0.90 (reviewed-v2: 0.33). On the original 17-photo test it is about the same or slightly worse (recall 0.81 vs 0.83). [Full results and limits](docs/v3-results.md).
+- v3 installs alongside reviewed-v2 in `weights/v3/`; demo confidence 0.75.
+- Next: capture a fresh session on the final uniform background and keep part of it as an independent test.
+
 ## Android guided collection — 1 November 2026
 
 [Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. Version 0.3.0 includes a CAD-based visual arrangement guide for every task, optional camera positioning outlines, portrait live preview and a native torch control. It captures native 12 MP stills at 3000 × 4000 (portrait 3:4). The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
@@ -68,6 +75,7 @@ The generated scene plan, material variations and scripts were prepared with AI 
 [One-project setup, live camera and still-image JSON](docs/local-project.md) · [Reduce false positives](docs/detector-improvement.md)
 
 ```bash
+bash Start_webcam.command --model-dir weights/v3 --conf 0.75   # v3
 python scripts/webcam_demo.py --conf 0.5
 python scripts/inspect_image.py --camera 0 --output outputs/inspection.json
 python scripts/inspect_image.py --image photo.jpg --output outputs/inspection.json

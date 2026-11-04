@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "run_id": "v3_20261103_215402_853144",
+  "recommended_demo_confidence": 0.75,
+  "detector": "detector/best.pt",
+  "segmenter": "unet/best.pt",
+  "model_sha256": [
+    "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+    "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290"
+  ],
+  "note": "Candidate trained. Inspect the comparison and new camera examples before calling it better."
+}
