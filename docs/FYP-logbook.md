@@ -201,3 +201,12 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - test_real (17 photos): v3 recall 0.81 vs 0.83 and contact IoU 0.53 vs 0.60, i.e. no improvement on the original scenes.
 - Limit: test_real_v2 shares a session and specimens with training. The final inspection background is untested.
 - Next: install v3 as weights/v3 alongside reviewed-v2, try the webcam demo, choose a matte, high-contrast uniform inspection background and capture a fresh session for an independent test.
+
+
+### Stage 3 surface damage brought onto main — 4 November 2026
+
+- The PatchCore damage stage from 1 November was on a separate branch with no common history with main. Ported it onto main; all tests pass with stages 1–2 unchanged.
+- Fixed the model build: it only accepted one dataset, and its default split names did not match the real exports (train_real/val_real), so it would have found no surfaces. It now takes real_v1 and real_v2 together.
+- Added `scripts/score_good_surfaces.py`, a false-alarm check on held-out undamaged pads that works before any damaged photos exist, and `notebooks/build_damage_colab.ipynb` to build the Wide-ResNet-50 model on a GPU.
+- The pretrained backbone cannot be downloaded in the assistant environment, so only code paths were checked there (random backbone). Real scores come from the Colab run.
+- Next: run the notebook. Then scratch/crack spare prints of each material, photograph them with matching undamaged pads, set the threshold with `evaluate_damage.py`, and confirm on a separate session.

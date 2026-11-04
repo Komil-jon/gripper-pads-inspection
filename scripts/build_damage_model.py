@@ -99,9 +99,11 @@ def predicted_surfaces(inspector, files, min_pixels):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", type=Path, help="Reviewed real export folder")
-    parser.add_argument("--splits", nargs="+", default=["train", "val"],
-                        help="Dataset splits to use (test kept out by default)")
+    parser.add_argument("--dataset", type=Path, action="append", default=[],
+                        help="Reviewed real export folder (repeatable, e.g. real_v1 and real_v2)")
+    parser.add_argument("--splits", nargs="+",
+                        default=["train", "val", "train_real", "val_real"],
+                        help="Dataset splits to use (test splits are kept out by default)")
     parser.add_argument("--images", type=Path, action="append", default=[],
                         help="Folder of undamaged-pad photos (repeatable)")
     add_pipeline_args(parser)
@@ -132,8 +134,8 @@ def main():
 
     torch.set_num_threads(args.threads)
     sources = []
-    if args.dataset:
-        sources.append(dataset_surfaces(args.dataset, set(args.splits), args.min_contact_px))
+    for dataset in args.dataset:
+        sources.append(dataset_surfaces(dataset, set(args.splits), args.min_contact_px))
     inspector = None
     if args.images:
         inspector = load_pipeline(args, parser)
@@ -178,7 +180,7 @@ def main():
                   "replace with evaluate_damage.py --set-threshold")
     model.info.update({
         "material": args.material,
-        "dataset": str(args.dataset) if args.dataset else None,
+        "dataset": [str(d) for d in args.dataset] or None,
         "dataset_splits": args.splits if args.dataset else None,
         "image_folders": [str(p) for p in args.images],
         "fit_images": len(keys) - len(held_keys),

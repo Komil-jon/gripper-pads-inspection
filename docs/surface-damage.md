@@ -29,11 +29,13 @@ Implementation: `src/gripper_cv/anomaly.py`. It follows the paper (Wide-ResNet-5
 
 ## 1. Build the model from undamaged pads
 
-From the reviewed real export (labelled contact masks, train + val photos; test excluded):
+From the reviewed real exports (labelled contact masks, train + val photos; every test split excluded). `--dataset` can be repeated:
 
 ```bash
-python scripts/build_damage_model.py --dataset /path/to/Gripper_real_v1_reviewed --output weights/damage.pt
+python scripts/build_damage_model.py --dataset data/real_v1_reviewed --dataset data/real_v2_reviewed --output weights/damage.pt
 ```
+
+**Easiest: Colab.** `notebooks/build_damage_colab.ipynb` builds the model from both reviewed ZIPs on a GPU, then runs a false-alarm check on all held-out undamaged test pads (`scripts/score_good_surfaces.py`). Copy the resulting `damage.pt` into `weights/`.
 
 The webcam sees surfaces differently from the phone. Add webcam frames of **undamaged** pads too (contact surfaces come from your detector + U-Net, so check the overlays first):
 
