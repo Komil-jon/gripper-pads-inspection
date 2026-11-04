@@ -1,0 +1,35 @@
+{
+  "run_id": "damage_20261104_005919",
+  "model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+  "checks": {
+    "test_real": {
+      "surfaces": 28,
+      "threshold": 2.867703914642334,
+      "false_alarms": 0,
+      "false_alarm_rate": 0.0,
+      "score_percentiles": {
+        "50": 2.4358608722686768,
+        "90": 2.624057984352112,
+        "95": 2.685692536830902,
+        "99": 2.7681258058547975,
+        "100": 2.791887044906616
+      },
+      "assumption": "Every surface scored here was undamaged; flagged = false alarm."
+    },
+    "test_real_v2": {
+      "surfaces": 24,
+      "threshold": 2.867703914642334,
+      "false_alarms": 1,
+      "false_alarm_rate": 0.041666666666666664,
+      "score_percentiles": {
+        "50": 2.5134705305099487,
+        "90": 2.797457718849182,
+        "95": 2.8385935187339784,
+        "99": 2.943918514251709,
+        "100": 2.97357177734375
+      },
+      "assumption": "Every surface scored here was undamaged; flagged = false alarm."
+    }
+  },
+  "note": "Threshold is provisional. Catch rate unmeasured until damaged prints are photographed."
+}

@@ -1,0 +1,268 @@
+{
+  "surfaces": 28,
+  "threshold": 2.867703914642334,
+  "false_alarms": 0,
+  "false_alarm_rate": 0.0,
+  "score_percentiles": {
+    "50": 2.4358608722686768,
+    "90": 2.624057984352112,
+    "95": 2.685692536830902,
+    "99": 2.7681258058547975,
+    "100": 2.791887044906616
+  },
+  "assumption": "Every surface scored here was undamaged; flagged = false alarm.",
+  "rows": [
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0003.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.462381362915039,
+      "normalised": 0.8586595534993202
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0012.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.2241389751434326,
+      "normalised": 0.7755818038909473
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0012.jpg",
+      "instance_id": 6,
+      "materials": null,
+      "score": 2.4820053577423096,
+      "normalised": 0.8655026570453562
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0013.jpg",
+      "instance_id": 6,
+      "materials": null,
+      "score": 2.27742338180542,
+      "normalised": 0.7941626644846509
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0019.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.4886505603790283,
+      "normalised": 0.8678199125342471
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0025.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.5807392597198486,
+      "normalised": 0.8999322581884204
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0027.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.6121208667755127,
+      "normalised": 0.9108753708631394
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0047.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.6519112586975098,
+      "normalised": 0.9247507196112544
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0047.jpg",
+      "instance_id": 2,
+      "materials": null,
+      "score": 2.3761508464813232,
+      "normalised": 0.8285900208695993
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0047.jpg",
+      "instance_id": 3,
+      "materials": null,
+      "score": 2.436446189880371,
+      "normalised": 0.8496156724688398
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0047.jpg",
+      "instance_id": 4,
+      "materials": null,
+      "score": 2.1817538738250732,
+      "normalised": 0.7608016513438369
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0047.jpg",
+      "instance_id": 5,
+      "materials": null,
+      "score": 2.418288230895996,
+      "normalised": 0.843283791798851
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0049.jpg",
+      "instance_id": 3,
+      "materials": null,
+      "score": 2.791887044906616,
+      "normalised": 0.9735618208879232
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0049.jpg",
+      "instance_id": 6,
+      "materials": null,
+      "score": 2.20912766456604,
+      "normalised": 0.7703471942435756
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0050.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.1867928504943848,
+      "normalised": 0.7625587981132725
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0050.jpg",
+      "instance_id": 2,
+      "materials": null,
+      "score": 2.207303524017334,
+      "normalised": 0.7697110963049453
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0051.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.507676362991333,
+      "normalised": 0.8744544198539045
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0051.jpg",
+      "instance_id": 2,
+      "materials": null,
+      "score": 2.165597677230835,
+      "normalised": 0.7551678073086331
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0051.jpg",
+      "instance_id": 4,
+      "materials": null,
+      "score": 2.2449283599853516,
+      "normalised": 0.7828312917951098
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0052.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.5180563926696777,
+      "normalised": 0.8780740507458333
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0052.jpg",
+      "instance_id": 5,
+      "materials": null,
+      "score": 2.115785598754883,
+      "normalised": 0.7377977858703617
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0052.jpg",
+      "instance_id": 6,
+      "materials": null,
+      "score": 2.7038824558258057,
+      "normalised": 0.9428736495493607
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0052.jpg",
+      "instance_id": 7,
+      "materials": null,
+      "score": 2.3688039779663086,
+      "normalised": 0.8260280867461001
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0058.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.1875979900360107,
+      "normalised": 0.7628395591561106
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0059.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.4947805404663086,
+      "normalised": 0.8699575042346946
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0071.jpg",
+      "instance_id": 3,
+      "materials": null,
+      "score": 2.4756839275360107,
+      "normalised": 0.8632983045757648
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0072.jpg",
+      "instance_id": 1,
+      "materials": null,
+      "score": 2.5630764961242676,
+      "normalised": 0.8937730576149595
+    },
+    {
+      "dataset": "real_v1_reviewed",
+      "split": "test_real",
+      "image": "images/real_0072.jpg",
+      "instance_id": 3,
+      "materials": null,
+      "score": 2.4352755546569824,
+      "normalised": 0.8492074590485451
+    }
+  ]
+}
