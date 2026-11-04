@@ -1,0 +1,39 @@
+{
+  "run_id": "v3_20261103_215402_853144",
+  "baseline_run": "20261028_184429_507931",
+  "previous_mixed_run": "mixed_20261029_001128_246106",
+  "gpu": "Tesla T4",
+  "maximum_epochs": 50,
+  "patience": 12,
+  "learning_rate": 5e-05,
+  "real_train_repeat": 4,
+  "segmentation_selection": "contact_dice on val_real",
+  "threshold_selection": "validation F0.5",
+  "label_status": {
+    "real_v1": "owner approved (100)",
+    "real_v2": {
+      "approved": 98
+    }
+  },
+  "archive_sha256": {
+    "Gripper_CV_v3_training_code.zip": "01d93311efe6f26d84b3298d58e660dec9e42d49dafb3f90c2e21cc858b83b6a",
+    "Gripper_dataset_v1_600_images.zip": "83278993e5140400e1880895f719b6e3806c031e9f6bde25daddee7bfc135111",
+    "Gripper_real_v1_reviewed.zip": "dad33f3dcae32cd9f990c0e525e91c23c7a054aab19d906adc9d1fb153c3c57d",
+    "Gripper_real_v2_reviewed.zip": "93731dd6986d71c29aa7fc2a61cfb168e91dd069030773c0e83ec28e52dc990a"
+  },
+  "starting_model_sha256": {
+    "synthetic_baseline": [
+      "b25a8f51689b878c450240a0d6a7b7c5b099651043480c513c08813009fcad62",
+      "b7b0f1e0557a9440985719c96fa2f608d62bf5e0b8215e0583f7c7974b67a73d"
+    ],
+    "previous_mixed": [
+      "924ec1a5a4a71fd752e94d700ef2a4f86bea61d2dc92f56cba55a0044b9f99d7",
+      "afbfa89df958a9b87c15615d9dc83c8c6a50169799b992f8f7539e0411163bee"
+    ],
+    "reviewed_v2": [
+      "377059891dd72452c3629823c3633ce370b2906e93a99d4bdf3bf8695705d75d",
+      "36987b9b7c0a223169af65dbc534a77c27870ca9a37bd45275fa9c9aa6a934b2"
+    ]
+  },
+  "protocol": "Four model pairs evaluated on test_real and test_real_v2. More data and new materials change together; no ablation."
+}

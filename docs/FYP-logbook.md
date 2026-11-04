@@ -181,3 +181,14 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Requested a visual reference for each of the 200 tasks. Prepared CAD-based layout/view illustrations and optional positioning outlines; I will position the pads and tilt the camera myself. These guides are not measured poses or annotations.
 - Eight Python tests, preview/diagnostic tests and the browser capture flow passed; APK builds and update signature verified. Native guide/torch operation on the A55 still needs checking.
 - Next: try the updated app, compare the same placements with/without added light, then collect the planned photos plus useful failures. Send the originals for initial pad/contact-surface labels and review them manually before training.
+
+
+### v3 training on both real batches — 3 November 2026
+
+- Reviewed and approved all 98 real_v2 photos in the label editor and exported Gripper_real_v2_reviewed.zip.
+- The first Colab attempt stopped at the self-test step: the code ZIP was missing the capture-plan files that two tests need. Rebuilt the ZIP from the full repository; all 33 tests passed; reran.
+- Run v3_20261103_215402_853144: synthetic + 56 real_v1 + 77 real_v2 training photos (real repeated 4×). Validation selected confidence 0.75.
+- test_real_v2 (21 photos, 24 pads): v3 recall 1.00, precision 0.92, contact IoU 0.90. Reviewed-v2: recall 0.38, contact IoU 0.33, and none of the 12 Flexible 50A pads found. At 0.75, v3 had 24/24 pads with no false detections.
+- test_real (17 photos): v3 recall 0.81 vs 0.83 and contact IoU 0.53 vs 0.60, i.e. no improvement on the original scenes.
+- Limit: test_real_v2 shares a session and specimens with training. The final inspection background is untested.
+- Next: install v3 as weights/v3 alongside reviewed-v2, try the webcam demo, choose a matte, high-contrast uniform inspection background and capture a fresh session for an independent test.
