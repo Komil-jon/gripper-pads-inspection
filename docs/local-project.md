@@ -54,7 +54,14 @@ EXIF orientation is applied before inference. Coordinates always refer to the ex
 - Instance IDs belong only to that image; there is no tracking or CAD-type identification.
 - Every proposed region requires review at this stage. Scores are model scores, not calibrated probabilities of correctness. A tiny false surface can still occur on an irrelevant detection.
 
-`machine_mapping.calibrated` and `laser_command_ready` remain **false**. There is no physical-unit transform, depth estimate or machine connection. For a fixed known surface plane, camera calibration/undistortion and registration to the scanner plane could support a homography; surfaces at different heights or angles need height/pose-aware mapping or 3D registration. Validate mapping error against a reference grid before targeting. The full visible contact mask is an inspection region, not a crack prediction.
+`machine_mapping.calibrated` and `laser_command_ready` remain **false** in the
+inspection record. The separate [station planner](integration/README.md) consumes
+that record and can produce physical-unit plans from a supplied planar mapping;
+it has a simulated acquisition backend and a separate bounded conveyor command.
+There is no live scanner connection or depth estimate. Surfaces at different
+heights or angles need height/pose-aware mapping or 3D registration. Validate
+mapping error against a reference grid before targeting. The full visible contact
+mask is an inspection region, not a crack prediction.
 
 Development checks: 13 unit tests, including exact-mask RLE round trips and empty outputs, plus actual saved-photo inference/JSON/preview readback. Actual Mac camera capture and scanner integration still require hardware testing.
 

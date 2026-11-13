@@ -1,0 +1,105 @@
+"""Versioned serial transport for firmware/conveyor/conveyor.ino only."""
+
+import math
+import time
+import uuid
+
+
+class SerialConveyor:
+    simulated = False
+
+    def __init__(self, port, boot_timeout_s=6, serial_factory=None):
+        if serial_factory is None:
+            import serial  # optional; planning and simulation do not need pyserial
+            serial_factory = serial.Serial
+        self.link = serial_factory(port, baudrate=115200, timeout=.05, write_timeout=1)
+        self._input = b""
+        try:
+            deadline = time.monotonic() + boot_timeout_s
+            next_hello = 0
+            while time.monotonic() < deadline:
+                if time.monotonic() >= next_hello:
+                    self._send("HELLO")
+                    next_hello = time.monotonic() + .3
+                response = self._read()
+                if response == "STATION 1 IDLE":
+                    break
+                if response.startswith("STATION 1 BUSY"):
+                    raise RuntimeError("Conveyor already busy; inspect and stop it before reconnecting")
+            else:
+                raise RuntimeError("No STATION 1 handshake; upload the bounded-move firmware first")
+        except BaseException:
+            self.close()
+            raise
+
+    def _send(self, message):
+        self.link.write((message + "\n").encode("ascii"))
+
+    def _read(self):
+        if b"\n" not in self._input:
+            self._input += self.link.readline()
+        if len(self._input) > 512:
+            raise RuntimeError("Oversized conveyor protocol response")
+        if b"\n" not in self._input:
+            return ""
+        line, self._input = self._input.split(b"\n", 1)
+        return line.decode("ascii", errors="replace").strip()
+
+    def move(self, spec):
+        count, rate, accel = (spec[k] for k in ("pulses", "rate_pulses_s", "acceleration_pulses_s2"))
+        if any(type(x) is not int for x in (count, rate, accel)):
+            raise ValueError("Pulse command values must be integers")
+        if not 1 <= count <= 1000000 or not 1 <= rate <= 2000 or not 1 <= accel <= 20000:
+            raise ValueError("Pulse command exceeds firmware limits")
+        command_id = uuid.uuid4().hex[:8]
+        peak = min(rate, math.sqrt(count * accel))
+        # Generous bound for the initial low-rate prototype, still finite.
+        deadline = time.monotonic() + 2 * (count / peak + peak / accel) + 5
+        acknowledged = False
+        ack_deadline = time.monotonic() + 1
+        next_ping = time.monotonic() + .2
+        try:
+            self._send(f"MOVE {command_id} {count} {rate} {accel}")
+            while time.monotonic() < deadline:
+                now = time.monotonic()
+                if not acknowledged and now >= ack_deadline:
+                    raise TimeoutError("Conveyor did not acknowledge move within one second")
+                if now >= next_ping:
+                    self._send("PING")
+                    next_ping = now + .2
+                line = self._read()
+                if line == f"ACK {command_id}":
+                    acknowledged = True
+                elif line.startswith(f"DONE {command_id} "):
+                    if not acknowledged or line != f"DONE {command_id} {count}":
+                        raise RuntimeError("Move completion did not match acknowledged pulse count")
+                    return {"command_id": command_id, "pulses_emitted": count,
+                            "position_feedback": "unavailable"}
+                elif line.startswith(("ERROR", "FAULT", "STOPPED")):
+                    raise RuntimeError(f"Conveyor aborted: {line}")
+                elif line.startswith("BOOT "):
+                    raise RuntimeError("Conveyor rebooted during motion; position is unknown")
+                elif line.startswith("STATION ") and line != "STATION 1 IDLE":
+                    raise RuntimeError(f"Conveyor reset or changed state: {line}")
+            raise TimeoutError("Conveyor completion timed out; command will not be retried")
+        except BaseException:
+            try:
+                self.stop()
+            except Exception:
+                pass  # preserve the fault; the firmware watchdog also stops pulses
+            raise
+
+    def stop(self):
+        self._send("STOP")
+
+    def close(self):
+        self.link.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        try:
+            self.stop()
+        finally:
+            self.close()
