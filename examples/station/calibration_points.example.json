@@ -1,0 +1,15 @@
+{
+  "description": "FORMAT EXAMPLE ONLY: replace every coordinate with measurements; do not treat example as calibrated",
+  "calibration_id": "replace-with-measured-session-id",
+  "image_size_px": [1280, 720],
+  "valid_roi_xyxy_px": [200, 200, 1000, 600],
+  "plane_description": "Record camera identity, focus, pose, pad-surface height and image orientation here",
+  "fit": {
+    "image_xy_px": [[200, 200], [1000, 200], [1000, 600], [200, 600]],
+    "belt_st_mm": [[-88, -32], [72, -32], [72, 48], [-88, 48]]
+  },
+  "check": {
+    "image_xy_px": [[300, 300], [900, 300], [900, 500], [300, 500]],
+    "belt_st_mm": [[-68, -12], [52, -12], [52, 28], [-68, 28]]
+  }
+}

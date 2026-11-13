@@ -98,6 +98,6 @@ record, overlay_bgr = pipeline.inspect(Image.open("photo.jpg").convert("RGB"))
 - `summary`: `pads`, `stages`, `surfaces_flagged` / `surfaces_within_normal` / `surfaces_not_scored`, and `verdict`: `no_pads`, `surfaces_ok`, `check_surface`, `detected_only` (no damage model) or `incomplete`.
 - `objects[]`: `detection_score` and `detection_bbox_xyxy_px`. `body` and `contact_surface` each give area, box, centroid, contours and exact RLE mask. `surface_damage` gives status, score, threshold, normalised score, heatmap peak and the region above threshold (RLE + contours).
 - `image`: picture file names and SHA-256. `model`: file names, hashes and damage threshold source. `coordinate_system`, `limitations`, `inference_seconds`.
-- All coordinates are image pixels. There is no camera-to-scanner calibration yet (`machine_mapping.calibrated = false`).
+- All API coordinates are image pixels (`machine_mapping.calibrated = false`). The separate [station planner](integration/README.md) can consume this JSON and map a pad silhouette using a supplied, independently checked planar calibration; live scanner acquisition remains pending.
 
 The damage threshold is provisional until damaged prints are photographed and `evaluate_damage.py --set-threshold` is run (see [surface-damage.md](surface-damage.md)).

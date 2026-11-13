@@ -1,0 +1,26 @@
+{
+  "description": "ILLUSTRATIVE ONLY: provisional laser line 100 mm to camera reference right; replace scales with measurements",
+  "camera": {
+    "calibrated": false,
+    "calibration_id": "example-not-measured",
+    "image_size_px": [1280, 720],
+    "valid_roi_xyxy_px": [100, 100, 1180, 620],
+    "plane_description": "Example pad plane only; camera reference pixel (640,360) is s=0,t=0",
+    "homography_px_to_st_mm": [[0.2, 0, -128], [0, 0.2, -72], [0, 0, 1]]
+  },
+  "conveyor": {
+    "calibrated": false,
+    "pulses_per_mm": 40,
+    "position_speed_mm_s": 10,
+    "acceleration_mm_s2": 10,
+    "max_cycle_travel_mm": 300
+  },
+  "scan": {
+    "laser_line_s_mm": 100,
+    "usable_t_range_mm": [-40, 40],
+    "speed_mm_s": 5,
+    "profile_rate_hz": 100,
+    "edge_margin_mm": 2,
+    "min_detection_score": 0.75
+  }
+}

@@ -229,3 +229,13 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - HTTP API (`Start_inspection_server.command`, 127.0.0.1:8770): POST a photo, get the inspection JSON with the annotated picture inside. Every JSON now has a summary with a verdict (surfaces_ok / check_surface / no_pads...).
 - Checked end to end with the v3 models on a real triple-pad photo: 3/3 pads, all stages ran. The damage stage in that check used a random-backbone stand-in, because the pretrained backbone cannot be downloaded in the assistant environment, so those damage scores mean nothing. 44 tests pass.
 - Next: try it on the Mac with the real damage.pt, then photograph damaged prints to set the threshold.
+
+### Camera/conveyor scan-planning foundation — 13 November 2026
+
+- Added `gripper_station` beside the existing vision package, with planar calibration and independent check points, full-body physical extents, image-leftmost coordinate, forward positioning and slow scan travel with acceleration/deceleration clearance.
+- The provisional camera-reference-to-laser offset is 100 mm. Every committed dimension/scale is illustrative and the example configuration is explicitly uncalibrated. Planning rejects clipped pads, multiple pads, resolution mismatch and out-of-range travel/width.
+- Added stationary camera/photo/inspection-JSON entry points, a fully synthetic profile exporter with run manifests, and separate bounded live conveyor commissioning tools. The scan workflow does not drive hardware; the live scanCONTROL SDK backend remains pending.
+- Added Arduino Uno/TB6600 firmware with bounded pulse counts, a discrete speed ramp, ACK/DONE protocol, STOP, duplicate-command rejection and a heartbeat watchdog. Emitted pulse count is not measured belt position.
+- Checks: 56 Python tests passed with a canonical temporary directory and localhost permission for the pre-existing HTTP tests. C++ host checks passed for the actual firmware sketch; Arduino Uno compilation passed (6,786 bytes flash, 493 bytes global RAM). Existing v3 weights detected one pad in a sample image and its silhouette produced a simulation-only physical plan using an illustrative mapping. No camera hardware, serial motion or scanner acquisition was exercised.
+- Manufacturer documentation confirms software control/profile access for the 2700 through a sensor-specific SDK/DLL. The physical unit's FireWire/Ethernet option and compatible host/SDK still need identifying; native macOS/modern SDK compatibility is unverified.
+- Next: measure pulses/mm and loaded repeatability, validate the camera mapping at the actual pad plane, identify the scanner interface and obtain a working matching SDK example before implementing live synchronised acquisition.

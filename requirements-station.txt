@@ -1,0 +1,2 @@
+# Only needed for explicit live conveyor moves. Planning/simulation use numpy.
+pyserial>=3.5,<4

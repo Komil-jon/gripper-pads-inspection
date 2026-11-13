@@ -1,0 +1,13 @@
+{
+  "description": "SYNTHETIC geometry for testing planning; no camera capture or measurements",
+  "inspection_id": "synthetic-station-example",
+  "image": {"width_px": 1280, "height_px": 720},
+  "objects": [{
+    "instance_id": 1,
+    "detection_score": 0.95,
+    "body": {
+      "area_px": 9600,
+      "contours": [{"parent_index": -1, "points_xy_px": [[500, 300], [500, 419], [579, 419], [579, 300]]}]
+    }
+  }]
+}

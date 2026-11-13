@@ -2,7 +2,25 @@
 
 BEng final-year project: camera-guided inspection of robotic gripper components, with later laser measurement and functional testing.
 
-Current work: detect selected fingertip designs and localise their visible contact surfaces. Crack/scratch assessment, camera-to-laser mapping and functional severity thresholds are later stages.
+Current work: detect selected fingertip designs, localise their visible contact
+surfaces and develop calibrated camera-to-conveyor scan planning. Live laser
+acquisition, physical repeatability and functional severity thresholds remain to
+be validated.
+
+## Station integration — 13 November 2026
+
+[Camera → conveyor → scan guide](docs/integration/README.md): a separate station
+package now maps full-pad silhouettes to belt coordinates, plans positioning and
+slow scans at a provisional 100 mm camera-to-laser offset, and exports simulated
+profiles. Includes camera calibration/check tools, bounded Arduino/TB6600 firmware
+and an explicit live conveyor move command after measured calibration. The example
+is uncalibrated; live scanCONTROL acquisition and physical repeatability validation
+are still pending. [scanCONTROL 2700/100 software-control evidence](docs/integration/scancontrol-2700.md).
+
+```bash
+.venv/bin/python scripts/station/plan_scan.py --record examples/station/single_pad.json --output outputs/station/demo-plan.json
+.venv/bin/python scripts/station/simulate_scan.py --plan outputs/station/demo-plan.json --output outputs/station/demo-scan-001
+```
 
 
 ## Status — 3 November 2026

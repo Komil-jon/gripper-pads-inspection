@@ -31,6 +31,9 @@ data/detector_mixed/
 
 outputs/
 
+# Measured station configurations are session-specific local artifacts.
+configs/station/*.local.json
+
 data/real_v1_review_edits/
 *_editor_data/
 
