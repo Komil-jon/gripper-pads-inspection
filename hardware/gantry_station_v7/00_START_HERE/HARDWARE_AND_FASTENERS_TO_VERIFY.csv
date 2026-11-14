@@ -1,0 +1,9 @@
+interface,feature,nominal quantity,fastener/review notes
+Camera clamp,M5 clearance through upper camera and lower keeper,4,"M5 x 55–60 mm, with washers and nyloc nuts; CHECK ACTUAL STACK height before purchasing"
+Camera screw,1/4-20 UNC through fore-aft slot,1,Male camera screw plus large washer; only if camera foot has 1/4-20 female socket
+Optional camera screws,M4 clearance mounting grid,4,Only if selected lab camera base matches these positions
+Laser sensor to face-C plate,"Three OEM M4 blind threaded holes, 5mm deep",3,Select M4 length so thread engages but DOES NOT bottom; manufacturer manual page 20/27
+Laser plate to metal support,4 added 5.5mm slotted holes,4,M5 screws + proper washers/T-nuts; customize to approved bench-anchored support
+Printed frame centre splice,Two side splice plates with M5 holes,as needed,Existing V3 frame pattern; verify physical hardware stack and tighten without crushing PLA
+Bottom bars,M5 holes near bottom plinth attachment,as needed,Use bolts/washers and accessible locking nuts; check fit with parts first
+Laser rigid frame,Bench-anchored metal uprights and crossrail,1 system,Size to approx 495mm laser reference height with 80mm belt & 15mm pads; rigid independent primary load path

@@ -1,0 +1,10 @@
+GENERIC LAB CAMERA MOUNT (PROVISIONAL until camera body is known)
+
+Top of camera bridge clamping position is the central joint, between the two splice plates.
+Bridge exterior near x=0: 38mm across Y, 18mm body thickness; side splice plates add approx width to 48mm and top height to 30mm.
+The 12mm central shim sits directly over the 18mm beam to make contact with the upper cap at splice-plate top height.
+Four M5 x approximately 55-60mm bolts through upper cap and underside keeper, with washers and prevailing-torque nuts: check actual stack thickness before buying lengths. The four bolts are outside the beam and splice-plate edges and do not pass through the bridge.
+CAMERA: 1/4-20 UNC male bolt through 6.8mm by 26.8mm slot (use a broad washer), or use the 4x M4 hole pattern. These are alternatives; the specific camera interface remains unverified.
+The arm points forwards (toward conveyor -Y) and the camera body mounts above the arm and looks down. Use a tether for the camera, and verify it cannot slip in the clamp.
+This camera mount is a first-fit prototype for light lab cameras, not a load-rated equipment bracket.
+Print PLA/PETG with 4 walls, 20-30% gyroid for clamp/camera arm, 0.20mm layers, 6 top/bottom layers. Orient flat, use washers, check joint after 20 minutes.

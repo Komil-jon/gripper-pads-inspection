@@ -1,0 +1,11 @@
+WHAT YOU CAN PRINT NOW
+All V3/V6 frame pieces, the generic lab-camera bracket (light camera only), and the laser face-C M4 hole-pattern FIT-CHECK.
+
+WHAT IS NOT YET A VERIFIED FINAL HARDWARE INSTALLATION
+1. The actual scanner mounting to the entire frame: present frame maximum 288mm, not tall enough for 350–450mm optical working distance above pads at approx z95mm. A rigid BENCH-ANCHORED METAL OPTICAL FRAME is still required.
+2. The laser plate is a 3D printable test and a 1:1 metal fabrication drawing but needs physical OEM hole fit check, screw-length verification, chosen plane orientation and actual metal structural engineering. Never power the laser or suspend the sensor from the printed test plate.
+3. The generic lab camera model is unknown. Light camera mounting 1/4-20 or 4x M4 hole patterns must be checked; use tether and physical load test.
+4. S5 vs UM3/smaller printer profiles: verify slicer forbidden regions and brim. Diagonal 260mm rods fit geometrically inside 215mm square with small corner margins.
+5. Do not assume the measured 165mm conveyor width is its complete mechanical envelope including protruding motor, timing belt, fasteners, cable ties and wiring. Check actual widths at column stations.
+
+Assembly reference with camera bracket is NOT one printable part.

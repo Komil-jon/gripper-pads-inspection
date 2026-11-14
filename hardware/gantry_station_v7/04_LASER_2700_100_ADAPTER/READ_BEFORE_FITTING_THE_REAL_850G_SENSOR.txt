@@ -1,0 +1,16 @@
+MICRO-EPSILON LLT2700-100 (scanCONTROL 2700/100)
+Reference: original Micro-Epsilon scanCONTROL 2700 manual, Figure 12 page 27, mounting instructions page 20, Fig 14 page 29.
+
+WARNING: This 3D printed face C plate is a HOLE-PATTERN FIT-CHECK / MACHINING TEMPLATE, not a structurally approved laser holder.
+The real approximately 850g sensor must bolt to a rigid metal bracket, with an independent bench-anchored upright/crossmember and a secondary retention/tether as appropriate for lab procedure. The existing printed 288mm high base-free structure is too low to put the scanner at 350-450mm distance over a belt at 80mm and a pad above it.
+
+OEM sensor holes are three M4 tapped blind holes, max 5mm deep, on each approved mounting face A/B/C. This prototype chooses long side 'C' (as interpreted from Fig 12). Hole coordinates in sensor face-side profile (x mm from front edge; z mm from underside datum): (5.5,18), (77,63), (160,5). Verify handedness and the physical hole coordinates against the actual scanner BEFORE drilling metal or inserting bolts. Drawing uses 4.6mm THRU clearance.
+The four 5.5mm oblong mounting slots are an ADDED interface for a separate rigid metal rail; NOT OEM scanner holes. They are also NOT guaranteed to fit your selected extrusion bracket without adjustment. Plate outline is 190x89x6mm. Check laser opening, sensor cable connector clearance, plate flatness and the raised bearing surfaces on your exact sensor variant.
+
+Use the provided 1:1 SVG/DXF only as a REVIEWED manufacturing template after inspecting the actual unit; DO NOT directly laser-cut or assemble before checking a print at 100% scale. The material and thickness of a structural metal mounting plate require lab approval.
+
+For M4 screws, choose length for plate thickness and washers so the threaded engagement is nonzero and does not bottom in the 5mm-deep blind holes. Do not tighten against the bottom of any blind hole; follow Micro-Epsilon instructions. Do not confuse the four protective-shield M4 holes on the sensor with the approved three-mount hole pattern.
+
+Sensor normal working range 350-450 mm. Proposed reference height over 80mm belt with e.g. 15mm-thick pad: scanner optical datum 445-545mm above table, nominal 495mm. Exact laser optical datum depends on model orientation and actual measured pad top height.
+
+Official manual: https://www.micro-epsilon.pl/download/man--scancontrol-2700--en.pdf
