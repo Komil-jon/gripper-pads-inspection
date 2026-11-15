@@ -1,0 +1,21 @@
+{
+  "scene_id": "cap_440673b4-1bd4-42cf-b41e-79b62d3fd558",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box_xyxy": [
+        533.0,
+        1048.6,
+        1172.0,
+        1357.8
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.478,
+      "body_pixels": 94426
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Negative scene with a grey part (labelled as non-target hardware). Confirm it is not a pad.",
+  "view_index": 26
+}

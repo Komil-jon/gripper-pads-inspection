@@ -1,0 +1,52 @@
+{
+  "scene_id": "real_0036",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box": [
+        26,
+        92,
+        110,
+        169
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 79426,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 2,
+      "kind": "hardware",
+      "box": [
+        204,
+        125,
+        274,
+        227
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 106254,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 3,
+      "kind": "hardware",
+      "box": [
+        40,
+        240,
+        128,
+        292
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 86754,
+      "contact_pixels": 0
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

@@ -1,0 +1,101 @@
+{
+  "scene_id": "real_0053",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        12,
+        118,
+        101,
+        179
+      ],
+      "contact_polygon": [
+        [
+          18,
+          128
+        ],
+        [
+          92,
+          128
+        ],
+        [
+          92,
+          164
+        ],
+        [
+          21,
+          164
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 96016,
+      "contact_pixels": 68362
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        69,
+        69,
+        132,
+        116
+      ],
+      "contact_polygon": [],
+      "needs_review": true,
+      "contact_visibility": "not_visible",
+      "body_pixels": 31357,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 3,
+      "kind": "hardware",
+      "box": [
+        209,
+        46,
+        256,
+        142
+      ],
+      "contact_polygon": [],
+      "needs_review": true,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 51596,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 4,
+      "kind": "target_fingertip",
+      "box": [
+        80,
+        187,
+        282,
+        295
+      ],
+      "contact_polygon": [
+        [
+          88,
+          249
+        ],
+        [
+          244,
+          195
+        ],
+        [
+          272,
+          228
+        ],
+        [
+          104,
+          271
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 345869,
+      "contact_pixels": 152612
+    }
+  ],
+  "annotation_status": "needs_manual_correction",
+  "review_reason": "white silhouette includes floor artefacts"
+}

@@ -1,0 +1,184 @@
+{
+  "scene_id": "real_0094",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        114,
+        114,
+        136,
+        167
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 20376,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        172,
+        147,
+        207,
+        170
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 9304,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box": [
+        43,
+        177,
+        98,
+        210
+      ],
+      "contact_polygon": [
+        [
+          48,
+          182
+        ],
+        [
+          91,
+          198
+        ],
+        [
+          85,
+          204
+        ],
+        [
+          48,
+          190
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 22396,
+      "contact_pixels": 8203
+    },
+    {
+      "instance_id": 4,
+      "kind": "target_fingertip",
+      "box": [
+        73,
+        197,
+        117,
+        231
+      ],
+      "contact_polygon": [
+        [
+          78,
+          204
+        ],
+        [
+          100,
+          198
+        ],
+        [
+          109,
+          209
+        ],
+        [
+          89,
+          213
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 22555,
+      "contact_pixels": 5043
+    },
+    {
+      "instance_id": 5,
+      "kind": "hardware",
+      "box": [
+        154,
+        175,
+        196,
+        234
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 34942,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 6,
+      "kind": "target_fingertip",
+      "box": [
+        48,
+        276,
+        107,
+        353
+      ],
+      "contact_polygon": [
+        [
+          54,
+          287
+        ],
+        [
+          83,
+          283
+        ],
+        [
+          97,
+          318
+        ],
+        [
+          77,
+          341
+        ],
+        [
+          54,
+          338
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 64899,
+      "contact_pixels": 44511
+    },
+    {
+      "instance_id": 7,
+      "kind": "target_fingertip",
+      "box": [
+        175,
+        263,
+        231,
+        328
+      ],
+      "contact_polygon": [
+        [
+          180,
+          309
+        ],
+        [
+          210,
+          271
+        ],
+        [
+          222,
+          284
+        ],
+        [
+          198,
+          319
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 54397,
+      "contact_pixels": 23938
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

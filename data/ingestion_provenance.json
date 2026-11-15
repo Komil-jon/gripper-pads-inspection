@@ -1,0 +1,29 @@
+{
+  "assembled_on": "15 November 2026",
+  "synthetic_archive_sha256": "83278993e5140400e1880895f719b6e3806c031e9f6bde25daddee7bfc135111",
+  "real_datasets": [
+    {
+      "dataset": "real_v1_reviewed",
+      "reviewed_images": 100,
+      "draft_coco_sha256": "db98b333d5a918d4c5e855b7b89ac7ed3d026f12659eccad506e9e7129df4015",
+      "review_edits": "data/real_v1_review_edits",
+      "reconstructed_using": "Existing reviewed archive verified against tools/label_editor/server.py Store.export",
+      "image_bytes_preserved": true,
+      "previous_reviewed_archive_sha256": "dad33f3dcae32cd9f990c0e525e91c23c7a054aab19d906adc9d1fb153c3c57d",
+      "source": "Existing Gripper_real_v1_reviewed.zip; content preserved byte-for-byte after comparison with saved approved edits",
+      "saved_review_export_comparison": {
+        "coco_identical": true,
+        "all_mask_pixels_identical": true,
+        "png_encoding_differences_only": 249
+      }
+    },
+    {
+      "dataset": "real_v2_reviewed",
+      "reviewed_images": 98,
+      "draft_coco_sha256": "e8430b5420ebdf8ffb21537f7ddb1ac44b79a1c3f8f7657a460b1842313bfa93",
+      "review_edits": "data/real_v2_review_edits",
+      "reconstructed_using": "tools/label_editor/server.py Store.export (saved owner-approved edits)",
+      "image_bytes_preserved": true
+    }
+  ]
+}

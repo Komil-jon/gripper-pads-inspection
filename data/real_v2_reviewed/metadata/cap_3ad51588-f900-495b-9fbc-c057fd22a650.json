@@ -1,0 +1,17 @@
+{
+  "scene_id": "cap_3ad51588-f900-495b-9fbc-c057fd22a650",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 242275,
+      "contact_pixels": 218910,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real"
+}

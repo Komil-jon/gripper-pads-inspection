@@ -1,0 +1,137 @@
+{
+  "scene_id": "real_0047",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        22,
+        179,
+        83,
+        223
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 20172,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        84,
+        141,
+        118,
+        182
+      ],
+      "contact_polygon": [
+        [
+          88,
+          157
+        ],
+        [
+          99,
+          146
+        ],
+        [
+          112,
+          164
+        ],
+        [
+          103,
+          173
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 18210,
+      "contact_pixels": 8636
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box": [
+        152,
+        82,
+        182,
+        155
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 23504,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 4,
+      "kind": "target_fingertip",
+      "box": [
+        150,
+        194,
+        183,
+        238
+      ],
+      "contact_polygon": [
+        [
+          155,
+          199
+        ],
+        [
+          173,
+          199
+        ],
+        [
+          178,
+          208
+        ],
+        [
+          165,
+          229
+        ],
+        [
+          153,
+          219
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 18301,
+      "contact_pixels": 11934
+    },
+    {
+      "instance_id": 5,
+      "kind": "target_fingertip",
+      "box": [
+        231,
+        150,
+        258,
+        195
+      ],
+      "contact_polygon": [
+        [
+          237,
+          156
+        ],
+        [
+          251,
+          156
+        ],
+        [
+          252,
+          185
+        ],
+        [
+          239,
+          186
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 19855,
+      "contact_pixels": 11222
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

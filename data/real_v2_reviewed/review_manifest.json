@@ -1,0 +1,692 @@
+{
+  "dataset_sha256": "e8430b5420ebdf8ffb21537f7ddb1ac44b79a1c3f8f7657a460b1842313bfa93",
+  "exported_at": "2026-11-15T17:35:56.497437+00:00",
+  "images": [
+    {
+      "stem": "cap_02e2f0c6-616a-451e-a80b-734394f3b01b",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_0ab328c1-15ba-47b9-bcf0-c8f3e36505e2",
+      "status": "approved",
+      "revision": 15,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_0f781ffb-f9a6-4f29-aa17-7216319c5f9d",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_0fd5b68d-46b7-4192-ae99-a1a5241294c7",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_113d541d-62d4-446b-a6e1-f9880f71a0b1",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_11da04dc-3b07-4a8d-9d29-7187166e7880",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_1645cbd8-69c6-49a0-bce1-8e2c2ab27eb5",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_1d7fb4e8-8267-433f-b8d4-0cbb9b25c65e",
+      "status": "approved",
+      "revision": 24,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_1f5541f6-3976-46e6-8aad-fce624335859",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_1f909e62-511f-4b04-96ab-34c6b861365c",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_2180219d-daaa-4db1-a8d9-956d45ef14a8",
+      "status": "approved",
+      "revision": 33,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_227aeb5e-6e42-4bf7-bcad-2bf53c40c231",
+      "status": "approved",
+      "revision": 18,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_28fa31a2-3fcd-4f31-9daa-eb4fa4a6a866",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_292e630b-b84e-4868-877a-87db820d055a",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_2a97e7b5-31f0-462b-a784-f52c1f4092eb",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_2bd284aa-a722-4977-94a1-5668667b28b3",
+      "status": "approved",
+      "revision": 36,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_2c01b9d1-78c7-4033-be93-875809d96ada",
+      "status": "approved",
+      "revision": 18,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_2d4c6f7d-a6a7-43f9-8604-a71d621ac0f5",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_307faa2a-4fd6-4315-a712-07b4c908cc0f",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_3135d4ce-fa63-45aa-89ae-c24f48fa8711",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_3800b2c7-28b7-4469-8090-f6296399a273",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_3920393b-4412-4c2f-a4de-e393bb43772f",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_3ad51588-f900-495b-9fbc-c057fd22a650",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_40b10bfb-0c0e-4e0b-a75b-b65d2968b373",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_417e93ca-2f6e-423a-82a9-889f271cf55d",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_41d9239e-48c7-4d13-9e66-1300478cfc56",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_440673b4-1bd4-42cf-b41e-79b62d3fd558",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_4749a0ae-f6fc-4be9-85a0-b825aac8a710",
+      "status": "approved",
+      "revision": 11,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_48be0b6f-b143-40ea-850d-6d46873da49e",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_4c4528aa-b0b6-4cba-99dc-a6b2deebd7c2",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_4c4c5f1a-1047-4da8-a616-aa472f53f340",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_501af5ab-bb7f-4426-9385-2e0ad709c7ba",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_5024a913-2eb3-49e5-957d-cee6d5eda6e2",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_52d0f8c2-7e82-4124-abd4-73b4505356d3",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_60194d8f-4dbf-4b25-afe5-f3323a047b73",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_63151fa1-7bad-4198-98d5-bd4778f27ecf",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_64206ab5-6d81-450d-9b10-e946843a7502",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_6586d1ce-44ad-403f-92d3-5dc9c2a12956",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_670eeedd-e987-4b91-875a-a9cd52db87de",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_6823c04b-fb0a-4b9d-8eeb-f67390b066d6",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_6a483c23-946f-40fe-954f-c76f0bf8c652",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_6d47ccf6-c577-4cd5-a6b9-2de2de4055be",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_7008ce85-a104-421e-a497-8397c9a3d1ef",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_7acf37ce-ad92-4cf7-bf5b-10b36dad427c",
+      "status": "approved",
+      "revision": 7,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_7cad9d7c-91c0-437e-a1f4-09fb19c66fd8",
+      "status": "approved",
+      "revision": 35,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_7d5cfa4e-4a31-458b-af52-8d564419f56f",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_80f82cf4-10d2-474e-a16c-b81e043c85a4",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_820001ab-5af1-42b6-a214-800f590e4c76",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_8247b845-5398-4add-adc7-fac3e1d9bf4b",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_8475db38-1fd6-4344-88c9-fc1d6b0c6c64",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_84b97aec-27d7-43df-b027-157bda2a8bf5",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_868260dd-fdb4-418e-9aa3-33128599729e",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_8cd4fe71-4315-4f7a-8340-d90936352fa7",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_8d7cbb1e-4bc5-48ea-b7d7-409ae2ee89f6",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_91f1c22f-5c28-4fa0-901f-88280f57332e",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_9368ffc2-6b96-49d7-b9af-5a73ecac5297",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_9494ac4e-0346-4a57-9b33-ed7808f39410",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_9db88cd0-0325-4f4c-a164-af2907437eeb",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_a2391820-052e-43b9-8cbe-1cd032a1ccca",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_a565a1fe-1b94-4c89-8988-36dba4c94f81",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_a680757a-0bbb-44e6-bb04-0d2b9fd88d26",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_a81f5f0b-8be6-46d8-8a38-ffe0bc74650e",
+      "status": "approved",
+      "revision": 9,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_b49bc5af-9c67-4466-b01b-36d3b4a426eb",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_b6813e58-2aae-4d66-b59a-fd3b0be35740",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_b6b52f7a-ce66-425f-934c-a7a83304d4b3",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_ba7afce2-4e51-4b07-9a9b-4962861a1139",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_baa754aa-063a-4228-884b-7337addf7fd2",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_bc53587a-0fa4-4578-9040-87462f5ac638",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_c1ab0010-9e72-41cd-b658-bb01ab4076db",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_c360e8b7-7d03-4422-a3bd-63cfdaac2629",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_c38e06c4-f1bd-4e9c-ac99-a2d20a428497",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_c65fdb2e-c2b5-456d-86aa-1433464fa2e9",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_c7f5e5cf-ba48-47df-a9b5-f48f3c08dcab",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_ca2ad5b0-a1fb-4a51-b8d3-2b2020bb9b4b",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_ca5fb6a2-b2ba-45ef-867c-0f7eb974ca48",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_cae0c808-41f8-4eb6-af24-ae1b4f5bfac6",
+      "status": "approved",
+      "revision": 7,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_cc9d8727-397f-419d-9b61-e3c9c3b63287",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_d0927159-f0bd-489e-94b5-18efb5bebb59",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_d459348d-08ec-49de-948f-b07fb5c610e6",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_d50f66cf-3700-4815-9176-ae2152f1a6c9",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_db5044e0-77bc-4e56-a697-a46506315405",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_dbba0a49-840b-4a5d-83ef-3e7b4881c071",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_dc1de21c-0cfa-4416-8e23-3a1f4fdff4d0",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_debc6f35-833d-48a4-bf47-7ff902a8f0e7",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_dfb4ddcb-8220-4e3f-bbb1-b85ebedce433",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_e11e3e6d-762c-4a02-bce5-58e08d7863e9",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_e19fd31b-3fca-4e98-8e7e-a4ed7dd8b307",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_e24f899f-ff12-4890-9751-137a6d483d8e",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_e26c170f-05ee-42f9-a2ad-b8f9be3d58ea",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_e6bd39cf-f176-4992-810e-3056051d8f41",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_f1ab9022-5968-442c-b605-b1bdf63dd687",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_f305114b-cee2-4975-92dd-0aa1d50c1368",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_f43dbdd8-3643-4413-9860-4bf4e4092d8b",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_f5e5c0ab-996c-4d67-a9e4-3dfcffa55206",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209",
+      "status": "approved",
+      "revision": 7,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_f9eb2f17-dd4d-4cd1-a267-7e7308552775",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_fb407404-a238-45c6-82c0-45fdea320017",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "test_real_v2"
+    },
+    {
+      "stem": "cap_fc714048-e0c6-4367-9b9b-750ba76928fb",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "test_real_v2"
+    }
+  ]
+}

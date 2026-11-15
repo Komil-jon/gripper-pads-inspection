@@ -22,6 +22,19 @@ are still pending. [scanCONTROL 2700/100 software-control evidence](docs/integra
 .venv/bin/python scripts/station/simulate_scan.py --plan outputs/station/demo-plan.json --output outputs/station/demo-scan-001
 ```
 
+## Complete datasets — 15 November 2026
+
+All **798 images** and their COCO annotations, instance/contact masks, metadata
+and frozen splits are now in this repository: [600 synthetic](data/synthetic_v1/),
+[100 reviewed real batch 1](data/real_v1_reviewed/) and
+[98 reviewed real batch 2](data/real_v2_reviewed/). The original draft labels,
+saved review edits, batch-2 collection metadata and synthetic source assets are
+also retained. [Dataset guide and provenance](data/README.md).
+
+```bash
+python scripts/validate_datasets.py
+```
+
 
 ## Status — 3 November 2026
 

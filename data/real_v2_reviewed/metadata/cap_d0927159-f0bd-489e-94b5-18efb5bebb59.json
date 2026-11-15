@@ -1,0 +1,35 @@
+{
+  "scene_id": "cap_d0927159-f0bd-489e-94b5-18efb5bebb59",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 116579,
+      "contact_pixels": 109168,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 55782,
+      "contact_pixels": 45664,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 70693,
+      "contact_pixels": 25584,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real"
+}

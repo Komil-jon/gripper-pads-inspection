@@ -7,8 +7,7 @@ __pycache__/
 venv/
 .env
 .env.*
-/assets/
-data/synthetic_v1/
+# Canonical synthetic source assets/data and reviewed real batches are tracked.
 data/prepared_detection/
 datasets/
 blender_output/
@@ -28,6 +27,7 @@ training_smoke_data/
 data/real_v1/
 data/real_mask_cache/
 data/mixed_v2/
+data/mixed_v3/
 data/detector_mixed/
 
 outputs/
@@ -35,7 +35,7 @@ outputs/
 # Measured station configurations are session-specific local artifacts.
 configs/station/*.local.json
 
-data/real_v1_review_edits/
+# Saved review edits are part of dataset annotation provenance.
 *_editor_data/
 
 # Android collection app and private capture records

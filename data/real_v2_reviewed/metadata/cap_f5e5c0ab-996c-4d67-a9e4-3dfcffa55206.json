@@ -1,0 +1,17 @@
+{
+  "scene_id": "cap_f5e5c0ab-996c-4d67-a9e4-3dfcffa55206",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 161000,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real"
+}

@@ -1,0 +1,26 @@
+{
+  "scene_id": "real_0039",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 123480,
+      "contact_pixels": 108039,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 126078,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "val_real"
+}

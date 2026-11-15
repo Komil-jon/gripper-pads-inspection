@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "plan_id": "gripper-dev-200-v1-20261101",
+  "plan_sha256": "ca54955d3565a5db6e14cff1b4c027425544862031a38a89f97c482a1af7eb5a",
+  "task_id": "T028",
+  "session_id": "session-mvy1zlyl-qyo87a1q",
+  "sequence_id": "session-mvy1zlyl-qyo87a1q-B1",
+  "collection_role": "development",
+  "captured_at_utc": "2026-11-02T12:31:30.064Z",
+  "saved_at_utc": "2026-11-02T12:31:40.793Z",
+  "background": "B1",
+  "background_description": "Brownish towel",
+  "planned_task": {
+    "task_id": "T028",
+    "background": "B1",
+    "kind": "single",
+    "items": [
+      {
+        "material": "Flexible 50A",
+        "pad_id": "P07",
+        "specimen_id": "FLEX-P07-A"
+      }
+    ],
+    "expected_target_count": 1,
+    "camera_angle": "Near overhead: 0-10 degrees from the surface normal",
+    "suggested_yaw_degrees": 225,
+    "lighting": "Slightly changed shadow\/light direction",
+    "instruction": "Place contact faces upward. Randomise position; leave the whole component visible. Keep pads separated.",
+    "scale_hint": "Single pad: roughly 30-55% of frame width; pairs\/triples: whole components visible with margin.",
+    "collection_role": "development",
+    "requires_failure": false
+  },
+  "scene_guide": {
+    "task_id": "T028",
+    "camera_tilt_degrees": 5,
+    "camera_view": "from above; mildly toward far side of table",
+    "items": [
+      {
+        "pad_id": "P07",
+        "material": "Flexible 50A",
+        "filename": "hand-e-aluminum-fingers.stl",
+        "role": "target",
+        "yaw_degrees": 244,
+        "centre_uv": [
+          0.5814684581024293,
+          0.535203834190505
+        ],
+        "outline_uv": [
+          [
+            0.8122,
+            0.46407
+          ],
+          [
+            0.85647,
+            0.4802
+          ],
+          [
+            0.85647,
+            0.48655
+          ],
+          [
+            0.85624,
+            0.48727
+          ],
+          [
+            0.85557,
+            0.48865
+          ],
+          [
+            0.85447,
+            0.49066
+          ],
+          [
+            0.85299,
+            0.49323
+          ],
+          [
+            0.85117,
+            0.49627
+          ],
+          [
+            0.85114,
+            0.49632
+          ],
+          [
+            0.8511,
+            0.49638
+          ],
+          [
+            0.85107,
+            0.49643
+          ],
+          [
+            0.82138,
+            0.54107
+          ],
+          [
+            0.73307,
+            0.67045
+          ],
+          [
+            0.72493,
+            0.68171
+          ],
+          [
+            0.48451,
+            0.59729
+          ],
+          [
+            0.4805,
+            0.59586
+          ],
+          [
+            0.3237,
+            0.53872
+          ],
+          [
+            0.32143,
+            0.53781
+          ],
+          [
+            0.31925,
+            0.53676
+          ],
+          [
+            0.31556,
+            0.53451
+          ],
+          [
+            0.31231,
+            0.53182
+          ],
+          [
+            0.30949,
+            0.5285
+          ],
+          [
+            0.30758,
+            0.52498
+          ],
+          [
+            0.30655,
+            0.52086
+          ],
+          [
+            0.30647,
+            0.51362
+          ],
+          [
+            0.30743,
+            0.50917
+          ],
+          [
+            0.30953,
+            0.50494
+          ],
+          [
+            0.37701,
+            0.40157
+          ],
+          [
+            0.38017,
+            0.39773
+          ],
+          [
+            0.38428,
+            0.39443
+          ],
+          [
+            0.38917,
+            0.39179
+          ],
+          [
+            0.39465,
+            0.38991
+          ],
+          [
+            0.40053,
+            0.38886
+          ],
+          [
+            0.40656,
+            0.3887
+          ],
+          [
+            0.41252,
+            0.38941
+          ]
+        ]
+      }
+    ],
+    "guide_only": true,
+    "measured_pose": false,
+    "note": "Approximate arrangement; contact faces up. Small natural position changes are welcome. Guide is never a label.",
+    "asset": "guides\/atlas02.jpg",
+    "rect": {
+      "x": 480,
+      "y": 320,
+      "width": 240,
+      "height": 320,
+      "atlas_width": 1200,
+      "atlas_height": 1280
+    }
+  },
+  "guide_manifest_sha256": "9fa4c7bad3d44df0f2f6c213ea861f554b233f3ce4082da6d8e56b772095d667",
+  "actual_items": [
+    {
+      "material": "Flexible 50A",
+      "pad_id": "P07",
+      "copy_id": "A",
+      "specimen_id": "FLEX-P07-A"
+    }
+  ],
+  "actual_target_count": 1,
+  "actual_lighting": "natural",
+  "phone_torch_enabled": false,
+  "contact_faces_up_expected": true,
+  "phone_tilt_from_horizontal_degrees": 8.105081139028288,
+  "tilt_reference": "gravity; assumes a horizontal specimen table; approximate, uncalibrated",
+  "width": 3000,
+  "height": 4000,
+  "camera_stream_width": null,
+  "camera_stream_height": null,
+  "camera_settings": {
+    "capture_api": "Camera2 TEMPLATE_STILL_CAPTURE",
+    "camera_id": "0",
+    "native_jpeg_width": 4080,
+    "native_jpeg_height": 3060,
+    "upright_native_width": 3060,
+    "upright_native_height": 4080,
+    "output_width": 3000,
+    "output_height": 4000,
+    "megapixels": 12,
+    "aspect_ratio": "3:4 portrait",
+    "downsampled_to_exact_12mp": true,
+    "upscaled": false,
+    "jpeg_reencoded": true,
+    "jpeg_quality": 95,
+    "torch_enabled": false,
+    "torch_available": true,
+    "scene_guide_task_id": "T028",
+    "position_guide_shown": true,
+    "lighting_mode": "phone_torch_off",
+    "sensor_orientation": 90,
+    "applied_rotation": 90,
+    "af_state": "4",
+    "focus_distance_dioptres": null,
+    "exposure_ns": null,
+    "iso": null
+  },
+  "outcome": "both",
+  "low_confidence": false,
+  "notes": "",
+  "extra_capture": false,
+  "no_failure_found": false,
+  "prediction_status": "ok",
+  "prediction": {
+    "request_id": "capture-mvz8n1ul-tb4wubqa",
+    "status": "ok",
+    "image_sha256": "7da8364ca5043ebaf0709e395f1132ed8d6b7db2ccec23f7a80062234249b877",
+    "width": 3000,
+    "height": 4000,
+    "coordinate_system": "upright decoded JPEG pixels; top-left origin; xyxy boxes",
+    "predictions": [
+      {
+        "bbox_xyxy": [
+          428.69598388671875,
+          0,
+          3000,
+          1991.43994140625
+        ],
+        "confidence": 0.07669568061828613,
+        "class_id": 0,
+        "class_name": "target_fingertip"
+      },
+      {
+        "bbox_xyxy": [
+          436.61187744140625,
+          1884.5279541015625,
+          3000,
+          3987.4140625
+        ],
+        "confidence": 0.060126494616270065,
+        "class_id": 0,
+        "class_name": "target_fingertip"
+      }
+    ],
+    "model": {
+      "name": "detector.pt",
+      "sha256": "377059891dd72452c3629823c3633ce370b2906e93a99d4bdf3bf8695705d75d",
+      "architecture": "YOLO",
+      "task": "target_fingertip_detection",
+      "segmentation": false
+    },
+    "settings": {
+      "imgsz": 768,
+      "minimum_confidence": 0.05,
+      "nms_iou": 0.7,
+      "device": "mps"
+    },
+    "inference_ms": 117.39937501261011,
+    "annotation_status": "unlabelled",
+    "note": "Predictions are not ground-truth labels"
+  },
+  "display_confidence": 0.05,
+  "device_user_agent": "Mozilla\/5.0 (Linux; Android 16; SM-A556E Build\/BP4A.251205.006; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/156.0.8078.47 Mobile Safari\/537.36",
+  "annotation_status": "unlabelled",
+  "capture_format": "Native Camera2 JPEG still; upright 3000 × 4000 pixels (12 MP), portrait 3:4; no upscaling; not RAW",
+  "capture_id": "cap_a680757a-0bbb-44e6-bb04-0d2b9fd88d26",
+  "image_path": "images\/cap_a680757a-0bbb-44e6-bb04-0d2b9fd88d26.jpg",
+  "image_sha256": "7da8364ca5043ebaf0709e395f1132ed8d6b7db2ccec23f7a80062234249b877"
+}

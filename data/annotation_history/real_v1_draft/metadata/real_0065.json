@@ -1,0 +1,47 @@
+{
+  "scene_id": "real_0065",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        91,
+        34,
+        191,
+        201
+      ],
+      "contact_polygon": [
+        [
+          99,
+          44
+        ],
+        [
+          177,
+          43
+        ],
+        [
+          181,
+          183
+        ],
+        [
+          172,
+          190
+        ],
+        [
+          109,
+          188
+        ],
+        [
+          101,
+          179
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 361634,
+      "contact_pixels": 316330
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

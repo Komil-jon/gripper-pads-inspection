@@ -1,0 +1,26 @@
+{
+  "scene_id": "cap_6a483c23-946f-40fe-954f-c76f0bf8c652",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 93707,
+      "contact_pixels": 35654,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 92935,
+      "contact_pixels": 77773,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "test_real_v2"
+}

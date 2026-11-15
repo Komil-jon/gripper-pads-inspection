@@ -1,0 +1,35 @@
+{
+  "scene_id": "real_0055",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 119468,
+      "contact_pixels": 29989,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 104862,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 3,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 313155,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real"
+}

@@ -1,0 +1,22 @@
+{
+  "scene_id": "real_0026",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        61,
+        37,
+        180,
+        263
+      ],
+      "contact_polygon": [],
+      "needs_review": true,
+      "contact_visibility": "not_visible",
+      "body_pixels": 305098,
+      "contact_pixels": 0
+    }
+  ],
+  "annotation_status": "needs_manual_correction",
+  "review_reason": "near edge-on surface boundary"
+}

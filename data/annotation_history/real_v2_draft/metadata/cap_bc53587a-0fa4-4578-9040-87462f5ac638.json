@@ -1,0 +1,23 @@
+{
+  "scene_id": "cap_bc53587a-0fa4-4578-9040-87462f5ac638",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        379.4,
+        833.5,
+        1010.7,
+        1409.0
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.491,
+      "contact_source": "approximate_eroded_body",
+      "contact_pixels": 128766,
+      "body_pixels": 178354
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "pad 1: contact face approximated (U-Net failed) - check edges",
+  "view_index": 67
+}

@@ -1,0 +1,39 @@
+{
+  "scene_id": "real_0060",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        10,
+        195,
+        113,
+        352
+      ],
+      "contact_polygon": [
+        [
+          19,
+          329
+        ],
+        [
+          43,
+          202
+        ],
+        [
+          57,
+          204
+        ],
+        [
+          33,
+          342
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 183574,
+      "contact_pixels": 53989
+    }
+  ],
+  "annotation_status": "needs_manual_correction",
+  "review_reason": "very narrow contact sliver in low light"
+}

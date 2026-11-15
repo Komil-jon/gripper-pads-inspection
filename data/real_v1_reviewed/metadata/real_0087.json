@@ -1,0 +1,53 @@
+{
+  "scene_id": "real_0087",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 31170,
+      "contact_pixels": 29292,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 15990,
+      "contact_pixels": 11298,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 14439,
+      "contact_pixels": 12133,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 4,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 31309,
+      "contact_pixels": 31074,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 5,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 15967,
+      "contact_pixels": 11823,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "review_only"
+}

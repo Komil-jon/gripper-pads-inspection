@@ -1,0 +1,23 @@
+{
+  "scene_id": "cap_9494ac4e-0346-4a57-9b33-ed7808f39410",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        348.7,
+        475.1,
+        918.5,
+        1316.9
+      ],
+      "sam_unet_body_iou": 0.961,
+      "body_box_fill": 0.564,
+      "contact_source": "unet_reviewed_v2",
+      "contact_pixels": 261562,
+      "body_pixels": 270635
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": null,
+  "view_index": 56
+}

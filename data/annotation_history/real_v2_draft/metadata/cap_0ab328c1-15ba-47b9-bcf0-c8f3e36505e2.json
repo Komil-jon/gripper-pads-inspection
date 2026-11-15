@@ -1,0 +1,53 @@
+{
+  "scene_id": "cap_0ab328c1-15ba-47b9-bcf0-c8f3e36505e2",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        141.3,
+        434.2,
+        642.0,
+        784.4
+      ],
+      "sam_unet_body_iou": 0.741,
+      "body_box_fill": 0.611,
+      "contact_source": "approximate_eroded_body",
+      "contact_pixels": 87073,
+      "body_pixels": 107145
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        886.3,
+        393.2,
+        1371.6,
+        958.5
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.461,
+      "contact_source": "approximate_eroded_body",
+      "contact_pixels": 90159,
+      "body_pixels": 126694
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        471.6,
+        1314.8,
+        1033.7,
+        1695.7
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.563,
+      "contact_source": "approximate_eroded_body",
+      "contact_pixels": 95140,
+      "body_pixels": 120516
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "pad 1: contact face approximated (U-Net failed) - check edges; pad 2: contact face approximated (U-Net failed) - check edges; pad 3: contact face approximated (U-Net failed) - check edges",
+  "view_index": 1
+}

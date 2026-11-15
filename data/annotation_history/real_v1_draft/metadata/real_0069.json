@@ -1,0 +1,22 @@
+{
+  "scene_id": "real_0069",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box": [
+        147,
+        75,
+        240,
+        206
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 218781,
+      "contact_pixels": 0
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

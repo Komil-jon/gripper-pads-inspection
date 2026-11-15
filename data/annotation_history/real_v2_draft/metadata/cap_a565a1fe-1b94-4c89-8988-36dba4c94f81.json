@@ -1,0 +1,21 @@
+{
+  "scene_id": "cap_a565a1fe-1b94-4c89-8988-36dba4c94f81",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box_xyxy": [
+        341.0,
+        690.2,
+        1003.0,
+        1163.3
+      ],
+      "sam_unet_body_iou": 0.171,
+      "body_box_fill": 0.268,
+      "body_pixels": 83787
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Negative scene with a grey part seen edge-on (labelled non-target hardware). Model fired on it at 0.39. Confirm.",
+  "view_index": 59
+}

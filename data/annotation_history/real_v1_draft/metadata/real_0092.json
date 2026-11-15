@@ -1,0 +1,150 @@
+{
+  "scene_id": "real_0092",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        21,
+        113,
+        84,
+        173
+      ],
+      "contact_polygon": [
+        [
+          28,
+          153
+        ],
+        [
+          68,
+          122
+        ],
+        [
+          79,
+          140
+        ],
+        [
+          44,
+          165
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 35217,
+      "contact_pixels": 25909
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        141,
+        175,
+        185,
+        214
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 18810,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box": [
+        229,
+        183,
+        272,
+        218
+      ],
+      "contact_polygon": [
+        [
+          239,
+          193
+        ],
+        [
+          264,
+          189
+        ],
+        [
+          266,
+          209
+        ],
+        [
+          241,
+          211
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 17548,
+      "contact_pixels": 10654
+    },
+    {
+      "instance_id": 4,
+      "kind": "target_fingertip",
+      "box": [
+        16,
+        307,
+        82,
+        354
+      ],
+      "contact_polygon": [
+        [
+          23,
+          318
+        ],
+        [
+          71,
+          338
+        ],
+        [
+          63,
+          347
+        ],
+        [
+          20,
+          331
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 41043,
+      "contact_pixels": 16635
+    },
+    {
+      "instance_id": 5,
+      "kind": "target_fingertip",
+      "box": [
+        150,
+        311,
+        192,
+        339
+      ],
+      "contact_polygon": [
+        [
+          158,
+          317
+        ],
+        [
+          184,
+          320
+        ],
+        [
+          184,
+          332
+        ],
+        [
+          160,
+          329
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 19469,
+      "contact_pixels": 8281
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

@@ -1,0 +1,179 @@
+{
+  "scene_id": "syn_0252",
+  "image_id": 252,
+  "scenario": "stack",
+  "seed": 38082746,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 1,
+      "filename": "2F-140-silicone-pad-fingertips.stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": -117.96399753050981,
+      "rotation": [
+        [
+          -0.4689166597497818,
+          0.8832424164458517,
+          0.0
+        ],
+        [
+          -0.8832424164458517,
+          -0.4689166597497818,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.0,
+        0.0,
+        0.009578750061336905
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2503616246274059,
+        0.2487652829587128,
+        0.2540214099698675
+      ],
+      "roughness": 0.8766078902777257,
+      "print_texture": true,
+      "material_seed": 1349921205,
+      "radius_m": 0.034830053974772096,
+      "visible_component_pixels": 17937,
+      "visible_target_pixels": 17937,
+      "visible_contact_pixels": 17937,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 2,
+      "filename": "2F-140-v-grooved-fingertips.stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": 3.7793509054185392,
+      "rotation": [
+        [
+          0.9978252882538029,
+          -0.06591429375496076,
+          0.0
+        ],
+        [
+          0.06591429375496076,
+          0.9978252882538029,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.0011202911375382124,
+        0.0006011296646487975,
+        0.02931250014808029
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.8008827858676674,
+        0.7903159256628632,
+        0.7935630774660632
+      ],
+      "roughness": 0.7902792829721498,
+      "print_texture": true,
+      "material_seed": 977077693,
+      "radius_m": 0.03482950094666047,
+      "visible_component_pixels": 45934,
+      "visible_target_pixels": 45934,
+      "visible_contact_pixels": 45934,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 4,
+  "camera_elevation_deg": 90.0,
+  "camera_azimuth_deg": 121.93655721250866,
+  "camera_distance_m": 0.24176064553923277,
+  "yfov_deg": 38.60756195279956,
+  "aim_point_m": [
+    -0.0011891556746098627,
+    0.00557986318728294,
+    0.012
+  ],
+  "key_intensity": 2.4437563509044704,
+  "ambient": 0.2301582154177178,
+  "key_position_m": [
+    0.34959957264718644,
+    0.26206833086343595,
+    0.3561731050692342
+  ],
+  "light_colour": [
+    1.0,
+    0.9718286402902206,
+    0.9832976091599933
+  ],
+  "exposure": 0.852887641991632,
+  "blur_radius": 0.0,
+  "noise_sigma": 1.0155872486811994,
+  "jpeg_quality": 96,
+  "split": "test_synthetic",
+  "background_source": "wood-like",
+  "camera_to_world": [
+    [
+      1.0,
+      1.6218095453340597e-33,
+      -3.228919092470258e-17,
+      -0.0011891556746098705
+    ],
+    [
+      -0.0,
+      1.0,
+      5.022763032731512e-17,
+      0.005579863187282952
+    ],
+    [
+      3.228919092470258e-17,
+      -5.022763032731512e-17,
+      1.0,
+      0.2537606455392328
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      2.141210829361017,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.8549477724813555,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

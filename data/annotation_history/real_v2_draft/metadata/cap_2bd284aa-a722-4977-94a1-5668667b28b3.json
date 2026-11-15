@@ -1,0 +1,38 @@
+{
+  "scene_id": "cap_2bd284aa-a722-4977-94a1-5668667b28b3",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        156.7,
+        495.6,
+        642.0,
+        1009.7
+      ],
+      "sam_unet_body_iou": 0.953,
+      "body_box_fill": 0.45,
+      "contact_source": "unet_reviewed_v2",
+      "contact_pixels": 98564,
+      "body_pixels": 112071
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        809.5,
+        1120.3,
+        1287.2,
+        1634.3
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.448,
+      "contact_source": "approximate_eroded_body",
+      "contact_pixels": 77668,
+      "body_pixels": 110101
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Item tagged Grey resin P09 looks white (PLA?) - check material tag.; pad 2: contact face approximated (U-Net failed) - check edges",
+  "view_index": 15
+}

@@ -1,0 +1,267 @@
+{
+  "scene_id": "syn_0074",
+  "image_id": 74,
+  "scenario": "backside",
+  "seed": 1948564215,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 0,
+      "filename": "2F-140-flat-overmolded-fingertips.stl",
+      "target": true,
+      "orientation": "back",
+      "yaw_deg": 18.121325118723746,
+      "rotation": [
+        [
+          0.9504000340353004,
+          0.3110301839141979,
+          3.8090211916873506e-17
+        ],
+        [
+          0.3110301839141979,
+          -0.9504000340353004,
+          -1.163904359590866e-16
+        ],
+        [
+          0.0,
+          1.224646799147353e-16,
+          -0.9999999999999999
+        ]
+      ],
+      "translation_m": [
+        -0.03153827288289204,
+        0.07755593675576279,
+        0.00957999972160906
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2639162005806132,
+        0.25978168467897006,
+        0.2555963650051704
+      ],
+      "roughness": 0.6449801050185094,
+      "print_texture": true,
+      "material_seed": 781188577,
+      "radius_m": 0.03482226691954376,
+      "visible_component_pixels": 7565,
+      "visible_target_pixels": 7565,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 13,
+      "filename": "hand-e-bin-picking-fingers-left.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": 72.39406061178565,
+      "rotation": [
+        [
+          0.30246869866218806,
+          -0.9531593184403133,
+          0.0
+        ],
+        [
+          0.9531593184403133,
+          0.30246869866218806,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.10651991202334248,
+        -0.0479672697887304,
+        0.0312217827886343
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.8013983049081,
+        0.7998893470318069,
+        0.8147507175120541
+      ],
+      "roughness": 0.6601689288556096,
+      "print_texture": true,
+      "material_seed": 124502528,
+      "radius_m": 0.032327177192064786,
+      "visible_component_pixels": 3624,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 3,
+      "model_index": 10,
+      "filename": "hand-e-fingertip-holders.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": 106.30576771366418,
+      "rotation": [
+        [
+          -0.2807633268681509,
+          -0.9597770336312116,
+          0.0
+        ],
+        [
+          0.9597770336312116,
+          -0.2807633268681509,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        -0.10791300571759696,
+        -0.04690306331159182,
+        0.007499999832361937
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.8306336296007252,
+        0.8325094231231792,
+        0.8395025933202223
+      ],
+      "roughness": 0.689751557525986,
+      "print_texture": false,
+      "material_seed": 918714258,
+      "radius_m": 0.015221017992339613,
+      "visible_component_pixels": 1153,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 4,
+      "model_index": 11,
+      "filename": "finger-extender.stl",
+      "target": false,
+      "orientation": "side",
+      "yaw_deg": -2.1718328810300704,
+      "rotation": [
+        [
+          2.2188510305785247e-16,
+          0.03789655785861214,
+          0.9992816674504085
+        ],
+        [
+          -8.414726217734122e-18,
+          0.9992816674504085,
+          -0.03789655785861214
+        ],
+        [
+          -0.9999999999999999,
+          0.0,
+          2.2204460492503128e-16
+        ]
+      ],
+      "translation_m": [
+        -0.005067640324694395,
+        -0.033199790404287007,
+        0.013670000247657297
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.29261007871541855,
+        0.29395391061909193,
+        0.2875218188160282
+      ],
+      "roughness": 0.573567273545768,
+      "print_texture": true,
+      "material_seed": 1110872982,
+      "radius_m": 0.02617250518582794,
+      "visible_component_pixels": 1677,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 5,
+  "camera_elevation_deg": 90.0,
+  "camera_azimuth_deg": 107.47406588722521,
+  "camera_distance_m": 0.5573253936281812,
+  "yfov_deg": 36.56023946557801,
+  "aim_point_m": [
+    0.0067259171607658985,
+    7.803096740100022e-05,
+    0.012
+  ],
+  "key_intensity": 2.7275441838755725,
+  "ambient": 0.15223996039648593,
+  "key_position_m": [
+    0.33195680833571284,
+    0.09365422965179349,
+    0.36470129344574403
+  ],
+  "light_colour": [
+    1.0,
+    0.9104866070696926,
+    0.9210796972807448
+  ],
+  "exposure": 1.1075796078505173,
+  "blur_radius": 0.0,
+  "noise_sigma": 1.3799868651946618,
+  "jpeg_quality": 93,
+  "split": "train",
+  "background_source": "grey bench",
+  "camera_to_world": [
+    [
+      1.0,
+      1.0908301486757721e-33,
+      -1.8675518781052978e-17,
+      0.006725917160765888
+    ],
+    [
+      -0.0,
+      1.0,
+      5.840963035428288e-17,
+      7.803096740103277e-05
+    ],
+    [
+      1.8675518781052978e-17,
+      -5.840963035428288e-17,
+      1.0,
+      0.5693253936281812
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      2.270432775321579,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      3.0272437004287713,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

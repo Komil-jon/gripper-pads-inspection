@@ -1,0 +1,53 @@
+{
+  "scene_id": "real_0096",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 26450,
+      "contact_pixels": 3848,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 53205,
+      "contact_pixels": 45425,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 3,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 28405,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 4,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 28463,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 5,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 41406,
+      "contact_pixels": 14106,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "review_only"
+}

@@ -1,0 +1,706 @@
+{
+  "dataset_sha256": "db98b333d5a918d4c5e855b7b89ac7ed3d026f12659eccad506e9e7129df4015",
+  "exported_at": "2026-10-29T16:41:17.099675+00:00",
+  "images": [
+    {
+      "stem": "real_0001",
+      "status": "approved",
+      "revision": 12,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0002",
+      "status": "approved",
+      "revision": 12,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0003",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0004",
+      "status": "approved",
+      "revision": 17,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0005",
+      "status": "approved",
+      "revision": 10,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0006",
+      "status": "approved",
+      "revision": 20,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0007",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0008",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0009",
+      "status": "approved",
+      "revision": 13,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0010",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0011",
+      "status": "approved",
+      "revision": 13,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0012",
+      "status": "approved",
+      "revision": 27,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0013",
+      "status": "approved",
+      "revision": 13,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0014",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0015",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0016",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0017",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0018",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0019",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0020",
+      "status": "approved",
+      "revision": 9,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0021",
+      "status": "approved",
+      "revision": 7,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0022",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0023",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0024",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0025",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0026",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0027",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0028",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0029",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0030",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0031",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0032",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0033",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0034",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0035",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0036",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0037",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0038",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0039",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0040",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0041",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0042",
+      "status": "approved",
+      "revision": 9,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0043",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0044",
+      "status": "approved",
+      "revision": 14,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0045",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0046",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0047",
+      "status": "approved",
+      "revision": 20,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0048",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0049",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0050",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0051",
+      "status": "approved",
+      "revision": 14,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0052",
+      "status": "approved",
+      "revision": 15,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0053",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0054",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0055",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0056",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0057",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0058",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0059",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0060",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0061",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0062",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0063",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0064",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0065",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0066",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0067",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0068",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0069",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0070",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0071",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0072",
+      "status": "approved",
+      "revision": 4,
+      "note": "",
+      "split": "test_real"
+    },
+    {
+      "stem": "real_0073",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0074",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0075",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0076",
+      "status": "approved",
+      "revision": 6,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0077",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0078",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0079",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0080",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0081",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0082",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0083",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "val_real"
+    },
+    {
+      "stem": "real_0084",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0085",
+      "status": "approved",
+      "revision": 3,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0086",
+      "status": "approved",
+      "revision": 16,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0087",
+      "status": "approved",
+      "revision": 26,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0088",
+      "status": "approved",
+      "revision": 11,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0089",
+      "status": "approved",
+      "revision": 12,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0090",
+      "status": "approved",
+      "revision": 15,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0091",
+      "status": "approved",
+      "revision": 5,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0092",
+      "status": "approved",
+      "revision": 16,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0093",
+      "status": "approved",
+      "revision": 9,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0094",
+      "status": "approved",
+      "revision": 15,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0095",
+      "status": "approved",
+      "revision": 2,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0096",
+      "status": "approved",
+      "revision": 21,
+      "note": "",
+      "split": "review_only"
+    },
+    {
+      "stem": "real_0097",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0098",
+      "status": "approved",
+      "revision": 8,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0099",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    },
+    {
+      "stem": "real_0100",
+      "status": "approved",
+      "revision": 1,
+      "note": "",
+      "split": "train_real"
+    }
+  ]
+}

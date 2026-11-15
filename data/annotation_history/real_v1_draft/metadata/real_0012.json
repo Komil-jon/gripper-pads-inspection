@@ -1,0 +1,131 @@
+{
+  "scene_id": "real_0012",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        42,
+        64,
+        93,
+        123
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 17813,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        171,
+        78,
+        195,
+        124
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 11722,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box": [
+        236,
+        91,
+        263,
+        125
+      ],
+      "contact_polygon": [
+        [
+          240,
+          96
+        ],
+        [
+          256,
+          99
+        ],
+        [
+          252,
+          113
+        ],
+        [
+          239,
+          111
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 15158,
+      "contact_pixels": 5292
+    },
+    {
+      "instance_id": 4,
+      "kind": "hardware",
+      "box": [
+        126,
+        150,
+        178,
+        203
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 26205,
+      "contact_pixels": 0
+    },
+    {
+      "instance_id": 5,
+      "kind": "target_fingertip",
+      "box": [
+        16,
+        224,
+        68,
+        269
+      ],
+      "contact_polygon": [
+        [
+          21,
+          235
+        ],
+        [
+          38,
+          232
+        ],
+        [
+          57,
+          246
+        ],
+        [
+          45,
+          257
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 27231,
+      "contact_pixels": 11387
+    },
+    {
+      "instance_id": 6,
+      "kind": "target_fingertip",
+      "box": [
+        232,
+        226,
+        271,
+        280
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_visible",
+      "body_pixels": 31276,
+      "contact_pixels": 0
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

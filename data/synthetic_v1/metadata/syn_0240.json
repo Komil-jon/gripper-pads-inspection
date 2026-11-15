@@ -1,0 +1,179 @@
+{
+  "scene_id": "syn_0240",
+  "image_id": 240,
+  "scenario": "stack",
+  "seed": 1633202062,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 7,
+      "filename": "hand-e-flat-rubber-overmolded-fingertips(1).stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": 125.47307181325732,
+      "rotation": [
+        [
+          -0.5803202690848976,
+          -0.8143883504135064,
+          0.0
+        ],
+        [
+          0.8143883504135064,
+          -0.5803202690848976,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.0,
+        0.0,
+        0.009478293766733259
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.7183484660390104,
+        0.722063853785357,
+        0.7308112954897139
+      ],
+      "roughness": 0.6680869372914301,
+      "print_texture": true,
+      "material_seed": 503398027,
+      "radius_m": 0.027871122090877193,
+      "visible_component_pixels": 5450,
+      "visible_target_pixels": 5450,
+      "visible_contact_pixels": 3564,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 1,
+      "filename": "2F-140-silicone-pad-fingertips.stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": 51.373753173352185,
+      "rotation": [
+        [
+          0.6242375407186918,
+          -0.78123459521291,
+          0.0
+        ],
+        [
+          0.78123459521291,
+          0.6242375407186918,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.0012979146864524425,
+        -0.004607958306089107,
+        0.028535337594803423
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.7380220759047663,
+        0.7404180907826475,
+        0.7394755587957687
+      ],
+      "roughness": 0.6581920912736313,
+      "print_texture": true,
+      "material_seed": 1053745222,
+      "radius_m": 0.034830053974772096,
+      "visible_component_pixels": 30375,
+      "visible_target_pixels": 30375,
+      "visible_contact_pixels": 30375,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 2,
+  "camera_elevation_deg": 90.0,
+  "camera_azimuth_deg": -145.71089140753497,
+  "camera_distance_m": 0.2554990800128476,
+  "yfov_deg": 43.88831560242082,
+  "aim_point_m": [
+    -0.005297058160453268,
+    0.005024298036413761,
+    0.012
+  ],
+  "key_intensity": 1.918795291115151,
+  "ambient": 0.2922505721148172,
+  "key_position_m": [
+    0.07550747023343896,
+    -0.05347141256678506,
+    0.5743502351199201
+  ],
+  "light_colour": [
+    1.0,
+    0.9609294577665702,
+    0.9638497759107064
+  ],
+  "exposure": 0.9755234068590042,
+  "blur_radius": 0.0,
+  "noise_sigma": 0.39917540777398697,
+  "jpeg_quality": 96,
+  "split": "train",
+  "background_source": "cardboard",
+  "camera_to_world": [
+    [
+      1.0,
+      -1.7286739917562283e-33,
+      -5.0921616113732514e-17,
+      -0.005297058160453281
+    ],
+    [
+      -0.0,
+      1.0,
+      -3.3947744075821674e-17,
+      0.005024298036413752
+    ],
+    [
+      5.0921616113732514e-17,
+      3.3947744075821674e-17,
+      1.0,
+      0.2674990800128476
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      1.861536689049593,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.4820489187327905,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

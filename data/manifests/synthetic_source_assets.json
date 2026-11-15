@@ -1,0 +1,95 @@
+{
+  "root": "assets",
+  "files": [
+    {
+      "path": "2F-140-flat-overmolded-fingertips.stl",
+      "bytes": 747136,
+      "sha256": "01c15253035324ff390d63822ce13fe1958fc5660b5b0f6b8120123f42d7fc26"
+    },
+    {
+      "path": "2F-140-silicone-pad-fingertips.stl",
+      "bytes": 442675,
+      "sha256": "87b7a683c3d2b6dba7cca8fe0b756323277d23e5934e9ddbdf2ddd27c9221ecd"
+    },
+    {
+      "path": "2F-140-v-grooved-fingertips.stl",
+      "bytes": 416326,
+      "sha256": "b7f54f51b931162ed93e9ddf84b1a5156877af879cee35dd6aec9087460e00ab"
+    },
+    {
+      "path": "2F-85-flat-overmolded-fingertips.stl",
+      "bytes": 686777,
+      "sha256": "39afe816a31abc06030f0eb4afe13df64e030ebd5ac7c52fe0f86c257361ef88"
+    },
+    {
+      "path": "2F-85-silicone-pad-fingertips.stl",
+      "bytes": 487184,
+      "sha256": "acfae6c5cf77a791dab7da4bd89b7fae31171f3a6222dd89739c67f222495654"
+    },
+    {
+      "path": "2F-85-v-grooved-fingertips.stl",
+      "bytes": 458892,
+      "sha256": "6378f12c067dca9a837687f890045eebcd392e635fdc20482d630c8a6ebe4a08"
+    },
+    {
+      "path": "C3-to-C4-fingertip-converter.stl",
+      "bytes": 518802,
+      "sha256": "6f898be5e0141a677f3c4aacfb98dd9e4d40cebf885fcf2bc05bc79198176b17"
+    },
+    {
+      "path": "README.md",
+      "bytes": 583,
+      "sha256": "bb0e138710f23d21568fc1a0363087dedc91fc5c3e1b771c04a0bf8cb5e1c604"
+    },
+    {
+      "path": "finger-extender.stl",
+      "bytes": 811554,
+      "sha256": "48018687a9dfebd2795ddb5c4f1c69ebf1a5a918148fa031286b576e90b755be"
+    },
+    {
+      "path": "hand-e-aluminum-fingers.stl",
+      "bytes": 321112,
+      "sha256": "6a512df52d7b9fdb80198c00621c62f7bb625197b72fb27a21bff94a1939a189"
+    },
+    {
+      "path": "hand-e-bin-picking-fingers-left.stl",
+      "bytes": 944849,
+      "sha256": "f8853f76b05d425ed50a34fe879081f361ab447076921de75400ec8a6ad15dbd"
+    },
+    {
+      "path": "hand-e-bin-picking-fingers-right.stl",
+      "bytes": 885305,
+      "sha256": "2da03efe215a1d06bebea64490e07286d209c1313b9e0320a2cadef4f537da89"
+    },
+    {
+      "path": "hand-e-fingertip-holders.stl",
+      "bytes": 613612,
+      "sha256": "810877305042c359104ab2208b64e40ce4f769d3dd8362ff7222062d9490cc4a"
+    },
+    {
+      "path": "hand-e-flat-rubber-overmolded-fingertips(1).stl",
+      "bytes": 3228379,
+      "sha256": "3b4713cac709a4f9d9df499575789850d9cedc4845ac8d547c0fd286445e0f97"
+    },
+    {
+      "path": "hand-e-rubber-fingertips.stl",
+      "bytes": 667634,
+      "sha256": "25e8ee10162ef92243fbadac6f7b69ded283d1e786c1c71b348f37420aef56fa"
+    },
+    {
+      "path": "hand-e-v-groove-fingertips.stl",
+      "bytes": 659774,
+      "sha256": "782f8ec85405bbe04b5a6fc0ac87a431913e8f7993d5f1a762fb21b77d8deb34"
+    },
+    {
+      "path": "image-1793183082809.jpg",
+      "bytes": 612238,
+      "sha256": "4067525208f19e7acb1e4e89e0c9b63ac0609a3122119c0e8164790a1516f04a"
+    },
+    {
+      "path": "image-1793183220341.jpg",
+      "bytes": 621371,
+      "sha256": "d1be6c1b293d8aea7dc4fedd622113fa8e887b6f73752142514193c863a0f4bb"
+    }
+  ]
+}

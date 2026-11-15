@@ -1,0 +1,267 @@
+{
+  "scene_id": "syn_0149",
+  "image_id": 149,
+  "scenario": "mixed",
+  "seed": 224711541,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 9,
+      "filename": "hand-e-v-groove-fingertips.stl",
+      "target": true,
+      "orientation": "side",
+      "yaw_deg": -110.52825641599127,
+      "rotation": [
+        [
+          -7.786422061099784e-17,
+          0.9364993644528758,
+          -0.350669274929184
+        ],
+        [
+          -2.0794463139248173e-16,
+          -0.350669274929184,
+          -0.9364993644528758
+        ],
+        [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      ],
+      "translation_m": [
+        -0.10918001167492672,
+        -0.01616926512673196,
+        0.01049999985843897
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2562603184816613,
+        0.2547078587677731,
+        0.25907798264509535
+      ],
+      "roughness": 0.8698523860775181,
+      "print_texture": true,
+      "material_seed": 728785965,
+      "radius_m": 0.021395326220146463,
+      "visible_component_pixels": 2904,
+      "visible_target_pixels": 2904,
+      "visible_contact_pixels": 5,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 5,
+      "filename": "2F-85-v-grooved-fingertips.stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": 60.045293873124706,
+      "rotation": [
+        [
+          0.4993152271856837,
+          -0.8664203967477389,
+          0.0
+        ],
+        [
+          0.8664203967477389,
+          0.4993152271856837,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.042740168628781536,
+        0.05738704019412026,
+        0.010153750074096024
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2588800201495638,
+        0.2666984879896631,
+        0.26125829276347595
+      ],
+      "roughness": 0.9115268727554424,
+      "print_texture": true,
+      "material_seed": 584097864,
+      "radius_m": 0.021234619720905047,
+      "visible_component_pixels": 5638,
+      "visible_target_pixels": 5638,
+      "visible_contact_pixels": 5447,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 3,
+      "model_index": 8,
+      "filename": "hand-e-rubber-fingertips.stl",
+      "target": true,
+      "orientation": "side",
+      "yaw_deg": -144.39673663324118,
+      "rotation": [
+        [
+          -1.8053727491736916e-16,
+          0.5821692805821883,
+          -0.8130676040443485
+        ],
+        [
+          -1.292675479063617e-16,
+          -0.8130676040443485,
+          -0.5821692805821883
+        ],
+        [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      ],
+      "translation_m": [
+        -0.07252689910892632,
+        0.03490293946889467,
+        0.01049999985843897
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.7856603312648239,
+        0.7829598914585668,
+        0.7897329945239909
+      ],
+      "roughness": 0.9141334149942256,
+      "print_texture": true,
+      "material_seed": 1687904607,
+      "radius_m": 0.0216899751768274,
+      "visible_component_pixels": 3089,
+      "visible_target_pixels": 3089,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 4,
+      "model_index": 13,
+      "filename": "hand-e-bin-picking-fingers-left.stl",
+      "target": false,
+      "orientation": "back",
+      "yaw_deg": -163.94489478527956,
+      "rotation": [
+        [
+          -0.9609961523654884,
+          -0.2765617383853505,
+          -3.3869044768024717e-17
+        ],
+        [
+          -0.2765617383853505,
+          0.9609961523654884,
+          1.1768808619873175e-16
+        ],
+        [
+          0.0,
+          1.2246467991473532e-16,
+          -1.0
+        ]
+      ],
+      "translation_m": [
+        0.04891502694494852,
+        -0.012010089362229054,
+        0.031221782788634304
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2645852515021203,
+        0.2666920757698925,
+        0.26875273547314404
+      ],
+      "roughness": 0.7643988455008451,
+      "print_texture": true,
+      "material_seed": 362359924,
+      "radius_m": 0.032327177192064786,
+      "visible_component_pixels": 5218,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 4,
+  "camera_elevation_deg": 90.0,
+  "camera_azimuth_deg": -9.395805300076574,
+  "camera_distance_m": 0.429171604530179,
+  "yfov_deg": 39.11424278556965,
+  "aim_point_m": [
+    -0.0010154848591389758,
+    0.001450355940827301,
+    0.012
+  ],
+  "key_intensity": 3.0782586524528477,
+  "ambient": 0.16470877547984958,
+  "key_position_m": [
+    0.12157122537541176,
+    0.10363799619237513,
+    0.5660296244901177
+  ],
+  "light_colour": [
+    1.0,
+    0.9756059287811222,
+    0.9879172411958106
+  ],
+  "exposure": 1.0224983560584306,
+  "blur_radius": 0.0,
+  "noise_sigma": 0.6504499176587477,
+  "jpeg_quality": 91,
+  "split": "test_synthetic",
+  "background_source": "wood-like",
+  "camera_to_world": [
+    [
+      1.0,
+      6.1267452073316885e-34,
+      6.063041418627299e-17,
+      -0.0010154848591389497
+    ],
+    [
+      0.0,
+      1.0,
+      -1.0105069031045499e-17,
+      0.0014503559408272967
+    ],
+    [
+      -6.063041418627299e-17,
+      1.0105069031045499e-17,
+      1.0,
+      0.441171604530179
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      2.1112431240143934,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.814990832019191,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

@@ -1,0 +1,54 @@
+{
+  "scene_id": "real_0015",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        13,
+        114,
+        220,
+        294
+      ],
+      "contact_polygon": [
+        [
+          34,
+          144
+        ],
+        [
+          208,
+          215
+        ],
+        [
+          198,
+          276
+        ],
+        [
+          25,
+          203
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 517214,
+      "contact_pixels": 306715
+    },
+    {
+      "instance_id": 2,
+      "kind": "hardware",
+      "box": [
+        180,
+        91,
+        270,
+        139
+      ],
+      "contact_polygon": [],
+      "needs_review": false,
+      "contact_visibility": "not_applicable",
+      "body_pixels": 84680,
+      "contact_pixels": 0
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

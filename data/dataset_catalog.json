@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "assembled_on": "15 November 2026",
+  "datasets": {
+    "synthetic_v1": {
+      "path": "data/synthetic_v1",
+      "images": 600,
+      "annotations": 1648,
+      "splits": {
+        "train": 480,
+        "val_synthetic": 60,
+        "test_synthetic": 60
+      },
+      "owner_reviewed": false,
+      "coco_sha256": "f44fb7cbb157aa9159b9b3af7acbb6819079bd33f7afa375db9abfc99553952d",
+      "file_count": 3050,
+      "bytes": 96694297,
+      "manifest": "data/manifests/synthetic_v1.json"
+    },
+    "real_v1_reviewed": {
+      "path": "data/real_v1_reviewed",
+      "images": 100,
+      "annotations": 374,
+      "splits": {
+        "train_real": 56,
+        "val_real": 14,
+        "test_real": 17,
+        "review_only": 13
+      },
+      "owner_reviewed": true,
+      "coco_sha256": "fc43bda4bb0dd77f49e700ba911f4bd6045b40a5d4f0b84cb511b81f985c11c5",
+      "file_count": 507,
+      "bytes": 73906587,
+      "manifest": "data/manifests/real_v1_reviewed.json"
+    },
+    "real_v2_reviewed": {
+      "path": "data/real_v2_reviewed",
+      "images": 98,
+      "annotations": 221,
+      "splits": {
+        "train_real": 77,
+        "test_real_v2": 21
+      },
+      "owner_reviewed": true,
+      "coco_sha256": "683b065460a056cbea9f2e2f03f3786dcfb564ee83388e1f455c16af28136f7c",
+      "file_count": 495,
+      "bytes": 137893555,
+      "manifest": "data/manifests/real_v2_reviewed.json"
+    }
+  },
+  "supporting_data": {
+    "synthetic_source_assets": {
+      "path": "assets",
+      "file_count": 18,
+      "bytes": 13124203,
+      "manifest": "data/manifests/synthetic_source_assets.json"
+    },
+    "annotation_history": {
+      "path": "data/annotation_history",
+      "file_count": 1002,
+      "bytes": 27597811,
+      "manifest": "data/manifests/annotation_history.json"
+    },
+    "real_v1_review_edits": {
+      "path": "data/real_v1_review_edits",
+      "file_count": 101,
+      "bytes": 1778483,
+      "manifest": "data/manifests/real_v1_review_edits.json"
+    },
+    "real_v2_review_edits": {
+      "path": "data/real_v2_review_edits",
+      "file_count": 99,
+      "bytes": 1811455,
+      "manifest": "data/manifests/real_v2_review_edits.json"
+    },
+    "real_v2_collection": {
+      "path": "data/collection/real_v2",
+      "file_count": 103,
+      "bytes": 1365211,
+      "manifest": "data/manifests/real_v2_collection.json"
+    }
+  },
+  "total_dataset_images": 798
+}

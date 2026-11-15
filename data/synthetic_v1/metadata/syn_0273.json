@@ -1,0 +1,267 @@
+{
+  "scene_id": "syn_0273",
+  "image_id": 273,
+  "scenario": "mixed",
+  "seed": 1014008895,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 9,
+      "filename": "hand-e-v-groove-fingertips.stl",
+      "target": true,
+      "orientation": "up",
+      "yaw_deg": 99.44477045892592,
+      "rotation": [
+        [
+          -0.16409681181345626,
+          -0.9864442388460988,
+          0.0
+        ],
+        [
+          0.9864442388460988,
+          -0.16409681181345626,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        -0.03420379690768913,
+        0.062315113299701116,
+        0.007600000128149986
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.2818658463110539,
+        0.2848556356486563,
+        0.288482392927588
+      ],
+      "roughness": 0.5535793731753501,
+      "print_texture": true,
+      "material_seed": 821286866,
+      "radius_m": 0.02258871353454696,
+      "visible_component_pixels": 4248,
+      "visible_target_pixels": 4248,
+      "visible_contact_pixels": 3361,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 10,
+      "filename": "hand-e-fingertip-holders.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": 133.09674101227552,
+      "rotation": [
+        [
+          -0.6832322408969703,
+          -0.7302011400969629,
+          0.0
+        ],
+        [
+          0.7302011400969629,
+          -0.6832322408969703,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        -0.10562465517787943,
+        -0.04086091435576321,
+        0.007499999832361937
+      ],
+      "colour_name": "dark",
+      "base_colour": [
+        0.05843662489250858,
+        0.0594512785505957,
+        0.05959518271846112
+      ],
+      "roughness": 0.7569145940785087,
+      "print_texture": false,
+      "material_seed": 1376346828,
+      "radius_m": 0.015221017992339613,
+      "visible_component_pixels": 1875,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 3,
+      "model_index": 13,
+      "filename": "hand-e-bin-picking-fingers-left.stl",
+      "target": false,
+      "orientation": "side",
+      "yaw_deg": -162.62718166015608,
+      "rotation": [
+        [
+          -2.1191539387971421e-16,
+          0.2985880579767846,
+          -0.9543820889107528
+        ],
+        [
+          -6.629986736878748e-17,
+          -0.9543820889107528,
+          -0.2985880579767846
+        ],
+        [
+          -1.0,
+          0.0,
+          2.220446049250313e-16
+        ]
+      ],
+      "translation_m": [
+        0.06402480442036619,
+        -0.013014559015537802,
+        0.013588491361588247
+      ],
+      "colour_name": "white",
+      "base_colour": [
+        0.8625919211898607,
+        0.86237773183484,
+        0.8294815902114724
+      ],
+      "roughness": 0.7544857320166523,
+      "print_texture": true,
+      "material_seed": 263135506,
+      "radius_m": 0.043629558746194105,
+      "visible_component_pixels": 4513,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 4,
+      "model_index": 14,
+      "filename": "hand-e-bin-picking-fingers-right.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": -4.581510344428551,
+      "rotation": [
+        [
+          0.9968047071774743,
+          0.07987725426446325,
+          0.0
+        ],
+        [
+          -0.07987725426446325,
+          0.9968047071774743,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.9999999999999999
+        ]
+      ],
+      "translation_m": [
+        -0.054303509444363136,
+        0.012019226406168218,
+        0.031221782788634297
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.25814929678015,
+        0.25739924609549575,
+        0.2523101171016033
+      ],
+      "roughness": 0.7444418292543531,
+      "print_texture": true,
+      "material_seed": 932437053,
+      "radius_m": 0.02545224994539317,
+      "visible_component_pixels": 2755,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 2,
+  "camera_elevation_deg": 60.0,
+  "camera_azimuth_deg": -125.45770454706832,
+  "camera_distance_m": 0.45261274455824446,
+  "yfov_deg": 41.24964054346586,
+  "aim_point_m": [
+    0.0018445669339080591,
+    -0.000376504229653676,
+    0.012
+  ],
+  "key_intensity": 2.720493300216798,
+  "ambient": 0.1394691462906289,
+  "key_position_m": [
+    -0.34468052310112135,
+    -0.3799738697129752,
+    0.5745124336500866
+  ],
+  "light_colour": [
+    1.0,
+    0.9727558547085065,
+    0.8896263486054027
+  ],
+  "exposure": 0.8029767778135681,
+  "blur_radius": 0.2,
+  "noise_sigma": 0.6743027195143924,
+  "jpeg_quality": 94,
+  "split": "train",
+  "background_source": "cardboard",
+  "camera_to_world": [
+    [
+      0.9482304189711258,
+      -0.1293427295173306,
+      -0.29005091080506856,
+      -0.12943617186719258
+    ],
+    [
+      -0.0,
+      0.9133069204045537,
+      -0.4072719842330801,
+      -0.18471299479507014
+    ],
+    [
+      0.31758317420455884,
+      0.38618768424453526,
+      0.8660254037844387,
+      0.40397413486403666
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      1.9927211597299368,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.6569615463065825,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

@@ -1,0 +1,21 @@
+{
+  "scene_id": "cap_ca2ad5b0-a1fb-4a51-b8d3-2b2020bb9b4b",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box_xyxy": [
+        517.6,
+        884.7,
+        1195.0,
+        1521.7
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.285,
+      "body_pixels": 122779
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Negative scene: grey bracket labelled hardware.",
+  "view_index": 73
+}

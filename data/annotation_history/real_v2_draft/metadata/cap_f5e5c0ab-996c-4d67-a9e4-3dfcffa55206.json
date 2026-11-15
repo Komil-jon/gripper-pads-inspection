@@ -1,0 +1,21 @@
+{
+  "scene_id": "cap_f5e5c0ab-996c-4d67-a9e4-3dfcffa55206",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "box_xyxy": [
+        533.0,
+        587.8,
+        980.0,
+        1245.2
+      ],
+      "sam_unet_body_iou": 0.0,
+      "body_box_fill": 0.548,
+      "body_pixels": 161000
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Negative scene with a non-target grey part (labelled hardware).",
+  "view_index": 93
+}

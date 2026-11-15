@@ -1,0 +1,107 @@
+{
+  "scene_id": "real_0043",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        34,
+        36,
+        114,
+        185
+      ],
+      "contact_polygon": [
+        [
+          41,
+          45
+        ],
+        [
+          91,
+          45
+        ],
+        [
+          105,
+          170
+        ],
+        [
+          81,
+          175
+        ],
+        [
+          62,
+          163
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 196897,
+      "contact_pixels": 159036
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        128,
+        161,
+        194,
+        252
+      ],
+      "contact_polygon": [
+        [
+          138,
+          174
+        ],
+        [
+          184,
+          169
+        ],
+        [
+          180,
+          233
+        ],
+        [
+          146,
+          245
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 115773,
+      "contact_pixels": 75121
+    },
+    {
+      "instance_id": 3,
+      "kind": "target_fingertip",
+      "box": [
+        166,
+        131,
+        230,
+        222
+      ],
+      "contact_polygon": [
+        [
+          180,
+          142
+        ],
+        [
+          216,
+          148
+        ],
+        [
+          212,
+          207
+        ],
+        [
+          193,
+          203
+        ]
+      ],
+      "needs_review": true,
+      "contact_visibility": "visible",
+      "body_pixels": 75840,
+      "contact_pixels": 41398
+    }
+  ],
+  "annotation_status": "needs_manual_correction",
+  "review_reason": "overlapping similar fingertips"
+}

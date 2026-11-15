@@ -1,0 +1,23 @@
+{
+  "scene_id": "cap_f9eb2f17-dd4d-4cd1-a267-7e7308552775",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box_xyxy": [
+        302.6,
+        741.4,
+        872.4,
+        1511.4
+      ],
+      "sam_unet_body_iou": 0.782,
+      "body_box_fill": 0.588,
+      "contact_source": "unet_reviewed_v2",
+      "contact_pixels": 212343,
+      "body_pixels": 257435
+    }
+  ],
+  "annotation_status": "assistant_drafted",
+  "review_reason": "Contact face patchy near the top edge - check.",
+  "view_index": 95
+}

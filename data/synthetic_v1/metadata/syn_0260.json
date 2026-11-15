@@ -1,0 +1,179 @@
+{
+  "scene_id": "syn_0260",
+  "image_id": 260,
+  "scenario": "hardware",
+  "seed": 1160075103,
+  "objects": [
+    {
+      "instance_id": 1,
+      "model_index": 13,
+      "filename": "hand-e-bin-picking-fingers-left.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": 142.6167544490625,
+      "rotation": [
+        [
+          -0.7945921955934035,
+          -0.607143510796298,
+          0.0
+        ],
+        [
+          0.607143510796298,
+          -0.7945921955934035,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        -0.07477905932129843,
+        0.02353675607922512,
+        0.0312217827886343
+      ],
+      "colour_name": "grey",
+      "base_colour": [
+        0.27471271820687654,
+        0.2758012010329055,
+        0.27804879502127083
+      ],
+      "roughness": 0.6290814891985453,
+      "print_texture": true,
+      "material_seed": 1579947558,
+      "radius_m": 0.032327177192064786,
+      "visible_component_pixels": 3810,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    },
+    {
+      "instance_id": 2,
+      "model_index": 11,
+      "filename": "finger-extender.stl",
+      "target": false,
+      "orientation": "up",
+      "yaw_deg": 173.7135999047445,
+      "rotation": [
+        [
+          -0.9939869743324198,
+          -0.10949837833265662,
+          0.0
+        ],
+        [
+          0.10949837833265662,
+          -0.9939869743324198,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_m": [
+        0.05339296064683384,
+        0.048695141940478345,
+        0.026000000536441803
+      ],
+      "colour_name": "dark",
+      "base_colour": [
+        0.05742151696268143,
+        0.05824157410325039,
+        0.05957004056921304
+      ],
+      "roughness": 0.8376824991026719,
+      "print_texture": true,
+      "material_seed": 313569754,
+      "radius_m": 0.013995317308948978,
+      "visible_component_pixels": 1547,
+      "visible_target_pixels": 0,
+      "visible_contact_pixels": 0,
+      "touches_image_edge": false
+    }
+  ],
+  "background_index": 4,
+  "camera_elevation_deg": 90.0,
+  "camera_azimuth_deg": 155.8729447115149,
+  "camera_distance_m": 0.410992678189057,
+  "yfov_deg": 45.674049268289764,
+  "aim_point_m": [
+    -0.002972348971782248,
+    -0.004746811388151713,
+    0.012
+  ],
+  "key_intensity": 1.416956854974643,
+  "ambient": 0.15461975738257963,
+  "key_position_m": [
+    -0.35944578787233916,
+    0.19824007431634016,
+    0.47926479690533785
+  ],
+  "light_colour": [
+    1.0,
+    0.9387573946025594,
+    0.9388475288854868
+  ],
+  "exposure": 1.0510151241564174,
+  "blur_radius": 0.0,
+  "noise_sigma": 1.1432264006372206,
+  "jpeg_quality": 93,
+  "split": "train",
+  "background_source": "wood-like",
+  "camera_to_world": [
+    [
+      1.0,
+      1.416313746237628e-33,
+      -5.592577988973209e-17,
+      -0.002972348971782271
+    ],
+    [
+      -0.0,
+      1.0,
+      2.5324881459501322e-17,
+      -0.004746811388151703
+    ],
+    [
+      5.592577988973209e-17,
+      -2.5324881459501322e-17,
+      1.0,
+      0.422992678189057
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "projection_matrix": [
+    [
+      1.7809570620706074,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.374609416094143,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.002002002002002,
+      -0.02002002002002002
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ]
+  ],
+  "renderer": "pyrender 0.1.45 / EGL",
+  "width": 1024,
+  "height": 768
+}

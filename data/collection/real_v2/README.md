@@ -1,0 +1,1 @@
+Original capture-task metadata, collection plan, outcomes and saved model predictions for real batch 2. Image paths refer to the byte-identical JPEGs in ../../real_v2_reviewed/images/. Capture predictions are historical model outputs, not the reviewed ground-truth labels. No duplicate photos are stored here.

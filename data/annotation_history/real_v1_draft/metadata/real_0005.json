@@ -1,0 +1,71 @@
+{
+  "scene_id": "real_0005",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "box": [
+        31,
+        82,
+        123,
+        145
+      ],
+      "contact_polygon": [
+        [
+          36,
+          91
+        ],
+        [
+          94,
+          86
+        ],
+        [
+          100,
+          120
+        ],
+        [
+          36,
+          129
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 107329,
+      "contact_pixels": 60221
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "box": [
+        148,
+        232,
+        239,
+        288
+      ],
+      "contact_polygon": [
+        [
+          155,
+          238
+        ],
+        [
+          230,
+          237
+        ],
+        [
+          233,
+          277
+        ],
+        [
+          158,
+          281
+        ]
+      ],
+      "needs_review": false,
+      "contact_visibility": "visible",
+      "body_pixels": 107946,
+      "contact_pixels": 86532
+    }
+  ],
+  "annotation_status": "assistant_reviewed_draft",
+  "review_reason": null
+}

@@ -1,0 +1,2111 @@
+{
+  "source_archive": "dataset-1.zip",
+  "source_sha256": "501b51ad22e3b90189d190d1f4f93532e56f8aadc41fdf736a914753681a2dce",
+  "purpose": "Pad and visible contact-surface annotation; not microscopic crack metrology",
+  "max_side": 2048,
+  "image_count": 100,
+  "images": [
+    {
+      "file_name": "images/real_0001.jpg",
+      "original_zip_member": "dataset-1/20261028-111921.jpg",
+      "original_sha256": "b554eafcb3f08e5dfd870759c69b39701309e16a4c8be05610745a06522eda16",
+      "prepared_sha256": "846fcd6b728f78a161bc45de770b05406f86908c53c1dc1934e279b5a224e2bd",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0002.jpg",
+      "original_zip_member": "dataset-1/20261028-112051.jpg",
+      "original_sha256": "d4ff9bd8650a097b3c8f1d78c2ee2c6ca0163a96332f9af128dae06e4bf130e2",
+      "prepared_sha256": "a3854e276af827d077d696f2aea0e4e1c53b13cffcd24cc5c69bafeb379a719d",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0003.jpg",
+      "original_zip_member": "dataset-1/20261028-112544.jpg",
+      "original_sha256": "23ac7b15cab67b062df8bdaefaa6bc6e0145f20b920a8ff5057d67a20f1449d4",
+      "prepared_sha256": "13c58c7819badcd46aa3cd14ca72d13ad449c905b5c064043b09575c24e19c6c",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0004.jpg",
+      "original_zip_member": "dataset-1/20261028-112915.jpg",
+      "original_sha256": "13ef111d29dd0ecdd5d8c3fc29da76f32652154e3cb6cf834adac8d7ecd30930",
+      "prepared_sha256": "bf5ad6b6dfd365a4fc9b6a5fdabdc6554bbf00c8e95b53a205651acccd9482b3",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0005.jpg",
+      "original_zip_member": "dataset-1/20261028-113131.jpg",
+      "original_sha256": "d9a6cef48ec7daec9f9a14c983276aab4b7088d16ae843a86d9ed1a14bb16d64",
+      "prepared_sha256": "74d406f6e4203f74a719022714bff6ea5b5f18d447999476ef4c2a452ca8b0c0",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0006.jpg",
+      "original_zip_member": "dataset-1/20261028-113449.jpg",
+      "original_sha256": "142074a112cef42f8fb3cf61298bb849cb99c7bf7f66b7947c925bf9fd8ba69d",
+      "prepared_sha256": "16aa4fedba644eb705f816b9e60d4959090b3392f7677ded4820b7a932a0d7f3",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0007.jpg",
+      "original_zip_member": "dataset-1/20261028-113851.jpg",
+      "original_sha256": "1bcd2ac392288759a58a71eb0d3eccd4c83cc9d3eefa38aee92e10dea556b46e",
+      "prepared_sha256": "db9d380a0b8bca09cfcb12e5a0dbfcf42349066c7c127baeb177447c05ade6f9",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0008.jpg",
+      "original_zip_member": "dataset-1/20261028-114129.jpg",
+      "original_sha256": "d4f9e5255b447b743782c2b60c55c8e8b80c732c2735ddb4c9c73108ae251968",
+      "prepared_sha256": "abd5f8cfbcbc8f34e83f4d1e3e98f53dd297b68f8d6afbe3d6a32f8f2d4c15f3",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0009.jpg",
+      "original_zip_member": "dataset-1/20261028-114252.jpg",
+      "original_sha256": "50d5c15a18756b505ccb9724fd03cb9756cce04cfe1ef0b362f935684c2ab033",
+      "prepared_sha256": "6e779d9dd0d6c6a00f3d29a2ab48d14a6582256ba098136c65be6234840998bc",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0010.jpg",
+      "original_zip_member": "dataset-1/20261028-114653.jpg",
+      "original_sha256": "0883e1804c63bd99e23665c81337edfa0cd755d2327360df0ae60b96b185e855",
+      "prepared_sha256": "ff0e14e1cce1e27151efac3e3c0fcdbfd8142d6376aaa0cd14cb5b8243bbe559",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0011.jpg",
+      "original_zip_member": "dataset-1/20261028-115053.jpg",
+      "original_sha256": "a3d6edc76911e21868ff6fdc13e652c905b47732efd8fe95211e5d603b569d07",
+      "prepared_sha256": "9ba265d99a0ad6c47050a89b3b18d2955bcadf522debbd2ffb292852a36c3964",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0012.jpg",
+      "original_zip_member": "dataset-1/20261028-115809.jpg",
+      "original_sha256": "69ad12c4e43672bf251eb69efc53e336a907a5981eb196b69a755ad8ab500208",
+      "prepared_sha256": "5772d6b7ee2856ea79cfe50882cc4a67e0dc7a804d5f0b94faf079d9b11e5b27",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0013.jpg",
+      "original_zip_member": "dataset-1/20261028-115943.jpg",
+      "original_sha256": "8995743ed8c670f0b18c03a8d5d94a79524bbcac5fe5104d7ac64e55991fcec5",
+      "prepared_sha256": "7a3fef28647a641cf645266146768cca0b088448eb64af58efbd58f606fee006",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0014.jpg",
+      "original_zip_member": "dataset-1/20261028-121301.jpg",
+      "original_sha256": "620638744bc9ff063cfb0db343bd77361f6bc9d02343a36dc5f89a33030df9bb",
+      "prepared_sha256": "d4d59eb19e574df9d47abfd6dc522cb933cd996cb7696fafb24cc8e88b6baac2",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0015.jpg",
+      "original_zip_member": "dataset-1/20261028-121550.jpg",
+      "original_sha256": "b8c67a639fc02362fb72308038a00164194dd3381c36acd151ae612c2daeefa3",
+      "prepared_sha256": "7733f7fd0ac9682c588fcf300f78b3a4b814ffa2bd64b436f7329e401dfb3598",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0016.jpg",
+      "original_zip_member": "dataset-1/20261028-122218.jpg",
+      "original_sha256": "74bb7c4c83ede39c0214e1bc5b46dc918befcac56a82c6212b96bf8166b47a1c",
+      "prepared_sha256": "703e09e9998676e7274b1b9465087829dad68bbafd766c8979868dc4bdfd150f",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0017.jpg",
+      "original_zip_member": "dataset-1/20261028-123233.jpg",
+      "original_sha256": "747d9c25d1251e1a85bd8d83c7810573a4949dbcac2cfb337c12a45197cee7bd",
+      "prepared_sha256": "a68acfd5e709d0feb5177f5a1d8e0e4aa3b32e6dc99dbd260df4ac15c207fcab",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0018.jpg",
+      "original_zip_member": "dataset-1/20261028-123528.jpg",
+      "original_sha256": "784d0f6aa4783f030dd73a1d8cfeaafde9d86f1b8658368fa0803122a22c89bc",
+      "prepared_sha256": "1865cf1d388a84078a7ad681438bddf54e0f522766d9bd6fe7cf26b7b6665fa4",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0019.jpg",
+      "original_zip_member": "dataset-1/20261028-123717.jpg",
+      "original_sha256": "cf0801e6ede1b13a681654e798711ac1d562661ec999868e097690c3c09ed666",
+      "prepared_sha256": "5a0ee22995e80af3d1b8041a5d786135245a2647feb8426d759aff53c2eac763",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0020.jpg",
+      "original_zip_member": "dataset-1/20261028-130041.jpg",
+      "original_sha256": "cfc38420fe1528b1c41ed5ba3860abc094b8aecc05c3664d92904f205d4789e9",
+      "prepared_sha256": "ef084689c48950fe1f817439f0af7e2351d15cd95fad864916b9e65fd3364905",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0021.jpg",
+      "original_zip_member": "dataset-1/20261028-131133.jpg",
+      "original_sha256": "6120aa2aefdf0ed0a8f7f4870d6861428df7cb073029829ebe8ea70f1307f452",
+      "prepared_sha256": "29d03e6a19ee291dbe6802f29bff033267e114993bc5f2dedd14b1949897f5fc",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0022.jpg",
+      "original_zip_member": "dataset-1/20261028_110011.jpg",
+      "original_sha256": "a0e1b5aecf88cc7c3dbef41e6cd7daaf6685302b63b439a1c81bd7a06ffa7fcf",
+      "prepared_sha256": "11320cf6500571789ae8af81e39578178da87ee05ba9a393e461189fc36c68e7",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0023.jpg",
+      "original_zip_member": "dataset-1/20261028_111246.jpg",
+      "original_sha256": "d3dca4d518f42967ef39d9e4390ebe7bca5208537fc70671836c838d96bedfdf",
+      "prepared_sha256": "4f922bd4160c0100c54869eaa66748d6b897bf7a60fc4eaec3f9923c4c7cf8e8",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0024.jpg",
+      "original_zip_member": "dataset-1/20261028_111359.jpg",
+      "original_sha256": "20f4af4fdecc6af4ad346f184756eaafe5dd384ca3bc98bbc64c55bd7b1c9c67",
+      "prepared_sha256": "48aa934b5cc6b82180341bcfa8d9bebbd8b11c880f7b4e062b6f2452c160575f",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0025.jpg",
+      "original_zip_member": "dataset-1/20261028_111523.jpg",
+      "original_sha256": "3d8965c75fe073389073b464d895c28083b359d0c98935bde15b655df716086c",
+      "prepared_sha256": "43b55bee14204d144a2d049962ed001b3849848887a5f4cde137b3cf764a119d",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0026.jpg",
+      "original_zip_member": "dataset-1/20261028_111647.jpg",
+      "original_sha256": "e5a6b6e35fe500c5abb120dd2dfd1c33efa2053a620f5cb25bf7e1da523ec9b8",
+      "prepared_sha256": "1865fbbf915cde053f55e60ed0102797072f1a6baffdc59dc2d129288bd6aa72",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0027.jpg",
+      "original_zip_member": "dataset-1/20261028_111748.jpg",
+      "original_sha256": "403a25176c453c8650a2a7047507a496dc410a7b54b1dce05a8ba292a8666d47",
+      "prepared_sha256": "30ea76718118ab272306b4cba16896fed97f411b7b83ce292946faaee45eeb5e",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0028.jpg",
+      "original_zip_member": "dataset-1/20261028_111826.jpg",
+      "original_sha256": "2905af644d6a417bec1922251a238c5a5a48ece507281e85ddb28733d19ee697",
+      "prepared_sha256": "797bbba25f16fae55e251dab94701d2829839e488d3fc5c00d5cc8d377f71b4d",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0029.jpg",
+      "original_zip_member": "dataset-1/20261028_112007.jpg",
+      "original_sha256": "306cfc4f8f832863719b7cfd816c3723c16ef96be5cdbcfaf5f5ec400d5cb710",
+      "prepared_sha256": "f2d27a721c7003d7bcc1dd089787ea99e3015fe9d96065a847a6cf9215c345ca",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0030.jpg",
+      "original_zip_member": "dataset-1/20261028_112134.jpg",
+      "original_sha256": "1916549b4d424245171022deeac8ac11f5efdab571b5289416a5528dc4e59e33",
+      "prepared_sha256": "5b7f4b51bc0b614456f8bc4431bfbd601b2af882c57b1d2015e709af2e173ab9",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0031.jpg",
+      "original_zip_member": "dataset-1/20261028_112228.jpg",
+      "original_sha256": "46fbe4e902b54f661befe758565a3c591fc2b4c03dea4d16d4930cab04cae21d",
+      "prepared_sha256": "3e10b2722d27e7d5b6e185ee4f45ff7ef7a12c1737eb1c7e878101f14eae5003",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0032.jpg",
+      "original_zip_member": "dataset-1/20261028_112303.jpg",
+      "original_sha256": "e340cfa2605df97b9ff34cbf54d570065cef6abe04cb3a0ea0f744a5c79a1796",
+      "prepared_sha256": "da8e1ef40054bdcbd14b1951d3f8d31c3bc113a125039cfd45ddb839037883fc",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0033.jpg",
+      "original_zip_member": "dataset-1/20261028_112457.jpg",
+      "original_sha256": "309706f7a06cbf38c9a22e2fa05b39242754713efbe9ba10b007348d4d87364a",
+      "prepared_sha256": "ff201e915f7744ab048023448937990e4131c0e513f761355fc7c72ef90b1494",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0034.jpg",
+      "original_zip_member": "dataset-1/20261028_112615.jpg",
+      "original_sha256": "2daf3ffee0bb716ff7b6b96f1ff1d882fdf7b3988d25b05fb9da2e99b502327c",
+      "prepared_sha256": "b1348d5ef2b33d3d640a4f1a9636c847bff7a6ab63662ce1f5c5944a865cedaa",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0035.jpg",
+      "original_zip_member": "dataset-1/20261028_112656.jpg",
+      "original_sha256": "890249ba98fcfc3c61e8b15dcf478e56e91f61334a876c5479764801b1b34f79",
+      "prepared_sha256": "090ffe890c8157e5587b59d6c1ab8ad680c61279dac2ca3a09820df16d88caf7",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0036.jpg",
+      "original_zip_member": "dataset-1/20261028_112755.jpg",
+      "original_sha256": "72147b65dd8dcef15a7362c9018db7033361f177e22e984b2cfea9b37b72acce",
+      "prepared_sha256": "47bf3a360150fac0ca1b08cd225ba5a8c5a817b965fd6a64f3b8991d5c69dee0",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0037.jpg",
+      "original_zip_member": "dataset-1/20261028_113032.jpg",
+      "original_sha256": "10effa0ee0812e8c940357c29a3ebe489a66421c44846c59117125bffb97df1d",
+      "prepared_sha256": "774e487ed888c86f64bd634004d2d1e803c12cd4e5024e8c986b5971e26d532a",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0038.jpg",
+      "original_zip_member": "dataset-1/20261028_113238.jpg",
+      "original_sha256": "2d915593a77ecb7450bc7616a634b694e6253342b7adbc7f50b868dec351a046",
+      "prepared_sha256": "82ac4a2bcf29b24906b3822f7ebe4abf2a531d9892a4ef6be2e4ebd3f19e1148",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0039.jpg",
+      "original_zip_member": "dataset-1/20261028_113336.jpg",
+      "original_sha256": "531aa030816249f0db9c6c38fa2ba434303f911896ec7fe7a8e2027082b20fd2",
+      "prepared_sha256": "0b2a515e7ad8b522e13af603706982d0229d216a89bd563c6b661731940eeda2",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0040.jpg",
+      "original_zip_member": "dataset-1/20261028_113624.jpg",
+      "original_sha256": "78a4d21d11fdc7fe22d503a8d0f038421dcf16c11cff877b629c86d0e96865fb",
+      "prepared_sha256": "e902c2fad0a72a709b97f24351a8f6b0108690ce2a19d55419f8ab12e54713cd",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0041.jpg",
+      "original_zip_member": "dataset-1/20261028_113724.jpg",
+      "original_sha256": "79707bcf46dd4666b12b97e38323fac7c1148e01c347d1c1de76880c68963921",
+      "prepared_sha256": "aa383f21f9b22510ca8cf412005098333cd68a6ea7b98725a8483b6930b294f2",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0042.jpg",
+      "original_zip_member": "dataset-1/20261028_113811.jpg",
+      "original_sha256": "cb231a5043f3d3da90a232f6dfc9628ce7fb03d2f0fdda0ea8cb68a3ee032366",
+      "prepared_sha256": "3b4c7a27e3f763d95a176a1c959afbaaf015a3a629ec261ba237bb6ee9629c7a",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0043.jpg",
+      "original_zip_member": "dataset-1/20261028_113944.jpg",
+      "original_sha256": "7df0d00f13ad623a0e85a1d49e686da18c9b68d910ac6d9a27b868dc80a4c03b",
+      "prepared_sha256": "11587d19723ef9cd483b321865536bd9820739aa718a84f9f4dcf54db54a5d8d",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0044.jpg",
+      "original_zip_member": "dataset-1/20261028_114053.jpg",
+      "original_sha256": "f660431b51f098bf12c988736302e5ee732297543b2a44e2ab8514b22ce49eba",
+      "prepared_sha256": "513e19d1ab2ef0054fa2d7ce7eb356d4936858b5f491067fbae49dd64c3ae608",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0045.jpg",
+      "original_zip_member": "dataset-1/20261028_114219.jpg",
+      "original_sha256": "488482d84a8aeb384667691dc262f28c75d30dd0b06cb01b44b6092df124cc15",
+      "prepared_sha256": "2e187c6845de6499a1df881dd330bc103672dfec745be79733a43b1933cb8405",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0046.jpg",
+      "original_zip_member": "dataset-1/20261028_114345.jpg",
+      "original_sha256": "ec1a7d26e06ffc1c3cfb3c4ba13438d9e307b9492dca10bf44e3ce5b88ec8772",
+      "prepared_sha256": "faf89cc41b3cfc9c1420517dd2ff201bc56366079adfd46bb6d0470cec10907b",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0047.jpg",
+      "original_zip_member": "dataset-1/20261028_114815.jpg",
+      "original_sha256": "6db1c904efaec63767ac2879e525b38068cc4c111d35d4501582c241af93f1e4",
+      "prepared_sha256": "a0fb8f090a740db429ea04bfecc37a4c6c718a367ce4001ba3ffb3f0498363a5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0048.jpg",
+      "original_zip_member": "dataset-1/20261028_114927.jpg",
+      "original_sha256": "3fb141e95827b7a32e75b3a7aeb9a16bb40a5ad3463f1682a1689f68094cf675",
+      "prepared_sha256": "16dd6a7d609f16895171287f3a5419e105a08f95d680472902a474049b6743ab",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0049.jpg",
+      "original_zip_member": "dataset-1/20261028_115315.jpg",
+      "original_sha256": "f87222aaf5708198871d917b1cc8f4a99682620b901c492ac0cc274950f21228",
+      "prepared_sha256": "70140f081000c8986c18f0f94471227b71786d2ad722c4fda627dec5efa53cf6",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0050.jpg",
+      "original_zip_member": "dataset-1/20261028_115435.jpg",
+      "original_sha256": "2b8213219d973dbc131189a34f2e4f0a96b6fe88ed14f77be870686fe1f0a27c",
+      "prepared_sha256": "b46d79903a96c64214d90d2ab2c9d7292e8c44f24a572c42140ccf5cd456cb43",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0051.jpg",
+      "original_zip_member": "dataset-1/20261028_115641.jpg",
+      "original_sha256": "c5dfbda7b8c3d6b11edd7939b74b43830ac72e4dcb28a8a2159c416de3855d49",
+      "prepared_sha256": "52e0af7cb696ce64c70b0d522c16f69dc8fdf29a3d0c99ec6dd2e3ed6d135821",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0052.jpg",
+      "original_zip_member": "dataset-1/20261028_120636.jpg",
+      "original_sha256": "d660cd6a9ac88855c0c5b7327ab22cb1132f6f1cb5c8d0dea6cf82626818a071",
+      "prepared_sha256": "3bc8a895e288b7f3c5b1d293237f91420f193de4e3bf78b7525bc1802b4365ce",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0053.jpg",
+      "original_zip_member": "dataset-1/20261028_121114.jpg",
+      "original_sha256": "400d10612a9a2ab3eb0f135e8d8b66dc7071b16702b31238f08c5f172f880f0a",
+      "prepared_sha256": "0aca2c9cbad1aab7631114f14a440bd0ef35a66520134c482c92ea08ce546cde",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0054.jpg",
+      "original_zip_member": "dataset-1/20261028_121446.jpg",
+      "original_sha256": "167390683f2c113abcd636e2a228c243a8c3597dde6358afa82be9a794d85ac8",
+      "prepared_sha256": "f9b5bcfb73e8c1a7935a94959bb2b9079d57f08a924e9a57d5d4f3558a7b3471",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0055.jpg",
+      "original_zip_member": "dataset-1/20261028_121643.jpg",
+      "original_sha256": "fea7374871d4b27d30d3e4d39bb28ef6fbcc33b2c600fc05b791f153f47a295b",
+      "prepared_sha256": "5345547aedbac0ac823a895acf18a5e91cb9b1a021532c8e7646a800b565c7b2",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0056.jpg",
+      "original_zip_member": "dataset-1/20261028_121714.jpg",
+      "original_sha256": "4c061de5d485b3152b8e67ffe260428aaa20ae841bb021c32570db1b8c1def69",
+      "prepared_sha256": "3e2196b0634865e8abbd026379fb08a2535b0c4147b7dc6a60b4186344950b57",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0057.jpg",
+      "original_zip_member": "dataset-1/20261028_122108.jpg",
+      "original_sha256": "aef7dd8bbc1ed01296113fa8427e4f93ec3308b7ab75d46ed2fb1474095cb758",
+      "prepared_sha256": "496868e2bd3ee8a23c7ef9e36e5433a5ae3572c689e52bbd2ea61bf1091973e5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0058.jpg",
+      "original_zip_member": "dataset-1/20261028_122146.jpg",
+      "original_sha256": "d4e59289eb553b005468b6e54fd864fe4271c4015d44d1e0e1739ae3d82d0b9d",
+      "prepared_sha256": "43a05eab835e470ed00e3b7713c45d2827c4a367bfc58a2a18e2c7d468f45a50",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0059.jpg",
+      "original_zip_member": "dataset-1/20261028_122300.jpg",
+      "original_sha256": "8193a63b2bd8fa788c5e4ef6b1d2f0333a818c8c95b7c559b73ccc18896c959f",
+      "prepared_sha256": "50ea1c0b46c71a8de892ab6685fe5b94998ed73faf5656e08b11ee6ca6248cb5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0060.jpg",
+      "original_zip_member": "dataset-1/20261028_122357.jpg",
+      "original_sha256": "1775d628829d14e364d7dbdb77844c520eb05822d3f783cc16204a786cf14f53",
+      "prepared_sha256": "d0b69d730577cf46629025f99dd5716adc91108fad889df153ebf0a7386edd01",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0061.jpg",
+      "original_zip_member": "dataset-1/20261028_122428.jpg",
+      "original_sha256": "1804f4cc252db28b1dcd582b87b47bc367842fb55c0cec58bfd846bb9c755c3d",
+      "prepared_sha256": "79ffc0d164aeadc9ddf092088328d41ccb7ef68912ae8fe501582c0addfadf39",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0062.jpg",
+      "original_zip_member": "dataset-1/20261028_123209.jpg",
+      "original_sha256": "6222b57ba04dd77f3eb0560328a78c5367e6b9a0e8e6d4e45c34ea4f9baeccde",
+      "prepared_sha256": "451bb8e4d9386f066c8eff43bd17bb22444f5fbe2f6577b10888a1e7db9afba9",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0063.jpg",
+      "original_zip_member": "dataset-1/20261028_123316.jpg",
+      "original_sha256": "a221e45bd69f14821bc6439b5a57c77db43445e1a4e9acd0acaeedec017817e2",
+      "prepared_sha256": "a1d1b9912aac1b511513d15968fc3019686a24ae3422e8e5d8f9e61b730b6615",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0064.jpg",
+      "original_zip_member": "dataset-1/20261028_123356.jpg",
+      "original_sha256": "4df8f1e1e6e653d67c59468eda5b1c41afed94b5d45df4550993d3f07b351607",
+      "prepared_sha256": "86dd25527720d8b2ebe63be264b3239a4162d41839397ca4a1716640bd5ea0e5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0065.jpg",
+      "original_zip_member": "dataset-1/20261028_123426.jpg",
+      "original_sha256": "9f0a20e09a40e9778685d4114310774742936dce6d65cbdd0444b39e7791afca",
+      "prepared_sha256": "84d08b104425b52b95dad44c771e35940d8ceb44496ade5a5bae6f9980030474",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0066.jpg",
+      "original_zip_member": "dataset-1/20261028_123622.jpg",
+      "original_sha256": "1804bc978033a98d494a245777739889c27d545df3d5d0255a95edf2cbf756fb",
+      "prepared_sha256": "7bf6688f6dd24711bbcc9a71a46bcc84167d5f408245040cd2caf32e5f1b9b97",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0067.jpg",
+      "original_zip_member": "dataset-1/20261028_123648.jpg",
+      "original_sha256": "554b7ca2bcc3b375e5603973097b56ed9cb211a64c80ccdba3725487b935527c",
+      "prepared_sha256": "f5f82de8968b4d72114838a635f837623c10f195b365c1b94f873da0f775c508",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0068.jpg",
+      "original_zip_member": "dataset-1/20261028_123748.jpg",
+      "original_sha256": "b47ef13850da7bf293f6e2e5e0412060bbdd76c47faf2ffb85b23b2020490adb",
+      "prepared_sha256": "bdca1de0e411ec176d038c067e6ce0219d93f2fe6dc49df83670cc0852615ee7",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0069.jpg",
+      "original_zip_member": "dataset-1/20261028_123916.jpg",
+      "original_sha256": "24cb0a8ffb6294c94d9acce9d5b3a01b998b92ad84ef0833c7de53d7e7074953",
+      "prepared_sha256": "ffc5c87e114bcae1f3a77139971506a0ee0cc7754daf684a3affdcdb456d8964",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0070.jpg",
+      "original_zip_member": "dataset-1/20261028_123957.jpg",
+      "original_sha256": "865a0cff3d715bd591d71e5ab8358966bfa302d0252991a46df64db81a522f20",
+      "prepared_sha256": "24ed6b39e0940f245e3015175bf616d98275b941850134d33a2818eefcff6333",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0071.jpg",
+      "original_zip_member": "dataset-1/20261028_124043.jpg",
+      "original_sha256": "38a1b39f2de163165b818a2dac9ba88d5f435faf7513d41985794a81646aac11",
+      "prepared_sha256": "d4e7bcc2fd98048670798d42abcc802b191e569c1037804b2c455a788a1948a1",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0072.jpg",
+      "original_zip_member": "dataset-1/20261028_124216.jpg",
+      "original_sha256": "f3a3f98ec7687d237dc78078ab5d0231d563e72473db8ff68dfa1b2058992dae",
+      "prepared_sha256": "a4d9679ab16a51c2b3c8c71e1537abfc51848ba2ed02aeab0f0131e955e790cf",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0073.jpg",
+      "original_zip_member": "dataset-1/20261028_124317.jpg",
+      "original_sha256": "24f8557430c2cf1f2abf9547772e0bac4dc8ef047ff5b72aaec8c5cda9cfb632",
+      "prepared_sha256": "f34e347fdfc7292f0453e5ecb9144b1d8afeb489bb93bd79cc23ca285a9dd0e1",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0074.jpg",
+      "original_zip_member": "dataset-1/20261028_124648.jpg",
+      "original_sha256": "10f36a7861a361a6f2b735210d8d010828431d72bf775246a4d8dd3182c946e2",
+      "prepared_sha256": "b283e24a8632f217e9d0ebb7539600249af14ea785de006e98c9e0ac48c7016f",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0075.jpg",
+      "original_zip_member": "dataset-1/20261028_124833.jpg",
+      "original_sha256": "1ea2ac3ec8dbaf69946bffaacdf39d9d6c42d48d8bb488c31898ae7d98b6e8ba",
+      "prepared_sha256": "f4341380370ee412ef4b83867e0333a82a92306c25817f60fa42c235e830ab90",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0076.jpg",
+      "original_zip_member": "dataset-1/20261028_124923.jpg",
+      "original_sha256": "a1d00b34bc3c4b79a5eb5da3d20871b127d074ef8f271626309f8b346d142df9",
+      "prepared_sha256": "3ff05795ba5fe34c270453a550f8853eeafa3ff32e3d510ef2b19df1458e4305",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0077.jpg",
+      "original_zip_member": "dataset-1/20261028_125016.jpg",
+      "original_sha256": "b53aee98990adcd95babee6950c21fbbd298c607777ad08248da402c22d62402",
+      "prepared_sha256": "70ac7e9da573f92add2518c3b04ca6b2e3037d6784f7c820a9f46c9ef61ea3c7",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0078.jpg",
+      "original_zip_member": "dataset-1/20261028_125052.jpg",
+      "original_sha256": "c5e98ee39264d844b3b465bd67e9275ba2fc913b33cd06b38700668c2ce0c430",
+      "prepared_sha256": "c1b1814cd79290f00e6e6ce23ffb4623d59f0846b7a53a82d011e9dd55f5f083",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0079.jpg",
+      "original_zip_member": "dataset-1/20261028_125209.jpg",
+      "original_sha256": "dee41928657b0ff27551892bbbd1ce3d38e41831c0400100312295dac47b38f8",
+      "prepared_sha256": "19767c249637c8a695d8ed50c18ed891c62768392d0d64d6669722215926f3f0",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0080.jpg",
+      "original_zip_member": "dataset-1/20261028_125336.jpg",
+      "original_sha256": "5ddcb3f3eea71e2f64dee48d08a128db9b4ac372842d6770e82803118a0163a0",
+      "prepared_sha256": "9a41578745b7a26c9d3f29e5af566f2caf3f5e2affaf6d925ebbe3367360e40e",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0081.jpg",
+      "original_zip_member": "dataset-1/20261028_125428.jpg",
+      "original_sha256": "48fe27e869acfa4ea3cfadf3f805ff8381d67df1140a9fded2cb05a3a9a18431",
+      "prepared_sha256": "f79b2b850dfe3d1f4ba4b45dddc868d65b267f9edaa7b681aedba59d74e74dd6",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0082.jpg",
+      "original_zip_member": "dataset-1/20261028_125554.jpg",
+      "original_sha256": "b2a9ace46ff49573695cb16d380c2d0c79e771952bdc8ca28701762a31f30f5d",
+      "prepared_sha256": "1d559652327cc0f045b40393082f729514533b8135ea5714bfa4a3cc16f99ce5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0083.jpg",
+      "original_zip_member": "dataset-1/20261028_125633.jpg",
+      "original_sha256": "029f55db5c71b6363458d9435506502db0f36b6aa2886b416a4c008b874d6e07",
+      "prepared_sha256": "be41976e52b54bc4e3d94ce501198b701810f253bae06a2354e7b3cbea7665ff",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0084.jpg",
+      "original_zip_member": "dataset-1/20261028_125800.jpg",
+      "original_sha256": "f6ebeabff90012c0ccdfe4a6166192067f42652cc1e144c9c36c3f8ddc1aa7f7",
+      "prepared_sha256": "99450368ad2cd795e489208248b31fdfee45c5cd64de87f399a8e636ac05f589",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0085.jpg",
+      "original_zip_member": "dataset-1/20261028_125854.jpg",
+      "original_sha256": "a17a4654ee4db36e3a94fd58de97d98bbee8cd6d8f4168395a0b1a6399c5511b",
+      "prepared_sha256": "98d8c7a2241376ab023403181c82d63843ca9ee6f8ebc9a4af0c366581f403ea",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0086.jpg",
+      "original_zip_member": "dataset-1/20261028_130001.jpg",
+      "original_sha256": "aeecfde2d2671d29f9a09f1bf69e0b6580e93fd09dae74638371a8afc8ac21bf",
+      "prepared_sha256": "1c8579ea9ecdf2768d2d0f2f8ab06342cfe110e9bde4d26bc1c147000d45839e",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0087.jpg",
+      "original_zip_member": "dataset-1/20261028_130230.jpg",
+      "original_sha256": "d4d5aafdec67c930d054aef8514894f99690a92401c06a1861c553170f8a8324",
+      "prepared_sha256": "da37a75f725b59ee3b57fa6b697c63d998de00dc290a39319907f407319bae64",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0088.jpg",
+      "original_zip_member": "dataset-1/20261028_130404.jpg",
+      "original_sha256": "1dbbee1ed2e557eee375bb4c335485961dcb63ea453d5800f658977e18816851",
+      "prepared_sha256": "d1318df51ef17c971b1b008b2be9b7efbbdd5f527ca75a370472e35c8907c4ad",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0089.jpg",
+      "original_zip_member": "dataset-1/20261028_130558.jpg",
+      "original_sha256": "a42a6ad0550a08824bddda86f9fe558b467684006cf69aa0cd3d7e15bd82d72a",
+      "prepared_sha256": "4938d647cb1bca3b7d4209d98c8daec34872655f918f3ede0bed53fcc05667ed",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0090.jpg",
+      "original_zip_member": "dataset-1/20261028_130741.jpg",
+      "original_sha256": "13d0c246fff08b0639b11a25aebea1441e8c81ef4eada1e98c2860fdd160520f",
+      "prepared_sha256": "ca1b94d78111cbac763f13d2b75044baa19f85ea96c9517e0f19c7231daadf5a",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0091.jpg",
+      "original_zip_member": "dataset-1/20261028_130903.jpg",
+      "original_sha256": "0feb916cfd697713c4ec259e70a552ff59f0916908dcb1f79d0fc7c3a0a122f5",
+      "prepared_sha256": "f38193c04f678cef2cefe9293aaf0e8a1404ea53e8e0f43dbcb8e15e9889efa5",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0092.jpg",
+      "original_zip_member": "dataset-1/20261028_131012.jpg",
+      "original_sha256": "2254117a3afc39289776546537d32ee445bd5d39d33e7acafd7d4287ba78d359",
+      "prepared_sha256": "c0e833d3efd11ac0b6c3cc6cb39da5007a724c79a40746d8eb47340252d775b6",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0093.jpg",
+      "original_zip_member": "dataset-1/20261028_131314.jpg",
+      "original_sha256": "ec67918d37dae080d1299c208ed513f4a3bfb0e6868e6d9826a61b1ba1e01508",
+      "prepared_sha256": "0c70b2cca344a15740dc208b5a320b41b96ecfa2c509205a3fe963fdbcb11e1b",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0094.jpg",
+      "original_zip_member": "dataset-1/20261028_131505.jpg",
+      "original_sha256": "554c665700f431054ca2ac35d3e00d6d808be73c7c897fd3a0243a8ac3c04db2",
+      "prepared_sha256": "a34d37b6b2356488856ba6a6294ba21b4fb2bef60cf6a83d2fef0becc73910ec",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0095.jpg",
+      "original_zip_member": "dataset-1/20261028_131639.jpg",
+      "original_sha256": "b79417c85536c491010809cf2cd22ccd8b29c33af0e41f693f816ad47df205ab",
+      "prepared_sha256": "24594ff5ff1f7feabcf09e5f8af72945642bca635186f65c04d7497af2a467a8",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0096.jpg",
+      "original_zip_member": "dataset-1/20261028_131759.jpg",
+      "original_sha256": "5f4eb824ba44c33799f385bcdea66e64d86a06dda47c133f00304ea9fc74462c",
+      "prepared_sha256": "dbd5a888d13a5064a33f32e69e20fa89dad042035b2b71bf3c42e450808a5e4c",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0097.jpg",
+      "original_zip_member": "dataset-1/20261028_131906.jpg",
+      "original_sha256": "38b676e11e97751559fbe78254f66cb94d7595eab7a2c92b23aa1c06e0c73312",
+      "prepared_sha256": "627cbebb3d9bba4a4060a9089ab76b266094a08c02d09d6621074eee6895c4d7",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0098.jpg",
+      "original_zip_member": "dataset-1/20261028_131939.jpg",
+      "original_sha256": "207469e5e42b359e0a362cc87aa2dee3888de947035ba2d8ea8401f02dcb9037",
+      "prepared_sha256": "4a114fde26c32e85f78052e563a2e15cbe3067a02c69eea5e3c807b45eab5504",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0099.jpg",
+      "original_zip_member": "dataset-1/image-1793183082809.jpg",
+      "original_sha256": "6a383af239ffc7e4511c57188b2b121f8f77675abea84837bdf204ab534659c8",
+      "prepared_sha256": "5c85016ab5acb0dbcaf2ea31197bfecdd1f863d0830dce0f9c716f9a467ebdf4",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    },
+    {
+      "file_name": "images/real_0100.jpg",
+      "original_zip_member": "dataset-1/image-1793183220341.jpg",
+      "original_sha256": "38591e5d2ad8fc4d0f930978b56a79facd1f5442ee80c49d5de3ec413c1a87f3",
+      "prepared_sha256": "ced45f83867cb7ecfae024cd0f4a0c52cf7a8e711d372994c6821e05c049d06e",
+      "raw_size": [
+        4080,
+        3060
+      ],
+      "exif_orientation": 6,
+      "upright_original_size": [
+        3060,
+        4080
+      ],
+      "prepared_size": [
+        1536,
+        2048
+      ],
+      "duplicate_of": null,
+      "label_status": "unlabelled"
+    }
+  ],
+  "failures": [],
+  "originals_preserved": true
+}
