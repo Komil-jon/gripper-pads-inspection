@@ -24,19 +24,19 @@ The original V11 export is named `FYP_GANTRY_V11_CAMERA_CENTER_LASER_SIDE_TALL_R
 05934c77a7257417df5664fb666406c42213e2fdd58768921d1c38093ede567e
 ```
 
-This repository commit contains the layout specification and verified installer, **not yet the V11 binary STL/STEP assets**. Do not mistake the presence of this README for a complete CAD upload. The user's copy of the archive must be imported using the script below; the script avoids redundant copies of unchanged V7 components.
+**The full original V11 CAD archive is now committed in this directory**, verified byte-for-byte against SHA-256 and Git blob hashes. It contains the printable STL models, editable STEP files, S3/UltiMaker 3 print layouts, drawings, and mounting templates. Run the installer below to extract only the new V11 files into the working tree without duplicating unchanged V7 components.
 
-Run from the repository root, with the ZIP downloaded onto your Mac:
+Run from the repository root using the ZIP already in GitHub:
 
 ```bash
-python3 hardware/gantry_station_v11/install_assets.py ~/Downloads/FYP_GANTRY_V11_CAMERA_CENTER_LASER_SIDE_TALL_RISERS.zip
+python3 hardware/gantry_station_v11/install_assets.py hardware/gantry_station_v11/FYP_GANTRY_V11_CAMERA_CENTER_LASER_SIDE_TALL_RISERS.zip
 git status --short
 git add hardware/gantry_station_v11
 git commit -m "Add V11 riser and camera-laser CAD assets"
 git push origin main
 ```
 
-The import script verifies the archive hash, skips unchanged V7 references and writes SHA-256 hashes for imported assets. It does not validate fit, load capacity or Cura slicing. **Do not upload the same 53-file ZIP and a second expanded copy to the repository.**
+The import script verifies the archive hash, skips unchanged V7 references and writes SHA-256 hashes for imported assets. It does not validate fit, load capacity or Cura slicing. The archive is the canonical source; only extract individual STL/STEP files locally as needed, avoiding redundant expanded copies in GitHub.
 
 ## Required physical checks
 
