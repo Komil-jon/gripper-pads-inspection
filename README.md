@@ -7,6 +7,14 @@ surfaces and develop calibrated camera-to-conveyor scan planning. Live laser
 acquisition, physical repeatability and functional severity thresholds remain to
 be validated.
 
+## Condition and force-capacity methods — 16 November 2026
+
+[Research shortlist and experiment plan](docs/condition-assessment-methods.md):
+scan-to-CAD registration, measured damage geometry, friction/soft-contact models,
+material-specific FEA and experimental force regression. Includes primary sources,
+required material/load records and validation steps. The existing anomaly score
+does not predict strength; force-capacity models remain proposed work.
+
 ## Inspection studio — 16 November 2026
 
 Double-click **`Start_studio.command`** for the local camera-to-results dashboard
