@@ -1,16 +1,6 @@
 # Hardware
 
-`gantry_station_v7/` — 3D-printed gantry station for the conveyor inspection rig (final review package v7, 13 Nov 2026).
+- [V7 gantry station](gantry_station_v7/) — verified existing model and print package (13 November 2026): preserved columns, bottom frame, bridge, camera fixtures, scanner fit-check and original drawings.
+- [V11 gantry station](gantry_station_v11/) — tall side-riser and offset scanner positioning redesign (16 November 2026). **V11 binary STL/STEP assets still require local import** via its SHA-256-checking installer; the metadata/installer in this repository are not a replacement for the missing model files.
 
-| Folder | Contents |
-|---|---|
-| `00_START_HERE` | Assembly/printing notes, STL dimension manifest, fasteners to verify, open items |
-| `01_READY_TO_SLICE_ULTIMAKER3` | Pre-arranged print plates for Ultimaker 3 (import at 100%, no auto-arrange) |
-| `02_ALL_INDIVIDUAL_PRINTABLE_STLS` | Every printable part as a separate STL |
-| `03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT` | The existing 232 mm columns, for reference only |
-| `04_LASER_2700_100_ADAPTER` | Laser scanner face-C fit-check part and 1:1 plate template (SVG/DXF) |
-| `05_GENERIC_LAB_CAMERA_MOUNT` | Camera clamp, keeper and shim |
-| `06_ASSEMBLY_REFERENCES_NOT_FOR_PRINT` | Full and partial assembly models |
-| `07_DRAWINGS_AND_DIMENSION_CHECKS` | Layout and clearance drawings |
-
-All dimensions are in millimetres. Start with `00_START_HERE/READ_ME_FIRST_ASSEMBLY_AND_PRINTING.txt`.
+**Important:** The approximately 850 g scanCONTROL 2700-100 must use a rigid independently anchored metal support. Printed sensor adapter geometry is for fit checks only. Refer to the V11 README for optical standoff and load-safety checks.
