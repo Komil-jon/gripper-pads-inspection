@@ -1,5 +1,9 @@
 # Camera → conveyor → laser scanning
 
+For the unified local web interface, start **`Start_studio.command`**.
+The [Inspection Studio guide](studio.md) covers camera capture, conveyor controls,
+scan imports, 3D/profile views, analysis and saved runs.
+
 Working software foundation added on 13 November 2026. The current milestone is
 **stationary camera capture → pad geometry → finite motion plan → simulated scan
 data**. Bounded live conveyor moves are available separately after calibration

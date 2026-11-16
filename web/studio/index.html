@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="station-token" content="__STATION_TOKEN__">
+  <meta name="theme-color" content="#303033">
+  <title>Gripper · Inspection studio</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="m8 6 1.5-2h5L16 6h4v14H4V6Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-station" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="7" rx="3.5"/><path d="M7 18v3m10-3v3M6 11V3h12v8m-6-8v5m-2-2 2 2 2-2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M3 12h18m-13 4 4-4 4 4"/></symbol>
+  <symbol id="i-runs" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/></symbol>
+  <symbol id="i-setup" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
+<div class="shell">
+  <aside class="rail" aria-label="Main navigation">
+    <a class="brand" href="#station" aria-label="Gripper station"><span>g</span><i></i></a>
+    <nav><a class="rail-link active" href="#station"><svg><use href="#i-station"/></svg><span>Station</span></a>
+      <a class="rail-link" href="#scans"><svg><use href="#i-scan"/></svg><span>Scans</span></a>
+      <a class="rail-link" href="#runs"><svg><use href="#i-runs"/></svg><span>Runs</span></a>
+      <button class="rail-link" data-setup><svg><use href="#i-setup"/></svg><span>Setup</span></button></nav>
+    <div class="rail-foot"><span class="online-dot"></span><span>LOCAL</span></div>
+  </aside>
+  <main id="station">
+    <header class="topbar"><div class="wordmark">GRIPPER<span> / INSPECTION STUDIO</span></div>
+      <div class="top-actions"><span class="local-indicator"><i></i><span id="connection-label">Connecting</span></span>
+        <label class="mode-switch"><span class="sr-only">Station mode</span><select id="mode"><option value="simulation">Simulation</option><option value="hardware">Hardware</option></select></label>
+        <button class="stop-button" id="stop"><span class="stop-square"></span>Stop station</button></div>
+    </header>
+    <section class="intro rise"><div><p class="eyebrow">THE INSPECTION WORKSPACE</p><h1>See clearly. <span>Move precisely.</span></h1>
+      <p class="intro-copy">One place to observe, position, scan and understand your gripper pads.</p></div><div class="session-stamp"><span>STATION 01</span><strong id="clock">—</strong><small id="phase-label">Ready for your next inspection</small></div></section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div class="workflow rise" aria-label="Inspection sequence">
+      <a href="#observe" class="step current" data-step="observe"><span class="step-number">01</span><div><b>Observe</b><small>Camera & detection</small></div><svg><use href="#i-arrow"/></svg></a>
+      <a href="#position" class="step" data-step="position"><span class="step-number">02</span><div><b>Position</b><small>Conveyor & alignment</small></div><svg><use href="#i-arrow"/></svg></a>
+      <a href="#scans" class="step" data-step="scan"><span class="step-number">03</span><div><b>Scan</b><small>Profiles & surface</small></div><svg><use href="#i-arrow"/></svg></a>
+      <a href="#review" class="step" data-step="review"><span class="step-number">04</span><div><b>Review</b><small>Analysis & results</small></div><svg><use href="#i-check"/></svg></a>
+    </div>
+    <section class="workspace-grid rise">
+      <article class="card camera-card" id="observe">
+        <div class="card-head"><div><span class="section-index">01 / VISION</span><h2>A closer look</h2></div><span class="badge" id="camera-badge"><i></i>Dataset preview</span></div>
+        <figure class="camera-viewport"><img id="camera-frame" src="/api/frame.jpg" alt="Gripper-pad camera or dataset frame; detection overlay appears after inspection">
+          <div class="frame-top"><span class="frame-label" id="frame-label">SAMPLE FRAME · NOT LIVE</span><div class="segmented dark" aria-label="Image display"><button class="selected" data-layer="overlay">Detection</button><button data-layer="raw">Source</button></div></div>
+          <span class="corner corner-tl"></span><span class="corner corner-tr"></span><span class="corner corner-bl"></span><span class="corner corner-br"></span>
+          <div class="frame-bottom"><span id="frame-caption">Your trained models are one click away.</span><span id="frame-resolution">1024 × 768</span></div>
+        </figure>
+        <div class="vision-metrics"><div><small>PADS DETECTED</small><strong id="pad-count">—</strong></div><div><small>CONFIDENCE</small><strong id="confidence">—</strong></div><div><small>PAD LENGTH</small><strong id="pad-length">— <em>mm</em></strong></div><div><small>INFERENCE</small><strong id="inference">— <em>ms</em></strong></div></div>
+        <div class="camera-actions"><button class="button primary" id="demo"><svg><use href="#i-play"/></svg>Try dataset frame</button><button class="button" id="upload-image"><svg><use href="#i-upload"/></svg>Upload photo</button><button class="button icon-only" id="save-observation" disabled aria-label="Save this observation and its source image"><svg><use href="#i-download"/></svg></button></div>
+        <div class="camera-connect"><div><span class="status-dot" id="camera-dot"></span><span id="camera-state">Camera disconnected</span><small id="model-state">Existing CV pipeline · loads on first inspection</small></div><button class="text-button" id="connect-camera">Connect camera <span>↗</span></button><button class="text-button" id="capture-camera" hidden>Capture & hold</button></div>
+      </article>
+      <div class="control-stack" id="position">
+        <article class="card station-card"><div class="card-head compact"><div><span class="section-index">02 / MOTION</span><h2>The station, at a glance</h2></div><span class="tiny-label" id="motion-label">IDLE</span></div>
+          <svg class="station-drawing" viewBox="0 0 480 180" role="img" aria-label="Animated schematic of the camera, conveyor and laser line. Movement is a visual estimate.">
+            <defs><linearGradient id="belt-fill" x2="0" y2="1"><stop stop-color="#575655"/><stop offset="1" stop-color="#39393c"/></linearGradient><linearGradient id="beam-fill" x2="0" y2="1"><stop stop-color="#ffe4b5" stop-opacity=".1"/><stop offset="1" stop-color="#d9b477" stop-opacity=".45"/></linearGradient></defs>
+            <path d="M64 122h354m-312 18v22m267-22v22M93 162h26m241 0h26" class="schematic-line"/>
+            <rect x="58" y="108" width="366" height="34" rx="17" fill="url(#belt-fill)" stroke="#8b877f"/><circle cx="76" cy="125" r="9" class="roller"/><circle cx="406" cy="125" r="9" class="roller"/>
+            <g class="belt-ticks"><path d="M105 110v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29m25-29v29"/></g>
+            <path d="M154 23h182v13" class="schematic-line"/><rect x="131" y="23" width="46" height="25" rx="5" class="sensor"/><circle cx="154" cy="38" r="7" class="sensor-lens"/><path d="m154 48-28 58h56Z" class="camera-cone"/>
+            <rect x="309" y="27" width="56" height="34" rx="5" class="sensor"/><path d="m335 61-23 45h47Z" fill="url(#beam-fill)"/><path d="M335 62v47" class="laser-line"/>
+            <g id="pad-schematic"><path d="m140 88 26-8 25 10-26 9Z" fill="#d4b580"/><path d="m140 88 25 11v10l-25-11Z" fill="#9e7e4b"/><path d="m165 99 26-9v10l-26 9Z" fill="#b59660"/><path d="m147 88 19-5 18 7-19 6Z" fill="#edd5ac"/></g>
+            <text x="154" y="14" text-anchor="middle">CAMERA</text><text x="337" y="17" text-anchor="middle">scanCONTROL</text><path d="M164 72h159m-5-4 5 4-5 4" class="dimension"/><text x="244" y="66" text-anchor="middle" id="offset-label">100 mm · provisional</text><text x="242" y="172" text-anchor="middle" id="station-caption">Fixed camera. Controlled forward travel.</text>
+          </svg>
+          <div class="motion-track"><i id="motion-progress"></i></div>
+          <div class="station-readout"><span id="belt-travel">0.00 <small>mm simulated travel</small></span><span id="calibration-state">Calibration needed</span></div>
+        </article>
+        <article class="card control-card"><div class="control-title"><h3>Conveyor control</h3><span class="badge" id="arduino-badge"><i></i>Simulated</span></div>
+          <div id="arduino-connect" class="arduino-connect" hidden><label>Arduino serial port<select id="serial-port"><option value="">Select a port</option></select></label><button class="button" id="connect-arduino">Connect</button><p id="serial-hint"></p></div>
+          <div class="motion-fields"><label>Travel distance<div class="unit-input"><input id="distance" type="number" min="0.1" max="300" step="0.1" value="10"><span>mm</span></div></label><label>Belt speed<div class="unit-input"><input id="speed" type="number" min="0.1" max="10" step="0.1" value="5"><span>mm/s</span></div></label></div>
+          <div class="move-actions"><div class="quick-distances" aria-label="Preset travel distance"><button data-distance="5">5 mm</button><button data-distance="10" class="selected">10 mm</button><button data-distance="25">25 mm</button></div><button class="button" id="move">Move belt <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="plan-strip"><div><span class="status-dot"></span><span id="plan-status">Inspect a pad to calculate its position</span></div><button class="text-button" id="position-pad" disabled>Position pad ↗</button></div>
+          <button class="button cycle-button" id="run-cycle" disabled><svg><use href="#i-play"/></svg><span>Run inspection preview</span><small>SIMULATION</small></button>
+          <p class="control-note" id="control-note">No hardware commands. Preview motion plays at up to 4× speed.</p>
+        </article>
+      </div>
+    </section>
+    <section class="workspace-grid scans-grid rise" id="scans">
+      <article class="card scan-card"><div class="card-head"><div><span class="section-index">03 / SURFACE</span><h2>Beyond the image</h2></div><button class="button subtle" id="import-scan"><svg><use href="#i-upload"/></svg>Import profiles</button></div>
+        <div class="scan-toolbar"><div class="segmented" aria-label="Scan view"><button class="selected" data-view="surface">3D surface</button><button data-view="heatmap">Height map</button><button data-view="profile">Profile</button></div><span class="scanner-status" id="scanner-status"><i></i>SDK not connected</span></div>
+        <div class="surface-viewport"><canvas id="surface-canvas" aria-label="Interactive scan visualisation; drag to rotate the 3D surface" role="img"></canvas><div class="surface-empty" id="surface-empty"><svg><use href="#i-scan"/></svg><strong>A new dimension of detail.</strong><span>Run a preview or import a scanner export.</span></div><div class="view-caption" id="view-caption">TRANSVERSE × TRAVEL × HEIGHT</div><span class="scan-provenance" id="scan-provenance" hidden></span></div>
+        <div class="scan-footer"><div class="colour-key"><span>HEIGHT</span><i></i><small id="height-range">No samples yet</small></div><span id="point-count">Drag to rotate · scroll to zoom</span></div>
+        <div class="profile-select"><label for="profile-index">Profile</label><input type="range" id="profile-index" min="0" max="0" value="0" disabled><output id="profile-number">—</output></div>
+      </article>
+      <article class="card analysis-card" id="review"><div class="card-head"><div><span class="section-index">04 / UNDERSTAND</span><h2>The surface, in numbers</h2></div><svg class="section-icon"><use href="#i-scan"/></svg></div>
+        <div class="outcome"><span class="outcome-symbol" id="outcome-symbol">○</span><div><small>INSPECTION OUTCOME</small><h3 id="outcome-title">Waiting for a scan</h3><p id="outcome-copy">Your measurements and data quality will appear here.</p></div></div>
+        <div class="analysis-metrics"><div><small>MEDIAN HEIGHT</small><strong id="median-height">— <em>mm</em></strong></div><div><small>HEIGHT SPREAD <span title="95th percentile minus 5th percentile">ⓘ</span></small><strong id="height-spread">— <em>mm</em></strong></div><div><small>PLANE RMS</small><strong id="plane-rms">— <em>mm</em></strong></div><div><small>VALID SAMPLES</small><strong id="valid-percent">— <em>%</em></strong></div></div>
+        <div class="quality-row"><span>Capture quality</span><strong id="quality-label">—</strong></div><div class="quality-track"><i id="quality-progress"></i></div>
+        <div class="analysis-detail"><span><i class="status-dot"></i><b id="profile-count">—</b> profiles</span><span><b id="missing-count">—</b> missing sequences</span></div>
+        <div class="surface-model"><span>Camera surface model</span><b id="surface-model-result">Awaiting inspection</b></div>
+        <p class="analysis-note" id="analysis-note">Geometry and data quality guide your review. Crack severity and holding strength need experimental validation.</p>
+        <button class="button export-button" id="export-run" disabled><svg><use href="#i-download"/></svg>Export inspection bundle<svg><use href="#i-arrow"/></svg></button>
+      </article>
+    </section>
+    <section class="bottom-grid rise" id="runs"><article class="card runs-card"><div class="card-head compact"><div><span class="section-index">YOUR WORK, KEPT TOGETHER</span><h2>Recent inspections</h2></div><span class="tiny-label" id="run-count">0 RUNS</span></div><div id="runs-list" class="runs-list"><p class="empty-copy">Completed previews and imported scans are saved here automatically.</p></div></article>
+      <article class="card activity-card"><div class="card-head compact"><div><span class="section-index">THE STATION'S PULSE</span><h2>Activity</h2></div><span class="pulse-dot"></span></div><ol id="activity-list" class="activity-list"></ol></article></section>
+    <footer class="page-footer"><span><span class="footer-mark">g</span> GRIPPER <i>·</i> Camera-guided surface inspection</span><span>Built with the rhythm of Eternal.</span></footer>
+  </main>
+</div>
+<input type="file" id="image-file" accept="image/jpeg,image/png" hidden><input type="file" id="scan-file" accept=".json,.jsonl,.csv" hidden><input type="file" id="config-file" accept=".json" hidden>
+<div class="drawer-backdrop" id="settings-backdrop" hidden><aside class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="card-head"><div><span class="section-index">MAKE IT YOUR STATION</span><h2 id="settings-title">Station setup</h2></div><button class="button icon-only" id="close-settings" aria-label="Close setup"><svg><use href="#i-close"/></svg></button></div>
+  <section><h3>Camera</h3><p>Use the camera attached to the laptop running this server.</p><label>Camera index<input type="number" id="camera-index" min="0" max="12" value="0"></label><label class="checkbox-label"><input type="checkbox" id="live-detection" checked>Continuous detection while observing</label><small>Capture & hold freezes the inspection used for positioning.</small></section>
+  <section><h3>Station geometry</h3><div class="setup-state" id="setup-calibration">No measured calibration loaded</div><div class="setup-fields"><label>Camera → laser line<div class="unit-input"><input id="setup-offset" type="number" step="0.1"><span>mm</span></div></label><label>Scan speed<div class="unit-input"><input id="setup-scan-speed" type="number" min="0.1" step="0.1"><span>mm/s</span></div></label><label>Profile rate<div class="unit-input"><input id="setup-rate" type="number" min="1" step="1"><span>Hz</span></div></label></div>
+    <p>Import the measured configuration made by the calibration tools. Changing these values does not calibrate the camera or belt.</p><div class="settings-actions"><button class="button" id="import-config">Import configuration</button><a class="button" href="/api/config">Export</a></div><details><summary>Advanced configuration</summary><textarea id="config-editor" spellcheck="false" aria-label="Station configuration JSON"></textarea></details><button class="button primary full-width" id="save-config">Save station setup</button></section>
+  <section><h3>scanCONTROL 2700/100</h3><p>Direct acquisition needs the sensor-matched Micro-Epsilon SDK and interface. Until connected, use the preview or import normalised profiles.</p><p class="schema-note">JSON / JSONL: <code>sequence, t_mm[], z_mm[], valid[]</code><br>Optional: <code>time_s, belt_travel_mm</code><br>CSV: one row per point with these scalar columns.</p><p>Imported provenance is unverified. Invalid points are retained; analysis uses valid samples inside the scan window.</p></section>
+  <section><h3>Arduino Uno</h3><p>Use the repository's bounded-move firmware at 115200 baud. Close Serial Monitor before connecting. Motion needs measured pulses/mm; software stop does not remove motor power.</p><code class="code-block">pip install -r requirements-station.txt</code></section>
+</aside></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>

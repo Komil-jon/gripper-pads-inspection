@@ -1,6 +1,7 @@
 """Versioned serial transport for firmware/conveyor/conveyor.ino only."""
 
 import math
+import threading
 import time
 import uuid
 
@@ -14,6 +15,7 @@ class SerialConveyor:
             serial_factory = serial.Serial
         self.link = serial_factory(port, baudrate=115200, timeout=.05, write_timeout=1)
         self._input = b""
+        self._write_lock = threading.Lock()
         try:
             deadline = time.monotonic() + boot_timeout_s
             next_hello = 0
@@ -33,7 +35,8 @@ class SerialConveyor:
             raise
 
     def _send(self, message):
-        self.link.write((message + "\n").encode("ascii"))
+        with self._write_lock:
+            self.link.write((message + "\n").encode("ascii"))
 
     def _read(self):
         if b"\n" not in self._input:
@@ -45,7 +48,7 @@ class SerialConveyor:
         line, self._input = self._input.split(b"\n", 1)
         return line.decode("ascii", errors="replace").strip()
 
-    def move(self, spec):
+    def move(self, spec, stop_event=None, on_progress=None):
         count, rate, accel = (spec[k] for k in ("pulses", "rate_pulses_s", "acceleration_pulses_s2"))
         if any(type(x) is not int for x in (count, rate, accel)):
             raise ValueError("Pulse command values must be integers")
@@ -54,14 +57,22 @@ class SerialConveyor:
         command_id = uuid.uuid4().hex[:8]
         peak = min(rate, math.sqrt(count * accel))
         # Generous bound for the initial low-rate prototype, still finite.
-        deadline = time.monotonic() + 2 * (count / peak + peak / accel) + 5
+        started = time.monotonic()
+        ideal_duration = count / peak + peak / accel
+        deadline = started + 2 * ideal_duration + 5
         acknowledged = False
         ack_deadline = time.monotonic() + 1
         next_ping = time.monotonic() + .2
         try:
+            if stop_event is not None and stop_event.is_set():
+                raise RuntimeError("Move was cancelled before it started")
             self._send(f"MOVE {command_id} {count} {rate} {accel}")
             while time.monotonic() < deadline:
                 now = time.monotonic()
+                if stop_event is not None and stop_event.is_set():
+                    raise RuntimeError("Move stopped by the operator; belt position is unknown")
+                if on_progress:
+                    on_progress(min(.95, (now - started) / ideal_duration))
                 if not acknowledged and now >= ack_deadline:
                     raise TimeoutError("Conveyor did not acknowledge move within one second")
                 if now >= next_ping:
@@ -73,6 +84,8 @@ class SerialConveyor:
                 elif line.startswith(f"DONE {command_id} "):
                     if not acknowledged or line != f"DONE {command_id} {count}":
                         raise RuntimeError("Move completion did not match acknowledged pulse count")
+                    if on_progress:
+                        on_progress(1)
                     return {"command_id": command_id, "pulses_emitted": count,
                             "position_feedback": "unavailable"}
                 elif line.startswith(("ERROR", "FAULT", "STOPPED")):

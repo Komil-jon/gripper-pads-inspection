@@ -7,6 +7,19 @@ surfaces and develop calibrated camera-to-conveyor scan planning. Live laser
 acquisition, physical repeatability and functional severity thresholds remain to
 be validated.
 
+## Inspection studio — 16 November 2026
+
+Double-click **`Start_studio.command`** for the local camera-to-results dashboard
+at [127.0.0.1:8771](http://127.0.0.1:8771). It uses the existing trained CV models,
+supports camera capture, bounded Arduino commands, animated station monitoring,
+scan-profile import, interactive 3D/height/profile views, descriptive analysis and
+saved export bundles. Starts in simulation with no devices opened. Direct
+scanCONTROL acquisition still needs its matching SDK. [Studio guide](docs/integration/studio.md).
+
+```bash
+.venv/bin/python scripts/station/studio_server.py --open
+```
+
 ## Station integration — 13 November 2026
 
 [Camera → conveyor → scan guide](docs/integration/README.md): a separate station
