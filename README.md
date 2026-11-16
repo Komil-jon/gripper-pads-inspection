@@ -11,9 +11,11 @@ be validated.
 
 Double-click **`Start_studio.command`** for the local camera-to-results dashboard
 at [127.0.0.1:8771](http://127.0.0.1:8771). It uses the existing trained CV models,
-supports camera capture, bounded Arduino commands, animated station monitoring,
-scan-profile import, interactive 3D/height/profile views, descriptive analysis and
-saved export bundles. Starts in simulation with no devices opened. Direct
+uses solid Plans charcoal/gold colours, consistent icons and separate Control,
+Scan & results, Saved runs and Calibration tabs. It supports camera capture,
+two-mark stop-line calibration, faster camera-checked approach, slower steady
+scan planning, bounded Arduino commands, scan-profile import, interactive
+3D/height/profile views and saved export bundles. Starts in simulation with no devices opened. Direct
 scanCONTROL acquisition still needs its matching SDK. [Studio guide](docs/integration/studio.md).
 
 ```bash

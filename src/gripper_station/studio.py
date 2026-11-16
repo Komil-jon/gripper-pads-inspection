@@ -5,6 +5,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import io
 import json
+import math
 import platform
 from pathlib import Path
 import secrets
@@ -51,6 +52,8 @@ class Studio:
         self.record = None
         self.overlay = None
         self.plan = None
+        self.positioned_plan = None
+        self.inspection_config = None
         self.analysis = None
         self.pipeline = None
         self.pipeline_factory = pipeline_factory
@@ -69,6 +72,7 @@ class Studio:
                                    "position_source": "simulation", "last_move": None},
                       "scanner": {"connected": False, "backend": "unavailable", "model": "scanCONTROL 2700/100"},
                       "inspection": None, "plan": None, "plan_error": None, "analysis": None, "run_id": None,
+                      "positioning": {"status": "not_positioned", "gap_mm": None, "corrections": 0},
                       "events": [], "started_at": now()}
         self.event("Station ready", "Choose a dataset frame or connect your camera.")
 
@@ -134,6 +138,8 @@ class Studio:
     def invalidate_plan(self):
         with self.lock:
             self.plan = None
+            self.positioned_plan = None
+            self.state["positioning"] = {"status": "not_positioned", "gap_mm": None, "corrections": 0}
             self.state["plan"] = None
             self.state["plan_error"] = "Capture a stationary frame to calculate a new position."
 
@@ -167,6 +173,10 @@ class Studio:
                                     homography_px_to_st_mm=[[.1, 0, -w*.05], [0, .1, -h*.05], [0, 0, 1]])
             config["scan"]["usable_t_range_mm"] = [-50, 50]
             config["conveyor"]["calibrated"] = False
+            from .calibration import mapping_fingerprint
+            stop = config.get("positioning", {}).get("stop_line")
+            if stop and stop.get("camera_mapping_sha256") != mapping_fingerprint(config["camera"]):
+                config["positioning"]["stop_line"] = None
         plan, error = None, None
         try:
             plan = plan_scan(record, config)
@@ -175,6 +185,9 @@ class Studio:
         _, encoded = cv2.imencode(".jpg", overlay, [cv2.IMWRITE_JPEG_QUALITY, 87])
         with self.lock:
             self.record, self.overlay, self.plan = record, overlay, plan
+            self.positioned_plan = None
+            self.state["positioning"] = {"status": "not_positioned", "gap_mm": None, "corrections": 0}
+            self.inspection_config = config
             self.inspected_at = time.monotonic()
             self.frame = image.copy()
             self.jpeg = encoded.tobytes()
@@ -186,7 +199,7 @@ class Studio:
             self.state["plan"] = plan
             self.state["plan_error"] = error
             self.state["camera"]["source"] = source
-            self.state["camera"]["frame_version"] = time.time_ns()
+            self.state["camera"]["frame_version"] = str(time.time_ns())
         if source != "camera_live":
             self.event("Frame inspected", f"{len(objects)} pad(s) · {record['summary']['verdict'].replace('_', ' ')}")
 
@@ -225,6 +238,7 @@ class Studio:
                     image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                     with self.camera_lock:
                         self.camera_frame = image
+                        self.camera_frame_captured_at = time.monotonic()
                     current = time.monotonic()
                     with self.lock:
                         detect = self.state["camera"]["live_detection"] and not self.state["busy"]
@@ -236,7 +250,7 @@ class Studio:
                         _, encoded = cv2.imencode(".jpg", frame)
                         with self.lock:
                             self.jpeg = encoded.tobytes()
-                            self.state["camera"]["frame_version"] = time.time_ns()
+                            self.state["camera"]["frame_version"] = str(time.time_ns())
                         last_preview = current
                     self.camera_stop.wait(.03)
             except Exception as error:
@@ -302,6 +316,19 @@ class Studio:
             positive(belt[key], key)
         for key in ("speed_mm_s", "profile_rate_hz", "edge_margin_mm"):
             positive(scan[key], key)
+        positioning = config.get("positioning", {})
+        for key, default in (("verify_window_mm", 5), ("fine_speed_mm_s", 2)):
+            positive(positioning.get(key, default), key)
+        if not 1 <= positioning.get("max_corrections", 8) <= 20 or not 0 <= positioning.get("settle_time_s", .15) <= 1:
+            raise ValueError("Positioning needs 1–20 corrections and 0–1 seconds settling time")
+        stop = positioning.get("stop_line")
+        if stop:
+            from .calibration import mapping_fingerprint, stop_line_from_marks
+            if stop.get("camera_mapping_sha256") != mapping_fingerprint(camera):
+                raise ValueError("Stop-line mapping changed; select the two marks again")
+            checked = stop_line_from_marks(stop["points_xy_px"], camera, stop["clearance_mm"], stop["tolerance_mm"])
+            if abs(checked["s_mm"] - stop["s_mm"]) > 1e-6 or checked["t_range_mm"] != stop["t_range_mm"]:
+                raise ValueError("Stop-line coordinates do not match the selected marks")
         with self.lock:
             if self.state["busy"]:
                 raise StationBusy("Configuration cannot change during an operation")
@@ -309,6 +336,33 @@ class Studio:
             write_json(self.output / "station.local.json", self.config)
             self.invalidate_plan()
         self.event("Station configuration saved", "Recapture the pad before positioning.")
+
+    def define_stop_line(self, marks, image_size, frame_version, clearance=2, tolerance=.5):
+        from .calibration import stop_line_from_marks
+        with self.lock:
+            if self.state["busy"]:
+                raise StationBusy("Finish the current operation before marking the stop line")
+            if self.frame is None or self.inspection_config is None:
+                raise ValueError("Capture a camera frame before selecting the stop-line marks")
+            if list(self.frame.size) != image_size or self.state["camera"].get("frame_version") != frame_version:
+                raise ValueError("The camera frame changed; capture and mark it again")
+            if self.state["camera"]["connected"] and self.state["camera"]["source"] != "camera_capture":
+                raise ValueError("Capture and hold the camera frame before selecting marks")
+            config = deepcopy(self.inspection_config)
+            stop = stop_line_from_marks(marks, config["camera"], clearance, tolerance)
+            stop["calibrated"] = (stop["calibrated"] and self.state["camera"]["connected"] and
+                                   self.state["inspection"]["source"] == "camera_capture")
+            config.setdefault("positioning", {})["stop_line"] = stop
+            self.update_config(config)
+            self.inspection_config = deepcopy(config)
+            try:
+                self.plan = plan_scan(self.record, config)
+                self.state["plan"] = self.plan
+                self.state["plan_error"] = None
+            except ValueError as error:
+                self.state["plan_error"] = str(error)
+        self.event("Stop line saved", "Two side marks registered to the current camera plane; no motor movement.")
+        return stop
 
     def connect_conveyor(self, port):
         if self.state["mode"] != "hardware":
@@ -394,13 +448,88 @@ class Studio:
         if self.state["mode"] == "hardware":
             if plan["simulation_only"] or not record.get("image") or self.state["inspection"]["source"] != "camera_capture" or time.monotonic() - self.inspected_at > 30:
                 raise ValueError("Hardware positioning requires a fresh stationary camera capture and measured camera/belt calibration")
-        self.move(plan["position_move"])
+            if not plan["positioning"]["line_calibrated"] or not self.state["camera"]["connected"]:
+                raise ValueError("Calibrate the two stop-line marks and connect the camera before positioning")
+            self._position_with_camera(plan)
+        else:
+            if plan["position_move"]["pulses"]:
+                self.move(plan["position_move"])
+            if not self.cancel.is_set():
+                self.positioned_plan = plan
+                self.state["positioning"] = {"status": "at_line", "gap_mm": 0, "corrections": 0, "simulated": True}
+                self.state["phase"] = "at_line"
+
+    def _capture_for_position(self, after):
+        while not self.cancel.is_set() and time.monotonic() - after < 3:
+            with self.camera_lock:
+                if self.state["camera"]["connected"] and getattr(self, "camera_frame_captured_at", 0) > after:
+                    return self.camera_frame.copy()
+            self.cancel.wait(.03)
+        raise ValueError("No fresh camera frame after movement; positioning stopped")
+
+    def _position_with_camera(self, plan):
+        options = self.config.get("positioning", {})
+        window = positive(options.get("verify_window_mm", 5), "verify window")
+        fine_speed = min(positive(options.get("fine_speed_mm_s", 2), "fine speed"), self.config["conveyor"]["position_speed_mm_s"])
+        travelled = 0
+        try:
+            image = self._capture_for_position(time.monotonic())
+            self.inspect(image, "camera_capture")
+            plan = self.plan
+            if not plan:
+                raise ValueError(self.state["plan_error"] or "Current pad position could not be verified")
+            for iteration in range(int(options.get("max_corrections", 8)) + 1):
+                if self.cancel.is_set():
+                    return
+                gap = plan["positioning"]["gap_to_target_mm"]
+                with self.lock:
+                    self.state["positioning"] = {"status": "verifying", "gap_mm": gap, "corrections": iteration, "simulated": False}
+                if gap <= plan["positioning"]["tolerance_mm"]:
+                    positioned = plan_scan(self.record, self.config, positioned=True)
+                    with self.lock:
+                        self.positioned_plan = positioned
+                        self.plan = None
+                        self.state.update(plan=None, phase="at_line")
+                        self.state["positioning"]["status"] = "at_line"
+                    self.event("Pad positioned", "Camera checked the leading edge before the stop line.", "success")
+                    return
+                if iteration == int(options.get("max_corrections", 8)):
+                    break
+                distance = gap - window if gap > window else min(2, gap * .75)
+                ppm = self.config["conveyor"]["pulses_per_mm"]
+                distance = math.floor(distance * ppm) / ppm
+                if distance <= 0:
+                    raise ValueError("Position tolerance is smaller than the belt pulse resolution")
+                speed = self.config["conveyor"]["position_speed_mm_s"] if gap > window else fine_speed
+                spec = self.make_move(distance, speed)
+                travelled += spec["distance_mm"]
+                if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
+                    raise ValueError("Camera-guided approach exceeds the cycle travel limit")
+                before_s = plan["geometry"]["s_max_mm"]
+                self.move(spec)
+                if self.cancel.is_set():
+                    return
+                self.cancel.wait(options.get("settle_time_s", .15))
+                image = self._capture_for_position(time.monotonic())
+                self.inspect(image, "camera_capture")
+                plan = self.plan
+                if not plan:
+                    raise ValueError(self.state["plan_error"] or "Pad or stop line could not be verified")
+                actual_progress = plan["geometry"]["s_max_mm"] - before_s
+                if actual_progress < min(distance * .2, .2):
+                    raise ValueError("Camera did not confirm forward pad movement; check slip, direction and detection")
+            raise ValueError("Pad did not reach the stop tolerance within the correction limit")
+        except Exception:
+            self.invalidate_plan()
+            self.state["positioning"]["status"] = "verification_failed"
+            raise
 
     def cycle(self):
         if self.state["mode"] != "simulation":
             raise ValueError("Automatic acquisition is unavailable until the scanCONTROL SDK driver is installed. Use bounded conveyor controls or import a scanner export.")
         with self.lock:
-            plan = deepcopy(self.plan)
+            already_positioned = self.positioned_plan is not None
+            plan = deepcopy(self.positioned_plan or self.plan)
             record = deepcopy(self.record)
             frame = self.frame.copy() if self.frame else None
             overlay = self.overlay.copy() if self.overlay is not None else None
@@ -409,7 +538,8 @@ class Studio:
             raise ValueError("Inspect one full pad before starting the simulated cycle")
         run_id = secrets.token_hex(8)
         folder = self.runs / run_id
-        self.animate_move(plan["position_move"], "positioning")
+        if not already_positioned and plan["position_move"]["pulses"]:
+            self.animate_move(plan["position_move"], "positioning")
         if self.cancel.is_set():
             self.invalidate_plan()
             return
@@ -421,6 +551,7 @@ class Studio:
         with self.lock:
             self.state["phase"] = "analysing"
         manifest = simulate_scan(plan, folder)
+        manifest["position_already_completed"] = already_positioned
         profiles = normalise_profiles([json.loads(line) for line in (folder / "profiles.jsonl").read_text().splitlines()])
         g = plan["geometry"]
         entry = plan["station"]["scan"]["laser_line_s_mm"] - g["s_max_mm"] - plan["position_move"]["distance_mm"]
@@ -443,7 +574,7 @@ class Studio:
         with self.lock:
             self.analysis = analysis
             self.state.update(analysis=analysis, run_id=run_id, phase="complete", progress=1)
-            self.state["conveyor"]["position_mm"] += plan["position_move"]["distance_mm"] + plan["scan_move"]["distance_mm"]
+            self.state["conveyor"]["position_mm"] += (0 if already_positioned else plan["position_move"]["distance_mm"]) + plan["scan_move"]["distance_mm"]
         self.invalidate_plan()
         self.event("Inspection preview complete", f"{len(profiles)} synthetic profiles saved with the source frame and plan.", "success")
 

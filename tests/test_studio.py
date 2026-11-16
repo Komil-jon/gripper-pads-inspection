@@ -93,11 +93,12 @@ class FakePipeline:
     choice = SimpleNamespace(folder=Path("test-v3"))
     conf = .9
     damage = None
+    offset_x = 0
 
     def inspect(self, image, source):
         w, h = image.size
         body = np.zeros((h, w), bool)
-        body[h//3:h//2, w//3:w//2] = True
+        body[h//3:h//2, w//3+self.offset_x:w//2+self.offset_x] = True
         predictions = [{"component": body, "contact": body.copy(), "box": [w//3, h//3, w//2, h//2], "score": .9}]
         record = make_record(predictions, image.size, {"inspection_id": "fake", **source}, {}, .9, .5)
         record["summary"] = {"pads": 1, "verdict": "detected_only"}
@@ -219,7 +220,7 @@ class StudioTests(unittest.TestCase):
         self.assertIsNone(self.studio.conveyor)
         self.assertFalse(self.studio.state["conveyor"]["position_known"])
 
-    def test_hardware_position_rejects_old_capture_and_accepts_fresh_calibrated_capture(self):
+    def test_hardware_position_rejects_old_capture_and_missing_stop_line(self):
         self.studio.set_mode("hardware")
         self.studio.conveyor = FakeBelt()
         self.studio.config["camera"]["calibrated"] = True
@@ -229,9 +230,9 @@ class StudioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fresh stationary"):
             self.studio.position()
         self.studio.inspect(Image.new("RGB", (1280, 720)), "camera_capture")
-        self.studio.position()
-        self.assertEqual(len(self.studio.conveyor.moves), 1)
-        self.assertIsNone(self.studio.plan)
+        with self.assertRaisesRegex(ValueError, "stop-line"):
+            self.studio.position()
+        self.assertEqual(len(self.studio.conveyor.moves), 0)
 
     def test_busy_guard_and_immediate_stop(self):
         gate = threading.Event()
@@ -341,6 +342,21 @@ class StudioHttpTests(unittest.TestCase):
             self.assertTrue({"source.png", "overlay.jpg", "inspection.json", "manifest.json"} <= set(archive.namelist()))
         with self.assertRaises(HTTPError):
             urlopen(self.url+"/api/runs/../../.capture-server-token")
+
+    def test_stop_line_endpoint_uses_exact_held_frame_identity(self):
+        self.studio.demo()
+        snapshot = self.studio.snapshot()
+        version = snapshot["camera"]["frame_version"]
+        self.assertIsInstance(version, str)
+        payload = {"points_xy_px": [[900, 60], [900, 710]], "image_size_px": [1024, 768],
+                   "frame_version": version, "clearance_mm": 2, "tolerance_mm": .5}
+        self.post("/api/calibration/stop-line", payload).close()
+        self.assertEqual(self.studio.config["positioning"]["stop_line"]["points_xy_px"], payload["points_xy_px"])
+        self.assertFalse(self.studio.config["positioning"]["stop_line"]["calibrated"])
+        payload["frame_version"] = "old-frame"
+        with self.assertRaises(HTTPError) as caught:
+            self.post("/api/calibration/stop-line", payload)
+        self.assertEqual(caught.exception.code, 400)
 
 
 if __name__ == "__main__":

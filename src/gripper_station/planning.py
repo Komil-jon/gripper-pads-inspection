@@ -5,7 +5,13 @@ import math
 
 import numpy as np
 
-from .calibration import project
+from .calibration import project, mapping_fingerprint
+
+
+def zero_move(speed, acceleration, ppm):
+    spec = move_spec(1 / ppm, speed, acceleration, ppm)
+    spec.update(requested_distance_mm=0, distance_mm=0, pulses=0, ideal_duration_s=0, peak_speed_mm_s=0)
+    return spec
 
 
 def positive(value, name):
@@ -60,7 +66,7 @@ def body_geometry(obj, image_size, calibration):
             "t_min_mm": float(st[:, 1].min()), "t_max_mm": float(st[:, 1].max())}
 
 
-def plan_scan(record, station):
+def plan_scan(record, station, positioned=False):
     """Single stationary pad; +s is the verified direction of belt movement."""
     config = deepcopy(station)
     camera, belt, scan = config["camera"], config["conveyor"], config["scan"]
@@ -96,17 +102,40 @@ def plan_scan(record, station):
     positive(realised_accel, "quantised acceleration")
     ramp_distance = realised_speed**2 / (2 * realised_accel) + 2 / ppm
     clearance = margin + ramp_distance
-    position = line - g["s_max_mm"] - clearance
-    if position <= 0:
-        raise ValueError("Pad is too far downstream: no forward positioning move remains")
-    positioning = move_spec(position, belt["position_speed_mm_s"], acceleration, ppm)
-    rounding_error = positioning["distance_mm"] - position
-    scan_move = move_spec(length + 2 * clearance, speed, acceleration, ppm)
+    stop = config.get("positioning", {}).get("stop_line")
+    if stop:
+        if stop["camera_mapping_sha256"] != mapping_fingerprint(camera):
+            raise ValueError("Stop-line marks belong to a different camera mapping; calibrate the line again")
+        stop_s = float(stop["s_mm"])
+        stop_clearance = positive(stop["clearance_mm"], "stop clearance")
+        tolerance = positive(stop["tolerance_mm"], "position tolerance")
+        if not math.isfinite(stop_s):
+            raise ValueError("Stop line must be finite")
+        if g["t_min_mm"] < stop["t_range_mm"][0] or g["t_max_mm"] > stop["t_range_mm"][1]:
+            raise ValueError("Pad lies outside the two stop-line side marks")
+        if stop_clearance <= float(camera.get("check_max_error_mm", 0)) + tolerance + 1 / ppm:
+            raise ValueError("Stop clearance is too small for the mapping error, tolerance and pulse resolution")
+        target = stop_s - stop_clearance
+    else:
+        stop_s, stop_clearance, tolerance = line, clearance, .5
+        target = line - clearance
+    gap = target - g["s_max_mm"]
+    if (stop and gap < -tolerance) or (not stop and gap <= 0):
+        raise ValueError("Pad is at or beyond the stop boundary; forward positioning is not permitted")
+    if positioned and gap > tolerance:
+        raise ValueError("Pad has not reached the calibrated stop tolerance")
+    # Always round approach travel DOWN; never command a pulse beyond the target.
+    position = 0 if positioned else math.floor(max(0, gap) * ppm + 1e-8) / ppm
+    positioning = (move_spec(position, belt["position_speed_mm_s"], acceleration, ppm) if position > 0
+                   else zero_move(belt["position_speed_mm_s"], acceleration, ppm))
+    entry = line - g["s_max_mm"] - positioning["distance_mm"]
+    window_start, window_end = entry - margin, entry + length + margin
+    if window_start < realised_speed**2 / (2 * realised_accel) + 1 / ppm:
+        raise ValueError("Stop line is too close to the laser for steady-speed run-in; move it upstream or reduce scan speed")
+    scan_move = move_spec(window_end + ramp_distance, speed, acceleration, ppm)
     max_travel = positive(belt["max_cycle_travel_mm"], "maximum cycle travel")
     if positioning["distance_mm"] + scan_move["distance_mm"] > max_travel:
         raise ValueError("Cycle exceeds the configured forward travel limit")
-    window_start = clearance - rounding_error - margin
-    window_end = clearance - rounding_error + length + margin
     if window_start < realised_speed**2 / (2 * realised_accel) or scan_move["distance_mm"] - window_end < realised_speed**2 / (2 * realised_accel):
         raise ValueError("Quantised move has insufficient acceleration/deceleration clearance")
     return {"schema_version": "1.0", "inspection_id": record["inspection_id"],
@@ -114,6 +143,12 @@ def plan_scan(record, station):
             "hardware_ready": False, "scanner_backend": "not_configured",
             "station": config, "geometry": {**g, "length_along_belt_mm": length},
             "position_move": positioning, "scan_move": scan_move,
+            "positioning": {"source": "side_marks" if stop else "laser_offset",
+                            "stop_line_s_mm": stop_s, "clearance_mm": stop_clearance,
+                            "target_leading_s_mm": target, "gap_to_target_mm": max(0, gap),
+                            "tolerance_mm": tolerance, "line_calibrated": bool(stop and stop.get("calibrated") is True),
+                            "leading_after_move_mm": g["s_max_mm"] + positioning["distance_mm"],
+                            "steady_run_in_mm": window_start},
             "scan_window_distance_mm": [window_start, window_end],
             "profile_rate_hz": rate, "nominal_spacing_mm": scan_move["speed_mm_s"] / rate,
             "expected_profiles_in_window": math.ceil((length + 2 * margin) / scan_move["speed_mm_s"] * rate),

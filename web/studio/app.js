@@ -2,196 +2,165 @@
 
 const $ = id => document.getElementById(id);
 const token = document.querySelector('meta[name="station-token"]').content;
-const state = {station: null, analysis: null, runId: null, frameVersion: null, layer: "overlay", view: "surface", online: false};
-const plot = {yaw: -.7, elevation: .7, zoom: 1, drag: null};
-let toastTimer, settingsReturnFocus, configEdited = false, observedError = null;
-const fmt = (value, decimals = 2) => Number.isFinite(value) ? value.toFixed(decimals) : "—";
-const words = value => String(value || "").replaceAll("_", " ");
-const timeLabel = value => value ? new Date(value).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit", timeZone:"Europe/London"}) : "—";
-const dateLabel = value => value ? new Date(value).toLocaleDateString("en-GB", {day:"2-digit", month:"short", timeZone:"Europe/London"}) : "—";
-function text(id, value) { $(id).textContent = value; }
-function metric(id, value, unit, decimals=2) { $(id).replaceChildren(document.createTextNode(fmt(value, decimals)+" "), Object.assign(document.createElement("em"),{textContent:unit})); }
-function element(tag, className, content) { const node=document.createElement(tag); if(className)node.className=className; if(content!==undefined)node.textContent=content; return node; }
-function notify(message) { text("toast",message); $("toast").hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("toast").hidden=true,6500); }
+const state = {station:null, analysis:null, runId:null, frameVersion:null, layer:"overlay", view:"surface", panel:"control", online:false};
+const plot = {yaw:-.7, elevation:.7, zoom:1, drag:null};
+const lineDraft = {points:[], frameVersion:null, size:null};
+let toastTimer, observedError=null, configDirty=false, settingsLoaded=false;
+const fmt = (n,d=2) => Number.isFinite(n)?n.toFixed(d):"—";
+const words = value => String(value||"").replaceAll("_"," ");
+const timeLabel = value => value?new Date(value).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}):"—";
+const dateLabel = value => value?new Date(value).toLocaleDateString("en-GB",{day:"2-digit",month:"short",timeZone:"Europe/London"}):"—";
+function text(id,value){$(id).textContent=value;}
+function element(tag,className,content){const n=document.createElement(tag);if(className)n.className=className;if(content!==undefined)n.textContent=content;return n;}
+function metric(id,value,unit,d=2){$(id).replaceChildren(document.createTextNode(fmt(value,d)+" "),element("em","",unit));}
+function notify(message){text("toast",message);$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,6000);}
 
-async function request(path, body={}, options={}) {
-  const raw = body instanceof Blob || body instanceof ArrayBuffer;
-  const response = await fetch(path,{method:"POST",headers:{"X-Station-Token":token,...(!raw?{"Content-Type":"application/json"}:{}),...(options.headers||{})},body:raw?body:JSON.stringify(body)});
-  const data = await response.json();
-  if(!response.ok)throw new Error(data.error||`Request failed (${response.status})`);
-  return data;
+async function request(path,body={},options={}){
+  const binary=body instanceof Blob||body instanceof ArrayBuffer;
+  const response=await fetch(path,{method:"POST",headers:{"X-Station-Token":token,...(!binary?{"Content-Type":"application/json"}:{}),...(options.headers||{})},body:binary?body:JSON.stringify(body)});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||`Request failed (${response.status})`);return result;
 }
-async function action(path, body={}, options={}) {
-  try { await request(path,body,options); await refresh(); }
-  catch(error) { notify(error.message); }
-}
-async function refresh() {
-  const response=await fetch("/api/state");
-  if(!response.ok)throw new Error("Station connection lost");
+async function action(path,body={},options={}){try{await request(path,body,options);await refresh();return true;}catch(error){notify(error.message);return false;}}
+async function refresh(){
+  const response=await fetch("/api/state");if(!response.ok)throw new Error("Connection lost");
   state.station=await response.json();state.online=true;render();
-  if(state.station.run_id!==state.runId) {
-    state.runId=state.station.run_id;
-    state.analysis=await (await fetch("/api/analysis")).json();
-    $("profile-index").value=0;
-    drawSurface();
-  }
+  if(state.station.run_id!==state.runId){state.runId=state.station.run_id;state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}
 }
-async function poll() {
-  try { await refresh(); }
-  catch(error) {
-    state.online=false;text("connection-label","Connection lost");
-    $("notice").hidden=false;$("notice").className="notice";text("notice","The local server is unreachable. Controls are unavailable until it reconnects.");
-    for(const id of ["move","run-cycle","position-pad","connect-arduino","connect-camera","demo","capture-camera"])$(id).disabled=true;
+async function poll(){
+  try{await refresh();}catch{
+    state.online=false;text("connection-label","Disconnected");$("server-dot").classList.remove("on");
+    $("notice").hidden=false;text("notice","Local server disconnected. Controls are unavailable.");
+    for(const id of ["move","run-cycle","position-pad","connect-arduino","connect-camera","demo","capture-camera","save-line"])$(id).disabled=true;
   }
   setTimeout(poll,state.online?800:1800);
 }
 
-function render() {
-  const s=state.station, busy=s.busy, hardware=s.mode==="hardware", inspection=s.inspection, plan=s.plan, camera=s.camera;
-  text("connection-label","Local server online");$("mode").value=s.mode;$("mode").disabled=busy;
-  const phaseNames={idle:"Ready for your next inspection",inspecting:"Inspecting the source frame",moving:"Conveyor in motion",positioning:"Positioning the pad",scanning:"Collecting profile preview",analysing:"Reading the surface",complete:"Inspection ready to review",stopped:"Station stopped",error:"An action needs attention",saving:"Saving the observation",observation_saved:"Observation saved"};
-  text("phase-label",phaseNames[s.phase]||words(s.phase));
-  const notice=s.error;
-  $("notice").hidden=!notice;$("notice").className="notice";text("notice",notice||"");
-  if(notice&&notice!==observedError) {notify(notice);observedError=notice;}
-  if(!notice)observedError=null;
-  const sourceNames={dataset_preview:"Dataset preview",dataset:"Dataset frame",camera:"Camera connected",camera_live:"Live detection",camera_disconnected:"Camera offline",camera_capture:"Held capture",uploaded_photo:"Uploaded photo"};
-  const badge=$("camera-badge");badge.classList.toggle("live",camera.connected);badge.lastChild.textContent=sourceNames[camera.source]||"Source frame";
-  text("frame-label",camera.source==="camera_live"?"LIVE CAMERA · DETECTION":camera.source==="camera_disconnected"?"LAST CAMERA FRAME · OFFLINE":camera.source==="camera_capture"?"HELD CAMERA FRAME":camera.source==="uploaded_photo"?"UPLOADED PHOTO":camera.source==="dataset"?"DATASET FRAME · TRAINED CV":"SAMPLE FRAME · NOT LIVE");
-  text("frame-caption",inspection?`${inspection.objects.length} pad${inspection.objects.length===1?"":"s"} · ${words(inspection.summary.verdict)}`:"Your trained models are one click away.");
+function selectPanel(panel){
+  if(!["control","scans","runs","calibration"].includes(panel))panel="control";
+  state.panel=panel;
+  document.querySelectorAll(".view-panel").forEach(node=>node.hidden=node.id!=="panel-"+panel);
+  document.querySelectorAll("[data-panel]").forEach(button=>{const active=button.dataset.panel===panel;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
+  history.replaceState(null,"","#"+panel);
+  if(panel==="calibration"&&state.station&&!configDirty)fillSettings(state.station.config);
+  if(panel==="scans")drawSurface();
+}
+
+function render(){
+  const s=state.station,c=s.config,hw=s.mode==="hardware",busy=s.busy,camera=s.camera,inspection=s.inspection,plan=s.plan,position=s.positioning||{};
+  text("connection-label","Local server connected");$("server-dot").classList.add("on");$("mode").value=s.mode;$("mode").disabled=busy;
+  const phases={idle:"Idle",inspecting:"Inspecting",moving:"Moving",positioning:"Approaching",scanning:"Steady scan",analysing:"Analysing",complete:"Complete",stopped:"Stopped",at_line:"At stop line",observation_saved:"Observation saved"};
+  text("phase-label",phases[s.phase]||words(s.phase));$("notice").hidden=!s.error;text("notice",s.error||"");
+  if(s.error&&s.error!==observedError){notify(s.error);observedError=s.error;}if(!s.error)observedError=null;
+  const names={dataset_preview:"Sample",dataset:"Sample · trained CV",uploaded_photo:"Photo",camera:"Camera",camera_live:"Live",camera_capture:"Held frame",camera_disconnected:"Offline frame"};
+  text("camera-badge",names[camera.source]||"Frame");
+  text("frame-label",camera.source==="camera_live"?"LIVE":camera.source==="camera_capture"?"HELD FRAME":camera.source==="camera_disconnected"?"CAMERA OFFLINE":camera.source==="uploaded_photo"?"PHOTO":"SAMPLE · NOT LIVE");
+  text("frame-caption",inspection?`${inspection.objects.length} pad(s) · ${words(inspection.summary.verdict)}`:"No inspection yet");
   text("frame-resolution",inspection?inspection.image_size_px.join(" × "):"1024 × 768");
-  if(camera.frame_version!==state.frameVersion) {state.frameVersion=camera.frame_version;updateFrame();}
   text("pad-count",inspection?String(inspection.objects.length):"—");
   text("confidence",inspection?.objects.length?`${fmt(Math.max(...inspection.objects.map(o=>o.detection_score))*100,1)}%`:"—");
-  metric("pad-length",plan?.geometry.length_along_belt_mm,"mm",1);
-  metric("inference",inspection?.inference_seconds?inspection.inference_seconds*1000:null,"ms",0);
-  $("camera-dot").classList.toggle("on",camera.connected);
-  text("camera-state",camera.connected?`Camera ${camera.index} ${camera.live_detection?"· detecting":"· preview"}`:"Camera disconnected");
-  text("model-state",s.model.status==="loading"?"Loading your trained models…":s.model.status==="ready"?`${s.model.name} · ${s.model.stages.join(" + ")}`:"Existing CV pipeline · loads on first inspection");
-  text("connect-camera",camera.connected?"Disconnect ↗":"Connect camera ↗");
-  $("capture-camera").hidden=!camera.connected;$("capture-camera").disabled=busy;
-  $("connect-camera").disabled=busy;$("demo").disabled=busy||hardware||camera.connected;
-  $("upload-image").disabled=busy||camera.connected;$("save-observation").disabled=busy||!inspection;
-  text("arduino-badge",hardware?(s.conveyor.connected?"Arduino connected":"Disconnected"):"Simulated");
-  $("arduino-badge").classList.toggle("live",s.conveyor.connected);
-  $("arduino-connect").hidden=!hardware;
-  text("connect-arduino",s.conveyor.connected?"Disconnect":"Connect");
-  $("connect-arduino").disabled=busy;
-  $("serial-port").disabled=busy||s.conveyor.connected;
-  $("move").disabled=busy||(hardware&&(!s.conveyor.connected||s.config.conveyor.calibrated!==true));
-  $("speed").max=s.config.conveyor.position_speed_mm_s;$("distance").max=s.config.conveyor.max_cycle_travel_mm;
-  const motion=["moving","positioning","scanning"].includes(s.phase)&&busy;
-  document.body.classList.toggle("is-moving",motion);document.body.classList.toggle("is-scanning",s.phase==="scanning"&&busy);
-  text("motion-label",motion?(hardware?"ESTIMATED PROGRESS":"PREVIEW MOTION"):"IDLE");
+  metric("distance-to-line",position.status==="at_line"?position.gap_mm:plan?.positioning?.gap_to_target_mm,"mm",1);
+  $("camera-dot").classList.toggle("on",camera.connected);text("camera-state",camera.connected?`Camera ${camera.index}${camera.live_detection?" · live":" · held/preview"}`:"Camera disconnected");
+  text("model-state",s.model.status==="ready"?`${s.model.name} · ${s.model.stages.join(" + ")}`:s.model.status==="loading"?"Loading models…":"Models load on first inspection");
+  $("connect-camera").querySelector("span").textContent=camera.connected?"Disconnect camera":"Connect camera";
+  $("connect-camera").disabled=busy;$("capture-camera").disabled=busy||!camera.connected;$("save-observation").disabled=busy||!inspection;
+  $("demo").disabled=busy||hw||camera.connected;$("upload-image").disabled=busy||camera.connected;
+  text("arduino-badge",hw?(s.conveyor.connected?"Arduino connected":"Arduino disconnected"):"Conveyor: simulated");
+  text("scanner-status",s.analysis?(s.analysis.summary.simulated?"Scanner: simulated data":"Scanner: imported data"):"Scanner: SDK not connected");
+  $("arduino-connect").hidden=!hw;$("connect-arduino").disabled=busy;$("serial-port").disabled=busy||s.conveyor.connected;
+  text("connect-arduino",s.conveyor.connected?"Disconnect Arduino":"Connect Arduino");
+  $("move").disabled=busy||(hw&&(!s.conveyor.connected||c.conveyor.calibrated!==true));
+  $("distance").max=c.conveyor.max_cycle_travel_mm;$("speed").max=c.conveyor.position_speed_mm_s;
+  text("belt-travel",s.conveyor.position_known?`${fmt(s.conveyor.position_mm)} mm simulated travel`:"Belt position unmeasured");
+  text("control-note",hw?"Bounded firmware required. Stop ends pulses; motor power stays on.":"Simulation does not send hardware commands.");
+  metric("approach-speed",c.conveyor.position_speed_mm_s,"mm/s",1);metric("scan-speed",c.scan.speed_mm_s,"mm/s",1);
+  const stop=c.positioning?.stop_line;
+  text("line-status",stop?`${fmt(stop.clearance_mm,1)} mm clearance · ${stop.calibrated?"registered":"unmeasured"}`:"Select the two belt-side marks");
+  text("calibration-state",c.camera.calibrated&&c.conveyor.calibrated&&stop?.calibrated?"Calibrated":"Set up calibration");
+  text("plan-status",plan?`${fmt(plan.position_move.distance_mm,1)} mm approach · ${fmt(plan.scan_move.distance_mm,1)} mm scan`:position.status==="at_line"?"Position verified. Scan phase ready.":inspection?s.plan_error||"Capture again":"Capture one pad to calculate travel");
+  text("position-status",position.status==="at_line"?(position.simulated?"Simulated stop position":"Camera verified stop"):position.status==="verification_failed"?"Position verification failed":position.corrections?`${position.corrections} camera correction(s)`:"");
+  $("position-pad").disabled=busy||!plan||(hw&&(!s.conveyor.connected||!camera.connected||plan.simulation_only||!plan.positioning.line_calibrated||inspection?.source!=="camera_capture"));
+  $("run-cycle").disabled=busy||hw||(!plan&&position.status!=="at_line");
+  $("run-cycle").querySelector("span").textContent=hw?"Scanner SDK required":position.status==="at_line"?"Start scan preview":"Run cycle preview";
+  const motion=busy&&["moving","positioning","scanning"].includes(s.phase);
+  text("motion-label",motion?(hw?"Estimated motion progress":"Simulated motion"):position.status==="at_line"?"At stop line":"Idle");
   $("motion-progress").style.width=`${Math.max(0,Math.min(100,s.progress*100))}%`;
-  $("pad-schematic").style.transform=`translateX(${motion?Math.min(150,s.progress*150):s.phase==="complete"?150:0}px)`;
-  const travel=s.conveyor.position_known?`${fmt(s.conveyor.position_mm)} mm` : "Unmeasured";
-  $("belt-travel").replaceChildren(document.createTextNode(travel+" "),element("small","",hardware?"belt position":"simulated travel"));
-  const calibrated=s.config.camera.calibrated===true&&s.config.conveyor.calibrated===true;
-  text("calibration-state",calibrated?"Measured mapping loaded":"Calibration needed");
-  text("offset-label",`${fmt(s.config.scan.laser_line_s_mm,0)} mm · ${calibrated?"configured":"provisional"}`);
-  text("station-caption",hardware?"Commanded pulses ≠ measured belt position.":"Fixed camera. Controlled forward travel.");
-  text("plan-status",plan?`${fmt(plan.position_move.distance_mm,1)} mm to position · ${fmt(plan.scan_move.speed_mm_s,1)} mm/s scan`:(inspection?s.plan_error||"New capture needed":"Inspect a pad to calculate its position"));
-  $("position-pad").disabled=busy||!plan||(hardware&&(!s.conveyor.connected||plan.simulation_only||inspection?.source!=="camera_capture"));
-  $("run-cycle").disabled=busy||!plan||hardware;
-  $("run-cycle").querySelector("span").textContent=hardware?"Scanner SDK connection required":"Run inspection preview";
-  $("run-cycle").querySelector("small").textContent=hardware?"NOT CONNECTED":"SIMULATION";
-  text("control-note",hardware?"Forward bounded moves · calibrated belt required · no encoder feedback":"No hardware commands. Preview motion plays at up to 4× speed.");
-  text("scanner-status",s.analysis?(s.analysis.summary.simulated?"Simulated profiles":"Imported · provenance unverified"):"SDK not connected");
-  text("surface-model-result",inspection?inspection.summary.verdict==="check_surface"?"Review flagged surface":inspection.summary.verdict==="surfaces_ok"?"Within learned baseline":inspection.summary.verdict==="no_pads"?"No pad detected":"Not scored / model unavailable":"Awaiting inspection");
-  renderAnalysis(s.analysis?.summary);
-  renderRuns(s.runs);renderActivity(s.events);
-  $("export-run").disabled=!s.run_id;
-  const stage=s.phase==="positioning"||s.phase==="moving"?"position":s.phase==="scanning"?"scan":s.phase==="analysing"||s.phase==="complete"?"review":"observe";
-  let before=true;document.querySelectorAll("[data-step]").forEach(node=>{node.classList.toggle("current",node.dataset.step===stage);node.classList.toggle("done",before&&node.dataset.step!==stage);if(node.dataset.step===stage)before=false;});
-}
-
-function renderAnalysis(a) {
-  metric("median-height",a?.median_height_mm,"mm");metric("height-spread",a?.height_span_p95_p5_mm,"mm");metric("plane-rms",a?.plane_rms_mm,"mm",3);metric("valid-percent",a?.valid_percent,"%",1);
-  text("profile-count",a?String(a.profile_count):"—");text("missing-count",a?String(a.missing_sequences):"—");
-  text("quality-label",a?`${fmt(a.valid_percent,1)}% valid`:"—");$("quality-progress").style.width=`${a?.valid_percent||0}%`;
-  text("outcome-symbol",a?(a.verdict==="check_data"?"!":"✓"):"○");
-  const titles={preview_complete:"Preview complete",check_data:"Review capture quality",ready_for_review:"Ready for your review"};
-  text("outcome-title",a?titles[a.verdict]||"Ready for review":"Waiting for a scan");
-  text("outcome-copy",a?(a.simulated?"Synthetic profiles. No physical inspection was performed.":"Imported geometry. Confirm calibration and source before drawing conclusions."):"Your measurements and data quality will appear here.");
-  text("analysis-note",a?(a.geometry_region==="camera_pad_envelope"?"Geometry uses the illustrative camera pad envelope. Capture quality covers the scan window. Severity and strength need experiments.":a.simulated?"Geometry covers the full simulated scan window. Severity and strength need experiments.":"Geometry covers the imported scan window; it is not registered to the camera frame. Severity and strength need experiments."):"Geometry and data quality guide your review. Crack severity and holding strength need experimental validation.");
-}
-
-function renderRuns(runs) {
-  text("run-count",`${runs.length} RUN${runs.length===1?"":"S"}`);
-  const signature=runs.map(r=>r.run_id).join(",");if($("runs-list").dataset.signature===signature)return;$("runs-list").dataset.signature=signature;
-  const nodes=runs.slice(0,6).map(run=>{
-    const row=element("div","run-row"),identity=element("div");
-    identity.append(element("strong","",run.source==="vision"?"Vision observation":run.simulated?"Inspection preview":"Imported scan"),element("small","",`${dateLabel(run.created_at)} · ${timeLabel(run.created_at)}`));
-    const count=element("span","",run.summary?.profile_count?`${run.summary.profile_count} profiles`:`${run.summary?.pads??0} pads`);
-    const badge=element("span","",run.source==="vision"?"Vision only":run.simulated?"Simulated":"Unverified import");
-    const open=element("button","text-button","Open ↗");open.addEventListener("click",()=>action("/api/runs/open",{run_id:run.run_id}));
-    row.append(identity,count,badge,open);return row;
-  });
-  $("runs-list").replaceChildren(...(nodes.length?nodes:[element("p","empty-copy","Completed previews and imported scans are saved here automatically.")]));
-}
-function renderActivity(events) {
-  const signature=events.map(e=>e.time+e.title).join("");if($("activity-list").dataset.signature===signature)return;$("activity-list").dataset.signature=signature;
-  $("activity-list").replaceChildren(...events.slice(-8).reverse().map(event=>{
-    const row=element("li"),body=element("div","",event.title);row.dataset.kind=event.kind;body.append(element("small","",event.detail));
-    row.append(element("i","activity-dot"),body,element("time","",timeLabel(event.time)));return row;
-  }));
-}
-function updateFrame() {$("camera-frame").src=`/api/frame.jpg?v=${state.frameVersion||0}&raw=${state.layer==="raw"?1:0}`;}
-
-function openSettings() {
-  if(!state.station)return;settingsReturnFocus=document.activeElement;const c=state.station.config;
-  $("settings-backdrop").hidden=false;document.body.style.overflow="hidden";
-  fillSettings(c);$("camera-index").value=state.station.camera.index;
-  $("setup-calibration").textContent=`Camera: ${c.camera.calibrated?"measured":"unmeasured"} · Belt: ${c.conveyor.calibrated?"measured":"unmeasured"}`;
-  $("close-settings").focus();
-}
-function fillSettings(c) {$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-rate").value=c.scan.profile_rate_hz;$("config-editor").value=JSON.stringify(c,null,2);configEdited=false;}
-function closeSettings() {$("settings-backdrop").hidden=true;document.body.style.overflow="";settingsReturnFocus?.focus();}
-async function refreshPorts() {
-  try {const data=await (await fetch("/api/ports")).json();const current=$("serial-port").value;
-    $("serial-port").replaceChildren(new Option("Select a port",""),...data.ports.map(p=>new Option(`${p.device} · ${p.description}`,p.device)));if(data.ports.some(p=>p.device===current))$("serial-port").value=current;
-    text("serial-hint",data.serial_available?(data.ports.length?"Bounded-move firmware · 115200 baud":"No serial ports found. Connect the Arduino and refresh hardware mode."):"Serial dependency missing. Install requirements-station.txt, then restart.");
-  }catch(error){notify(error.message);}
-}
-
-$("mode").addEventListener("change",async()=>{await action("/api/mode",{mode:$("mode").value});if(state.station?.mode==="hardware")await refreshPorts();});
-$("stop").addEventListener("click",()=>action("/api/stop"));
-$("demo").addEventListener("click",()=>action("/api/demo"));
-$("save-observation").addEventListener("click",async()=>{await action("/api/observation/save");notify("Saving the source frame and vision results. Export the bundle when ready.");});
-$("upload-image").addEventListener("click",()=>$("image-file").click());
-$("image-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file)await action("/api/inspect",file);event.target.value="";});
-$("import-scan").addEventListener("click",()=>$("scan-file").click());
-$("scan-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file)await action("/api/scan/import",file,{headers:{"X-Filename":encodeURIComponent(file.name)}});event.target.value="";});
-$("connect-camera").addEventListener("click",()=>state.station?.camera.connected?action("/api/camera/disconnect"):action("/api/camera/connect",{index:Number($("camera-index").value),live_detection:$("live-detection").checked}));
-$("capture-camera").addEventListener("click",()=>action("/api/camera/capture"));
-$("live-detection").addEventListener("change",()=>{if(state.station?.camera.connected)action("/api/camera/detection",{enabled:$("live-detection").checked});});
-$("connect-arduino").addEventListener("click",()=>state.station?.conveyor.connected?action("/api/conveyor/disconnect"):action("/api/conveyor/connect",{port:$("serial-port").value}));
-$("move").addEventListener("click",()=>action("/api/conveyor/move",{distance_mm:Number($("distance").value),speed_mm_s:Number($("speed").value)}));
-$("position-pad").addEventListener("click",()=>action("/api/position"));
-$("run-cycle").addEventListener("click",()=>action("/api/cycle"));
-$("export-run").addEventListener("click",()=>{if(state.station?.run_id)window.location.assign(`/api/runs/${state.station.run_id}/bundle.zip`);});
-document.querySelectorAll("[data-distance]").forEach(button=>button.addEventListener("click",()=>{$("distance").value=button.dataset.distance;document.querySelectorAll("[data-distance]").forEach(b=>b.classList.toggle("selected",b===button));}));
-document.querySelectorAll("[data-layer]").forEach(button=>button.addEventListener("click",()=>{state.layer=button.dataset.layer;document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("selected",b===button));updateFrame();}));
-document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{state.view=button.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("selected",b===button));drawSurface();}));
-document.querySelectorAll("[data-setup]").forEach(button=>button.addEventListener("click",openSettings));
-$("close-settings").addEventListener("click",closeSettings);$("settings-backdrop").addEventListener("click",event=>{if(event.target===$("settings-backdrop"))closeSettings();});
-$("import-config").addEventListener("click",()=>$("config-file").click());
-$("config-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file){try{fillSettings(JSON.parse(await file.text()));configEdited=true;notify("Configuration loaded into setup. Save to apply it.");}catch(error){notify(`Invalid configuration: ${error.message}`);}}event.target.value="";});
-$("config-editor").addEventListener("input",()=>{configEdited=true;try{const c=JSON.parse($("config-editor").value);$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-rate").value=c.scan.profile_rate_hz;}catch{/* Keep partial JSON editable. */}});
-$("save-config").addEventListener("click",async()=>{try{const config=JSON.parse($("config-editor").value);config.scan.laser_line_s_mm=Number($("setup-offset").value);config.scan.speed_mm_s=Number($("setup-scan-speed").value);config.scan.profile_rate_hz=Number($("setup-rate").value);await request("/api/config",config);await refresh();closeSettings();notify("Station setup saved. Capture a fresh frame before positioning.");}catch(error){notify(error.message);}});
-document.addEventListener("keydown",event=>{
-  if($("settings-backdrop").hidden)return;
-  if(event.key==="Escape")closeSettings();
-  if(event.key==="Tab"){
-    const focusable=[...$("settings-backdrop").querySelectorAll('button,input,select,textarea,a[href],summary')].filter(n=>n.getClientRects().length&&!n.disabled);
-    if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable.at(-1).focus();}
-    else if(!event.shiftKey&&document.activeElement===focusable.at(-1)){event.preventDefault();focusable[0].focus();}
+  $("stage-approach").classList.toggle("active",motion&&s.phase!=="scanning");$("stage-line").classList.toggle("done",position.status==="at_line");$("stage-scan").classList.toggle("active",s.phase==="scanning");
+  text("surface-model-result",inspection?inspection.summary.verdict==="check_surface"?"Review flagged region":inspection.summary.verdict==="surfaces_ok"?"Within learned baseline":words(inspection.summary.verdict):"No inspection");
+  renderAnalysis(s.analysis?.summary);renderRuns(s.runs);renderActivity(s.events);$("export-run").disabled=!s.run_id;
+  text("setup-calibration",`Camera: ${c.camera.calibrated?"measured":"unmeasured"} · Belt: ${c.conveyor.calibrated?"measured":"unmeasured"}`);
+  text("stop-line-badge",stop?(stop.calibrated?"Registered":"Example / unmeasured"):"Not set");
+  if(!settingsLoaded){fillSettings(c);settingsLoaded=true;}
+  if(camera.frame_version!==state.frameVersion){
+    if(lineDraft.points.length&&lineDraft.frameVersion!==camera.frame_version){resetMarks();notify("Frame changed. Capture & hold before marking the line.");}
+    state.frameVersion=camera.frame_version;updateFrame();
   }
+  if(inspection){const matchingSize=inspection.image_size_px.every((v,i)=>v===c.camera.image_size_px[i]),marks=matchingSize?stop?.points_xy_px||[]:[];drawLine($("camera-guides"),marks,inspection.image_size_px);drawLine($("line-guides"),lineDraft.points.length?lineDraft.points:marks,inspection.image_size_px);}
+  $("save-line").disabled=busy||lineDraft.points.length!==2;
+}
+
+function renderAnalysis(a){
+  metric("median-height",a?.median_height_mm,"mm");metric("height-spread",a?.height_span_p95_p5_mm,"mm");metric("plane-rms",a?.plane_rms_mm,"mm",3);metric("valid-percent",a?.valid_percent,"%",1);
+  text("profile-count",a?String(a.profile_count):"—");text("missing-count",a?String(a.missing_sequences):"—");text("quality-label",a?`${fmt(a.valid_percent,1)}% valid`:"—");$("quality-progress").style.width=`${a?.valid_percent||0}%`;
+  text("outcome-symbol",a?(a.verdict==="check_data"?"!":"✓"):"—");
+  text("outcome-title",a?({preview_complete:"Preview complete",check_data:"Review data quality",ready_for_review:"Ready for review"}[a.verdict]||"Results"):"No results yet");
+  text("outcome-copy",a?(a.simulated?"Simulated profiles, not a physical scan.":"Imported profiles; source and calibration unverified."):"Run a preview or import profiles.");
+  text("analysis-note",a?.geometry_region==="camera_pad_envelope"?"Geometry uses the illustrative pad envelope; quality covers the scan window. Severity and strength need experiments.":"Geometry covers the scan window and is not automatically registered to the camera. Severity and strength need experiments.");
+}
+function renderRuns(runs){
+  text("run-count",`${runs.length} run(s)`);const signature=runs.map(r=>r.run_id).join(",");if($("runs-list").dataset.signature===signature)return;$("runs-list").dataset.signature=signature;
+  const rows=runs.slice(0,20).map(run=>{const row=element("div","run-row"),identity=element("div");identity.append(element("strong","",run.source==="vision"?"Vision observation":run.simulated?"Simulation":"Imported scan"),element("small","",`${dateLabel(run.created_at)} · ${timeLabel(run.created_at)}`));const open=element("button","text-button","Open");open.addEventListener("click",async()=>{if(await action("/api/runs/open",{run_id:run.run_id}))selectPanel("scans");});row.append(identity,element("span","",run.summary?.profile_count?`${run.summary.profile_count} profiles`:`${run.summary?.pads??0} pads`),element("span","",run.simulated?"Simulated":run.source==="vision"?"Vision":"Unverified"),open);return row;});
+  $("runs-list").replaceChildren(...(rows.length?rows:[element("p","empty-copy","No saved runs")]));
+}
+function renderActivity(events){
+  const key=events.map(e=>e.time+e.title).join("");if($("activity-list").dataset.signature===key)return;$("activity-list").dataset.signature=key;
+  $("activity-list").replaceChildren(...events.slice(-30).reverse().map(event=>{const row=element("li"),body=element("div","",event.title);row.dataset.kind=event.kind;body.append(element("small","",event.detail));row.append(element("i","activity-dot"),body,element("time","",timeLabel(event.time)));return row;}));
+}
+
+function updateFrame(){const version=state.frameVersion||0;$("camera-frame").src=`/api/frame.jpg?v=${version}&raw=${state.layer==="raw"?1:0}`;$("calibration-frame").src=`/api/frame.jpg?v=${version}&raw=1`;}
+function fillSettings(c){$("setup-approach-speed").value=c.conveyor.position_speed_mm_s;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-rate").value=c.scan.profile_rate_hz;$("stop-clearance").value=c.positioning?.stop_line?.clearance_mm??2;$("stop-tolerance").value=c.positioning?.stop_line?.tolerance_mm??.5;$("config-editor").value=JSON.stringify(c,null,2);configDirty=false;}
+function resetMarks(){lineDraft.points=[];lineDraft.frameVersion=null;lineDraft.size=null;text("mark-status","Select the first side mark");$("save-line").disabled=true;$("line-guides").replaceChildren();}
+function drawLine(svg,points,size){
+  svg.setAttribute("viewBox",`0 0 ${size[0]} ${size[1]}`);svg.setAttribute("preserveAspectRatio","xMidYMid meet");svg.replaceChildren();
+  const make=(tag,attrs)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));svg.append(n);};
+  if(points.length===2)make("line",{x1:points[0][0],y1:points[0][1],x2:points[1][0],y2:points[1][1]});
+  for(const[x,y]of points)make("circle",{cx:x,cy:y,r:Math.max(5,size[0]/140)});
+}
+$("line-picker").addEventListener("click",event=>{
+  const s=state.station,inspection=s?.inspection;if(!inspection)return notify("Inspect or capture a frame first.");
+  if(s.camera.connected&&s.camera.source!=="camera_capture")return notify("Capture & hold the camera frame first.");
+  const rect=$("calibration-frame").getBoundingClientRect(),[w,h]=inspection.image_size_px,scale=Math.min(rect.width/w,rect.height/h),left=(rect.width-w*scale)/2,top=(rect.height-h*scale)/2;
+  const point=[(event.clientX-rect.left-left)/scale,(event.clientY-rect.top-top)/scale];if(point[0]<0||point[0]>=w||point[1]<0||point[1]>=h)return;
+  if(lineDraft.points.length===2)resetMarks();lineDraft.frameVersion=s.camera.frame_version;lineDraft.size=[w,h];lineDraft.points.push(point.map(n=>Math.round(n*100)/100));
+  text("mark-status",lineDraft.points.length===1?"Select the opposite belt-side mark":"Two marks selected");drawLine($("line-guides"),lineDraft.points,[w,h]);$("save-line").disabled=lineDraft.points.length!==2;
 });
+$("clear-marks").addEventListener("click",resetMarks);
+$("save-line").addEventListener("click",async()=>{if(await action("/api/calibration/stop-line",{points_xy_px:lineDraft.points,image_size_px:lineDraft.size,frame_version:lineDraft.frameVersion,clearance_mm:Number($("stop-clearance").value),tolerance_mm:Number($("stop-tolerance").value)})){resetMarks();fillSettings(state.station.config);notify("Stop line saved. Capture the pad again before hardware positioning.");}});
+
+async function refreshPorts(){try{const data=await(await fetch("/api/ports")).json(),current=$("serial-port").value;$("serial-port").replaceChildren(new Option("Select a port",""),...data.ports.map(p=>new Option(`${p.device} · ${p.description}`,p.device)));if(data.ports.some(p=>p.device===current))$("serial-port").value=current;text("serial-hint",data.serial_available?(data.ports.length?"Bounded firmware · 115200 baud":"No serial ports found"):"Install requirements-station.txt and restart.");}catch(error){notify(error.message);}}
+document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",()=>selectPanel(b.dataset.panel)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>selectPanel(b.dataset.go)));
+$("mode").addEventListener("change",async()=>{if(await action("/api/mode",{mode:$("mode").value}))refreshPorts();});
+$("stop").addEventListener("click",()=>action("/api/stop"));$("demo").addEventListener("click",()=>action("/api/demo"));
+$("connect-camera").addEventListener("click",()=>state.station?.camera.connected?action("/api/camera/disconnect"):action("/api/camera/connect",{index:Number($("camera-index").value),live_detection:$("live-detection").checked}));
+$("capture-camera").addEventListener("click",()=>action("/api/camera/capture"));$("live-detection").addEventListener("change",()=>{if(state.station?.camera.connected)action("/api/camera/detection",{enabled:$("live-detection").checked});});
+$("save-observation").addEventListener("click",()=>action("/api/observation/save"));
+$("upload-image").addEventListener("click",()=>$("image-file").click());$("image-file").addEventListener("change",async e=>{if(e.target.files[0])await action("/api/inspect",e.target.files[0]);e.target.value="";});
+$("import-scan").addEventListener("click",()=>$("scan-file").click());$("scan-file").addEventListener("change",async e=>{const file=e.target.files[0];if(file)await action("/api/scan/import",file,{headers:{"X-Filename":encodeURIComponent(file.name)}});e.target.value="";});
+$("connect-arduino").addEventListener("click",()=>state.station?.conveyor.connected?action("/api/conveyor/disconnect"):action("/api/conveyor/connect",{port:$("serial-port").value}));
+$("devices").addEventListener("toggle",()=>{if($("devices").open)refreshPorts();});
+$("move").addEventListener("click",()=>action("/api/conveyor/move",{distance_mm:Number($("distance").value),speed_mm_s:Number($("speed").value)}));
+$("position-pad").addEventListener("click",()=>action("/api/position"));$("run-cycle").addEventListener("click",()=>action("/api/cycle"));
+$("export-run").addEventListener("click",()=>{if(state.station?.run_id)location.assign(`/api/runs/${state.station.run_id}/bundle.zip`);});
+document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{state.layer=b.dataset.layer;document.querySelectorAll("[data-layer]").forEach(n=>n.classList.toggle("selected",n===b));updateFrame();}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(n=>n.classList.toggle("selected",n===b));drawSurface();}));
+$("import-config").addEventListener("click",()=>$("config-file").click());
+$("config-file").addEventListener("change",async e=>{try{if(e.target.files[0]){fillSettings(JSON.parse(await e.target.files[0].text()));configDirty=true;notify("Mapping loaded. Save settings to apply.");}}catch(error){notify(error.message);}e.target.value="";});
+$("config-editor").addEventListener("input",()=>{configDirty=true;try{const c=JSON.parse($("config-editor").value);$("setup-approach-speed").value=c.conveyor.position_speed_mm_s;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-rate").value=c.scan.profile_rate_hz;}catch{/* Allow partial JSON while typing. */}});
+for(const id of ["setup-approach-speed","setup-scan-speed","setup-offset","setup-rate"])$(id).addEventListener("input",()=>configDirty=true);
+$("save-config").addEventListener("click",async()=>{try{const c=JSON.parse($("config-editor").value);c.conveyor.position_speed_mm_s=Number($("setup-approach-speed").value);c.scan.speed_mm_s=Number($("setup-scan-speed").value);c.scan.laser_line_s_mm=Number($("setup-offset").value);c.scan.profile_rate_hz=Number($("setup-rate").value);if(await action("/api/config",c)){fillSettings(state.station.config);notify("Settings saved. Capture the pad again.");}}catch(error){notify(error.message);}});
 
 const canvas=$("surface-canvas"),ctx=canvas.getContext("2d");
-function colour(fraction,alpha=1) {const f=Math.max(0,Math.min(1,fraction));return `rgba(${Math.round(106+149*f)},${Math.round(143+85*f)},${Math.round(144+37*f)},${alpha})`;}
+function colour(fraction,alpha=1) {const f=Math.max(0,Math.min(1,fraction));return `rgba(${Math.round(120+135*f)},${Math.round(105+123*f)},${Math.round(80+101*f)},${alpha})`;}
 function drawSurface() {
   const rect=canvas.getBoundingClientRect(),width=rect.width,height=rect.height;if(!width||!height)return;
   const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
@@ -226,5 +195,5 @@ canvas.addEventListener("pointermove",event=>{if(!plot.drag)return;plot.yaw=plot
 canvas.addEventListener("pointerup",()=>plot.drag=null);canvas.addEventListener("pointercancel",()=>plot.drag=null);
 canvas.addEventListener("wheel",event=>{if(!state.analysis||state.view!=="surface")return;event.preventDefault();plot.zoom=Math.max(.5,Math.min(2.5,plot.zoom-event.deltaY*.001));drawSurface();},{passive:false});
 new ResizeObserver(drawSurface).observe(canvas);
-const sectionObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){document.querySelectorAll('.rail-link[href]').forEach(link=>link.classList.toggle("active",link.hash==="#"+entry.target.id));}}},{rootMargin:"-15% 0px -55% 0px"});["station","scans","runs"].forEach(id=>sectionObserver.observe($(id)));
-function clock(){text("clock",new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/London"}));}clock();setInterval(clock,1000);poll();
+
+selectPanel(location.hash.slice(1));poll();

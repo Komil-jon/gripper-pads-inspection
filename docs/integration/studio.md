@@ -1,9 +1,11 @@
 # Gripper Inspection Studio
 
 A local web dashboard for the camera → conveyor → scan → review workflow. Its
-charcoal surfaces, warm Eternal gold, fine rules and staggered rise transitions
-take their palette and rhythm from Eternal. All UI assets are local; the page
-loads no external fonts, scripts, analytics or images.
+solid charcoal surfaces and gold controls use the Plans palette. Control,
+Scan & results, Saved runs and Calibration are separate tabs; manual movement,
+device connections and advanced settings stay collapsed until needed. Selected
+Font Awesome Free 6.7.2 icons are bundled locally with their licence under
+`web/studio/vendor/fontawesome/`. The page loads no external assets.
 
 ## Start
 
@@ -30,15 +32,15 @@ give it access to the laptop's USB devices.
 
 ## 01 · Observe
 
-**Try dataset frame** runs the existing `InspectionPipeline` on the sample image
+**Use sample** runs the existing `InspectionPipeline` on the sample image
 with the active trained detector, U-Net and, when available, PatchCore damage
 model. This is real model inference on a dataset image. The plan it produces uses
 an explicitly illustrative, unmeasured camera mapping; it cannot actuate hardware.
 The laser profiles generated later in a preview are synthetic.
 
-**Upload photo** accepts an upright JPEG or PNG, up to 16 megapixels/25 MB. EXIF
+**Open photo** accepts an upright JPEG or PNG, up to 16 megapixels/25 MB. EXIF
 orientation is applied before inference. **Connect camera** opens the server
-laptop's camera; select its index and optional continuous detection in Setup.
+laptop's camera; select its index and optional continuous detection under Device connections.
 Grant camera permission to the terminal/Python host if the operating system asks.
 The default index is 0. The camera is requested at the configured resolution;
 actual frames must still match calibration before a valid motion plan is made.
@@ -49,36 +51,57 @@ exact source used for positioning. The Detection/Source switch views the overlay
 or the matching source frame. A disconnected camera is labelled offline.
 
 The save icon stores a vision-only observation: source PNG, overlay JPEG, full
-inspection JSON, manifest and current plan if one exists. The common export
+inspection JSON, manifest and current plan if one exists. The **Export**
 button then downloads that run's ZIP. Source frames and coordinate records stay
 together. Scores are model scores, not calibrated probabilities or strength.
 
 ## 02 · Position and move
 
-Simulation previews bounded forward travel and the complete inspection sequence
-without opening the Arduino. The schematic and progress bar visualise the
-operation. Preview timing is accelerated at up to 4× (with minimum/maximum display
-durations); it is not measured physical travel.
+In **Calibration**, import the measured camera-plane mapping and conveyor
+pulses/mm. Two side marks locate a stop line within that mapping; they cannot
+establish perspective, scale or motor displacement by themselves.
 
-For hardware:
+1. Fix the camera and make a mark on each side of the belt, across its direction
+   of travel. Keep both marks visible and leave sufficient distance before the
+   laser for acceleration to the slower scan speed.
+2. **Capture & hold** with the belt stationary, open Calibration and click the
+   two marks on the held source image. Enter stop clearance and tolerance, then
+   **Save stop line**. The leading edge targets the line minus the clearance.
+   Marks must agree along the travel axis, span the pad across the belt and
+   lie in the calibrated image. Changing the mapping invalidates the line.
+3. Capture the pad again. For hardware, upload `firmware/conveyor/conveyor.ino`,
+   close Serial Monitor, select **Hardware** and connect the Arduino under
+   Device connections. A verified versioned 115200-baud handshake is required.
+4. **Position at line** requires measured camera, belt and stop-line calibration,
+   a connected camera, and a held camera capture less than 30 seconds old.
+   Sample images, uploaded photos and saved runs cannot move physical hardware.
+5. Positioning checks a fresh frame before moving. Far from the target, it uses
+   the faster approach speed, leaving a verification window (default 5 mm). Near
+   the target it makes smaller moves at the fine speed (default 2 mm/s), settles
+   and checks another fresh camera frame after every completed move. It stops
+   when the leading edge is within tolerance, before the physical line.
+6. The scan plan includes acceleration run-in before the measurement window,
+   full detected pad length, margins and deceleration clearance. The slower
+   scan speed remains constant through the measurement window. A stop line too
+   close to the laser is rejected. Live scanner acquisition remains gated below.
 
-1. Upload `firmware/conveyor/conveyor.ino` and close Arduino Serial Monitor.
-2. Import a station configuration with physically measured belt pulses/mm.
-   Use the [integration guide](README.md) for belt and camera calibration.
-3. Choose **Hardware** in the mode selector, select a discovered serial port and
-   connect. The server verifies the versioned 115200-baud handshake.
-4. Enter a finite distance and speed, then **Move belt**. Travel, speed, pulse-rate
-   and acceleration limits are checked in the backend, not just in the browser.
-5. **Position pad** additionally requires measured camera/belt calibration and a
-   stationary camera capture made within the previous 30 seconds. A dataset frame,
-   uploaded photo, live frame or saved run cannot position physical hardware.
+Approach pulse counts round down to avoid commanding travel beyond the target.
+Lost detection, no fresh frame, no visual progress, an overshoot or the correction
+limit stops positioning and invalidates its plan. No move is automatically retried.
+Clearance must exceed the camera check error, tolerance and one-pulse resolution.
+Physical no-crossing accuracy still depends on measured repeatability, camera
+latency, segmentation error, belt slip and stopping behaviour: verify these under
+load and choose the clearance accordingly. This is not a physical hard stop.
 
-Every move invalidates the old plan. Capture again before another camera-guided
-positioning command. The device has no encoder/homing feedback, so hardware belt
-position remains **unmeasured**; ACK/DONE confirms emitted pulse count, not actual
-specimen travel. Hardware progress is elapsed-time estimation, not telemetry.
+Simulation previews the sequence without opening the Arduino, with accelerated
+animation timing. **Position at line**, then **Start scan preview**, skips the
+already completed approach. **Run cycle preview** performs both steps. Sample
+calibration is explicitly unmeasured. The hardware has no encoder/homing feedback;
+ACK/DONE confirms emitted pulse count, not actual specimen travel. Hardware
+progress is an elapsed-time estimate. Manual movement is available in its
+collapsed panel; backend travel, speed, pulse-rate and acceleration limits apply.
 
-**Stop station** immediately requests pulse stop and cancels queued/current work;
+**Stop** immediately requests pulse stop and cancels queued/current work;
 the server remains responsive while a job is running. It also stops camera
 acquisition. The firmware heartbeat watchdog remains active during a live move.
 A serial failure clears the connection and makes position unknown; no command is
@@ -90,7 +113,7 @@ motion plan. Restarting the server never restores a live device connection.
 
 ## 03 · Scan and visualise
 
-**Run inspection preview** simulates positioning and scanning, saves ordered
+**Run cycle preview** simulates positioning and scanning, saves ordered
 profiles and produces analysis and a downloadable bundle. It works in Simulation
 mode only. Its synthetic slab height is an illustration, not a camera-derived
 height or scanner measurement.
@@ -159,7 +182,7 @@ holding-strength predictions. PatchCore results remain a separate camera-surface
 assessment with the existing project's validation limits.
 
 Runs are persisted under `outputs/studio/runs/<id>/`. Recent inspections can be
-reopened after restart. **Export inspection bundle** includes the run manifest,
+reopened after restart. **Export** includes the run manifest,
 raw normalised profiles/CSV when generated, analysis, and source/overlay/vision
 record/plan when that run actually has them. Import-only runs do not attach an
 unrelated camera image. Failed or stopped work never appears as a completed scan.
@@ -179,7 +202,8 @@ node --check web/studio/app.js
 ```
 
 Tests exercise real local HTTP requests with test devices, command races and stop
-requests, rejection of unmeasured/stale positioning, original-source bundles,
+requests, exact-frame stop-line registration, mapping changes, pulse rounding,
+steady-speed run-in, camera feedback and failed verification, original-source bundles,
 profile import/quality calculations and spatial downsampling. The browser was
 also checked with the installed v3 models and a complete simulated scan. A
 physical camera, Arduino movement and scanCONTROL acquisition still require lab

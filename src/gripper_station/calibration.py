@@ -1,6 +1,41 @@
 """Planar image-to-belt calibration. Coordinates: s along travel, t across belt."""
 
 import numpy as np
+import hashlib
+import json
+
+
+def mapping_fingerprint(camera):
+    values = {k: camera[k] for k in ("homography_px_to_st_mm", "image_size_px", "calibration_id")}
+    return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
+
+
+def stop_line_from_marks(image_xy, camera, clearance_mm=2, tolerance_mm=.5):
+    """Two marks locate a transverse line using an EXISTING planar calibration."""
+    xy = points(image_xy, "stop-line marks")
+    if xy.shape != (2, 2):
+        raise ValueError("Select exactly two stop-line marks, one on each side of the belt")
+    size = np.asarray(camera["image_size_px"])
+    if (xy < 0).any() or (xy >= size).any():
+        raise ValueError("Stop-line marks must be inside the calibrated image")
+    st = project(xy, camera["homography_px_to_st_mm"])
+    clearance, tolerance = float(clearance_mm), float(tolerance_mm)
+    if not np.isfinite([clearance, tolerance]).all() or clearance <= 0 or tolerance <= 0:
+        raise ValueError("Stop clearance and positioning tolerance must be positive")
+    error = float(camera.get("check_max_error_mm", 0))
+    if not np.isfinite(error) or error < 0:
+        raise ValueError("Invalid camera check error")
+    if clearance <= error + tolerance:
+        raise ValueError("Stop clearance must exceed camera check error plus positioning tolerance")
+    if abs(st[0, 1] - st[1, 1]) < 10:
+        raise ValueError("Select marks across the two belt sides, at least 10 mm apart")
+    if abs(st[0, 0] - st[1, 0]) > max(tolerance, 2 * error):
+        raise ValueError("The stop line must be transverse to forward belt travel; check the marks and plane mapping")
+    return {"points_xy_px": xy.tolist(), "s_mm": float(st[:, 0].min()),
+            "t_range_mm": [float(st[:, 1].min()), float(st[:, 1].max())],
+            "clearance_mm": clearance, "tolerance_mm": tolerance,
+            "camera_mapping_sha256": mapping_fingerprint(camera),
+            "calibrated": camera.get("calibrated") is True}
 
 
 def points(value, name):

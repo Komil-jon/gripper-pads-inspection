@@ -39,7 +39,7 @@ camera-reference-to-laser distance, not a measurement or a universal pad placeme
 flowchart LR
     A[Stationary camera frame] --> B[Detect and segment one full pad]
     B --> C[Map silhouette to belt millimetres]
-    C --> D[Position leading edge before laser]
+    C --> D[Fast approach to calibrated stop line]
     D --> E[Arm acquisition and confirm ready]
     E --> F[Accelerate before pad enters line]
     F --> G[Slow scan across full pad length]
@@ -56,8 +56,13 @@ body into `(s,t)`, then takes its physical minimum/maximum `s`. This also works 
 the camera is rotated; image width alone is not the beltwise length. Pixel-cell
 boundaries are included. Contact-surface length alone would risk missing pad ends.
 
-Before scanning, the leading edge stops upstream by the edge margin plus the
-acceleration distance. The scan move includes pad length, margins and acceleration
+The Studio supports a calibrated stop line selected from two visible belt-side
+marks, with a clearance before that line. Hardware positioning uses bounded fast
+approach, then smaller camera-checked corrections; see the
+[stop-line workflow](studio.md#02--position-and-move). The two marks require the
+existing measured plane mapping and belt pulses/mm. Without a stop line, the CLI
+example places the leading edge upstream by the edge margin plus acceleration
+distance. The scan move includes pad length, margins and acceleration
 and deceleration clearances. The same slower belt speed applies throughout the
 measurement window. The laser returns successive transverse X/Z profiles; moving
 the object supplies the other spatial dimension.

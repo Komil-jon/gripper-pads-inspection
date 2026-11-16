@@ -15,6 +15,13 @@
     "acceleration_mm_s2": 10,
     "max_cycle_travel_mm": 300
   },
+  "positioning": {
+    "stop_line": null,
+    "verify_window_mm": 5,
+    "fine_speed_mm_s": 2,
+    "max_corrections": 8,
+    "settle_time_s": 0.15
+  },
   "scan": {
     "laser_line_s_mm": 100,
     "usable_t_range_mm": [-40, 40],

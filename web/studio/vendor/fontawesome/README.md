@@ -1,0 +1,1 @@
+Font Awesome Free 6.7.2, by Fonticons, Inc. (https://fontawesome.com). Selected solid SVG icons from the official @fortawesome/fontawesome-free npm package. Archive SHA-512 verified against the registry integrity field. Icons are CC BY 4.0; full licensing is in LICENSE.txt. Symbols are combined for local, offline serving; no code is executed from the package.

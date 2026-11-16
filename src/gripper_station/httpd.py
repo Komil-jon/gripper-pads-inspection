@@ -69,7 +69,7 @@ def make_handler(studio):
                 if path in ("/", "/index.html"):
                     content = (WEB / "index.html").read_text().replace("__STATION_TOKEN__", studio.token)
                     return self.respond(200, content.encode(), "text/html; charset=utf-8")
-                if path in ("/app.js", "/style.css", "/fonts/Poppins.woff2"):
+                if path in ("/app.js", "/style.css", "/vendor/fontawesome/icons.svg"):
                     local = WEB / path.lstrip("/")
                     return self.respond(200, local.read_bytes(), mimetypes.guess_type(str(local))[0] or "application/octet-stream")
                 if path == "/api/state":
@@ -137,6 +137,9 @@ def make_handler(studio):
                     studio.set_mode(payload["mode"])
                 elif path == "/api/config":
                     studio.update_config(payload)
+                elif path == "/api/calibration/stop-line":
+                    studio.define_stop_line(payload["points_xy_px"], payload["image_size_px"], payload["frame_version"],
+                                            payload.get("clearance_mm", 2), payload.get("tolerance_mm", .5))
                 elif path == "/api/demo":
                     studio.submit("inspecting", studio.demo)
                 elif path == "/api/observation/save":
