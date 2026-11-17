@@ -1,5 +1,7 @@
 # Gantry station V11 — taller risers and camera/laser layout
 
+**Lower-stand arrangement superseded by [V12](../gantry_station_v12/) on 17 November 2026.** V12 uses one 290 mm lower part per original column, omits the old plinth and both V11 riser segments, matches the original 94 × 92 mm foot, and moves the existing rods to 60 mm spacing. The V11 top accessories remain references.
+
 **Status (16 November 2026): engineering prototype, NOT validated for scanner support.**
 
 V11 retains the established [V7 parts](../gantry_station_v7/) and introduces new tall side-riser modules plus camera/scanner positioning interfaces. The camera sits above the conveyor's transverse centreline; the scanCONTROL 2700-100 is offset toward the right support. The existing approximately 232 mm printed columns, 50 mm bottom plinths, two 260 mm connecting bars and V7 bridge must **not** be reprinted solely because of this update.

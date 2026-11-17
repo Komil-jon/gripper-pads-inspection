@@ -1,5 +1,7 @@
 # Hardware
 
+- [V12 gantry lower stands](gantry_station_v12/) — current lower-stand revision (17 November 2026): one 290 mm bottom per original column, exact 94 × 92 mm flush footprint, integrated rod sockets and 60 mm rod spacing. Replaces the old plinth plus both V11 riser segments. Full-size upright prints require the S5.
+
 - [V7 gantry station](gantry_station_v7/) — verified existing model and print package (13 November 2026): preserved columns, bottom frame, bridge, camera fixtures, scanner fit-check and original drawings.
 - [V11 gantry station](gantry_station_v11/) — tall side-riser and offset scanner positioning redesign (16 November 2026). **The complete V11 STL/STEP archive is committed in this directory.** Use the SHA-256-checking installer to extract the new model files locally when needed without duplicating V7 references.
 
