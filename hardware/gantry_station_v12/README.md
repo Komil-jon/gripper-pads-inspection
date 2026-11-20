@@ -4,6 +4,8 @@
 
 Each side now has **one new 290 mm bottom + the existing 232 mm original column**. Omit the old 50 mm bottom plinth and both V11 120 mm riser pieces. The new bottom incorporates the cross-rod sockets. There is no intermediate base or riser joint.
 
+**Assembly pins added 20 November 2026:** [20-piece connecting pin set](04_ASSEMBLY_PINS/) with eight stepped mount alignment pins, four lower-bar pins, four centre-splice pins and four platform-to-column pins, plus two separately supplied optional centre-seam dowels. Includes a single upright print STL, one-of-each fit test, editable source, measured hole audit and an assembled reference with pins.
+
 The 290 mm height replaces 50 + 120 + 120 mm, retaining the V11 elevation: nominal top of the original bridge 528 mm, upper mounting holes approximately 495 mm. The scanner's optical datum still needs physical alignment.
 
 | Interface | V12 |
