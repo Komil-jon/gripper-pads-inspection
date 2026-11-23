@@ -1,4 +1,4 @@
-"""Private-LAN, detector-only service for the Android collection app.
+"""Private-LAN capture service, optionally including fixed-model field inspection.
 
 Images are decoded in memory and never saved by this service. The phone owns
 capture storage. Raw predictions are assistance, not human annotations.
@@ -8,8 +8,20 @@ import argparse, base64, hashlib, hmac, io, json, secrets, socket, sys, threadin
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image, ImageOps
 
-MAX_BODY = 16 * 1024 * 1024
+MAX_BODY = 25 * 1024 * 1024
 MAX_PIXELS = 16_000_000
+
+
+def profile_digest(profile):
+    # JSONObject writes integral floating-point values as integers. Canonicalise
+    # them before hashing so phone exports can independently verify this identity.
+    def normalise(value):
+        if isinstance(value, dict): return {k: normalise(v) for k, v in value.items()}
+        if isinstance(value, list): return [normalise(v) for v in value]
+        if isinstance(value, float) and value.is_integer(): return int(value)
+        return value
+    return hashlib.sha256(json.dumps(normalise(profile), sort_keys=True,
+        separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
 def decode_request(payload):
@@ -53,7 +65,49 @@ class Detector:
                                           result.boxes.conf.cpu().tolist(), result.boxes.cls.cpu().tolist())]
 
 
-def make_handler(predictor, token, identity, settings):
+class FieldInspector:
+    """Freeze the loaded three-stage model/threshold identity for a field session."""
+    def __init__(self, pipeline):
+        self.pipeline = pipeline
+        if pipeline.damage is None:
+            raise ValueError('Field testing needs the stage-3 damage model; install damage.pt first')
+        c = pipeline.choice
+        source = Path(__file__).resolve().parents[1] / 'src' / 'gripper_cv'
+        implementation = hashlib.sha256()
+        for path in sorted(source.glob('*.py')):
+            implementation.update(path.name.encode() + path.read_bytes())
+        from importlib.metadata import version, PackageNotFoundError
+        versions={}
+        for name in ['torch','torchvision','ultralytics','segmentation-models-pytorch']:
+            try: versions[name]=version(name)
+            except PackageNotFoundError: versions[name]='unknown'
+        self.profile = {
+            'detector_sha256': pipeline._sha(c.detector),
+            'segmenter_sha256': pipeline._sha(c.segmenter),
+            'damage_model_sha256': pipeline._sha(c.damage),
+            'detector_confidence': pipeline.conf,
+            'segmentation_threshold': pipeline.threshold,
+            'damage_threshold': pipeline.damage.threshold,
+            'damage_threshold_source': pipeline.damage.info.get('threshold_source'),
+            'implementation_sha256': implementation.hexdigest(),
+            'stages': ['detection', 'contact_segmentation', 'surface_damage'],
+            'model_folder': c.folder.name, 'device': str(pipeline.device),
+            'runtime_versions': versions,
+        }
+        self.profile_id = profile_digest(self.profile)
+
+    def __call__(self, image, raw_hash, request_id):
+        from gripper_cv.pipeline import overlay_base64
+        # The original JPEG hash identifies the actual phone bytes, not a re-encoded preview.
+        record, overlay = self.pipeline.inspect(image, {'sha256': raw_hash, 'request_id': request_id})
+        record.update(request_id=request_id, status='ok', image_sha256=raw_hash,
+                      width=image.width, height=image.height,
+                      inspection_profile=self.profile, inspection_profile_id=self.profile_id,
+                      overlay_jpeg_base64=overlay_base64(overlay, max_side=1200))
+        return record
+
+
+def make_handler(predictor, token, identity, settings, inspector=None):
     lock = threading.Lock()
     class Handler(BaseHTTPRequestHandler):
         server_version = "GripperCapture/0.1"
@@ -73,20 +127,32 @@ def make_handler(predictor, token, identity, settings):
         def do_GET(self):
             if not self.authorised(): return self.respond(401, {"error": "Pairing token required"})
             if self.path != "/health": return self.respond(404, {"error": "Not found"})
-            self.respond(200, {"ready": True, "model": identity, "settings": settings})
+            self.respond(200, {"ready": True, "model": identity, "settings": settings,
+                "field_inspection_ready": inspector is not None,
+                "inspection_profile": inspector.profile if inspector else None,
+                "inspection_profile_id": inspector.profile_id if inspector else None})
         def do_POST(self):
             if not self.authorised(): return self.respond(401, {"error": "Pairing token required"})
-            if self.path != "/predict": return self.respond(404, {"error": "Not found"})
+            if self.path not in ("/predict", "/inspect"): return self.respond(404, {"error": "Not found"})
+            if self.path == '/inspect' and inspector is None:
+                return self.respond(503, {'error': 'Three-stage inspection is off. Start Start_field_test_server.command on the Mac.'})
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if not 0 < length <= MAX_BODY: return self.respond(413, {"error": "Invalid image request size"})
                 self.connection.settimeout(30)
                 payload = json.loads(self.rfile.read(length))
                 request_id, raw, image = decode_request(payload)
+                expected = payload.get('expected_profile_id')
+                if expected is not None and (not isinstance(expected, str) or len(expected) != 64):
+                    raise ValueError('Invalid expected profile')
             except Exception:
                 return self.respond(400, {"error": "Invalid JPEG/JSON request"})
             if not lock.acquire(timeout=1): return self.respond(429, {"error": "Detector is busy; retry"})
             try:
+                if self.path == '/inspect':
+                    if expected is not None and expected != inspector.profile_id:
+                        return self.respond(409, {'error': 'Models or thresholds changed. Start a new field-test session; this photo remains saved.'})
+                    return self.respond(200, inspector(image, hashlib.sha256(raw).hexdigest(), request_id))
                 started = time.perf_counter()
                 predictions = predictor(image)
                 result = {"request_id": request_id, "status": "ok", "image_sha256": hashlib.sha256(raw).hexdigest(),
@@ -113,6 +179,9 @@ def main():
     p.add_argument("--minimum-confidence", type=float, default=0.05)
     p.add_argument("--nms-iou", type=float, default=0.7)
     p.add_argument("--token-file", type=Path, default=Path(".capture-server-token"))
+    p.add_argument('--inspection', action='store_true', help='Enable all three stages for field tests')
+    p.add_argument('--model-dir', type=Path, help='Field-test models (defaults to weights/active.json)')
+    p.add_argument('--inspection-confidence', type=float, help='Freeze a detector threshold for field tests')
     a = p.parse_args()
     if not a.detector.is_file(): p.error("Missing detector. Install the reviewed-v2 weights or pass --detector /path/to/best.pt")
     if not 0 < a.minimum_confidence < 1 or not 0 < a.nms_iou < 1: p.error("Confidence/IoU must be between 0 and 1")
@@ -127,7 +196,19 @@ def main():
         with os.fdopen(fd, "w") as f: f.write(token)
     detector = Detector(a.detector, a.device, a.size, a.minimum_confidence, a.nms_iou)
     settings = {"imgsz": a.size, "minimum_confidence": a.minimum_confidence, "nms_iou": a.nms_iou, "device": a.device}
-    server = ThreadingHTTPServer((a.host, a.port), make_handler(detector, token, detector.identity, settings))
+    inspector = None
+    if a.inspection:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+        from gripper_cv.pipeline import InspectionPipeline
+        import torch
+        torch.set_num_threads(4)
+        if a.inspection_confidence is not None and not 0 <= a.inspection_confidence <= 1:
+            p.error('Inspection confidence must be between 0 and 1')
+        inspector = FieldInspector(InspectionPipeline.from_args(
+            model_dir=a.model_dir, conf=a.inspection_confidence, device=a.device))
+        print(inspector.pipeline.describe(), flush=True)
+        print('Field inspection profile: ' + inspector.profile_id, flush=True)
+    server = ThreadingHTTPServer((a.host, a.port), make_handler(detector, token, detector.identity, settings, inspector))
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             s.connect(("192.0.2.1", 9)); address = s.getsockname()[0]

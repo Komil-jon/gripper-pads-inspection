@@ -1,10 +1,52 @@
 # Gripper Capture — Android data collection
 
-Version 0.3.0 · 1 November 2026
+Version 0.4.0 · 23 November 2026
+
+## Fixed-mount field testing — new in 0.4.0
+
+The **Field test** tab collects a prospective station-photo test separately from the original 200-task development queue. Put the phone at the planned camera position on the top mount. The default target is 50 photos, adjustable before starting a session. The app preserves every saved attempt, including offline, missed and excluded trials, and records physical specimen IDs and known conditions before inference.
+
+1. Export existing phone captures as a backup, then install the new APK over the old app. The application ID and development signing key are unchanged; do not uninstall or clear app data to update.
+2. On the Mac, run `bash Start_field_test_server.command`. This enables the existing detector, U-Net and PatchCore pipeline using `weights/active.json` (currently v3). The launcher installs the full inference dependencies if needed. A stage-3 damage checkpoint is required. Stop the old capture server first if port 8766 is occupied. The terminal prints the server URL and pairing token.
+3. Connect phone and Mac to the same trusted private network, then save that URL/token in **Setup & pads**. Phone-side inference is not included in the APK.
+4. Open **Field test**, enter a test name, target count and actual mount/lighting setup, confirm the fixed phone position and start the session. The existing collection and captures remain intact.
+5. Before each photo, enter 0–3 actual pads with unique physical IDs, design names, actual materials, and condition (`intact`, `damaged` or `unknown`). Custom/new designs are allowed. Record belt position, lighting and any scene notes, then confirm. Empty-belt and non-target clutter scenes can use zero target pads.
+6. Tap **Capture trial · 12 MP** and use the native camera shutter. The original JPEG is committed to phone storage **before** analysis. The exact stored bytes are sent to the Mac. There is no post-result discard/retake button for a saved field trial. If the network or model fails, the trial remains visible as unscored; retry analysis of that same saved photo later.
+7. Toggle original/model overlay and visually review detection, body/contact masks, and the surface score. Good/bad manual ratings are never filled in automatically. Excluding a blurred frame requires a reason and preserves it in the export. An unknown condition cannot establish stage-3 correctness. These are human visual checks, not numerical precision/recall or mask IoU.
+8. Export **this test ZIP** from the Field test tab. This exports the selected session, including every attempt, rather than mixing in the training collection. Send the ZIP with the original photos and outputs for later review/annotation.
+
+The first successful inspection locks hashes of all three models, detector/mask/damage thresholds, runtime versions and inference source code for the session. Subsequent requests carrying a different server profile are rejected and remain unscored; start a new session after intentionally changing models or thresholds. A saved successful result is reopened without rerunning the model. Session definitions and original specimen records cannot be edited through the review controls.
+
+Use ordinary planned scenes rather than searching selectively for good outcomes. Keep the mount, camera/lighting and settings consistent, record genuine failures, and vary pad position/rotation in the real belt view. Fifty photos of ten pads are **50 image trials and ten physical specimens**; repeated views are correlated. New fixed-mount photos of previously trained-on pad designs/specimens test the acquisition conditions, not unseen-design/specimen generalisation. If these photos are later used for training or threshold tuning, collect a fresh test for the updated model. The app cannot establish prior specimen independence automatically.
+
+### Field-test export
+
+- `images/`: original 3000 × 4000 JPEGs, including unscored/excluded captures.
+- `metadata/`: specimen IDs and pre-analysis conditions, trial IDs/order, camera/lighting data, inspection status, inclusion/exclusion reasons and separate manual stage reviews.
+- `inspections/`: successful three-stage JSON with detection boxes, exact body/contact RLE masks and contours, PatchCore scores/status/thresholds, inference duration, original-image SHA-256, model hashes and locked inspection profile.
+- `overlays/`: review JPEGs showing boxes, masks and surface heat. These are downscaled previews; coordinates and masks still refer to the full original photo.
+- `evaluation_sessions.json`: target, setup and frozen model/settings definitions.
+- `evaluation_manifest.csv`: one row per saved field trial, including unscored and excluded attempts.
+- `evaluation_summary.json`: attempted/analysed/excluded/reviewed counts. Quantitative accuracy remains empty until independently annotated and scored.
+- The common `manifest.csv` includes `collection_role`, session and trial identifiers. No pairing token is exported.
+
+Check an export and produce a descriptive summary:
+
+```sh
+.venv/bin/python scripts/verify_capture_export.py /path/to/Gripper_field_test.zip
+.venv/bin/python scripts/summarize_field_evaluation.py /path/to/Gripper_field_test.zip \
+  --output outputs/field_test/summary.json
+```
+
+The summary reports actual image/specimen counts and human visual ratings, with unavailable results kept distinct from zero detections. It does not manufacture detection accuracy, segmentation IoU, or damage performance from predictions alone. Detection precision/recall needs reference boxes and a matching rule; mask IoU needs independent masks; quantitative damage classification needs known conditions and an explicit prediction-to-specimen association. PatchCore remains appearance anomaly scoring, not crack-size, damage-severity or remaining-strength estimation. This is a three-stage **photo** test, not a laser/conveyor-motion validation or a guarantee of fixed-camera calibration.
+
+Validation: SDK compilation/signing, socket-free API/provenance/ZIP tests and a native-bridge UI workflow fixture cover successful and offline trials, model-profile rejection, manual reviews, exclusions and export. The real active v3 pipeline was also run locally on an existing photograph and produced a detection, body/contact masks, PatchCore result and overlay. Device installation, Camera2 operation and Android file-picker export remain to be checked on the Samsung A55; no new physical test photos or performance results were collected by this update.
+
+## Original guided collection
 
 Update 0.3.0 adds CAD-based arrangement guides for all 200 tasks, a portrait 3:4 live view, continuous-torch control in the native camera, recorded torch state and clearer zero-box diagnostics. The previous update 0.2.0 replaces the original video-frame capture with a native 12 MP still camera. Install over 0.1.0; the application ID and signing key are unchanged. Export existing data before updating as a backup.
 
-A guided collection app for Komiljon’s gripper-pad detector. The Android phone owns the photos and collection record; the existing trained detector runs on the Mac over the same private Wi-Fi. This first version does **not** perform on-device ML or contact-surface segmentation. Its guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
+A guided collection app for Komiljon’s gripper-pad detector. In **Collect**, the Android phone owns the photos and collection record; detector feedback runs on the Mac over the same private Wi-Fi. **Field test** adds full three-stage inspection on the Mac. The app does not run on-device ML. The collection guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
 
 ## Start with five trial captures
 

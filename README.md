@@ -75,11 +75,11 @@ python scripts/build_damage_model.py --dataset /path/to/Gripper_real_v1_reviewed
 python scripts/evaluate_damage.py --good data/damage/calib/good --damaged data/damage/calib/damaged --set-threshold
 ```
 
-## Android guided collection — 1 November 2026
+## Android capture and field tests — 23 November 2026
 
-[Install and use Gripper Capture](docs/android-capture.md) for the next 200-photo real development dataset: four backgrounds, PLA/grey resin/Flexible 50A, mostly single pads with pairs/triples and negatives. Version 0.3.0 includes a CAD-based visual arrangement guide for every task, optional camera positioning outlines, portrait live preview and a native torch control. It captures native 12 MP stills at 3000 × 4000 (portrait 3:4). The app exports original photos, exact-frame detector predictions and your manual outcome tags for later annotation. Detection runs on the Mac over private Wi-Fi; this version is not on-device inference.
+[Install and use Gripper Capture](docs/android-capture.md). Version **0.4.0** adds a separate **Field test** tab for a fixed phone above the conveyor, with a default 50-photo target. It saves original 12 MP photos before analysis, runs detection, body/contact segmentation and PatchCore on the Mac, locks model/settings identity per session and exports every trial with JSON masks, overlays and separate human stage reviews. Offline/excluded trials remain preserved. No accuracy is inferred from predictions alone. The original 200-task development collection, native camera, torch and guides are retained.
 
-Run `bash Start_capture_server.command`, then pair its URL/token in the Android app. [Download the development APK](https://drive.google.com/file/d/1THzJzliFwSzzPimOhHGPzRYfBzCEQHBx/view). Android source is in `android/`; the guide explains setup, exports and the five-capture phone check.
+For full field tests run `bash Start_field_test_server.command`, then pair its URL/token in the Android app. For detector-only collection use `bash Start_capture_server.command`. Android source is in `android/`; build the 0.4.0 APK using the guide, or install the supplied update. The [older 0.3 development APK](https://drive.google.com/file/d/1THzJzliFwSzzPimOhHGPzRYfBzCEQHBx/view) predates Field test. The guide explains setup, export validation and the actual-phone checks still required.
 
 ## Status — 29 October 2026
 

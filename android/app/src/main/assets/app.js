@@ -10,7 +10,7 @@ const show=(message)=>{ $('notice').textContent=message;$('notice').style.displa
 function persist(){if(bridge)bridge.saveState(JSON.stringify(state));}
 function tab(name){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.id===name));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.tab===name));if(name==='coverage')renderCoverage();}
 function label(padId){return plan.catalog.find(p=>p.pad_id===padId)||{name:padId,reference:''};}
-function refreshRecords(){try{records=JSON.parse(bridge.savedCaptures());}catch(_){records=[];}}
+function refreshRecords(){try{records=JSON.parse(bridge.savedCaptures()).filter(r=>r.collection_role!=='field_evaluation');}catch(_){records=[];}}
 function renderTask(){
   const c=CapturePlanner.coverage(plan,records);
   $('progress').textContent=c.completed+' / 200';$('progressBar').style.width=(c.completed/2)+'%';
@@ -49,8 +49,8 @@ function frame(maxSide){
   let phoneTilt=null;try{const t=bridge.getTilt();if(Number.isFinite(t))phoneTilt=t;}catch(_){}
   return {jpeg:canvas.toDataURL('image/jpeg',0.94),width:canvas.width,height:canvas.height,captured_at:new Date().toISOString(),phone_tilt:phoneTilt,stream_width:v.videoWidth,stream_height:v.videoHeight,settings:{...stream.getVideoTracks()[0].getSettings(),preview_crop:crop,aspect_ratio:'3:4 portrait'}};
 }
-function stillPhoto(){
-  return new Promise((resolve,reject)=>{const requestId='still-'+id();stillPending={requestId,resolve,reject};bridge.captureStill(requestId,JSON.stringify(sceneGuides&&sceneGuides.tasks[task.task_id]||{}));});
+function stillPhoto(guide){
+  return new Promise((resolve,reject)=>{const requestId='still-'+id();stillPending={requestId,resolve,reject};bridge.captureStill(requestId,JSON.stringify(guide||(sceneGuides&&task&&sceneGuides.tasks[task.task_id])||{}));});
 }
 window.nativeStill=async result=>{
   if(!stillPending||stillPending.requestId!==result.request_id)return;const pending=stillPending;stillPending=null;
@@ -127,6 +127,7 @@ function save(){
   busy=true;$('save').disabled=true;bridge.saveCapture(review.image.jpeg,JSON.stringify(metadata));
 }
 window.nativeSaved=result=>{
+  if(window.FieldTest&&window.FieldTest.acceptSaved(result))return;
   busy=false;$('save').disabled=false;if(result.error)return show(result.error);
   const wasExtra=result.extra_capture;refreshRecords();state.last_capture_id=result.capture_id;persist();clearReview();
   if(!wasExtra)task=CapturePlanner.nextTask(plan,state,records);renderTask();
@@ -164,6 +165,7 @@ async function init(){
   $('skip').onclick=()=>{if(review||busy)return show('Save or retake the current frame first.');if(!task)return;const reason=prompt('Why skip '+task.task_id+'? Missing specimen, unavailable background, etc.');if(!reason||!reason.trim())return;state.skipped[task.task_id]={reason:reason.trim(),at:new Date().toISOString()};persist();task=null;renderTask();};
   $('newSession').onclick=()=>{if(review)return show('Save or retake the current frame first.');state.session_id='session-'+id();persist();renderTask();show('New session started. Existing photos remain saved.');};
   $('export').onclick=()=>{persist();bridge.exportDataset();};
+  if(window.FieldTest)window.FieldTest.init();
   persist();renderTask();setInterval(liveTick,1200);setInterval(()=>{try{const t=bridge.getTilt();$('tilt').textContent=Number.isFinite(t)?'Approx. tilt '+Math.round(t)+'°':'Tilt unavailable';}catch(_){}},1000);
 }
 init().catch(e=>show('Setup failed: '+e.message));
