@@ -1,15 +1,21 @@
 # Gripper Capture — Android data collection
 
-Version 0.4.0 · 23 November 2026
+Version 0.4.1 · 23 November 2026
+
+## If Android says “App not installed”
+
+Use **Gripper_Field_Test_0.4.1_Standalone.apk**. It installs as **Gripper Field Test** (`uk.ac.bham.grippercapture.fieldtest`) alongside Gripper Capture. This avoids update-signature and downgrade conflicts with the original app. It contains the same collection and three-stage field-test features; pair the Mac server again in this app and use its **Field test** tab. It starts with empty storage. Existing captures stay in the original Gripper Capture app, where they can still be viewed and exported; they are not transferred automatically. Keep that app installed and do not clear its data.
+
+The reported 0.4.0 installation failure has not been diagnosed from an Android package-manager error. Its APK signature, ZIP integrity and alignment pass local verification. The standalone package is a workaround for potential update conflicts, not a confirmed diagnosis of that failure. Installation and camera operation still require a check on the phone. If this separate installer also fails, retain the full Android error for diagnosis rather than uninstalling the original app.
 
 ## Fixed-mount field testing — new in 0.4.0
 
 The **Field test** tab collects a prospective station-photo test separately from the original 200-task development queue. Put the phone at the planned camera position on the top mount. The default target is 50 photos, adjustable before starting a session. The app preserves every saved attempt, including offline, missed and excluded trials, and records physical specimen IDs and known conditions before inference.
 
-1. Export existing phone captures as a backup, then install the new APK over the old app. The application ID and development signing key are unchanged; do not uninstall or clear app data to update.
+1. Export existing phone captures as a backup. Install the standalone APK above to keep the original app separate. A regular `debug` APK retains the original application ID and can update it only when its signing certificate matches and its version code is at least the installed version. Matching the currently installed certificate has not been verified. Do not uninstall or clear app data to update.
 2. On the Mac, run `bash Start_field_test_server.command`. This enables the existing detector, U-Net and PatchCore pipeline using `weights/active.json` (currently v3). The launcher installs the full inference dependencies if needed. A stage-3 damage checkpoint is required. Stop the old capture server first if port 8766 is occupied. The terminal prints the server URL and pairing token.
 3. Connect phone and Mac to the same trusted private network, then save that URL/token in **Setup & pads**. Phone-side inference is not included in the APK.
-4. Open **Field test**, enter a test name, target count and actual mount/lighting setup, confirm the fixed phone position and start the session. The existing collection and captures remain intact.
+4. Open **Field test**, enter a test name, target count and actual mount/lighting setup, confirm the fixed phone position and start the session. When using the standalone app, previous collection photos remain in the original app.
 5. Before each photo, enter 0–3 actual pads with unique physical IDs, design names, actual materials, and condition (`intact`, `damaged` or `unknown`). Custom/new designs are allowed. Record belt position, lighting and any scene notes, then confirm. Empty-belt and non-target clutter scenes can use zero target pads.
 6. Tap **Capture trial · 12 MP** and use the native camera shutter. The original JPEG is committed to phone storage **before** analysis. The exact stored bytes are sent to the Mac. There is no post-result discard/retake button for a saved field trial. If the network or model fails, the trial remains visible as unscored; retry analysis of that same saved photo later.
 7. Toggle original/model overlay and visually review detection, body/contact masks, and the surface score. Good/bad manual ratings are never filled in automatically. Excluding a blurred frame requires a reason and preserves it in the export. An unknown condition cannot establish stage-3 correctness. These are human visual checks, not numerical precision/recall or mask IoU.
@@ -137,14 +143,18 @@ Open `android/` in Android Studio with JDK 17 and Android SDK 35, or:
 ```sh
 cd android
 ./gradlew assembleDebug
+# Separate app for phones that reject an update to the original app:
+./gradlew assembleFieldTest
 ```
 Gradle 8.9 / Android plugin 8.7.3. Output: `app/build/outputs/apk/debug/app-debug.apk`. Native Android API 26+; Samsung A55 is the intended first device. Requires a current Android System WebView with camera support. The wrapper downloads Gradle and SDK dependencies on first use. `local.properties`, SDKs, builds, token files and capture data do not belong in Git.
 
 An SDK-only alternative is available for the dependency-free shell:
 ```sh
 ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh
+# Separate app, output android/app/build/outputs/apk/fieldTest/app-fieldTest.apk:
+ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh --standalone-field-test
 ```
-It requires JDK 17 tools on PATH, Python 3 and Android build-tools 35.0.0. Use the same development signing keystore for updates (`GRIPPER_DEBUG_KEYSTORE` can select it); otherwise Android requires reinstalling. Export your captures before any uninstall.
+It requires JDK 17 tools on PATH, Python 3 and Android build-tools 35.0.0. Use the same development signing keystore for in-place updates (`GRIPPER_DEBUG_KEYSTORE` can select it). When the original key is unavailable, use the standalone build to preserve the original app and its private captures.
 
 ## Validation status
 
