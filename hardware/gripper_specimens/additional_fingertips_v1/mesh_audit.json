@@ -1,0 +1,163 @@
+{
+  "units": "mm",
+  "scale": "100%; no scaling",
+  "parts": [
+    {
+      "id": "rough_1",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "62be692f72fbf63d290536c2d03479dadbbd0fcf",
+      "source_sha256": "39b254347a3a4a66dc0101654a5600ce8008b98b1507e255ea154d34cde9bb95",
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          39.08803176879883,
+          24.45248031616211,
+          11.269058227539062
+        ]
+      ],
+      "dimensions_mm": [
+        39.08803176879883,
+        24.45248031616211,
+        11.269058227539062
+      ],
+      "triangles": 829496,
+      "vertices": 414752,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 5142.2314453125
+    },
+    {
+      "id": "rough_2",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "62be692f72fbf63d290536c2d03479dadbbd0fcf",
+      "source_sha256": "39b254347a3a4a66dc0101654a5600ce8008b98b1507e255ea154d34cde9bb95",
+      "bounds_mm": [
+        [
+          55.0,
+          0.0,
+          0.0
+        ],
+        [
+          94.08802795410156,
+          24.45248031616211,
+          11.269058227539062
+        ]
+      ],
+      "dimensions_mm": [
+        39.08802795410156,
+        24.45248031616211,
+        11.269058227539062
+      ],
+      "triangles": 829496,
+      "vertices": 414752,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 5141.2919921875
+    },
+    {
+      "id": "pincher_1",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "188c08b5d4bd40ce83d322d2ab74ba12d166b5fd",
+      "source_sha256": "b77bb7128002b31a8b7e054655bf1ea3b2258e1f5fdd0bf5389b7ace62db0fe0",
+      "bounds_mm": [
+        [
+          0.0,
+          40.0,
+          0.0
+        ],
+        [
+          41.34739303588867,
+          67.05876159667969,
+          9.52500057220459
+        ]
+      ],
+      "dimensions_mm": [
+        41.34739303588867,
+        27.058761596679688,
+        9.52500057220459
+      ],
+      "triangles": 1236,
+      "vertices": 612,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 2918.159423828125
+    },
+    {
+      "id": "pincher_2",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "188c08b5d4bd40ce83d322d2ab74ba12d166b5fd",
+      "source_sha256": "b77bb7128002b31a8b7e054655bf1ea3b2258e1f5fdd0bf5389b7ace62db0fe0",
+      "bounds_mm": [
+        [
+          55.0,
+          40.0,
+          0.0
+        ],
+        [
+          96.34739685058594,
+          67.05875396728516,
+          9.52500057220459
+        ]
+      ],
+      "dimensions_mm": [
+        41.34739685058594,
+        27.058753967285156,
+        9.52500057220459
+      ],
+      "triangles": 1236,
+      "vertices": 612,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 2918.156982421875
+    },
+    {
+      "id": "magpie_1",
+      "author": "Correll Robotics Lab",
+      "license": "MIT",
+      "source_git_blob": "e86354217f99ef4cf1a37451095dafe4770bb000",
+      "source_sha256": "55467fb0f4394d8cf0de731ec90ac8a940f5db568f8a9e4aba329dfa1ac7ed36",
+      "bounds_mm": [
+        [
+          115.0,
+          0.0,
+          0.0
+        ],
+        [
+          186.3607635498047,
+          87.36433410644531,
+          18.0
+        ]
+      ],
+      "dimensions_mm": [
+        71.36076354980469,
+        87.36433410644531,
+        18.0
+      ],
+      "triangles": 4044,
+      "vertices": 2016,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 33810.97265625
+    }
+  ],
+  "envelope_mm": [
+    186.3607635498047,
+    87.36433410644531,
+    18.0
+  ],
+  "output_sha256": "d18412b3c6c2ff67bcc774484cc9a4a8a6d1c355912c10fdad04670de20a4fd1",
+  "limits": "Edge incidence checks do not establish absence of self-intersections. Slicer preview and physical inspection required."
+}
