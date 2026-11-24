@@ -56,5 +56,58 @@ class AutoCalibrationTest(unittest.TestCase):
         self.assertIsNone(ac.detect_board(np.full((200, 200, 3), 128, np.uint8), (9, 7)))
 
 
+
+class StudioAutoCameraTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile, threading
+        from gripper_station.studio import Studio
+        from gripper_station.httpd import create_server
+        sys.path.insert(0, str(ROOT / 'tests'))
+        from test_studio import FakePipeline
+        self.temp = tempfile.TemporaryDirectory()
+        self.studio = Studio(output=Path(self.temp.name), pipeline_factory=FakePipeline)
+        self.server = create_server(self.studio, 0)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True); self.thread.start()
+        self.base = f'http://127.0.0.1:{self.server.server_port}'
+
+    def tearDown(self):
+        self.server.shutdown(); self.server.server_close(); self.studio.close(); self.thread.join(); self.temp.cleanup()
+
+    def hold(self, image_bgr):
+        from PIL import Image
+        self.studio.frame = Image.fromarray(image_bgr[:, :, ::-1].copy())
+        self.studio.state['camera']['source'] = 'camera_capture'
+
+    def post(self, payload):
+        import json, urllib.request, urllib.error
+        request = urllib.request.Request(self.base + '/api/calibration/auto-camera', data=json.dumps(payload).encode(),
+                                         headers={'X-Station-Token': self.studio.token, 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(request) as response:
+                return response.status, json.loads(response.read() or b'{}')
+        except urllib.error.HTTPError as error:
+            return error.code, json.loads(error.read() or b'{}')
+
+    def test_button_calibrates_from_held_checkerboard(self):
+        self.hold(render())
+        status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertLess(status, 300)
+        camera = self.studio.config['camera']
+        self.assertTrue(camera['calibrated'])
+        self.assertLess(camera['check_max_error_mm'], 1.0)
+        self.assertEqual(camera['auto_calibration']['corners'], 63)
+
+    def test_strict_limit_and_missing_board_are_rejected(self):
+        self.hold(render())
+        status, body = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 0.001})
+        self.assertGreaterEqual(status, 400)
+        self.assertIn('exceeds limit', body['error'])
+        self.hold(np.full((1280, 960, 3), 120, np.uint8))
+        status, body = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertGreaterEqual(status, 400)
+        self.assertIn('Checkerboard not found', body['error'])
+        self.assertNotEqual(self.studio.config['camera'].get('calibration_id'), None)
+
+
 if __name__ == '__main__':
     unittest.main()

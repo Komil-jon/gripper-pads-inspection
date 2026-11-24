@@ -26,6 +26,10 @@ The token stays the same until Studio is restarted. If the Mac's Wi-Fi address c
 
 ## 2. Camera (2 min)
 
+**Easiest: the Studio button.** Studio → **Capture & hold** with the board in view → Calibration → *Auto-calibrate camera (checkerboard)*. Enter the measured bar length, the direction the belt moves in the picture and the pass limit (decided beforehand), then click **Auto-calibrate camera**. It shows the check error (max and RMS). Do this again whenever the camera, mount, zoom or stream size changes. A new mapping clears the stop line, so set that again afterwards.
+
+The same thing from Terminal:
+
 Lay the board flat on the belt in the middle of the view, on spacers at pad height if you have them. All of it must be visible, with no glare. Then:
 
 ```bash

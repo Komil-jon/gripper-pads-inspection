@@ -93,7 +93,7 @@ function render(){
   renderAnalysis(s.analysis?.summary);renderRuns(s.runs);renderActivity(s.events);$("export-run").disabled=!s.run_id;
   text("setup-calibration",`Camera: ${c.camera.calibrated?"measured":"unmeasured"} · Belt: ${c.conveyor.calibrated?"measured":"unmeasured"}`);
   text("stop-line-badge",stop?(stop.calibrated?"Registered":"Example / unmeasured"):"Not set");
-  if(!settingsLoaded){fillSettings(c);settingsLoaded=true;}
+  if(!settingsLoaded){fillSettings(c);settingsLoaded=true;showAutoResult();}
   if(camera.frame_version!==state.frameVersion){
     if(lineDraft.points.length&&lineDraft.frameVersion!==camera.frame_version){resetMarks();notify("Frame changed. Capture & hold before marking the line.");}
     state.frameVersion=camera.frame_version;updateFrame();
@@ -213,6 +213,8 @@ async function loadTrials(){try{
 }catch(e){notify(e.message);}}
 $('refresh-trials').onclick=loadTrials;
 $('record-trial').onclick=async()=>{if(await action('/api/trials',{session:$('trial-session').value,specimen:$('trial-specimen').value,expected:Number($('trial-expected').value),true_positive:Number($('trial-tp').value),surface_review:$('trial-surface').value,condition:$('trial-condition').value,motion_outcome:$('trial-motion').value,commanded_mm:$('trial-command').value,actual_mm:$('trial-actual').value,stop_error_mm:$('trial-stop').value,notes:$('trial-notes').value})){notify('Recording trial; refresh results when complete.');setTimeout(loadTrials,1000);}};
+function showAutoResult(){const c=state.station?.config?.camera;if(!c?.auto_calibration){text('auto-result','');return;}text('auto-result',`Calibrated ${c.calibration_id}: check error max ${c.check_max_error_mm.toFixed(2)} mm, RMS ${c.check_rms_error_mm.toFixed(2)} mm on ${c.auto_calibration.corners} corners (half fit, half check). Valid inside the board area only.`);}
+$('auto-calibrate').onclick=async()=>{const ok=await action('/api/calibration/auto-camera',{measured_bar_mm:Number($('auto-bar').value),travel:$('auto-travel').value,max_error_mm:Number($('auto-limit').value),square_mm:18,inner:'9x7',plane:'checkerboard on the belt'});if(ok){settingsLoaded=false;showAutoResult();notify('Camera calibrated. Set the stop line again: a new mapping clears it.');}};
 $('fit-mapping').onclick=async()=>{try{await action('/api/calibration/fit',{points:JSON.parse($('mapping-points').value),max_error_mm:Number($('mapping-max-error').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 $('fit-belt').onclick=async()=>{try{await action('/api/calibration/belt',{samples:JSON.parse($('belt-samples').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 

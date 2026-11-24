@@ -52,7 +52,7 @@ def setup_text(port, token, addresses):
               '4. Tap "Save & test connection". If it offers "Use HTTP for the local Mac server", tap it.',
               '5. Collect tab -> "Start live preview" -> "Start / stop station stream". Studio then shows the stream size.',
               '   Keep "Live detector" unticked, the screen on and the phone fixed on the mount.',
-              'This token stays the same until Studio is restarted.', '']
+              'This token is kept across Studio restarts (outputs/studio/phone_token.txt; delete it for a new one).', '']
     return '\n'.join(lines)
 
 

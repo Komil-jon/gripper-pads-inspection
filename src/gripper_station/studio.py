@@ -66,8 +66,14 @@ class Studio:
         saved_config = self.output / "station.local.json"
         self.config = json.loads(Path(config or (saved_config if saved_config.is_file() else ROOT / "configs/station/fixed.example.json")).read_text())
         self.token = secrets.token_hex(24)
-        # Phone pairing token for this Studio run; printed at startup so the app can be set up first.
-        self.phone_token = secrets.token_urlsafe(24)
+        # Phone pairing token, kept in the local output folder so the phone stays paired across
+        # restarts; printed at startup. Delete phone_token.txt to issue a new one.
+        token_file = self.output / "phone_token.txt"
+        saved = token_file.read_text().strip() if token_file.is_file() else ""
+        self.phone_token = saved if len(saved) >= 32 else secrets.token_urlsafe(24)
+        if self.phone_token != saved:
+            token_file.write_text(self.phone_token + "\n")
+            token_file.chmod(0o600)
         self.state = {"mode": "simulation", "phase": "idle", "busy": False, "operation": None, "progress": 0,
                       "error": None, "model": {"status": "not_loaded", "name": "active model", "stages": []},
                       "camera": {"connected": False, "index": 0, "live_detection": False, "source": "dataset_preview", "fps": 0},
