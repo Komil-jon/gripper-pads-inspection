@@ -109,5 +109,61 @@ class StudioAutoCameraTest(unittest.TestCase):
         self.assertNotEqual(self.studio.config['camera'].get('calibration_id'), None)
 
 
+
+class FakeConveyor:
+    def __init__(self, world, true_ppm):
+        self.world, self.true_ppm, self.moves = world, true_ppm, []
+
+    def move(self, spec, stop_event=None, on_progress=None):
+        self.moves.append(spec['pulses'])
+        self.world['shift_mm'] += spec['pulses'] / self.true_ppm
+        return {'pulses_emitted': spec['pulses'], 'position_feedback': 'unavailable'}
+
+    def stop(self):
+        pass
+
+    def close(self):
+        pass
+
+
+class StudioBeltCalibrationTest(StudioAutoCameraTest):
+    def test_camera_measured_belt_scale_with_reposition_and_ruler_check(self):
+        from PIL import Image
+        from gripper_station import belt_calibration
+        self.hold(render())
+        status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertLess(status, 300)
+        world = {'shift_mm': 0.0}
+        self.studio.state['mode'] = 'hardware'
+        self.studio.conveyor = FakeConveyor(world, true_ppm=40)
+        self.studio.state['camera']['connected'] = True
+        self.studio._capture_for_position = lambda after: Image.fromarray(render(world['shift_mm'])[:, :, ::-1].copy())
+        options = {'probe_pulses': 200, 'fit_mm': (4, 8), 'repeats': 2, 'settle_s': 0}
+        belt_calibration.measure(self.studio, options)
+        repositions = 0
+        while self.studio.state['belt_calibration']['status'] == 'needs_reposition':
+            repositions += 1
+            self.assertLess(repositions, 5)
+            world['shift_mm'] = 0.0  # operator slides the board back to the start of the view
+            belt_calibration.measure(self.studio, options)
+        state = self.studio.state['belt_calibration']
+        self.assertEqual(state['status'], 'done', state['message'])
+        self.assertEqual(len(state['samples']), 4)
+        belt = self.studio.config['conveyor']
+        self.assertTrue(belt['calibrated'])
+        self.assertAlmostEqual(belt['pulses_per_mm'], 40, delta=0.4)
+        belt_calibration.ruler_move(self.studio, 20)
+        summary = belt_calibration.ruler_record(self.studio, 20.3)
+        self.assertEqual(summary['n'], 1)
+        self.assertAlmostEqual(summary['mean_error_mm'], 0.3, delta=0.05)
+        with self.assertRaises(ValueError):
+            belt_calibration.ruler_record(self.studio, 20.0)  # needs a new move first
+
+    def test_refuses_without_hardware_or_camera_calibration(self):
+        from gripper_station import belt_calibration
+        with self.assertRaises(ValueError):
+            belt_calibration.measure(self.studio)
+
+
 if __name__ == '__main__':
     unittest.main()

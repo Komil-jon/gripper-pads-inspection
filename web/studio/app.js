@@ -23,7 +23,7 @@ async function request(path,body={},options={}){
 async function action(path,body={},options={}){try{await request(path,body,options);await refresh();return true;}catch(error){notify(error.message);return false;}}
 async function refresh(){
   const response=await fetch("/api/state");if(!response.ok)throw new Error("Connection lost");
-  state.station=await response.json();state.online=true;render();
+  state.station=await response.json();state.online=true;render();showBeltCalibration();
   if(state.station.run_id!==state.runId){state.runId=state.station.run_id;state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}
 }
 async function poll(){
@@ -215,6 +215,11 @@ $('refresh-trials').onclick=loadTrials;
 $('record-trial').onclick=async()=>{if(await action('/api/trials',{session:$('trial-session').value,specimen:$('trial-specimen').value,expected:Number($('trial-expected').value),true_positive:Number($('trial-tp').value),surface_review:$('trial-surface').value,condition:$('trial-condition').value,motion_outcome:$('trial-motion').value,commanded_mm:$('trial-command').value,actual_mm:$('trial-actual').value,stop_error_mm:$('trial-stop').value,notes:$('trial-notes').value})){notify('Recording trial; refresh results when complete.');setTimeout(loadTrials,1000);}};
 function showAutoResult(){const c=state.station?.config?.camera;if(!c?.auto_calibration){text('auto-result','');return;}text('auto-result',`Calibrated ${c.calibration_id}: check error max ${c.check_max_error_mm.toFixed(2)} mm, RMS ${c.check_rms_error_mm.toFixed(2)} mm on ${c.auto_calibration.corners} corners (half fit, half check). Valid inside the board area only.`);}
 $('auto-calibrate').onclick=async()=>{const ok=await action('/api/calibration/auto-camera',{measured_bar_mm:Number($('auto-bar').value),travel:$('auto-travel').value,max_error_mm:Number($('auto-limit').value),square_mm:18,inner:'9x7',plane:'checkerboard on the belt'});if(ok){settingsLoaded=false;showAutoResult();notify('Camera calibrated. Set the stop line again: a new mapping clears it.');}};
+function showBeltCalibration(){const st=state.station;if(!st)return;const b=st.belt_calibration||{},belt=st.config?.conveyor||{},a=belt.auto_calibration;let line=b.message||'';if(b.status==='needs_reposition')line='⚠ '+line;if(a&&b.status!=='running'&&b.status!=='needs_reposition')line=`${a.pulses_per_mm.toFixed(3)} pulses/mm from ${a.runs} camera-measured moves · fit residual max ${a.residual_max_mm.toFixed(3)} mm, RMS ${a.residual_rms_mm.toFixed(3)} mm`+(a.run_scale_sd_percent!=null?` · run-to-run SD ${a.run_scale_sd_percent.toFixed(2)}%`:'');text('belt-auto-status',line);$('belt-auto').querySelector?.('span');$('belt-auto').textContent=b.status==='needs_reposition'||(b.status==='running'&&!st.busy)?'Continue':'Measure belt with camera';const checks=(belt.ruler_checks||[]).filter(c=>c.pulses_per_mm===belt.pulses_per_mm);text('ruler-status',st.belt_ruler_pending?`Moved ${st.belt_ruler_pending.predicted_mm.toFixed(1)} mm (predicted). Type the ruler reading and save.`:checks.length?`${checks.length} ruler check(s): errors ${checks.map(c=>(c.error_mm>=0?'+':'')+c.error_mm.toFixed(2)+' mm ('+(c.error_percent>=0?'+':'')+c.error_percent.toFixed(2)+'%)').join(', ')}`:'No ruler checks yet.');}
+$('belt-auto').onclick=()=>action('/api/calibration/belt-auto',{action:'run'});
+$('belt-auto-reset').onclick=()=>action('/api/calibration/belt-auto',{action:'reset'});
+$('ruler-move').onclick=()=>action('/api/calibration/belt-ruler-move',{distance_mm:Number($('ruler-distance').value)});
+$('ruler-save').onclick=async()=>{if(await action('/api/calibration/belt-ruler-record',{measured_mm:Number($('ruler-measured').value)}))$('ruler-measured').value='';};
 $('fit-mapping').onclick=async()=>{try{await action('/api/calibration/fit',{points:JSON.parse($('mapping-points').value),max_error_mm:Number($('mapping-max-error').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 $('fit-belt').onclick=async()=>{try{await action('/api/calibration/belt',{samples:JSON.parse($('belt-samples').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 

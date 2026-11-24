@@ -227,6 +227,22 @@ def make_handler(studio):
                         with studio.lock:
                             studio.state["conveyor"].update(connected=False, port=None)
                     studio.submit("disconnecting_arduino", disconnect)
+                elif path == '/api/calibration/belt-auto':
+                    from . import belt_calibration
+                    if payload.get('action') == 'reset':
+                        with studio.lock:
+                            studio.state['belt_calibration'] = belt_calibration.empty_state()
+                    else:
+                        studio.submit('belt_calibration', lambda: belt_calibration.measure(studio))
+                elif path == '/api/calibration/belt-ruler-move':
+                    from . import belt_calibration
+                    distance = float(payload.get('distance_mm', 50))
+                    studio.submit('ruler_check_move', lambda: belt_calibration.ruler_move(studio, distance))
+                elif path == '/api/calibration/belt-ruler-record':
+                    from . import belt_calibration
+                    if studio.state['busy']:
+                        raise StationBusy('Wait for the move to finish')
+                    return self.respond(200, belt_calibration.ruler_record(studio, payload.get('measured_mm')))
                 elif path == "/api/conveyor/move":
                     spec = studio.make_move(payload["distance_mm"], payload["speed_mm_s"])
                     studio.submit("moving", lambda: studio.move(spec))

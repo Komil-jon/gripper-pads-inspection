@@ -38,20 +38,17 @@ Lay the board flat on the belt in the middle of the view, on spacers at pad heig
 
 It holds a frame, finds 63 corners, fits the mapping on 32 of them and checks it on the other 31. It prints **check max / RMS error in mm**: that is your camera accuracy. If the check fails the limit, fix the cause (board not flat, moved, glare) and repeat. Do not raise the limit.
 
-## 3. Belt scale (10 min)
+## 3. Belt scale (10 min, in Studio)
 
-Plug in the Arduino and find its port with `ls /dev/cu.usbmodem*`. Leave the board on the belt near the start of the view. Then:
+1. Tape the checkerboard to the **belt only** (it must move with the belt), near the start of the view. Nothing should rub on the side frames.
+2. Studio: top-right mode → **Hardware**, then Device connections → select the Arduino port → **Connect Arduino**.
+3. Calibration → *Auto-calibrate belt* → **Measure belt with camera**. Studio moves the belt about 10 times (a 400-pulse probe, then 10 / 20 / 30 mm three times each) and measures every move from all 63 corners. If the board reaches the end of the view, it pauses: slide the board back to the start and press **Continue**. **Stop** halts the belt at any time.
+4. Result: pulses/mm, the fit residual (how consistent the moves were) and run-to-run spread.
+5. **Ruler check, 2–3 times:** put a pad on the belt, hold a square against its front face and note the reading on a rule fixed to the frame. Press **Move for ruler check** (50 mm), read the rule again, type the real travel in **Measured travel** and press **Save measured travel**. Studio shows each error in mm and %. These checks are your **belt accuracy**; the camera result alone is not its own proof.
 
-```bash
-.venv/bin/python scripts/station/auto_calibrate.py --measured-bar-mm 100.0 --travel down belt --port /dev/cu.usbmodemXXXX
-```
+Why the camera does the fit: it averages 63 corners per position, so its travel error is set mainly by how well the 100 mm bar was read (about 0.25%). A ruler read to ±0.5 mm over 50 mm is about 1%. The ruler checks show whether the camera scale really agrees with independent measurement.
 
-The script:
-- moves 400 pulses to estimate the scale, then runs 15 / 30 / 45 mm moves three times each, measuring every move with the camera;
-- sends the fitted pulses/mm to Studio;
-- asks for **two ruler checks**: put a pad on the belt, hold the square against its front face, and type the rule reading before and after each move.
-
-If the board leaves the view, it asks you to move it back. The ruler check errors are your **belt accuracy**.
+The Terminal script (`auto_calibrate.py belt`) does the same if you prefer it; then leave the Arduino disconnected in Studio.
 
 ## 4. Stop line (2 min)
 
