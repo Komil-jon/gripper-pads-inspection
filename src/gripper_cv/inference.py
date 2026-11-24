@@ -8,8 +8,11 @@ from .checkpoints import load_checkpoint
 
 class PadInspector:
     def __init__(
-        self, segmenter, detector=None, device="auto", threshold=0.5, conf=0.25
+        self, segmenter, detector=None, device="auto", threshold=0.5, conf=0.25, imgsz=768
     ):
+        if type(imgsz) is not int or not 256 <= imgsz <= 2048 or imgsz % 32:
+            raise ValueError('Detector input size must be an multiple of 32 from 256 to 2048')
+        self.imgsz = imgsz
         self.device = choose_device(device)
         self.threshold = threshold
         self.conf = conf
@@ -33,7 +36,7 @@ class PadInspector:
                 source=image,
                 device="0" if self.device.type == "cuda" else str(self.device),
                 conf=self.conf,
-                imgsz=768,
+                imgsz=self.imgsz,
                 verbose=False,
                 max_det=20,
             )[0]

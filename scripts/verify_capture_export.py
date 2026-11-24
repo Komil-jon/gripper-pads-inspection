@@ -43,6 +43,8 @@ def verify_field(z, m, image_hash, session):
         if r['model'][key]!=profile[key] or len(profile[key])!=64: raise ValueError('Inspection model identity mismatch')
     for key in ['detector_confidence','segmentation_threshold']:
         if r['settings'][key]!=profile[key]: raise ValueError('Inspection threshold differs from frozen profile')
+    if 'detector_image_size' in profile and r['settings'].get('detector_image_size')!=profile['detector_image_size']:
+        raise ValueError('Detector input size differs from frozen profile')
     if r['model'].get('damage_threshold')!=profile['damage_threshold']: raise ValueError('Damage threshold differs from frozen profile')
     if r['summary']['pads']!=len(r['objects']): raise ValueError('Inspection object count mismatch')
     if r.get('overlay_sha256')!=m['overlay_sha256']: raise ValueError('Overlay provenance mismatch')

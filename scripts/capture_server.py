@@ -86,6 +86,7 @@ class FieldInspector:
             'segmenter_sha256': pipeline._sha(c.segmenter),
             'damage_model_sha256': pipeline._sha(c.damage),
             'detector_confidence': pipeline.conf,
+            'detector_image_size': getattr(pipeline.inspector, 'imgsz', 768),
             'segmentation_threshold': pipeline.threshold,
             'damage_threshold': pipeline.damage.threshold,
             'damage_threshold_source': pipeline.damage.info.get('threshold_source'),
@@ -183,6 +184,7 @@ def main():
     p.add_argument('--model-dir', type=Path, help='Field-test models (defaults to weights/active.json)')
     p.add_argument('--inspection-confidence', type=float, help='Freeze a detector threshold for field tests')
     a = p.parse_args()
+    if not 256 <= a.size <= 2048 or a.size % 32: p.error("Detector size must be a multiple of 32 from 256 to 2048")
     if not a.detector.is_file(): p.error("Missing detector. Install the reviewed-v2 weights or pass --detector /path/to/best.pt")
     if not 0 < a.minimum_confidence < 1 or not 0 < a.nms_iou < 1: p.error("Confidence/IoU must be between 0 and 1")
     if a.device == "auto":
@@ -205,7 +207,7 @@ def main():
         if a.inspection_confidence is not None and not 0 <= a.inspection_confidence <= 1:
             p.error('Inspection confidence must be between 0 and 1')
         inspector = FieldInspector(InspectionPipeline.from_args(
-            model_dir=a.model_dir, conf=a.inspection_confidence, device=a.device))
+            model_dir=a.model_dir, conf=a.inspection_confidence, device=a.device, imgsz=a.size))
         print(inspector.pipeline.describe(), flush=True)
         print('Field inspection profile: ' + inspector.profile_id, flush=True)
     server = ThreadingHTTPServer((a.host, a.port), make_handler(detector, token, detector.identity, settings, inspector))
