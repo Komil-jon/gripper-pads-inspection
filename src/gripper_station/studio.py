@@ -440,6 +440,11 @@ class Studio:
             stop["calibrated"] = (stop["calibrated"] and self.state["camera"]["connected"] and
                                    self.state["inspection"]["source"] == "camera_capture")
             config.setdefault("positioning", {})["stop_line"] = stop
+            if not config["scan"].get("usable_t_range_measured"):
+                # Until the laser line width is measured, the usable width is the belt
+                # between the two stop-line marks (same camera coordinates).
+                config["scan"]["usable_t_range_mm"] = list(stop["t_range_mm"])
+                config["scan"]["usable_t_range_source"] = "belt width between the stop-line marks; laser line width not yet measured"
             self.update_config(config)
             self.inspection_config = deepcopy(config)
             try:

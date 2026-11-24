@@ -110,6 +110,25 @@ class StudioAutoCameraTest(unittest.TestCase):
 
 
 
+class StopLineWidthTest(StudioAutoCameraTest):
+    def test_stop_line_sets_usable_width_until_laser_is_measured(self):
+        from PIL import Image
+        self.hold(render())
+        status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertLess(status, 300)
+        self.studio.inspect(Image.fromarray(render()[:, :, ::-1].copy()), 'camera_capture')
+        version = self.studio.state['camera'].get('frame_version')
+        self.studio.define_stop_line([[230, 950], [740, 950]], [960, 1280], version, clearance=5, tolerance=.5)
+        stop = self.studio.config['positioning']['stop_line']
+        self.assertEqual(self.studio.config['scan']['usable_t_range_mm'], stop['t_range_mm'])
+        self.studio.config['scan']['usable_t_range_measured'] = True
+        self.studio.config['scan']['usable_t_range_mm'] = [-10, 10]
+        self.studio.inspect(Image.fromarray(render()[:, :, ::-1].copy()), 'camera_capture')
+        version = self.studio.state['camera'].get('frame_version')
+        self.studio.define_stop_line([[230, 950], [740, 950]], [960, 1280], version, clearance=5, tolerance=.5)
+        self.assertEqual(self.studio.config['scan']['usable_t_range_mm'], [-10, 10])
+
+
 class FakeConveyor:
     def __init__(self, world, true_ppm):
         self.world, self.true_ppm, self.moves = world, true_ppm, []
