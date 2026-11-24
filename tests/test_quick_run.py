@@ -37,6 +37,12 @@ class QuickRunTest(unittest.TestCase):
         s.config['conveyor']['calibrated'] = True
         s.config.setdefault('positioning', {})['stop_line'] = {'s_mm': 50}
         s._capture_for_position = lambda after: Image.new('RGB', (640, 480), 'gray')
+        original_inspect = s.inspect
+
+        def inspect(image, source='photo'):
+            original_inspect(image, source)
+            s.plan = {'fake_plan': True}  # planning itself is covered by the station tests
+        s.inspect = inspect
         self.errors = iter([0.4, -0.2, 0.1])
 
         def position():
@@ -68,6 +74,19 @@ class QuickRunTest(unittest.TestCase):
         self.assertIn('beyond the stop boundary', last['problem'])
         stats = self.studio.state['quick']['stats']
         self.assertEqual((stats['trials'], stats['motion_attempts'], stats['motion_successes']), (1, 1, 0))
+
+    def test_refused_plan_is_recorded_as_not_attempted_with_reason(self):
+        original = self.studio.inspect
+
+        def no_plan(image, source='photo'):
+            original(image, source)
+            self.studio.plan = None
+            self.studio.state['plan_error'] = 'Pad is outside the validated camera ROI'
+        self.studio.inspect = no_plan
+        last = quick_run.run_once(self.studio, 'P01')
+        self.assertEqual(last['motion'], 'not_attempted')
+        self.assertIn('outside the validated camera ROI', last['problem'])
+        self.assertEqual(self.studio.state['quick']['stats']['motion_attempts'], 0)
 
     def test_refuses_without_stop_line(self):
         self.studio.config['positioning']['stop_line'] = None

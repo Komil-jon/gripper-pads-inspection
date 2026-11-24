@@ -50,10 +50,14 @@ def board_st(grid, square_mm, travel):
 def mapping_points(grid, square_mm, travel, image_size, calibration_id, plane):
     xy, st, parity = board_st(grid, square_mm, travel)
     fit, check = parity == 0, parity == 1
-    margin = 0.02 * max(image_size)
-    lo, hi = xy.min(0) - margin, xy.max(0) + margin
-    roi = [int(max(0, lo[0])), int(max(0, lo[1])), int(min(image_size[0] - 1, hi[0])), int(min(image_size[1] - 1, hi[1]))]
+    # Pads travel across most of the frame, so the whole frame (minus a border) is
+    # usable; the board area where the mapping was actually checked is reported
+    # separately as the verified region.
+    margin = 10
+    roi = [margin, margin, int(image_size[0]) - 1 - margin, int(image_size[1]) - 1 - margin]
+    verified = [float(v) for v in (*xy.min(0), *xy.max(0))]
     return {'calibration_id': calibration_id, 'image_size_px': list(image_size), 'valid_roi_xyxy_px': roi,
+            'verified_region_xyxy_px': verified,
             'plane_description': plane,
             'fit': {'image_xy_px': xy[fit].round(3).tolist(), 'belt_st_mm': st[fit].round(4).tolist()},
             'check': {'image_xy_px': xy[check].round(3).tolist(), 'belt_st_mm': st[check].round(4).tolist()}}

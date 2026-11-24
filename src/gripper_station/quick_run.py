@@ -59,7 +59,9 @@ def run_once(studio, specimen=None, notes=''):
     detected = len(studio.record['objects']) if studio.record else 0
     begin_trial(studio)
     outcome, problem = 'not_attempted', ''
-    if detected == 1:
+    if detected == 1 and not studio.plan:
+        problem = 'move refused before starting: ' + str(studio.state.get('plan_error') or 'no plan')
+    elif detected == 1:
         _set(studio, message=f'Moving {specimen} to the line')
         try:
             studio.position()

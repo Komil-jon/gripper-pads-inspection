@@ -120,4 +120,5 @@ def calibrate(data, max_error_mm):
             "calibration_id": data["calibration_id"],
             "image_size_px": data["image_size_px"],
             "valid_roi_xyxy_px": data["valid_roi_xyxy_px"],
+            **({"verified_region_xyxy_px": data["verified_region_xyxy_px"]} if "verified_region_xyxy_px" in data else {}),
             "plane_description": data["plane_description"]}
