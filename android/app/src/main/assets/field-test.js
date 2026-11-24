@@ -27,25 +27,15 @@
     }
   }
   function setWorking(value,message){working=value;busy=value;if(message)el('fieldStatus').textContent=message;refresh();if(!value)renderTask();}
-  function input(label,field,value,list){const wrap=document.createElement('label');wrap.textContent=label;const item=document.createElement('input');item.dataset.field=field;item.value=value||'';item.maxLength=80;if(list)item.setAttribute('list',list);wrap.append(item);return wrap;}
-  function items(){return Array.from(el('fieldItems').children).map(row=>Object.fromEntries(Array.from(row.querySelectorAll('[data-field]')).map(e=>[e.dataset.field,e.value.trim()])));}
-  function renderItems(){
-    const old=items();el('fieldItems').replaceChildren();
-    for(let i=0;i<Number(el('fieldCount').value);i++){
-      const v=old[i]||{},row=document.createElement('div');row.className='fieldItem';
-      const heading=document.createElement('b');heading.textContent='Actual pad '+(i+1);row.append(heading);
-      row.append(input('Physical specimen ID','specimen_id',v.specimen_id,'') ,input('Design ID/name','pad_id',v.pad_id,'fieldDesigns'),input('Actual material','material',v.material,'fieldMaterials'));
-      const label=document.createElement('label');label.textContent='Condition known before analysis';const select=document.createElement('select');select.dataset.field='condition';
-      for(const [text,value] of [['Choose condition',''],['Intact / undamaged','intact'],['Known damaged','damaged'],['Unknown','unknown']])select.add(new Option(text,value));select.value=v.condition||'';label.append(select);row.append(label);el('fieldItems').append(row);
-    }
-    el('fieldConfirmed').checked=false;
-  }
+  function items(){return root.FieldPicker.read();}
+  function renderItems(defaults){root.FieldPicker.render(defaults);}
   async function capture(){
     if(working||pendingSave||!current)return;
     if(review)return show('Save or retake the collection photo before starting a field trial.');
     const actual=items();
-    if(!el('fieldConfirmed').checked||actual.some(i=>!i.specimen_id||!i.pad_id||!i.material||!i.condition)||new Set(actual.map(i=>i.specimen_id)).size!==actual.length)return show('Record unique physical IDs, designs, materials and conditions, then confirm them.');
+    if(!el('fieldConfirmed').checked||actual.some(i=>!i.specimen_id||i.specimen_id.length>80||!i.pad_id||i.pad_id.length>80||!i.material||!i.condition||!/^[-_a-zA-Z0-9]{1,16}$/.test(i.copy_id||''))||new Set(actual.map(i=>i.specimen_id)).size!==actual.length)return show('Choose the actual pads and materials once, keep copy letters tied to physical pads, then confirm.');
     if(!el('fieldLighting').value.trim())return show('Record the lighting actually used.');
+    root.FieldPicker.remember(actual);
     const session=current,trial=rows.filter(r=>r.evaluation_session_id===session.session_id).length+1;
     setWorking(true,'Taking trial '+trial+'…');
     try{
@@ -100,17 +90,21 @@
   };
   function init(){
     if(typeof api().createFieldSession!=='function'){el('fieldStatus').textContent='Install version 0.4.0 for field tests.';return;}
-    for(const p of plan.catalog)el('fieldDesigns').append(new Option(p.pad_id+' · '+p.name,p.pad_id));
-    el('fieldLighting').value=state.lighting||'normal_lab';renderItems();refresh();
+    state.field_specimens=state.field_specimens||[];
+    for(const record of all())for(const p of record.actual_items||[])if(!state.field_specimens.some(v=>v.specimen_id===p.specimen_id))state.field_specimens.push({...p});
+    el('fieldLighting').value=state.field_lighting||state.lighting||'normal_lab';
+    const draft=state.field_draft||[];if(Array.isArray(state.field_draft))el('fieldCount').value=String(draft.length);renderItems(draft);refresh();
+    if(!el('fieldName').value)el('fieldName').value='Conveyor test · '+new Date().toISOString().slice(0,10);
     el('fieldCount').onchange=renderItems;el('fieldItems').oninput=()=>el('fieldConfirmed').checked=false;
     el('fieldSession').onchange=()=>{state.field_session_id=el('fieldSession').value;persist();selected=null;el('fieldReview').classList.add('hidden');refresh();};
     el('fieldStart').onclick=()=>{
       if(working||pendingSave||review)return show('Finish the current capture first.');
-      const target=Number(el('fieldTarget').value),name=el('fieldName').value.trim(),setup=el('fieldSetup').value.trim();
-      if(!name||!setup||!Number.isInteger(target)||target<1||target>500||!el('fieldMounted').checked)return show('Enter the test name, target, setup description and fixed-mount confirmation.');
+      const target=Number(el('fieldTarget').value),name=el('fieldName').value.trim()||'Conveyor test · '+new Date().toISOString().slice(0,10),setup=el('fieldSetup').value.trim()||'Phone fixed above conveyor at intended camera position (confirmed by operator).';
+      if(!Number.isInteger(target)||target<1||target>500||!el('fieldMounted').checked)return show('Confirm the fixed phone position and choose a target from 1 to 500 photos.');
       setWorking(true,'Creating test session…');api().createFieldSession(JSON.stringify({name,target_trials:target,setup_notes:setup,fixed_mount_confirmed:true}));
     };
     el('fieldCapture').onclick=capture;
+    el('fieldNext').onclick=()=>{el('fieldReview').classList.add('hidden');el('fieldConfirmed').checked=false;el('fieldSceneNotes').value='';renderItems(state.field_draft||items());el('fieldCaptureCard').scrollIntoView({behavior:'smooth',block:'start'});};
     el('fieldRetrySave').onclick=()=>{if(pendingSave){setWorking(true,'Retrying original photo save…');api().saveCapture(pendingSave.image.jpeg,JSON.stringify(pendingSave.metadata));}};
     el('fieldToggle').onclick=()=>{overlay=!overlay;el('fieldPhoto').src=photoURL(overlay?'overlay':'image');el('fieldToggle').textContent=overlay?'Show original photo':'Show model overlay';};
     el('fieldRetry').onclick=()=>{if(selected&&!working)analyse(selected.capture_id);};

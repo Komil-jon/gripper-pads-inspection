@@ -18,7 +18,7 @@ const $=id=>{assert(elements[id],'Missing HTML element '+id);return elements[id]
 const sessions=[],records=[],order=[];let offline=false,reviewCalls=0;
 const ctx={console,Date,Math,JSON,Number,Set,Map,Object,Array,String,Promise,encodeURIComponent,
  document:{getElementById:$,createElement:tag=>new Element(tag)},Option:function(text,value){const e=new Element('option');e.textContent=text;e.value=value;return e;},
- state:{lighting:'normal_lab'},busy:false,review:null,navigator:{userAgent:'UI workflow fixture'},plan:{catalog:[{pad_id:'P01',name:'pad'}]},persist(){},renderTask(){},show(message){ctx.lastMessage=message;},
+ state:{lighting:'normal_lab'},busy:false,review:null,navigator:{userAgent:'UI workflow fixture'},plan:{materials:['PLA','Grey resin','Flexible 50A'],catalog:[{pad_id:'P01',name:'pad',reference:'pads/P01.png'}]},persist(){},renderTask(){},show(message){ctx.lastMessage=message;},
  stillPhoto:async guide=>{assert.equal(guide.field_test,true);order.push('camera');return {jpeg:'data:image/jpeg;base64,fixture',width:3000,height:4000,captured_at:'2026-11-23T20:00:00Z',phone_tilt:1,settings:{capture_api:'Camera2 TEMPLATE_STILL_CAPTURE',torch_enabled:false}};}}
 ctx.window=ctx;
 ctx.AndroidCapture={
@@ -34,15 +34,22 @@ ctx.AndroidCapture={
  reviewFieldCapture(id,data){reviewCalls++;const m=records.find(r=>r.capture_id===id);Object.assign(m,JSON.parse(data));ctx.nativeFieldReviewed(m);},
  exportFieldSession(id){ctx.exported=id;}
 };
-vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'field-test.js'),'utf8'),ctx);
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'field-picker.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'field-test.js'),'utf8'),ctx);
 async function main(){
  $('fieldTarget').value='50';$('fieldCount').value='1';$('fieldPosition').value='centre';ctx.FieldTest.init();
- $('fieldStart').onclick();assert.match(ctx.lastMessage,/Enter the test name/);assert.equal(sessions.length,0);
+ $('fieldStart').onclick();assert.match(ctx.lastMessage,/Confirm the fixed phone position/);assert.equal(sessions.length,0);
  $('fieldName').value='Conveyor test';$('fieldSetup').value='Phone fixed above belt';$('fieldMounted').checked=true;$('fieldStart').onclick();
  assert.equal(sessions[0].target_trials,50);assert.equal(ctx.state.field_session_id,sessions[0].session_id);
- const row=$('fieldItems').children[0];const inputs=row.querySelectorAll('[data-field]');for(const i of inputs)i.value=({specimen_id:'PLA-P01-A',pad_id:'P01',material:'PLA',condition:'intact'})[i.dataset.field];
+ const row=$('fieldItems').children[0],field=name=>row.querySelectorAll('[data-field]').find(e=>e.dataset.field===name);
+ assert.equal(field('condition').value,'unknown','Do not assume the pads are intact from their appearance');
+ field('pad_id').value='P01';field('pad_id').onchange();field('material').value='PLA';field('material').onchange();
+ assert.equal(field('specimen_id').value,'PLA-P01-A','Generate the known naming from real choices');assert.equal(field('specimen_id').readOnly,true);
+ field('condition').value='intact';
  await $('fieldCapture').onclick();assert.equal(records.length,0,'Unchecked scene cannot be captured');
  $('fieldConfirmed').checked=true;await $('fieldCapture').onclick();assert.deepEqual(order,['camera','save_original','inspect']);
+ assert.equal(ctx.state.field_specimens[0].specimen_id,'PLA-P01-A');assert.equal(ctx.state.field_draft[0].pad_id,'P01');
+ $('fieldNext').onclick();assert.equal($('fieldReview').classList.contains('hidden'),true);assert.equal($('fieldConfirmed').checked,false);
+ assert.equal(ctx.FieldPicker.read()[0].specimen_id,'PLA-P01-A','Reuse the same physical specimen without retyping');ctx.FieldTest.refresh();
  assert.equal(records.length,1);assert.match($('fieldProgress').textContent,/1 \/ 50 captured · 1 analysed/);
  assert.equal($('fieldDetection').value,'','No automatic success review');assert.equal($('fieldSegmentation').value,'');assert.equal($('fieldDamage').value,'');
  assert.match($('fieldModel').textContent,/Locked model profile/);assert.equal(records[0].width,3000);assert.equal(records[0].height,4000);
@@ -59,6 +66,10 @@ async function main(){
  $('fieldExport').onclick();assert.equal(ctx.exported,sessions[0].session_id);
  sessions[0].target_trials=2;ctx.FieldTest.refresh();assert.equal($('fieldCapture').disabled,true,'Stop at target without hiding failed trials');
  assert.equal($('fieldHistory').children.length,2);assert.equal(ctx.busy,false);
- console.log('PASS: fixed session, pre-analysis truth, save-before-inference, three-stage review, failed/excluded retention, exact session export and target counter.');
+ const before=records.length;$('fieldCount').value='2';$('fieldCount').onchange();const second=$('fieldItems').children[1];
+ const secondField=name=>second.querySelectorAll('[data-field]').find(e=>e.dataset.field===name);secondField('pad_id').value='P01';secondField('pad_id').onchange();secondField('material').value='PLA';secondField('material').onchange();secondField('condition').value='intact';
+ $('fieldConfirmed').checked=true;await $('fieldCapture').onclick();assert.equal(records.length,before,'Duplicate physical IDs must be rejected before opening the camera');
+ secondField('copy_id').value='B';secondField('copy_id').oninput();assert.equal(secondField('specimen_id').value,'PLA-P01-B');assert.equal($('fieldConfirmed').checked,false);
+ console.log('PASS: saved specimens, generated IDs, honest unknown conditions, duplicate-copy protection; fixed session, pre-analysis truth, save-before-inference, three-stage review, failed/excluded retention, exact session export and target counter.');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

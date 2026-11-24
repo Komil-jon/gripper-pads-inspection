@@ -137,6 +137,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
     private JSONObject request(String endpoint,String body) throws Exception {
         String base=settings.getString("server","").trim();
         if(base.isEmpty())throw new IOException("Pair the Mac server, or save without predictions.");
+        base=ServerAddress.normalize(base);
         URL url=new URL(base+endpoint);
         if(!(url.getProtocol().equals("http")||url.getProtocol().equals("https")) || url.getUserInfo()!=null)throw new IOException("Invalid server URL");
         HttpURLConnection c=(HttpURLConnection)url.openConnection();
@@ -152,17 +153,32 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 throw new IOException(message);
             }
             try(InputStream in=c.getInputStream()){return new JSONObject(read(in,16*1024*1024));}
-        } finally {c.disconnect();}
+        } catch(Exception e){throw new IOException(ServerAddress.explain(base,e),e);} finally {c.disconnect();}
     }
     public final class Bridge {
         @JavascriptInterface public String getConfig(){return new JSONObject(settings.getAll()).toString();}
         @JavascriptInterface public void setConfig(String server,String token){
-            try {
-                URL u=new URL(server.trim());
-                if(!(u.getProtocol().equals("http")||u.getProtocol().equals("https"))||u.getUserInfo()!=null||u.getQuery()!=null||u.getRef()!=null)throw new Exception();
-                settings.edit().putString("server",server.trim().replaceAll("/+$", "")).putString("token",token.trim()).apply();
-            }catch(Exception e){callback("nativeNotice",error("Use a server URL such as http://192.168.1.20:8766"));}
+            try {settings.edit().putString("server",ServerAddress.normalize(server)).putString("token",token.trim()).apply();}
+            catch(Exception e){callback("nativeNotice",error(e.getMessage()));}
         }
+        @JavascriptInterface public String localHttpAlternative(String server){return ServerAddress.localHttpAlternative(server);}
+        @JavascriptInterface public void testConnection(String server,String token){worker.execute(()->{
+            String base=server.trim();HttpURLConnection c=null;
+            try {
+                base=ServerAddress.normalize(server);
+                if(token.trim().isEmpty())throw new IOException("Enter the pairing token from the Mac terminal.");
+                c=(HttpURLConnection)new URL(base+"/health").openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(5000);c.setReadTimeout(10000);
+                c.setRequestProperty("Authorization","Bearer "+token.trim());
+                int code=c.getResponseCode();
+                if(code==401)throw new IOException("The Mac responded, but the pairing token is incorrect. Copy the token from its terminal.");
+                if(code!=200)throw new IOException("Server health check returned "+code+". Use the base URL printed by Start_field_test_server.command.");
+                JSONObject health;try(InputStream in=c.getInputStream()){health=new JSONObject(read(in,1024*1024));}
+                if(!health.optBoolean("ready")||!health.has("field_inspection_ready"))throw new IOException("This address is not a ready Gripper capture server.");
+                settings.edit().putString("server",base).putString("token",token.trim()).apply();
+                health.put("server",base);callback("nativeConnection",health);
+            }catch(Exception e){callback("nativeConnection",error(ServerAddress.explain(base,e)));}
+            finally{if(c!=null)c.disconnect();}
+        });}
         @JavascriptInterface public String getState(){try{return new String(Files.readAllBytes(new File(getFilesDir(),"state.json").toPath()),StandardCharsets.UTF_8);}catch(Exception e){return "{}";}}
         @JavascriptInterface public void saveState(String state){try{new JSONObject(state);atomicWrite(new File(getFilesDir(),"state.json"),state.getBytes(StandardCharsets.UTF_8));}catch(Exception e){callback("nativeNotice",error("Could not save progress"));}}
         @JavascriptInterface public double getTilt(){return tilt;}

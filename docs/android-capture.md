@@ -1,10 +1,34 @@
 # Gripper Capture — Android data collection
 
-Version 0.4.1 · 23 November 2026
+Released installer: 0.4.2 · 24 November 2026
+
+## 0.4.2 — easier pairing and specimen entry
+
+Built and signed **Gripper_Field_Test_0.4.2.apk**. Its application ID (`uk.ac.bham.grippercapture.fieldtest`) and signing certificate match the delivered 0.4.1 standalone APK; the version code increases from 5 to 6. Install it over **Gripper Field Test** without uninstalling or clearing its data. The original Gripper Capture app remains separate. Android compilation, Java address tests, both Node UI workflow fixtures and seven API/export tests pass. APK signature, alignment, ZIP integrity, launcher/activity classes and embedded assets were checked. Installation, networking, Camera2 and export on the actual phone remain to be checked.
+
+- The Mac launcher serves plain HTTP. A TLS packet-header error can indicate that `https://` was used against it. In the existing app enter `http://<Mac-IP>:8766` and the same token. The exact phone configuration has not been inspected, so this remains a likely diagnosis.
+- **Save & test connection** checks the authenticated `/health` response before replacing the saved connection. It distinguishes detector-only operation from all-three-stage readiness. Redirects are not followed. Bare local IPv4 addresses and `.local` names expand to HTTP on port 8766. Explicit HTTPS remains HTTPS: a separate user-clicked correction is offered only for local addresses on port 8766; certificate verification is never bypassed.
+- Field test opens first. A dated test name is filled automatically, 50 remains the default target, and extra setup details are optional. Fixed-mount confirmation remains required; lighting is recorded separately.
+- P01–P10 keep their existing geometry IDs and reference pictures. Select a material and physical copy letter once; IDs follow the existing `PLA/RESIN/FLEX-Pxx-A` convention (`FLEX80` for Flexible 80A v2). New specimen conditions default to **unknown**. Saved specimens and the last scene persist for reuse in any order. Other design names remain possible.
+- **Next trial · keep these pads** clears scene notes, keeps the selected specimens and requires another pre-analysis confirmation. It leaves stage reviews pending; it never fills in success ratings. Original-save-before-inference and failed/excluded trial retention are unchanged.
+- The owner's 24 November inventory photograph is not a catalog ordering or a material/condition label. Several pieces show their mounting sides; no per-object P01–P10 or resin-grade mapping has been inferred from it. Match pictures and confirm actual material once, and keep physical A/B identifiers attached to the same objects. A count of 50 still means photo trials, not an asserted 50 distinct specimens.
+
+Reproduce the build checks:
+
+```sh
+node tests/test_field_ui.cjs
+node tests/test_connection_ui.cjs
+mkdir -p /tmp/gripper-server-address-test
+javac -d /tmp/gripper-server-address-test android/app/src/main/java/uk/ac/bham/grippercapture/ServerAddress.java tests/ServerAddressTest.java
+java -cp /tmp/gripper-server-address-test ServerAddressTest
+ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh --standalone-field-test
+```
+
+Build 0.4.2 with the **same signing keystore used for the 0.4.1 standalone APK**, retaining `uk.ac.bham.grippercapture.fieldtest`, to update that app with its captures intact. Do not replace the keystore or ask the owner to uninstall to resolve an update failure. APK signature/version/assets checks passed. Remaining A55 checks: HTTP pairing, wrong-token handling, all-stage readiness, remembered IDs, Camera2 capture and export. No physical trials or accuracy measurements are implied by these software checks.
 
 ## If Android says “App not installed”
 
-Use **Gripper_Field_Test_0.4.1_Standalone.apk**. It installs as **Gripper Field Test** (`uk.ac.bham.grippercapture.fieldtest`) alongside Gripper Capture. This avoids update-signature and downgrade conflicts with the original app. It contains the same collection and three-stage field-test features; pair the Mac server again in this app and use its **Field test** tab. It starts with empty storage. Existing captures stay in the original Gripper Capture app, where they can still be viewed and exported; they are not transferred automatically. Keep that app installed and do not clear its data.
+Use **Gripper_Field_Test_0.4.2.apk**. It installs as **Gripper Field Test** (`uk.ac.bham.grippercapture.fieldtest`) alongside the original Gripper Capture app. If 0.4.1 Field Test is already installed, this is a same-package, same-certificate update and uses its existing storage. A first Field Test installation starts empty: photos in the original Gripper Capture app stay there and are not transferred automatically. Keep both apps and their data intact.
 
 The reported 0.4.0 installation failure has not been diagnosed from an Android package-manager error. Its APK signature, ZIP integrity and alignment pass local verification. The standalone package is a workaround for potential update conflicts, not a confirmed diagnosis of that failure. Installation and camera operation still require a check on the phone. If this separate installer also fails, retain the full Android error for diagnosis rather than uninstalling the original app.
 
@@ -15,8 +39,8 @@ The **Field test** tab collects a prospective station-photo test separately from
 1. Export existing phone captures as a backup. Install the standalone APK above to keep the original app separate. A regular `debug` APK retains the original application ID and can update it only when its signing certificate matches and its version code is at least the installed version. Matching the currently installed certificate has not been verified. Do not uninstall or clear app data to update.
 2. On the Mac, run `bash Start_field_test_server.command`. This enables the existing detector, U-Net and PatchCore pipeline using `weights/active.json` (currently v3). The launcher installs the full inference dependencies if needed. A stage-3 damage checkpoint is required. Stop the old capture server first if port 8766 is occupied. The terminal prints the server URL and pairing token.
 3. Connect phone and Mac to the same trusted private network, then save that URL/token in **Setup & pads**. Phone-side inference is not included in the APK.
-4. Open **Field test**, enter a test name, target count and actual mount/lighting setup, confirm the fixed phone position and start the session. When using the standalone app, previous collection photos remain in the original app.
-5. Before each photo, enter 0–3 actual pads with unique physical IDs, design names, actual materials, and condition (`intact`, `damaged` or `unknown`). Custom/new designs are allowed. Record belt position, lighting and any scene notes, then confirm. Empty-belt and non-target clutter scenes can use zero target pads.
+4. Open **Field test**, confirm the fixed phone position and start. The test name is automatic and the default is 50 photos; use the optional setup section to change either or add notes. Confirm the actual lighting before capturing. Previous collection photos in the original app remain there.
+5. Choose 0–3 actual pads. On first use, match each design picture, select its actual material and keep a copy letter (A, B…) tied to that physical object. The specimen ID fills automatically and is remembered for later selection; custom/new design names are allowed. Select the condition (`intact`, `damaged` or the default `unknown`), check position/lighting and confirm before taking each photo. Empty-belt and non-target clutter scenes can use zero target pads.
 6. Tap **Capture trial · 12 MP** and use the native camera shutter. The original JPEG is committed to phone storage **before** analysis. The exact stored bytes are sent to the Mac. There is no post-result discard/retake button for a saved field trial. If the network or model fails, the trial remains visible as unscored; retry analysis of that same saved photo later.
 7. Toggle original/model overlay and visually review detection, body/contact masks, and the surface score. Good/bad manual ratings are never filled in automatically. Excluding a blurred frame requires a reason and preserves it in the export. An unknown condition cannot establish stage-3 correctness. These are human visual checks, not numerical precision/recall or mask IoU.
 8. Export **this test ZIP** from the Field test tab. This exports the selected session, including every attempt, rather than mixing in the training collection. Send the ZIP with the original photos and outputs for later review/annotation.
