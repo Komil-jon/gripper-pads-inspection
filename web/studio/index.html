@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="station-token" content="__STATION_TOKEN__"><meta name="theme-color" content="#222222">
   <title>Inspection control</title>
-  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/field-tests.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -17,6 +17,7 @@
     <button data-panel="scans" role="tab" aria-selected="false" aria-controls="panel-scans"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#layer-group"/></svg>Scan & results</button>
     <button data-panel="runs" role="tab" aria-selected="false" aria-controls="panel-runs"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#folder-open"/></svg>Saved runs</button>
     <button data-panel="calibration" role="tab" aria-selected="false" aria-controls="panel-calibration"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#ruler-combined"/></svg>Calibration</button>
+    <button data-panel="field-tests" role="tab" aria-selected="false" aria-controls="panel-field-tests">Field tests</button>
   </nav>
   <div class="statusbar"><span><i id="camera-dot" class="status-dot"></i><span id="camera-state">Camera disconnected</span></span><span id="arduino-badge">Conveyor: simulated</span><span id="scanner-status">Scanner: SDK not connected</span><strong id="phase-label">Idle</strong></div>
   <div id="notice" class="notice" role="status" hidden></div>
@@ -52,10 +53,36 @@
 
   <section id="panel-runs" class="view-panel" role="tabpanel" aria-label="Saved runs" hidden><div class="run-layout"><article class="card"><div class="card-head"><h2>Saved runs</h2><span class="badge" id="run-count">0 runs</span></div><div id="runs-list" class="runs-list"></div></article><article class="card"><div class="card-head"><h2>Activity</h2></div><ol id="activity-list" class="activity-list"></ol></article></div></section>
 
+
+  <section id="panel-field-tests" class="view-panel" role="tabpanel" aria-label="Field tests" hidden>
+    <article class="card"><div class="card-head"><h2>Phone field tests</h2><button class="button primary" id="field-import">Import phone ZIP</button></div>
+    <p class="helper">Review original photos, saved predictions and independent labels. Import keeps the original ZIP unchanged. Missing detections remain unassessed by PatchCore.</p>
+    <div class="fields"><label>Batch<select id="field-batch"><option value="">Import or choose a batch</option></select></label><label>Show<select id="field-filter"><option value="all">All trials</option><option value="missed">No detection</option><option value="flagged">Surface flagged</option><option value="unreviewed">Reference labels not checked</option></select></label></div>
+    <div id="field-statistics" class="field-statistics"></div><div id="field-materials"></div>
+    <div class="settings-actions"><button class="button" id="field-declare">Declare this batch undamaged</button><button class="button" id="field-import-reviews">Import reference reviews</button><button class="button" id="field-download">Export results &amp; labels</button><label>Detector comparison size<select id="field-comparison-size"><option value="768">768 · original baseline</option><option value="1024">1024</option><option value="1280">1280 · larger input</option></select></label><button class="button" id="field-sweep">Compare detector thresholds</button></div>
+    <p class="subtle" id="field-summary-note">IoU and box-matched precision/recall remain empty until independent labels are checked. Tuning on these photos turns this batch into calibration data.</p><div id="field-sweep-results"></div>
+    </article>
+    <div class="field-review-layout">
+    <article class="card"><div class="card-head"><h2>Trials</h2><span id="field-trial-count"></span></div><div id="field-trial-list" class="field-trial-list"></div></article>
+    <article class="card"><div class="card-head"><h2 id="field-current-title">Choose a trial</h2><div class="settings-actions"><button class="button" id="field-previous">Previous</button><button class="button" id="field-next">Next</button></div></div>
+    <div class="settings-actions"><button class="button" id="field-original">Original</button><button class="button" id="field-overlay">Model overlay</button><button class="button" id="field-zoom">Zoom to selected pad</button><button class="button" id="field-full-image">Full image</button><button class="button" id="field-predictions-toggle">Show/hide prediction boxes</button></div>
+    <div class="field-image-editor" id="field-image-editor"><img id="field-image" alt="Original field-test photograph"><svg id="field-label-canvas" aria-label="Independent annotation editor"></svg></div>
+    <p id="field-capture-details" class="helper"></p><p id="field-model-details" class="subtle"></p>
+    <div class="fields"><label>Reference object<select id="field-object"></select></label><label>Draw<select id="field-draw-mode"><option value="box">Bounding box (drag)</option><option value="body">Body polygon (click vertices)</option><option value="contact">Contact polygon (click vertices)</option></select></label><label>Known physical condition<select id="field-condition"><option value="unknown">Unknown</option><option value="intact">Intact / undamaged</option><option value="damaged">Known damaged</option></select></label></div>
+    <label class="checkbox-label"><input type="checkbox" id="field-polygon-hole">Draw a cutout / hole inside the selected outline</label><div class="settings-actions"><button class="button" id="field-add-object">Add object</button><button class="button" id="field-delete-object">Delete object</button><button class="button" id="field-finish-polygon">Finish polygon</button><button class="button" id="field-undo-point">Undo point</button><button class="button" id="field-clear-geometry">Clear selected geometry</button></div>
+    <p class="subtle">Draw references from the original image. Predictions stay separate and are never copied into labels. Body = whole visible fingertip. Contact = only the visible gripping face, excluding sides, mount and holes. Leave contact empty when hidden.</p>
+    <label class="checkbox-label"><input type="checkbox" id="field-box-reviewed">I checked every reference box and the target count</label>
+    <label class="checkbox-label"><input type="checkbox" id="field-body-reviewed">I checked this object's body outline</label>
+    <label class="checkbox-label"><input type="checkbox" id="field-contact-reviewed">I checked this object's visible contact outline (may be empty)</label>
+    <label>Review notes<textarea id="field-review-notes" rows="2"></textarea></label><button class="button primary full-width" id="field-save-reference">Save independent labels</button><p id="field-review-status" role="status" class="subtle"></p>
+    </article></div>
+  </section>
+
   <section id="panel-calibration" class="view-panel" role="tabpanel" aria-label="Calibration" hidden>
     <div class="calibration-layout"><article class="card calibration-mapping"><div class="card-head"><h2>Camera & belt mapping</h2></div><div class="card-body"><p class="helper">Import the measured plane mapping and belt pulses/mm first. Two marks locate the stop line; they do not establish perspective or motor distance.</p><div class="setup-state" id="setup-calibration">Unmeasured</div><div class="settings-actions"><button class="button" id="import-config"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#upload"/></svg>Import mapping</button><a class="button" href="/api/config"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#download"/></svg>Export</a></div><div class="fields"><label>Approach speed<div class="unit-input"><input id="setup-approach-speed" type="number" min="0.1" step="0.1"><span>mm/s</span></div></label><label>Scan speed<div class="unit-input"><input id="setup-scan-speed" type="number" min="0.1" step="0.1"><span>mm/s</span></div></label><label>Laser position<div class="unit-input"><input id="setup-offset" type="number" step="0.1"><span>mm</span></div></label><label>Profile rate<div class="unit-input"><input id="setup-rate" type="number" min="1" step="1"><span>Hz</span></div></label></div><button class="button primary full-width" id="save-config">Save settings</button><details class="notes"><summary>Advanced configuration</summary><textarea id="config-editor" spellcheck="false" aria-label="Station configuration JSON"></textarea></details></div></article>
       <article class="card stop-line-card"><div class="card-head"><h2>Stop-line calibration</h2><span class="badge" id="stop-line-badge">Not set</span></div><div class="card-body"><p class="helper">Capture & hold a frame. Click one mark on each belt side, across the direction of travel. Place the line upstream of the laser so the belt can reach scan speed.</p><div class="line-picker" id="line-picker"><img id="calibration-frame" src="/api/frame.jpg?raw=1" alt="Held camera frame for selecting the two stop-line side marks"><svg class="image-guides" id="line-guides" aria-hidden="true"></svg></div><div class="mark-status"><span id="mark-status">Select the first side mark</span><button class="text-button" id="clear-marks"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#rotate-left"/></svg>Reset</button></div><div class="fields"><label>Stop clearance<div class="unit-input"><input id="stop-clearance" type="number" min="0.1" step="0.1" value="2"><span>mm</span></div></label><label>Position tolerance<div class="unit-input"><input id="stop-tolerance" type="number" min="0.1" step="0.1" value="0.5"><span>mm</span></div></label></div><button class="button primary full-width" id="save-line" disabled><svg class="icon"><use href="/vendor/fontawesome/icons.svg#check"/></svg>Save stop line</button><p class="subtle">The leading edge stops before the line by the clearance above. Camera feedback checks each bounded move; physical repeatability still needs testing.</p></div></article></div>
   </section>
 </div>
 <input type="file" id="image-file" accept="image/jpeg,image/png" hidden><input type="file" id="scan-file" accept=".json,.jsonl,.csv" hidden><input type="file" id="config-file" accept=".json" hidden><div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="field-zip-file" accept=".zip" hidden><input type="file" id="field-reviews-file" accept=".json" hidden>
 </body></html>

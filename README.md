@@ -75,6 +75,10 @@ python scripts/build_damage_model.py --dataset /path/to/Gripper_real_v1_reviewed
 python scripts/evaluate_damage.py --good data/damage/calib/good --damaged data/damage/calib/damaged --set-threshold
 ```
 
+## Review phone field tests in the website
+
+Inspection control now has a **Field tests** tab. Import the Android ZIP, review every original/overlay, add independent boxes and body/contact polygons (including cutouts), and export a separate results/label pack. Metrics use only checked references. Detector confidence comparisons preserve the original predictions and record checkpoint identity. [The 37-photo conveyor audit and review guide](docs/field-test-review.md) reports the frozen 0.75 baseline, two intact false alarms and the exploratory threshold trade-off.
+
 ## Android capture and field tests — 24 November 2026
 
 [Install and use Gripper Capture](docs/android-capture.md). Version **0.4.0** adds a separate **Field test** tab for a fixed phone above the conveyor, with a default 50-photo target. It saves original 12 MP photos before analysis, runs detection, body/contact segmentation and PatchCore on the Mac, locks model/settings identity per session and exports every trial with JSON masks, overlays and separate human stage reviews. Offline/excluded trials remain preserved. No accuracy is inferred from predictions alone. The original 200-task development collection, native camera, torch and guides are retained.
@@ -159,4 +163,5 @@ bash Start_label_editor.command
 [Reviewed-label training guide](docs/reviewed-training.md) · [New Colab notebook](notebooks/train_reviewed_colab.ipynb)
 
 All 100 real photos are owner-approved. The next candidate uses clean synthetic starting weights, train-only real-photo reweighting and validation contact-Dice selection. It re-evaluates both earlier model pairs on the corrected test labels. This new training has not been executed by the assistant.
+
 

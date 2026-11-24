@@ -1,0 +1,73 @@
+"use strict";
+(function(root){
+  const el=id=>document.getElementById(id), f={batch:null,summary:null,capture:null,objects:[],object:0,points:[],start:null,overlay:false,showPred:false,dirty:false,viewRect:null};
+  const percent=n=>n==null?'Pending':(100*n).toFixed(1)+'%';
+  const text=(id,value)=>el(id).textContent=value;
+  const node=(tag,value)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;return n;};
+  async function get(path){const r=await fetch(path),data=await r.json();if(!r.ok)throw Error(data.error||r.statusText);return data;}
+  const base=()=>'/api/field-tests/'+f.batch;
+  async function refresh(){
+    const data=await get('/api/field-tests'),previous=f.batch;el('field-batch').replaceChildren(new Option('Choose a batch',''));
+    for(const b of data.batches)el('field-batch').add(new Option(b.session_names.join(', ')+' · '+b.trials+' trials',b.batch_id));
+    f.batch=data.batches.some(b=>b.batch_id===previous)?previous:data.batches.at(-1)?.batch_id;
+    if(f.batch){el('field-batch').value=f.batch;await load();}
+  }
+  function table(id,headers,rows){const t=node('table'),head=node('tr');for(const h of headers)head.append(node('th',h));t.append(head);for(const row of rows){const tr=node('tr');for(const cell of row)tr.append(node('td',cell));t.append(tr);}el(id).replaceChildren(t);}
+  async function load(){
+    f.summary=await get(base());const s=f.summary,t=s.totals,m=s.reference_metrics;el('field-statistics').replaceChildren();
+    const values=[['Photos',s.batch.trials],['Retained detections',t.detections],['No detection',t.no_detection_trials],['PatchCore assessed',t.scored_surfaces],['Intact false alarms',percent(s.intact_false_alarm_rate)],['Checked box recall',percent(m.recall)],['Body IoU',percent(m.body_iou_mean)],['Contact IoU',percent(m.contact_iou_mean)]];
+    for(const [label,value] of values){const div=node('div');div.append(node('small',label),node('strong',String(value)));el('field-statistics').append(div);}
+    table('field-materials',['Recorded material','Trials','Detected','No detection','Surface flags'],s.by_material.map(g=>[g.material,g.trials,g.detected,g.no_detection,g.surface_flags]));
+    const p=s.sessions[0]?.inspection_profile;text('field-summary-note','Saved detector threshold '+(p?.detector_confidence??'unknown')+' · PatchCore threshold '+(p?.damage_threshold??'unknown')+' · '+m.reviewed_images+' images with checked boxes. '+(s.declaration?'Condition declaration: '+s.declaration.condition+'. ':'')+'IoU uses checked independent outlines only. Tuning here requires a fresh final test.');renderList();
+    const sweep=await get(base()+'/sweep');if(sweep.rows)table('field-sweep-results',['Threshold','Images with detections','Retained boxes','Draft-box TP','Draft FP','Draft missed'],sweep.rows.map(r=>[r.confidence,r.images_with_detections,r.detections,r.draft_reference_metrics?.tp??'Pending',r.draft_reference_metrics?.fp??'Pending',r.draft_reference_metrics?.fn??'Pending']));
+  }
+  function renderList(){
+    if(!f.summary)return;const type=el('field-filter').value;el('field-trial-list').replaceChildren();
+    const rows=f.summary.rows.filter(r=>type==='all'||type==='missed'&&r.detected===0||type==='flagged'&&r.surface_flag||type==='unreviewed'&&!r.boxes_reviewed);
+    text('field-trial-count',rows.length+' shown');for(const r of rows){const b=node('button','#'+r.trial+' · '+r.specimen_ids+' · '+r.detected+' detected'+(r.surface_flag?' · FLAG':'')+(r.boxes_reviewed?' · checked':''));b.classList.toggle('active',f.capture?.metadata.capture_id===r.capture_id);b.onclick=()=>guard(()=>open(r.capture_id));el('field-trial-list').append(b);}
+  }
+  async function guard(action){if(f.dirty&&!confirm('Unsaved label edits. Leave this trial without saving?'))return;await action();}
+  async function open(id){
+    f.capture=await get(base()+'/captures/'+id);f.objects=structuredClone(f.capture.review.objects||[]);f.object=0;f.points=[];f.overlay=false;f.showPred=false;f.dirty=false;f.viewRect=null;
+    const m=f.capture.metadata,r=f.capture.inspection;el('field-image').src=base()+'/captures/'+id+'/image';el('field-label-canvas').setAttribute('viewBox','0 0 '+m.width+' '+m.height);el('field-label-canvas').setAttribute('preserveAspectRatio','xMidYMid meet');
+    text('field-current-title','Trial '+m.trial_index+' · '+m.actual_items.map(i=>i.specimen_id).join(', '));
+    text('field-capture-details','Actual pads: '+m.actual_target_count+' · saved detections: '+(r?.objects.length??'unavailable')+' · '+m.width+' × '+m.height+' · '+(r?.summary.verdict||m.inspection_status));
+    text('field-model-details',r?.objects.map(o=>'Detector '+o.detection_score.toFixed(4)+' · body '+o.body.area_px+' px · contact '+o.contact_surface.area_px+' px · PatchCore '+(o.surface_damage.score??'unscored')+' / '+r.model.damage_threshold).join(' | ')||'No detector box survived the saved threshold. Later stages did not assess this pad.');
+    el('field-condition').value=f.capture.review.condition||'unknown';el('field-box-reviewed').checked=f.capture.review.boxes_reviewed||false;el('field-review-notes').value=f.capture.review.notes||'';
+    text('field-review-status',f.objects.length?'Independent draft references loaded; inspect each outline before checking it.':'No independent labels yet. Draw a box/body/contact outline from the original.');objectSelect();renderList();
+  }
+  function objectSelect(){el('field-object').replaceChildren();f.objects.forEach((_,i)=>el('field-object').add(new Option('Object '+(i+1),String(i))));el('field-object').value=String(f.object);const o=f.objects[f.object];el('field-body-reviewed').checked=!!o?.body_reviewed;el('field-contact-reviewed').checked=!!o?.contact_reviewed;draw();}
+  function svg(tag,attrs,cls){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,String(value));if(cls)n.setAttribute('class',cls);el('field-label-canvas').append(n);return n;}
+  function draw(){const s=el('field-label-canvas');s.replaceChildren();
+    if(f.capture){const m=f.capture.metadata;s.setAttribute('viewBox',(f.viewRect||[0,0,m.width,m.height]).join(' '));svg('image',{href:base()+'/captures/'+m.capture_id+'/'+(f.overlay?'overlay':'image'),x:0,y:0,width:m.width,height:m.height});}
+    if(f.showPred)for(const p of f.capture?.inspection?.objects||[]){const [x1,y1,x2,y2]=p.detection_bbox_xyxy_px;svg('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1},'prediction-box');}
+    f.objects.forEach((o,i)=>{const [x1,y1,x2,y2]=o.bbox_xyxy;svg('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,opacity:i===f.object?1:.5},'reference-box');for(const [kind,cls] of [['body','body-poly'],['contact','contact-poly']])for(const points of o[kind+'_polygons']||[])svg('polygon',{points:points.map(p=>p.join(',')).join(' ')},cls);});
+    for(const o of f.objects)for(const kind of ['body','contact'])for(const points of o[kind+'_holes']||[])svg('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ff3333','stroke-width':6,'stroke-dasharray':'12 8'});
+    if(f.points.length)svg('polyline',{points:f.points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#ff2aab','stroke-width':7});
+  }
+  function changed(kind){f.dirty=true;el('field-box-reviewed').checked=false;const o=f.objects[f.object];if(o&&kind)o[kind+'_reviewed']=false;objectSelect();text('field-review-status','Unsaved edits · check geometry and save.');}
+  function point(event){if(!f.capture)return null;const box=el('field-image-editor').getBoundingClientRect(),m=f.capture.metadata,[vx,vy,vw,vh]=f.viewRect||[0,0,m.width,m.height],scale=Math.min(box.width/vw,box.height/vh),left=(box.width-vw*scale)/2,top=(box.height-vh*scale)/2;const xy=[vx+(event.clientX-box.left-left)/scale,vy+(event.clientY-box.top-top)/scale];return xy[0]>=vx&&xy[0]<vx+vw&&xy[1]>=vy&&xy[1]<vy+vh&&xy[0]>=0&&xy[0]<m.width&&xy[1]>=0&&xy[1]<m.height?xy.map((v,i)=>Math.max(0,Math.min((i?m.height:m.width)-1,Math.round(v)))):null;}
+  el('field-label-canvas').addEventListener('pointerdown',event=>{const p=point(event);if(!p)return;if(f.overlay)return notify('Switch to the original before drawing reference labels.');if(el('field-draw-mode').value==='box'){f.start=p;el('field-label-canvas').setPointerCapture(event.pointerId);}else{if(!f.objects[f.object])return notify('Draw a reference box first.');f.points.push(p);f.dirty=true;draw();}});
+  el('field-label-canvas').addEventListener('pointerup',event=>{if(!f.start)return;const p=point(event),start=f.start;f.start=null;if(!p||Math.abs(p[0]-start[0])<2||Math.abs(p[1]-start[1])<2)return;const box=[Math.min(p[0],start[0]),Math.min(p[1],start[1]),Math.max(p[0],start[0]),Math.max(p[1],start[1])];if(f.objects[f.object])f.objects[f.object].bbox_xyxy=box;else{f.objects.push({bbox_xyxy:box,body_polygons:[],contact_polygons:[],body_reviewed:false,contact_reviewed:false});f.object=f.objects.length-1;}changed();});
+  el('field-finish-polygon').onclick=()=>{const kind=el('field-draw-mode').value;if(kind==='box'||f.points.length<3||!f.objects[f.object])return notify('Click at least three outline vertices.');f.objects[f.object][kind+(el('field-polygon-hole').checked?'_holes':'_polygons')]=(f.objects[f.object][kind+(el('field-polygon-hole').checked?'_holes':'_polygons')]||[]).concat([f.points]);f.points=[];changed(kind);};
+  el('field-undo-point').onclick=()=>{f.points.pop();draw();};el('field-clear-geometry').onclick=()=>{const kind=el('field-draw-mode').value;if(kind==='box')return notify('Use Delete object to remove its box.');if(f.objects[f.object]){f.objects[f.object][kind+'_polygons']=[];f.objects[f.object][kind+'_holes']=[];f.points=[];changed(kind);}};
+  el('field-add-object').onclick=()=>{f.object=f.objects.length;f.points=[];el('field-draw-mode').value='box';el('field-body-reviewed').checked=false;el('field-contact-reviewed').checked=false;notify('Drag the new object box on the original.');};
+  el('field-delete-object').onclick=()=>{f.objects.splice(f.object,1);f.object=Math.max(0,f.objects.length-1);changed();};el('field-object').onchange=()=>{f.object=Number(el('field-object').value);f.points=[];objectSelect();};
+  el('field-body-reviewed').onchange=()=>{if(f.objects[f.object]){f.objects[f.object].body_reviewed=el('field-body-reviewed').checked;f.dirty=true;}};
+  el('field-contact-reviewed').onchange=()=>{if(f.objects[f.object]){f.objects[f.object].contact_reviewed=el('field-contact-reviewed').checked;f.dirty=true;}};
+  for(const id of ['field-box-reviewed','field-condition','field-review-notes'])el(id).onchange=()=>f.dirty=true;
+  el('field-save-reference').onclick=async()=>{if(!f.capture)return;try{if(f.points.length)throw Error('Finish or undo the unfinished polygon first.');const review={condition:el('field-condition').value,boxes_reviewed:el('field-box-reviewed').checked,objects:f.objects,notes:el('field-review-notes').value,annotation_source:f.capture.review.annotation_source||'manual_independent_reference'};const r=await request('/api/field-tests/review',{batch_id:f.batch,capture_id:f.capture.metadata.capture_id,expected_revision:f.capture.revision,review});f.dirty=false;f.capture.revision=r.revision;f.capture.review=structuredClone(review);await load();text('field-review-status','Saved revision '+r.revision+'. Checked references contribute to the metrics above.');notify('Independent labels saved.');}catch(e){notify(e.message);}};
+  el('field-original').onclick=()=>{if(f.capture){f.overlay=false;draw();}};el('field-overlay').onclick=()=>{if(f.capture?.inspection){f.overlay=true;draw();}};el('field-predictions-toggle').onclick=()=>{f.showPred=!f.showPred;draw();};
+  el('field-zoom').onclick=()=>{const o=f.objects[f.object];if(!o||!f.capture)return notify('Draw or load a reference box first.');const m=f.capture.metadata,[x1,y1,x2,y2]=o.bbox_xyxy,margin=Math.max(x2-x1,y2-y1)*.3,left=Math.max(0,x1-margin),top=Math.max(0,y1-margin);f.viewRect=[left,top,Math.min(m.width,x2+margin)-left,Math.min(m.height,y2+margin)-top];draw();};
+  el('field-full-image').onclick=()=>{f.viewRect=null;draw();};
+  async function step(delta){if(!f.capture)return;const rows=f.summary.rows,index=rows.findIndex(r=>r.capture_id===f.capture.metadata.capture_id),next=rows[index+delta];if(next)await guard(()=>open(next.capture_id));}
+  el('field-previous').onclick=()=>step(-1);el('field-next').onclick=()=>step(1);
+  el('field-filter').onchange=renderList;el('field-batch').onchange=()=>guard(async()=>{f.batch=el('field-batch').value;if(f.batch){f.capture=null;await load();}});
+  el('field-import').onclick=()=>el('field-zip-file').click();el('field-zip-file').onchange=async()=>{const file=el('field-zip-file').files[0];if(!file)return;try{text('field-summary-note','Verifying ZIP, image hashes and saved model profile…');const result=await request('/api/field-tests/import',file,{headers:{'X-Filename':encodeURIComponent(file.name)}});f.batch=result.batch.batch_id;await refresh();notify('Imported originals and predictions without changing them.');}catch(e){notify(e.message);}finally{el('field-zip-file').value='';}};
+  el('field-declare').onclick=async()=>{if(!f.summary)return;if(!confirm('Confirm every specimen in this entire batch was undamaged when photographed? This adds a separate declaration; original metadata stays unchanged.'))return;try{await request('/api/field-tests/review',{batch_id:f.batch,expected_revision:f.summary.revision,declaration:{condition:'intact',note:'Operator confirmed every specimen in this batch was undamaged when photographed.'}});await load();}catch(e){notify(e.message);}};
+  el('field-download').onclick=()=>{if(f.batch)location.href=base()+'/export.zip';};
+  el('field-import-reviews').onclick=()=>el('field-reviews-file').click();el('field-reviews-file').onchange=async()=>{const file=el('field-reviews-file').files[0];if(!file||!f.summary)return;try{const reviews=JSON.parse(await file.text());await request('/api/field-tests/reviews/import',{batch_id:f.batch,expected_revision:f.summary.revision,reviews});await load();if(f.capture)await open(f.capture.metadata.capture_id);notify('Reference reviews imported for this exact ZIP.');}catch(e){notify(e.message);}finally{el('field-reviews-file').value='';}};
+  el('field-sweep').onclick=async()=>{if(!f.batch)return;try{await request('/api/field-tests/sweep',{batch_id:f.batch,imgsz:Number(el('field-comparison-size').value)});notify('Detector comparison started. Original results stay unchanged. Refresh this tab after it completes.');}catch(e){notify(e.message);}};
+  root.FieldTests={refresh:()=>refresh().catch(e=>notify(e.message))};
+  if(location.hash==='#field-tests')root.FieldTests.refresh();
+})(window);

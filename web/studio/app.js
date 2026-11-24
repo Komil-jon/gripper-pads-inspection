@@ -36,13 +36,14 @@ async function poll(){
 }
 
 function selectPanel(panel){
-  if(!["control","scans","runs","calibration"].includes(panel))panel="control";
+  if(!["control","scans","runs","calibration","field-tests"].includes(panel))panel="control";
   state.panel=panel;
   document.querySelectorAll(".view-panel").forEach(node=>node.hidden=node.id!=="panel-"+panel);
   document.querySelectorAll("[data-panel]").forEach(button=>{const active=button.dataset.panel===panel;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
   history.replaceState(null,"","#"+panel);
   if(panel==="calibration"&&state.station&&!configDirty)fillSettings(state.station.config);
   if(panel==="scans")drawSurface();
+  if(panel==="field-tests")window.FieldTests?.refresh();
 }
 
 function render(){

@@ -188,13 +188,13 @@ def encode_jpeg(bgr, quality=88):
 # Pipeline
 # ---------------------------------------------------------------------------
 class InspectionPipeline:
-    def __init__(self, choice: ModelChoice, device="auto", threshold=0.5):
+    def __init__(self, choice: ModelChoice, device="auto", threshold=0.5, imgsz=768):
         from .inference import PadInspector
 
         self.choice = choice
         self.threshold = threshold
         self.inspector = PadInspector(choice.segmenter, choice.detector, device,
-                                      threshold=threshold, conf=choice.conf)
+                                      threshold=threshold, conf=choice.conf, imgsz=imgsz)
         self.device = self.inspector.device
         self.damage = None
         if choice.damage is not None:
@@ -205,9 +205,9 @@ class InspectionPipeline:
 
     @classmethod
     def from_args(cls, model_dir=None, detector=None, segmenter=None, damage=None,
-                  conf=None, use_damage=True, device="auto", threshold=0.5):
+                  conf=None, use_damage=True, device="auto", threshold=0.5, imgsz=768):
         return cls(resolve_models(model_dir, detector, segmenter, damage, conf, use_damage),
-                   device, threshold)
+                   device, threshold, imgsz)
 
     @property
     def conf(self):
@@ -220,7 +220,7 @@ class InspectionPipeline:
     def describe(self):
         c = self.choice
         lines = [f"Models: {c.folder}" + (f" (run {c.run_id})" if c.run_id else ""),
-                 f"  stage 1 detector : {c.detector.name}   confidence {c.conf:.2f}",
+                 f"  stage 1 detector : {c.detector.name}   confidence {self.conf:.2f}, input {getattr(self.inspector,'imgsz',768)}",
                  f"  stage 2 U-Net    : {c.segmenter.name}"]
         if self.damage is not None:
             lines.append(f"  stage 3 damage   : {c.damage} (threshold {self.damage.threshold:.3f}, "
@@ -258,6 +258,7 @@ class InspectionPipeline:
             "device": str(self.device),
         }
         record = make_record(predictions, image.size, source, model_info, self.conf, self.threshold)
+        record['settings']['detector_image_size'] = getattr(self.inspector, 'imgsz', 768)
         statuses = []
         if self.damage is not None:
             record["model"].update({
