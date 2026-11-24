@@ -183,7 +183,7 @@ class StudioTests(unittest.TestCase):
         with patch("gripper_station.studio.cv2.VideoCapture", return_value=device):
             self.studio.start_camera(live=False)
             deadline = time.monotonic() + 2
-            while not hasattr(self.studio, "camera_frame") and time.monotonic() < deadline:
+            while getattr(self.studio, "camera_frame", None) is None and time.monotonic() < deadline:
                 time.sleep(.01)
             self.studio.capture()
             held = self.studio.state["camera"]["frame_version"]

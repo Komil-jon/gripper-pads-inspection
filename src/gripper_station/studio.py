@@ -47,6 +47,7 @@ class Studio:
         self.shutdown = threading.Event()
         self.camera_stop = threading.Event()
         self.camera_thread = None
+        self.phone = None
         self.frame = None
         self.jpeg = None
         self.record = None
@@ -83,6 +84,10 @@ class Studio:
 
     def snapshot(self):
         with self.lock:
+            if self.phone:
+                with self.phone.lock:
+                    latest = self.phone.latest
+                self.state['camera']['connected'] = bool(latest and not self.camera_stop.is_set() and time.monotonic()-latest[2] <= 4)
             state = deepcopy({k: v for k, v in self.state.items() if k != "analysis"})
             state["analysis"] = {"summary": deepcopy(self.analysis["summary"])} if self.analysis else None
             return {**state, "config": deepcopy(self.config), "runs": self.list_runs()}
@@ -163,6 +168,10 @@ class Studio:
         with self.model_lock:
             pipeline = self.get_pipeline()
             record, overlay = pipeline.inspect(image, {"source": source})
+        if self.phone:
+            record['camera_stream'] = {'kind': 'phone', 'camera_id': self.state['camera'].get('camera_id'),
+                'freshness': 'one-use host challenge followed by a new phone video-frame callback',
+                'issued_monotonic': getattr(self, 'camera_frame_captured_at', None)}
         if self.cancel.is_set():
             return
         config = deepcopy(self.config)
@@ -213,10 +222,18 @@ class Studio:
             self.inspect(photo.convert("RGB"), "dataset", demo_geometry=True)
 
     def start_camera(self, index=0, live=True):
+        if self.phone:
+            raise ValueError('Disconnect the phone camera first')
         if type(index) is not int or not 0 <= index <= 12:
             raise ValueError("Camera index must be 0–12")
         if self.camera_thread and self.camera_thread.is_alive():
             raise ValueError("Disconnect the current camera first")
+        self.invalidate_plan()
+        with self.camera_lock:
+            self.camera_frame, self.camera_frame_captured_at = None, 0
+        with self.lock:
+            self.frame = self.jpeg = self.record = self.overlay = None
+            self.state['inspection'] = None
         self.camera_stop.clear()
         def capture():
             backend = cv2.CAP_AVFOUNDATION if platform.system() == "Darwin" else cv2.CAP_ANY
@@ -228,7 +245,7 @@ class Studio:
                 cap.set(cv2.CAP_PROP_FRAME_WIDTH, w)
                 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, h)
                 with self.lock:
-                    self.state["camera"].update(connected=True, index=index, live_detection=live, source="camera")
+                    self.state["camera"].update(connected=True, index=index, live_detection=live, source="camera", input_kind='usb', pairing=None)
                 self.event("Camera connected", f"Camera {index}; coordinates refer to the full source frame.")
                 last_detection, last_preview = 0, 0
                 while not self.camera_stop.is_set() and not self.shutdown.is_set():
@@ -266,12 +283,63 @@ class Studio:
         self.camera_thread = threading.Thread(target=capture, daemon=True, name="station-camera")
         self.camera_thread.start()
 
+    def start_phone(self, port=8772, live=True):
+        if self.phone or (self.camera_thread and self.camera_thread.is_alive()):
+            raise ValueError('Disconnect the current camera first')
+        if type(port) is not int or not 0 <= port <= 65535:
+            raise ValueError('Invalid phone camera port')
+        from .phone import PhoneCamera
+        self.camera_stop.clear()
+        self.invalidate_plan()
+        with self.camera_lock:
+            self.camera_frame, self.camera_frame_captured_at = None, 0
+        with self.lock:
+            self.frame = self.jpeg = self.record = self.overlay = None
+            self.state['inspection'] = None
+        self.phone = PhoneCamera(self, port)
+        with self.lock:
+            self.state['camera'].update(connected=False, input_kind='phone', source='phone_waiting',
+                live_detection=live, pairing={'port': self.phone.server.server_port, 'token': self.phone.token})
+        def consume():
+            last = None
+            while not self.camera_stop.is_set() and not self.shutdown.is_set():
+                receiver = self.phone
+                if receiver is None: break
+                with receiver.lock:
+                    latest = receiver.latest
+                    camera_id = receiver.identity
+                if latest and latest[1] != last:
+                    image, issued, received = latest
+                    last = issued
+                    with self.camera_lock:
+                        self.camera_frame, self.camera_frame_captured_at = image, issued
+                    self.phone_received_at = received
+                    with self.lock:
+                        self.state['camera'].update(connected=True, camera_id=camera_id,
+                            image_size_px=list(image.size), frame_age_s=time.monotonic()-issued)
+                        detect = self.state['camera']['live_detection'] and not self.state['busy']
+                        held = self.state['camera']['source'] == 'camera_capture'
+                    if detect:
+                        try: self.inspect(image, 'camera_live')
+                        except Exception as error: self.event('Phone vision needs attention', str(error), 'warning')
+                    elif not held:
+                        out = io.BytesIO(); image.save(out, format='JPEG')
+                        with self.lock:
+                            self.jpeg = out.getvalue()
+                            self.state['camera'].update(source='phone_preview', frame_version=str(time.time_ns()))
+                self.camera_stop.wait(.04)
+        self.camera_thread = threading.Thread(target=consume, daemon=True, name='station-phone')
+        self.camera_thread.start()
+        self.event('Phone receiver ready', 'Pair the app using the camera-only port and token; keep the phone fixed.')
+
     def capture(self):
         with self.camera_lock:
             image = getattr(self, "camera_frame", None)
             if image is None or not self.state["camera"]["connected"]:
                 raise ValueError("Connect a camera before capturing")
             image = image.copy()
+            if self.phone and time.monotonic() - getattr(self, 'camera_frame_captured_at', 0) > 3:
+                raise ValueError('Phone frame is stale; reconnect the stream')
         with self.lock:
             self.state["camera"]["live_detection"] = False
         self.inspect(image, "camera_capture")
@@ -279,11 +347,16 @@ class Studio:
     def disconnect_camera(self):
         self.camera_stop.set()
         self.invalidate_plan()
+        if self.phone:
+            self.phone.close()
+            self.phone = None
         if self.camera_thread:
             self.camera_thread.join(timeout=4)
             if self.camera_thread.is_alive():
                 raise ValueError("Camera is still closing; wait before reconnecting")
         self.event("Camera disconnected", "The last inspected frame remains available.")
+        with self.lock:
+            self.state['camera'].update(connected=False, pairing=None)
 
     def set_mode(self, mode):
         if mode not in ("simulation", "hardware"):
@@ -446,6 +519,10 @@ class Studio:
         if not plan or not record:
             raise ValueError("Inspect one stationary pad and calculate a plan first")
         if self.state["mode"] == "hardware":
+            if self.phone and self.config['camera'].get('input_source') != 'phone:' + str(self.state['camera'].get('camera_id')):
+                raise ValueError('Calibrate this phone camera and stream before hardware positioning')
+            if not self.phone and str(self.config['camera'].get('input_source', '')).startswith('phone:'):
+                raise ValueError('This mapping belongs to the phone. Recalibrate the USB camera')
             if plan["simulation_only"] or not record.get("image") or self.state["inspection"]["source"] != "camera_capture" or time.monotonic() - self.inspected_at > 30:
                 raise ValueError("Hardware positioning requires a fresh stationary camera capture and measured camera/belt calibration")
             if not plan["positioning"]["line_calibrated"] or not self.state["camera"]["connected"]:
@@ -661,6 +738,9 @@ class Studio:
         self.event("Saved run opened", run_id)
 
     def close(self):
+        if self.phone:
+            self.phone.close()
+            self.phone = None
         self.shutdown.set()
         self.stop()
         self.camera_stop.set()

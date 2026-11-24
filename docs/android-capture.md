@@ -1,10 +1,82 @@
 # Gripper Capture — Android data collection
 
-Version 0.3.0 · 1 November 2026
+Released installer: 0.4.2 · 24 November 2026
+
+## 0.4.2 — easier pairing and specimen entry
+
+Built and signed **Gripper_Field_Test_0.4.2.apk**. Its application ID (`uk.ac.bham.grippercapture.fieldtest`) and signing certificate match the delivered 0.4.1 standalone APK; the version code increases from 5 to 6. Install it over **Gripper Field Test** without uninstalling or clearing its data. The original Gripper Capture app remains separate. Android compilation, Java address tests, both Node UI workflow fixtures and seven API/export tests pass. APK signature, alignment, ZIP integrity, launcher/activity classes and embedded assets were checked. Installation, networking, Camera2 and export on the actual phone remain to be checked.
+
+- The Mac launcher serves plain HTTP. A TLS packet-header error can indicate that `https://` was used against it. In the existing app enter `http://<Mac-IP>:8766` and the same token. The exact phone configuration has not been inspected, so this remains a likely diagnosis.
+- **Save & test connection** checks the authenticated `/health` response before replacing the saved connection. It distinguishes detector-only operation from all-three-stage readiness. Redirects are not followed. Bare local IPv4 addresses and `.local` names expand to HTTP on port 8766. Explicit HTTPS remains HTTPS: a separate user-clicked correction is offered only for local addresses on port 8766; certificate verification is never bypassed.
+- Field test opens first. A dated test name is filled automatically, 50 remains the default target, and extra setup details are optional. Fixed-mount confirmation remains required; lighting is recorded separately.
+- P01–P10 keep their existing geometry IDs and reference pictures. Select a material and physical copy letter once; IDs follow the existing `PLA/RESIN/FLEX-Pxx-A` convention (`FLEX80` for Flexible 80A v2). New specimen conditions default to **unknown**. Saved specimens and the last scene persist for reuse in any order. Other design names remain possible.
+- **Next trial · keep these pads** clears scene notes, keeps the selected specimens and requires another pre-analysis confirmation. It leaves stage reviews pending; it never fills in success ratings. Original-save-before-inference and failed/excluded trial retention are unchanged.
+- The owner's 24 November inventory photograph is not a catalog ordering or a material/condition label. Several pieces show their mounting sides; no per-object P01–P10 or resin-grade mapping has been inferred from it. Match pictures and confirm actual material once, and keep physical A/B identifiers attached to the same objects. A count of 50 still means photo trials, not an asserted 50 distinct specimens.
+
+Reproduce the build checks:
+
+```sh
+node tests/test_field_ui.cjs
+node tests/test_connection_ui.cjs
+mkdir -p /tmp/gripper-server-address-test
+javac -d /tmp/gripper-server-address-test android/app/src/main/java/uk/ac/bham/grippercapture/ServerAddress.java tests/ServerAddressTest.java
+java -cp /tmp/gripper-server-address-test ServerAddressTest
+ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh --standalone-field-test
+```
+
+Build 0.4.2 with the **same signing keystore used for the 0.4.1 standalone APK**, retaining `uk.ac.bham.grippercapture.fieldtest`, to update that app with its captures intact. Do not replace the keystore or ask the owner to uninstall to resolve an update failure. APK signature/version/assets checks passed. Remaining A55 checks: HTTP pairing, wrong-token handling, all-stage readiness, remembered IDs, Camera2 capture and export. No physical trials or accuracy measurements are implied by these software checks.
+
+## If Android says “App not installed”
+
+Use **Gripper_Field_Test_0.4.2.apk**. It installs as **Gripper Field Test** (`uk.ac.bham.grippercapture.fieldtest`) alongside the original Gripper Capture app. If 0.4.1 Field Test is already installed, this is a same-package, same-certificate update and uses its existing storage. A first Field Test installation starts empty: photos in the original Gripper Capture app stay there and are not transferred automatically. Keep both apps and their data intact.
+
+The reported 0.4.0 installation failure has not been diagnosed from an Android package-manager error. Its APK signature, ZIP integrity and alignment pass local verification. The standalone package is a workaround for potential update conflicts, not a confirmed diagnosis of that failure. Installation and camera operation still require a check on the phone. If this separate installer also fails, retain the full Android error for diagnosis rather than uninstalling the original app.
+
+## Fixed-mount field testing — new in 0.4.0
+
+The **Field test** tab collects a prospective station-photo test separately from the original 200-task development queue. Put the phone at the planned camera position on the top mount. The default target is 50 photos, adjustable before starting a session. The app preserves every saved attempt, including offline, missed and excluded trials, and records physical specimen IDs and known conditions before inference.
+
+1. Export existing phone captures as a backup. Install the standalone APK above to keep the original app separate. A regular `debug` APK retains the original application ID and can update it only when its signing certificate matches and its version code is at least the installed version. Matching the currently installed certificate has not been verified. Do not uninstall or clear app data to update.
+2. On the Mac, run `bash Start_field_test_server.command`. This enables the existing detector, U-Net and PatchCore pipeline using `weights/active.json` (currently v3). The launcher installs the full inference dependencies if needed. A stage-3 damage checkpoint is required. Stop the old capture server first if port 8766 is occupied. The terminal prints the server URL and pairing token.
+3. Connect phone and Mac to the same trusted private network, then save that URL/token in **Setup & pads**. Phone-side inference is not included in the APK.
+4. Open **Field test**, confirm the fixed phone position and start. The test name is automatic and the default is 50 photos; use the optional setup section to change either or add notes. Confirm the actual lighting before capturing. Previous collection photos in the original app remain there.
+5. Choose 0–3 actual pads. On first use, match each design picture, select its actual material and keep a copy letter (A, B…) tied to that physical object. The specimen ID fills automatically and is remembered for later selection; custom/new design names are allowed. Select the condition (`intact`, `damaged` or the default `unknown`), check position/lighting and confirm before taking each photo. Empty-belt and non-target clutter scenes can use zero target pads.
+6. Tap **Capture trial · 12 MP** and use the native camera shutter. The original JPEG is committed to phone storage **before** analysis. The exact stored bytes are sent to the Mac. There is no post-result discard/retake button for a saved field trial. If the network or model fails, the trial remains visible as unscored; retry analysis of that same saved photo later.
+7. Toggle original/model overlay and visually review detection, body/contact masks, and the surface score. Good/bad manual ratings are never filled in automatically. Excluding a blurred frame requires a reason and preserves it in the export. An unknown condition cannot establish stage-3 correctness. These are human visual checks, not numerical precision/recall or mask IoU.
+8. Export **this test ZIP** from the Field test tab. This exports the selected session, including every attempt, rather than mixing in the training collection. Send the ZIP with the original photos and outputs for later review/annotation.
+
+The first successful inspection locks hashes of all three models, detector/mask/damage thresholds, runtime versions and inference source code for the session. Subsequent requests carrying a different server profile are rejected and remain unscored; start a new session after intentionally changing models or thresholds. A saved successful result is reopened without rerunning the model. Session definitions and original specimen records cannot be edited through the review controls.
+
+Use ordinary planned scenes rather than searching selectively for good outcomes. Keep the mount, camera/lighting and settings consistent, record genuine failures, and vary pad position/rotation in the real belt view. Fifty photos of ten pads are **50 image trials and ten physical specimens**; repeated views are correlated. New fixed-mount photos of previously trained-on pad designs/specimens test the acquisition conditions, not unseen-design/specimen generalisation. If these photos are later used for training or threshold tuning, collect a fresh test for the updated model. The app cannot establish prior specimen independence automatically.
+
+### Field-test export
+
+- `images/`: original 3000 × 4000 JPEGs, including unscored/excluded captures.
+- `metadata/`: specimen IDs and pre-analysis conditions, trial IDs/order, camera/lighting data, inspection status, inclusion/exclusion reasons and separate manual stage reviews.
+- `inspections/`: successful three-stage JSON with detection boxes, exact body/contact RLE masks and contours, PatchCore scores/status/thresholds, inference duration, original-image SHA-256, model hashes and locked inspection profile.
+- `overlays/`: review JPEGs showing boxes, masks and surface heat. These are downscaled previews; coordinates and masks still refer to the full original photo.
+- `evaluation_sessions.json`: target, setup and frozen model/settings definitions.
+- `evaluation_manifest.csv`: one row per saved field trial, including unscored and excluded attempts.
+- `evaluation_summary.json`: attempted/analysed/excluded/reviewed counts. Quantitative accuracy remains empty until independently annotated and scored.
+- The common `manifest.csv` includes `collection_role`, session and trial identifiers. No pairing token is exported.
+
+Check an export and produce a descriptive summary:
+
+```sh
+.venv/bin/python scripts/verify_capture_export.py /path/to/Gripper_field_test.zip
+.venv/bin/python scripts/summarize_field_evaluation.py /path/to/Gripper_field_test.zip \
+  --output outputs/field_test/summary.json
+```
+
+The summary reports actual image/specimen counts and human visual ratings, with unavailable results kept distinct from zero detections. It does not manufacture detection accuracy, segmentation IoU, or damage performance from predictions alone. Detection precision/recall needs reference boxes and a matching rule; mask IoU needs independent masks; quantitative damage classification needs known conditions and an explicit prediction-to-specimen association. PatchCore remains appearance anomaly scoring, not crack-size, damage-severity or remaining-strength estimation. This is a three-stage **photo** test, not a laser/conveyor-motion validation or a guarantee of fixed-camera calibration.
+
+Validation: SDK compilation/signing, socket-free API/provenance/ZIP tests and a native-bridge UI workflow fixture cover successful and offline trials, model-profile rejection, manual reviews, exclusions and export. The real active v3 pipeline was also run locally on an existing photograph and produced a detection, body/contact masks, PatchCore result and overlay. Device installation, Camera2 operation and Android file-picker export remain to be checked on the Samsung A55; no new physical test photos or performance results were collected by this update.
+
+## Original guided collection
 
 Update 0.3.0 adds CAD-based arrangement guides for all 200 tasks, a portrait 3:4 live view, continuous-torch control in the native camera, recorded torch state and clearer zero-box diagnostics. The previous update 0.2.0 replaces the original video-frame capture with a native 12 MP still camera. Install over 0.1.0; the application ID and signing key are unchanged. Export existing data before updating as a backup.
 
-A guided collection app for Komiljon’s gripper-pad detector. The Android phone owns the photos and collection record; the existing trained detector runs on the Mac over the same private Wi-Fi. This first version does **not** perform on-device ML or contact-surface segmentation. Its guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
+A guided collection app for Komiljon’s gripper-pad detector. In **Collect**, the Android phone owns the photos and collection record; detector feedback runs on the Mac over the same private Wi-Fi. **Field test** adds full three-stage inspection on the Mac. The app does not run on-device ML. The collection guide is a reproducible, coverage-aware task queue, not a learned optimisation system.
 
 ## Start with five trial captures
 
@@ -95,14 +167,18 @@ Open `android/` in Android Studio with JDK 17 and Android SDK 35, or:
 ```sh
 cd android
 ./gradlew assembleDebug
+# Separate app for phones that reject an update to the original app:
+./gradlew assembleFieldTest
 ```
 Gradle 8.9 / Android plugin 8.7.3. Output: `app/build/outputs/apk/debug/app-debug.apk`. Native Android API 26+; Samsung A55 is the intended first device. Requires a current Android System WebView with camera support. The wrapper downloads Gradle and SDK dependencies on first use. `local.properties`, SDKs, builds, token files and capture data do not belong in Git.
 
 An SDK-only alternative is available for the dependency-free shell:
 ```sh
 ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh
+# Separate app, output android/app/build/outputs/apk/fieldTest/app-fieldTest.apk:
+ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh --standalone-field-test
 ```
-It requires JDK 17 tools on PATH, Python 3 and Android build-tools 35.0.0. Use the same development signing keystore for updates (`GRIPPER_DEBUG_KEYSTORE` can select it); otherwise Android requires reinstalling. Export your captures before any uninstall.
+It requires JDK 17 tools on PATH, Python 3 and Android build-tools 35.0.0. Use the same development signing keystore for in-place updates (`GRIPPER_DEBUG_KEYSTORE` can select it). When the original key is unavailable, use the standalone build to preserve the original app and its private captures.
 
 ## Validation status
 

@@ -1,0 +1,76 @@
+{
+  "units": "mm",
+  "scale": "100%; no scaling",
+  "parts": [
+    {
+      "id": "rough_1",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "62be692f72fbf63d290536c2d03479dadbbd0fcf",
+      "source_sha256": "39b254347a3a4a66dc0101654a5600ce8008b98b1507e255ea154d34cde9bb95",
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          39.08803176879883,
+          24.45248031616211,
+          11.269058227539062
+        ]
+      ],
+      "dimensions_mm": [
+        39.08803176879883,
+        24.45248031616211,
+        11.269058227539062
+      ],
+      "triangles": 829496,
+      "vertices": 414752,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 5142.2314453125,
+      "source_micro_shells": "Four microscopic disconnected closed shells in each original textured tip, largest bounding dimension below 0.07 mm; retained without geometry modification. Below ordinary 0.4 mm FDM resolution."
+    },
+    {
+      "id": "rough_2",
+      "author": "Emma L. D. Lieker",
+      "license": "CC BY-NC-ND 4.0",
+      "source_git_blob": "62be692f72fbf63d290536c2d03479dadbbd0fcf",
+      "source_sha256": "39b254347a3a4a66dc0101654a5600ce8008b98b1507e255ea154d34cde9bb95",
+      "bounds_mm": [
+        [
+          55.0,
+          0.0,
+          0.0
+        ],
+        [
+          94.08802795410156,
+          24.45248031616211,
+          11.269058227539062
+        ]
+      ],
+      "dimensions_mm": [
+        39.08802795410156,
+        24.45248031616211,
+        11.269058227539062
+      ],
+      "triangles": 829496,
+      "vertices": 414752,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "zero_area_faces": 0,
+      "signed_volume_mm3": 5141.2919921875,
+      "source_micro_shells": "Four microscopic disconnected closed shells in each original textured tip, largest bounding dimension below 0.07 mm; retained without geometry modification. Below ordinary 0.4 mm FDM resolution."
+    }
+  ],
+  "envelope_mm": [
+    94.08802795410156,
+    24.45248031616211,
+    11.269058227539062
+  ],
+  "output_sha256": "9ffff132fb9a4cdf63fd7b6a1fb6e6c0a2fa266e82bada70bf8baf72e6d35d21",
+  "limits": "Edge incidence checks do not establish absence of self-intersections. Slicer preview and physical inspection required.",
+  "file": "PRINT_TEXTURED_GRIPPER_PAIR.stl"
+}

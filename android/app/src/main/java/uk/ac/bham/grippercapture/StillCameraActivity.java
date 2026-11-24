@@ -30,6 +30,7 @@ public final class StillCameraActivity extends Activity implements SensorEventLi
     private CheckBox showGuide;
     private TextView guideCaption;
     private String guideLegend="";
+    private boolean fieldMode=false;
     private long lastGuideUpdate=0;
     private FrameLayout previewArea;
     private Button shutter;
@@ -61,6 +62,7 @@ public final class StillCameraActivity extends Activity implements SensorEventLi
         super.onCreate(state);
         sensors=(SensorManager)getSystemService(SENSOR_SERVICE);
         try{sceneGuide=new JSONObject(getIntent().getStringExtra("scene_guide"));}catch(Exception ignored){}
+        fieldMode=sceneGuide.optBoolean("field_test");
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Color.rgb(19,23,30));
         status=new TextView(this);status.setTextColor(Color.WHITE);status.setPadding(24,20,24,20);status.setText("12 MP · portrait 3:4\nOpening the rear still camera…");root.addView(status);
         torchSwitch=new CheckBox(this);torchSwitch.setText("Torch · continuous light for preview + photo");torchSwitch.setTextColor(Color.WHITE);torchSwitch.setPadding(20,0,20,0);torchSwitch.setEnabled(false);root.addView(torchSwitch);
@@ -70,14 +72,15 @@ public final class StillCameraActivity extends Activity implements SensorEventLi
         });
         guideCaption=new TextView(this);guideCaption.setTextColor(Color.rgb(170,220,190));guideCaption.setTextSize(11);guideCaption.setPadding(20,6,20,6);root.addView(guideCaption);
         org.json.JSONArray guideItems=sceneGuide.optJSONArray("items");if(guideItems!=null)for(int i=0;i<guideItems.length();i++){JSONObject item=guideItems.optJSONObject(i);if(item!=null)guideLegend+=(i==0?"":" | ")+(i+1)+": "+(item.isNull("pad_id")?"hardware":item.optString("pad_id"))+" "+item.optString("material");}
-        if(guideLegend.isEmpty())guideLegend="No target pads in this suggested scene";
+        if(guideLegend.isEmpty())guideLegend=fieldMode?"Fixed-mount field test · "+sceneGuide.optString("task_id"):"No target pads in this suggested scene";
         guideCaption.setText(guideLegend+"\nTarget tilt: "+sceneGuide.optInt("camera_tilt_degrees",5)+"° from overhead · approximate guide");
         LinearLayout guideControls=new LinearLayout(this);showGuide=new CheckBox(this);showGuide.setText("Position guide");showGuide.setTextColor(Color.WHITE);showGuide.setChecked(true);guideControls.addView(showGuide,new LinearLayout.LayoutParams(0,-2,1));Button referenceButton=new Button(this);referenceButton.setText("Show example");guideControls.addView(referenceButton,new LinearLayout.LayoutParams(0,-2,1));root.addView(guideControls);
         ImageView reference=new ImageView(this);reference.setAdjustViewBounds(true);reference.setScaleType(ImageView.ScaleType.FIT_CENTER);reference.setVisibility(View.GONE);root.addView(reference,new LinearLayout.LayoutParams(-1,(int)(180*getResources().getDisplayMetrics().density)));
         try{String asset=sceneGuide.optString("asset");if(asset.matches("guides/atlas[0-9]{2}\\.jpg")){JSONObject r=sceneGuide.getJSONObject("rect");try(InputStream in=getAssets().open(asset)){BitmapRegionDecoder decoder=BitmapRegionDecoder.newInstance(in,false);Bitmap tile=decoder.decodeRegion(new Rect(r.getInt("x"),r.getInt("y"),r.getInt("x")+r.getInt("width"),r.getInt("y")+r.getInt("height")),null);reference.setImageBitmap(tile);decoder.recycle();}}}catch(Exception ignored){}
         referenceButton.setOnClickListener(v->{boolean visible=reference.getVisibility()==View.VISIBLE;reference.setVisibility(visible?View.GONE:View.VISIBLE);referenceButton.setText(visible?"Show example":"Hide example");});
+        if(fieldMode){showGuide.setChecked(false);guideControls.setVisibility(View.GONE);guideCaption.setText(guideLegend+"\nKeep the phone mount and lighting consistent. Every saved trial is retained.");}
         previewArea=new FrameLayout(this);previewArea.setBackgroundColor(Color.BLACK);root.addView(previewArea,new LinearLayout.LayoutParams(-1,0,1));
-        texture=new TextureView(this);previewArea.addView(texture,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));guideOverlay=new GuideOverlayView(this,sceneGuide);previewArea.addView(guideOverlay,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));showGuide.setOnCheckedChangeListener((button,checked)->guideOverlay.setVisibility(checked?View.VISIBLE:View.GONE));
+        texture=new TextureView(this);previewArea.addView(texture,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));guideOverlay=new GuideOverlayView(this,sceneGuide);previewArea.addView(guideOverlay,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));if(fieldMode)guideOverlay.setVisibility(View.GONE);showGuide.setOnCheckedChangeListener((button,checked)->guideOverlay.setVisibility(checked?View.VISIBLE:View.GONE));
         LinearLayout buttons=new LinearLayout(this);buttons.setPadding(16,16,16,20);
         Button cancel=new Button(this);cancel.setText("Cancel");cancel.setOnClickListener(v->finish());buttons.addView(cancel,new LinearLayout.LayoutParams(0,-2,1));
         shutter=new Button(this);shutter.setText("Capture 12 MP");shutter.setEnabled(false);shutter.setOnClickListener(v->focusAndCapture());buttons.addView(shutter,new LinearLayout.LayoutParams(0,-2,2));root.addView(buttons);

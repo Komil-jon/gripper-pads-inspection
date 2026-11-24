@@ -1,0 +1,1159 @@
+{
+  "hole_audit": {
+    "A_LEFT_column_-50_-29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        -50,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -52.65,
+        -31.65,
+        -47.35,
+        -26.35
+      ],
+      "inscribed_diameter_mm": 5.29629,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39629
+    },
+    "A_LEFT_bottom_-50_-29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        -50,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -52.9,
+        -31.9,
+        -47.1,
+        -26.1
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_LEFT_column_-50_29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        -50,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -52.65,
+        26.35,
+        -47.35,
+        31.65
+      ],
+      "inscribed_diameter_mm": 5.29629,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39629
+    },
+    "A_LEFT_bottom_-50_29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        -50,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -52.9,
+        26.1,
+        -47.1,
+        31.9
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_LEFT_column_0_-29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        0,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -2.65,
+        -31.65,
+        2.65,
+        -26.35
+      ],
+      "inscribed_diameter_mm": 5.29628,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39628
+    },
+    "A_LEFT_bottom_0_-29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        0,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -2.9,
+        -31.9,
+        2.9,
+        -26.1
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_LEFT_column_0_29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        0,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -2.65,
+        26.35,
+        2.65,
+        31.65
+      ],
+      "inscribed_diameter_mm": 5.29628,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39628
+    },
+    "A_LEFT_bottom_0_29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        0,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -2.9,
+        26.1,
+        2.9,
+        31.9
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "D_LEFT_column_209": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Y",
+      "section_mm": 0.13,
+      "centre_mm": [
+        0,
+        209
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -3.05,
+        205.95,
+        3.05,
+        212.05
+      ],
+      "inscribed_diameter_mm": 6.09572,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39572
+    },
+    "D_LEFT_column_224": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl",
+      "section_axis": "Y",
+      "section_mm": 0.13,
+      "centre_mm": [
+        0,
+        224
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -3.05,
+        220.95,
+        3.05,
+        227.05
+      ],
+      "inscribed_diameter_mm": 6.09572,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39572
+    },
+    "D_LEFT_platform_14": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": 28,
+      "centre_mm": [
+        -143,
+        14
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -146.05,
+        10.95095,
+        -139.95,
+        17.04905
+      ],
+      "inscribed_diameter_mm": 6.09809,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39809
+    },
+    "D_LEFT_platform_29": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": 28,
+      "centre_mm": [
+        -143,
+        29
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -146.05,
+        25.95095,
+        -139.95,
+        32.04905
+      ],
+      "inscribed_diameter_mm": 6.09809,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39809
+    },
+    "A_RIGHT_column_0_-29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        0,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -2.65,
+        -31.65,
+        2.65,
+        -26.35
+      ],
+      "inscribed_diameter_mm": 5.29628,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39628
+    },
+    "A_RIGHT_bottom_0_-29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        0,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -2.9,
+        -31.9,
+        2.9,
+        -26.1
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_RIGHT_column_0_29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        0,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        -2.65,
+        26.35,
+        2.65,
+        31.65
+      ],
+      "inscribed_diameter_mm": 5.29628,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39628
+    },
+    "A_RIGHT_bottom_0_29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        0,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        -2.9,
+        26.1,
+        2.9,
+        31.9
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_RIGHT_column_50_-29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        50,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        47.35,
+        -31.65,
+        52.65,
+        -26.35
+      ],
+      "inscribed_diameter_mm": 5.29629,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39629
+    },
+    "A_RIGHT_bottom_50_-29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        50,
+        -29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        47.1,
+        -31.9,
+        52.9,
+        -26.1
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "A_RIGHT_column_50_29": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Z",
+      "section_mm": 5,
+      "centre_mm": [
+        50,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.3,
+      "measured_bounds_mm": [
+        47.35,
+        26.35,
+        52.65,
+        31.65
+      ],
+      "inscribed_diameter_mm": 5.29629,
+      "pin_diameter_mm": 4.9,
+      "minimum_diametral_clearance_mm": 0.39629
+    },
+    "A_RIGHT_bottom_50_29": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Z",
+      "section_mm": 285,
+      "centre_mm": [
+        50,
+        29
+      ],
+      "nominal_hole_diameter_mm": 5.8,
+      "measured_bounds_mm": [
+        47.1,
+        26.1,
+        52.9,
+        31.9
+      ],
+      "inscribed_diameter_mm": 5.79689,
+      "pin_diameter_mm": 5.4,
+      "minimum_diametral_clearance_mm": 0.39689
+    },
+    "D_RIGHT_column_209": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Y",
+      "section_mm": 0.13,
+      "centre_mm": [
+        0,
+        209
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -3.05,
+        205.95,
+        3.05,
+        212.05
+      ],
+      "inscribed_diameter_mm": 6.09572,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39572
+    },
+    "D_RIGHT_column_224": {
+      "source": "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl",
+      "section_axis": "Y",
+      "section_mm": 0.13,
+      "centre_mm": [
+        0,
+        224
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        -3.05,
+        220.95,
+        3.05,
+        227.05
+      ],
+      "inscribed_diameter_mm": 6.09572,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39572
+    },
+    "D_RIGHT_platform_14": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": 28,
+      "centre_mm": [
+        143,
+        14
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        139.95,
+        10.95095,
+        146.05,
+        17.04905
+      ],
+      "inscribed_diameter_mm": 6.09809,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39809
+    },
+    "D_RIGHT_platform_29": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": 28,
+      "centre_mm": [
+        143,
+        29
+      ],
+      "nominal_hole_diameter_mm": 6.1,
+      "measured_bounds_mm": [
+        139.95,
+        25.95095,
+        146.05,
+        32.04905
+      ],
+      "inscribed_diameter_mm": 6.09809,
+      "pin_diameter_mm": 5.7,
+      "minimum_diametral_clearance_mm": 0.39809
+    },
+    "B_LEFT_socket_-45": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Y",
+      "section_mm": -45,
+      "centre_mm": [
+        20,
+        13
+      ],
+      "nominal_hole_diameter_mm": 4.4,
+      "measured_bounds_mm": [
+        17.8,
+        10.8,
+        22.2,
+        15.2
+      ],
+      "inscribed_diameter_mm": 4.39764,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 0.39764
+    },
+    "B_LEFT_socket_45": {
+      "source": "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Y",
+      "section_mm": 45,
+      "centre_mm": [
+        20,
+        13
+      ],
+      "nominal_hole_diameter_mm": 4.4,
+      "measured_bounds_mm": [
+        17.8,
+        10.8,
+        22.2,
+        15.2
+      ],
+      "inscribed_diameter_mm": 4.39764,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 0.39764
+    },
+    "B_RIGHT_socket_-45": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Y",
+      "section_mm": -45,
+      "centre_mm": [
+        -20,
+        13
+      ],
+      "nominal_hole_diameter_mm": 4.4,
+      "measured_bounds_mm": [
+        -22.2,
+        10.8,
+        -17.8,
+        15.2
+      ],
+      "inscribed_diameter_mm": 4.39764,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 0.39764
+    },
+    "B_RIGHT_socket_45": {
+      "source": "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl",
+      "section_axis": "Y",
+      "section_mm": 45,
+      "centre_mm": [
+        -20,
+        13
+      ],
+      "nominal_hole_diameter_mm": 4.4,
+      "measured_bounds_mm": [
+        -22.2,
+        10.8,
+        -17.8,
+        15.2
+      ],
+      "inscribed_diameter_mm": 4.39764,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 0.39764
+    },
+    "B_FRONT_bar_-123": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_FRONT_18mm.stl",
+      "section_axis": "Y",
+      "section_mm": -33,
+      "centre_mm": [
+        -123,
+        13
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        -125.7,
+        10.3,
+        -120.3,
+        15.7
+      ],
+      "inscribed_diameter_mm": 5.39621,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 1.39621
+    },
+    "B_FRONT_bar_123": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_FRONT_18mm.stl",
+      "section_axis": "Y",
+      "section_mm": -33,
+      "centre_mm": [
+        123,
+        13
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        120.3,
+        10.3,
+        125.7,
+        15.7
+      ],
+      "inscribed_diameter_mm": 5.39621,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 1.39621
+    },
+    "B_BACK_bar_-123": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_BACK_18mm.stl",
+      "section_axis": "Y",
+      "section_mm": 33,
+      "centre_mm": [
+        -123,
+        13
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        -125.7,
+        10.3,
+        -120.3,
+        15.7
+      ],
+      "inscribed_diameter_mm": 5.39621,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 1.39621
+    },
+    "B_BACK_bar_123": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_BACK_18mm.stl",
+      "section_axis": "Y",
+      "section_mm": 33,
+      "centre_mm": [
+        123,
+        13
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        120.3,
+        10.3,
+        125.7,
+        15.7
+      ],
+      "inscribed_diameter_mm": 5.39621,
+      "pin_diameter_mm": 4.0,
+      "minimum_diametral_clearance_mm": 1.39621
+    },
+    "C_beam_-62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": -18.8,
+      "centre_mm": [
+        -62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        -64.7,
+        7.30084,
+        -59.3,
+        12.69916
+      ],
+      "inscribed_diameter_mm": 5.39831,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.39831
+    },
+    "C_FRONT_plate_-62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_FRONT.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        -62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        -64.74783,
+        7.25054,
+        -59.25,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_BACK_plate_-62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_BACK.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        -62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        -64.74783,
+        7.25054,
+        -59.25,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_beam_-35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": -18.8,
+      "centre_mm": [
+        -35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        -37.7,
+        7.30084,
+        -32.3,
+        12.69916
+      ],
+      "inscribed_diameter_mm": 5.39827,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.39827
+    },
+    "C_FRONT_plate_-35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_FRONT.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        -35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        -37.74783,
+        7.25054,
+        -32.25,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_BACK_plate_-35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_BACK.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        -35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        -37.74783,
+        7.25054,
+        -32.25,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_beam_35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": -18.8,
+      "centre_mm": [
+        35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        32.3,
+        7.30084,
+        37.7,
+        12.69916
+      ],
+      "inscribed_diameter_mm": 5.39827,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.39827
+    },
+    "C_FRONT_plate_35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_FRONT.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        32.25217,
+        7.25054,
+        37.75,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_BACK_plate_35": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_BACK.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        35,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        32.25217,
+        7.25054,
+        37.75,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_beam_62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "Y",
+      "section_mm": -18.8,
+      "centre_mm": [
+        62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.4,
+      "measured_bounds_mm": [
+        59.3,
+        7.30084,
+        64.7,
+        12.69916
+      ],
+      "inscribed_diameter_mm": 5.39831,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.39831
+    },
+    "C_FRONT_plate_62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_FRONT.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        59.25217,
+        7.25054,
+        64.75,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "C_BACK_plate_62": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_BACK.stl",
+      "section_axis": "Y",
+      "section_mm": 0.1,
+      "centre_mm": [
+        62,
+        10
+      ],
+      "nominal_hole_diameter_mm": 5.5,
+      "measured_bounds_mm": [
+        59.25217,
+        7.25054,
+        64.75,
+        12.74946
+      ],
+      "inscribed_diameter_mm": 5.49564,
+      "pin_diameter_mm": 5.0,
+      "minimum_diametral_clearance_mm": 0.49564
+    },
+    "E_LEFT_-10": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "X",
+      "section_mm": -0.1,
+      "centre_mm": [
+        -10,
+        9
+      ],
+      "nominal_hole_diameter_mm": 4.3,
+      "measured_bounds_mm": [
+        -12.15,
+        6.85067,
+        -7.85,
+        11.14933
+      ],
+      "inscribed_diameter_mm": 4.29866,
+      "pin_diameter_mm": 3.9,
+      "minimum_diametral_clearance_mm": 0.39866
+    },
+    "E_LEFT_10": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl",
+      "section_axis": "X",
+      "section_mm": -0.1,
+      "centre_mm": [
+        10,
+        9
+      ],
+      "nominal_hole_diameter_mm": 4.3,
+      "measured_bounds_mm": [
+        7.85,
+        6.85067,
+        12.15,
+        11.14933
+      ],
+      "inscribed_diameter_mm": 4.29866,
+      "pin_diameter_mm": 3.9,
+      "minimum_diametral_clearance_mm": 0.39866
+    },
+    "E_RIGHT_-10": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "X",
+      "section_mm": 0.1,
+      "centre_mm": [
+        -10,
+        9
+      ],
+      "nominal_hole_diameter_mm": 4.3,
+      "measured_bounds_mm": [
+        -12.15,
+        6.85067,
+        -7.85,
+        11.14933
+      ],
+      "inscribed_diameter_mm": 4.29865,
+      "pin_diameter_mm": 3.9,
+      "minimum_diametral_clearance_mm": 0.39865
+    },
+    "E_RIGHT_10": {
+      "source": "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl",
+      "section_axis": "X",
+      "section_mm": 0.1,
+      "centre_mm": [
+        10,
+        9
+      ],
+      "nominal_hole_diameter_mm": 4.3,
+      "measured_bounds_mm": [
+        7.85,
+        6.85067,
+        12.15,
+        11.14933
+      ],
+      "inscribed_diameter_mm": 4.29865,
+      "pin_diameter_mm": 3.9,
+      "minimum_diametral_clearance_mm": 0.39865
+    }
+  },
+  "parts": {
+    "A_MOUNTS": {
+      "watertight": true,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "components": 1,
+      "volume_mm3": 626.74,
+      "dimensions_mm": [
+        5.400000095367432,
+        5.400000095367432,
+        29.5
+      ],
+      "triangles": 1152,
+      "quantity": 8,
+      "diameters_mm": [
+        5.4,
+        4.9
+      ],
+      "length_mm": 29.5,
+      "rings": [
+        [
+          0,
+          2.4
+        ],
+        [
+          0.3,
+          2.7
+        ],
+        [
+          17.75,
+          2.7
+        ],
+        [
+          18,
+          2.45
+        ],
+        [
+          29.2,
+          2.45
+        ],
+        [
+          29.5,
+          2.15
+        ]
+      ]
+    },
+    "B_LOWER_BARS": {
+      "watertight": true,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "components": 1,
+      "volume_mm3": 375.65,
+      "dimensions_mm": [
+        4.0,
+        4.0,
+        30.0
+      ],
+      "triangles": 768,
+      "quantity": 4,
+      "diameters_mm": [
+        4.0
+      ],
+      "length_mm": 30,
+      "rings": [
+        [
+          0,
+          1.7
+        ],
+        [
+          0.3,
+          2
+        ],
+        [
+          29.7,
+          2
+        ],
+        [
+          30,
+          1.7
+        ]
+      ]
+    },
+    "C_CENTRE_SPLICES": {
+      "watertight": true,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "components": 1,
+      "volume_mm3": 1018.93,
+      "dimensions_mm": [
+        5.0,
+        5.0,
+        52.0
+      ],
+      "triangles": 768,
+      "quantity": 4,
+      "diameters_mm": [
+        5.0
+      ],
+      "length_mm": 52,
+      "rings": [
+        [
+          0,
+          2.2
+        ],
+        [
+          0.3,
+          2.5
+        ],
+        [
+          51.7,
+          2.5
+        ],
+        [
+          52,
+          2.2
+        ]
+      ]
+    },
+    "D_PLATFORM_TO_STANDS": {
+      "watertight": true,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "components": 1,
+      "volume_mm3": 1579.41,
+      "dimensions_mm": [
+        5.699999809265137,
+        5.699999809265137,
+        62.0
+      ],
+      "triangles": 768,
+      "quantity": 4,
+      "diameters_mm": [
+        5.7
+      ],
+      "length_mm": 62,
+      "rings": [
+        [
+          0,
+          2.55
+        ],
+        [
+          0.3,
+          2.85
+        ],
+        [
+          61.7,
+          2.85
+        ],
+        [
+          62,
+          2.55
+        ]
+      ]
+    },
+    "E_OPTIONAL_SEAM_DOWELS": {
+      "watertight": true,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "components": 1,
+      "volume_mm3": 285.45,
+      "dimensions_mm": [
+        3.9000000953674316,
+        3.9000000953674316,
+        24.0
+      ],
+      "triangles": 768,
+      "quantity": 2,
+      "diameters_mm": [
+        3.9
+      ],
+      "length_mm": 24,
+      "rings": [
+        [
+          0,
+          1.65
+        ],
+        [
+          0.3,
+          1.95
+        ],
+        [
+          23.7,
+          1.95
+        ],
+        [
+          24,
+          1.65
+        ]
+      ]
+    }
+  },
+  "validation_status": "digital geometry only; physical fit/load untested",
+  "main_print_plate": {
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "winding_errors": 0,
+    "components": 20,
+    "volume_mm3": 16909.87,
+    "dimensions_mm": [
+      41.70000076293945,
+      71.55000305175781,
+      62.0
+    ],
+    "triangles": 18432
+  },
+  "optional_seam_plate": {
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "winding_errors": 0,
+    "components": 2,
+    "volume_mm3": 570.9,
+    "dimensions_mm": [
+      15.899999618530273,
+      3.9000000953674316,
+      24.0
+    ],
+    "triangles": 1536
+  },
+  "test_plate": {
+    "watertight": true,
+    "nonmanifold_edges": 0,
+    "winding_errors": 0,
+    "components": 5,
+    "volume_mm3": 3886.18,
+    "dimensions_mm": [
+      52.650001525878906,
+      5.699999809265137,
+      62.0
+    ],
+    "triangles": 4224
+  },
+  "source_sha256": {
+    "hardware/gantry_station_v12/01_PRINT/LEFT_ONE_PIECE_BOTTOM_94x92x290mm.stl": "04de0155630958341c30c68f07ebf2954c099fc25ab9642c8f0048c6faa252ec",
+    "hardware/gantry_station_v12/01_PRINT/RIGHT_ONE_PIECE_BOTTOM_94x92x290mm.stl": "75155606210f954c2af0679f950ca32aadcd7731f00fd1275c19caf918a36248",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_BACK_18mm.stl": "f3122fabc7df26b2c0ac0a29646d09301bbae3e20436833c69903ad3fa882ff1",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/BOTTOM_UNDER_BELT_CROSSBAR_FRONT_18mm.stl": "a2d9aed9133219c0dbde3ef977c3eae5d15bb35addff5f7ef7deb2ed67e66e3b",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_BACK.stl": "800fe6ef0d181a83bcb56c9a9b1d4e5afc9a987a7681e9fce9c3e207c069a1e6",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/CENTRE_SPLICE_PLATE_FRONT.stl": "800fe6ef0d181a83bcb56c9a9b1d4e5afc9a987a7681e9fce9c3e207c069a1e6",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_LEFT_HALF.stl": "16985f998e099715e0aed3e92064042fe8a9969885e1c7fb5d8b8c33e20a0742",
+    "hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS/TOP_BRIDGE_RIGHT_HALF.stl": "cf50b6b26d8f6688bd78b6af33e677e4b7c48cbecab4df72eba90b4e9123bbe6",
+    "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_LEFT_UNCHANGED.stl": "9576adb6066b07f4fbf560f937ebc5fce25ed3f12e619e297cf4a7b33b5a718c",
+    "hardware/gantry_station_v7/03_EXISTING_COLUMNS_REFERENCE_DO_NOT_REPRINT/EXISTING_232mm_POST_RIGHT_UNCHANGED.stl": "fa1ab19d65fe8fc2d685a34b5da3d24085cf8b17d766e20f71d526cbfc5901dc"
+  }
+}

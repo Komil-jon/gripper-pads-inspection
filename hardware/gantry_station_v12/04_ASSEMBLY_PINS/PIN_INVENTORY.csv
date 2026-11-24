@@ -1,0 +1,6 @@
+group,quantity,diameter_mm,length_mm,included_in_main_20
+A_MOUNTS,8,5.4/4.9,29.5,True
+B_LOWER_BARS,4,4.0,30,True
+C_CENTRE_SPLICES,4,5.0,52,True
+D_PLATFORM_TO_STANDS,4,5.7,62,True
+E_OPTIONAL_SEAM_DOWELS,2,3.9,24,False
