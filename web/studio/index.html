@@ -23,6 +23,18 @@
   <div id="notice" class="notice" role="status" hidden></div>
 
   <section id="panel-control" class="view-panel" role="tabpanel" aria-label="Control">
+    <article class="card setup-card" id="setup-card"><div class="card-head"><h2>Setup</h2><span class="badge" id="setup-badge">Not ready</span></div>
+      <div class="card-body setup-steps">
+        <div class="setup-step" id="step-camera"><span class="step-tick">1</span><div class="step-text"><b>Camera</b><small id="step-camera-info"></small></div><button class="button primary" id="setup-camera">Connect phone camera</button></div>
+        <div class="setup-step" id="step-arduino"><span class="step-tick">2</span><div class="step-text"><b>Arduino</b><small id="step-arduino-info"></small></div><button class="button primary" id="setup-arduino">Connect Arduino</button></div>
+        <div class="setup-step" id="step-calibrate"><span class="step-tick">3</span><div class="step-text"><b>Calibrate camera + belt</b><small id="step-calibrate-info"></small>
+          <div class="step-fields"><label>100 mm bar measured<input id="setup-bar" type="number" min="95" max="105" step="0.1" value="100"></label><label>Belt moves in picture<select id="setup-travel"><option value="down">Down</option><option value="up">Up</option><option value="left">Left</option><option value="right">Right</option></select></label></div></div>
+          <button class="button primary" id="setup-calibrate">Calibrate</button></div>
+        <div class="setup-step" id="step-ruler"><span class="step-tick">4</span><div class="step-text"><b>Ruler check <span class="subtle">(2–3×, proves the belt scale)</span></b><small id="step-ruler-info"></small>
+          <div class="step-fields"><label>Measured travel (mm)<input id="setup-ruler-mm" type="number" min="0" step="0.1" placeholder="after Move"></label></div></div>
+          <div class="step-buttons"><button class="button" id="setup-ruler-move">Move 30 mm</button><button class="button" id="setup-ruler-save">Save</button></div></div>
+        <div class="setup-step" id="step-line"><span class="step-tick">5</span><div class="step-text"><b>Stop line</b><small id="step-line-info"></small></div><button class="button" id="setup-line">Set stop line</button></div>
+      </div></article>
     <div class="control-layout">
       <article class="card camera-card">
         <div class="card-head"><h2><svg class="icon"><use href="/vendor/fontawesome/icons.svg#camera"/></svg>Camera</h2><span class="badge" id="camera-badge">Sample image</span></div>

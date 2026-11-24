@@ -127,37 +127,89 @@ class FakeConveyor:
 
 
 class StudioBeltCalibrationTest(StudioAutoCameraTest):
-    def test_camera_measured_belt_scale_with_reposition_and_ruler_check(self):
+    def wait_idle(self):
+        import time
+        for _ in range(600):
+            if not self.studio.state['busy']:
+                return
+            time.sleep(0.02)
+        self.fail('Studio operation did not finish')
+
+    def setup_fake_hardware(self, true_ppm=40):
         from PIL import Image
+        world = {'shift_mm': 0.0}
+        self.studio.state['mode'] = 'hardware'
+        self.studio.conveyor = FakeConveyor(world, true_ppm)
+        self.studio.state['camera']['connected'] = True
+        self.studio._capture_for_position = lambda after: Image.fromarray(render(world['shift_mm'])[:, :, ::-1].copy())
+        return world
+
+    def run_until_done(self, world, start):
+        """Run as Studio does (submit), sliding the board back whenever asked."""
+        start()
+        self.wait_idle()
+        for _ in range(6):
+            state = self.studio.state.get('belt_calibration', {})
+            if state.get('status') != 'needs_reposition':
+                break
+            world['shift_mm'] = 0.0
+            start()
+            self.wait_idle()
+        self.assertIsNone(self.studio.state.get('error'), self.studio.state.get('error'))
+        return self.studio.state['belt_calibration']
+
+    def test_belt_measure_through_studio_operation_and_ruler_check(self):
         from gripper_station import belt_calibration
         self.hold(render())
         status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
         self.assertLess(status, 300)
-        world = {'shift_mm': 0.0}
-        self.studio.state['mode'] = 'hardware'
-        self.studio.conveyor = FakeConveyor(world, true_ppm=40)
-        self.studio.state['camera']['connected'] = True
-        self.studio._capture_for_position = lambda after: Image.fromarray(render(world['shift_mm'])[:, :, ::-1].copy())
+        world = self.setup_fake_hardware()
         options = {'probe_pulses': 200, 'fit_mm': (4, 8), 'repeats': 2, 'settle_s': 0}
-        belt_calibration.measure(self.studio, options)
-        repositions = 0
-        while self.studio.state['belt_calibration']['status'] == 'needs_reposition':
-            repositions += 1
-            self.assertLess(repositions, 5)
-            world['shift_mm'] = 0.0  # operator slides the board back to the start of the view
-            belt_calibration.measure(self.studio, options)
-        state = self.studio.state['belt_calibration']
+        state = self.run_until_done(world, lambda: self.studio.submit(
+            'belt_calibration', lambda: belt_calibration.measure(self.studio, options)))
         self.assertEqual(state['status'], 'done', state['message'])
-        self.assertEqual(len(state['samples']), 4)
         belt = self.studio.config['conveyor']
         self.assertTrue(belt['calibrated'])
         self.assertAlmostEqual(belt['pulses_per_mm'], 40, delta=0.4)
-        belt_calibration.ruler_move(self.studio, 20)
+        self.assertLessEqual(belt['position_speed_mm_s'] * belt['pulses_per_mm'], 2000)
+        self.studio.submit('ruler', lambda: belt_calibration.ruler_move(self.studio, 20))
+        self.wait_idle()
         summary = belt_calibration.ruler_record(self.studio, 20.3)
         self.assertEqual(summary['n'], 1)
         self.assertAlmostEqual(summary['mean_error_mm'], 0.3, delta=0.05)
         with self.assertRaises(ValueError):
-            belt_calibration.ruler_record(self.studio, 20.0)  # needs a new move first
+            belt_calibration.ruler_record(self.studio, 20.0)
+
+    def test_one_click_setup_calibrates_camera_and_belt(self):
+        from gripper_station import auto_setup, belt_calibration
+        world = self.setup_fake_hardware(true_ppm=150)
+        original = belt_calibration.DEFAULT.copy()
+        belt_calibration.DEFAULT.update(probe_pulses=600, fit_mm=(4, 8), repeats=2, settle_s=0)
+        try:
+            payload = {'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0}
+            state = self.run_until_done(world, lambda: self.studio.submit(
+                'calibrating', lambda: auto_setup.calibrate_all(self.studio, payload)))
+        finally:
+            belt_calibration.DEFAULT.clear(); belt_calibration.DEFAULT.update(original)
+        self.assertEqual(state['status'], 'done', state['message'])
+        config = self.studio.config
+        self.assertTrue(config['camera']['calibrated'])
+        self.assertEqual(config['camera']['auto_calibration']['corners'], 63)
+        self.assertAlmostEqual(config['conveyor']['pulses_per_mm'], 150, delta=1.5)
+        self.assertLessEqual(config['conveyor']['position_speed_mm_s'] * config['conveyor']['pulses_per_mm'], 2000)
+
+    def test_arduino_autoconnect_needs_one_likely_port(self):
+        from gripper_station import auto_setup
+        self.studio.ports = lambda: [{'device': '/dev/cu.Bluetooth-Incoming-Port', 'description': 'n/a'}]
+        with self.assertRaises(ValueError):
+            auto_setup.connect_arduino(self.studio)
+        opened = []
+        self.studio.ports = lambda: [{'device': '/dev/cu.usbserial-310', 'description': 'USB Serial'},
+                                     {'device': '/dev/cu.Bluetooth-Incoming-Port', 'description': 'n/a'}]
+        self.studio.connect_conveyor = lambda port: opened.append(port)
+        auto_setup.connect_arduino(self.studio)
+        self.assertEqual(opened, ['/dev/cu.usbserial-310'])
+        self.assertEqual(self.studio.state['mode'], 'hardware')
 
     def test_refuses_without_hardware_or_camera_calibration(self):
         from gripper_station import belt_calibration

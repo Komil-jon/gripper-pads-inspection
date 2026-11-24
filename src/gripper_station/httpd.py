@@ -172,27 +172,22 @@ def make_handler(studio):
                     from .evaluation import begin_trial
                     studio.submit('starting_trial', lambda: begin_trial(studio))
                 elif path in ('/api/calibration/fit', '/api/calibration/auto-camera'):
-                    from .calibration import calibrate
-                    from copy import deepcopy
+                    from .auto_setup import apply_camera_points, auto_camera_points
                     if studio.state['busy']:
                         raise StationBusy('Finish the current operation before calibration')
                     if not studio.frame or studio.state['camera']['source'] != 'camera_capture':
                         raise ValueError('Capture & hold a frame before calibration')
-                    auto = None
                     if path == '/api/calibration/auto-camera':
                         points, auto = auto_camera_points(studio, payload)
                     else:
-                        points = payload['points']
-                    if points['image_size_px'] != list(studio.frame.size):
-                        raise ValueError('Calibration must match the held stream resolution')
-                    config = deepcopy(studio.config)
-                    config['camera'] = calibrate(points, float(payload['max_error_mm']))
-                    if auto:
-                        config['camera']['auto_calibration'] = auto
-                    if studio.phone:
-                        config['camera']['input_source'] = 'phone:' + str(studio.state['camera'].get('camera_id'))
-                    config.setdefault('positioning', {})['stop_line'] = None
-                    studio.update_config(config)
+                        points, auto = payload['points'], None
+                    apply_camera_points(studio, points, float(payload['max_error_mm']), auto)
+                elif path == '/api/setup/arduino':
+                    from .auto_setup import connect_arduino
+                    studio.submit('connecting_arduino', lambda: connect_arduino(studio, payload.get('port')))
+                elif path == '/api/setup/calibrate':
+                    from .auto_setup import calibrate_all
+                    studio.submit('calibrating', lambda: calibrate_all(studio, payload))
                 elif path == '/api/calibration/belt':
                     from copy import deepcopy
                     if studio.state['busy']:
@@ -207,6 +202,8 @@ def make_handler(studio):
                         raise ValueError('Pulse counts must be positive integers')
                     config = deepcopy(studio.config)
                     config['conveyor'].update(calibrated=True, pulses_per_mm=sum(pulses)/sum(distances), calibration_samples=samples)
+                    from .belt_calibration import fit_speed_limits
+                    fit_speed_limits(config['conveyor'], config.get('scan'))
                     studio.update_config(config)
                 elif path == "/api/camera/disconnect":
                     studio.submit("disconnecting_camera", studio.disconnect_camera)
@@ -264,40 +261,6 @@ def make_handler(studio):
                 return self.respond(400, {"error": str(error)})
 
     return Handler
-
-
-def auto_camera_points(studio, payload):
-    """Checkerboard corners in the held frame -> fit/check points for calibrate()."""
-    import numpy as np
-    from datetime import datetime, timezone
-    from .checkerboard import DIRECTIONS, detect_board, mapping_points
-    bar = float(payload.get('measured_bar_mm', 0))
-    square = float(payload.get('square_mm', 18))
-    travel = payload.get('travel')
-    limit = float(payload.get('max_error_mm', 0))
-    if not 95 <= bar <= 105:
-        raise ValueError('Measure the printed 100 mm bar with a ruler (95-105 mm); reprint at 100% if it is outside')
-    if travel not in DIRECTIONS:
-        raise ValueError('Choose the direction the belt moves in the picture')
-    if not 0 < square <= 100 or not 0 < limit <= 10:
-        raise ValueError('Invalid square size or pass limit')
-    inner = tuple(int(v) for v in str(payload.get('inner', '9x7')).lower().split('x'))
-    image = np.asarray(studio.frame.convert('RGB'))[:, :, ::-1].copy()
-    grid = detect_board(image, inner)
-    if grid is None:
-        raise ValueError(f'Checkerboard not found ({inner[0]} x {inner[1]} inner corners). Keep the whole board in view, flat and without glare, then Capture & hold again')
-    square_used = square * bar / 100.0
-    width, height = studio.frame.size
-    description = str(payload.get('plane') or 'checkerboard on the belt')[:200]
-    points = mapping_points(grid, square_used, travel, [width, height],
-                            str(payload.get('calibration_id') or f'auto-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}')[:80],
-                            f'{description}; checkerboard {square_used:.4f} mm squares (printed {square:g} mm, bar {bar:g} mm); '
-                            'fit/check = alternate corners')
-    auto = {'method': 'checkerboard', 'corners': int(grid.shape[0] * grid.shape[1]), 'inner': list(inner),
-            'square_mm_used': square_used, 'measured_bar_mm': bar, 'travel_in_image': travel,
-            'board_region_xyxy_px': [float(v) for v in (*grid.reshape(-1, 2).min(0), *grid.reshape(-1, 2).max(0))],
-            'note': 'Accuracy is verified only inside board_region; place pads there or recalibrate elsewhere.'}
-    return points, auto
 
 
 def create_server(studio, port=8771):

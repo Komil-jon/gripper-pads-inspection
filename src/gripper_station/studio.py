@@ -387,7 +387,9 @@ class Studio:
             self.invalidate_plan()
         self.event("Mode changed", "Simulation sends no hardware commands." if mode == "simulation" else "Connect the Arduino and load measured calibration for motion.")
 
-    def update_config(self, config):
+    def update_config(self, config, from_operation=False):
+        """Validate and save a configuration. ``from_operation`` is for the running
+        operation's own result (e.g. a calibration), which may save while busy."""
         # Exercise numeric/geometry validation before saving a supplied mapping.
         if not isinstance(config, dict):
             raise ValueError("Supply a station configuration object")
@@ -415,7 +417,7 @@ class Studio:
             if abs(checked["s_mm"] - stop["s_mm"]) > 1e-6 or checked["t_range_mm"] != stop["t_range_mm"]:
                 raise ValueError("Stop-line coordinates do not match the selected marks")
         with self.lock:
-            if self.state["busy"]:
+            if self.state["busy"] and not from_operation:
                 raise StationBusy("Configuration cannot change during an operation")
             self.config = deepcopy(config)
             write_json(self.output / "station.local.json", self.config)

@@ -26,6 +26,20 @@ DEFAULT = {'inner': (9, 7), 'square_mm': 18.0, 'probe_pulses': 400, 'fit_mm': (1
            'rate': 200, 'accel': 400, 'settle_s': 0.5, 'max_pulses': 20000}
 
 
+MAX_FIRMWARE_RATE = 2000  # pulses/s, conveyor.ino limit
+
+
+def fit_speed_limits(conveyor, scan=None):
+    """Keep configured speeds within 80% of the firmware pulse-rate limit for this scale."""
+    limit = round(0.8 * MAX_FIRMWARE_RATE / conveyor['pulses_per_mm'], 2)
+    changed = {}
+    if conveyor.get('position_speed_mm_s', 0) > limit:
+        changed['position_speed_mm_s'] = conveyor['position_speed_mm_s'] = limit
+    if scan is not None and scan.get('speed_mm_s', 0) > limit:
+        changed['scan_speed_mm_s'] = scan['speed_mm_s'] = limit
+    return changed
+
+
 def empty_state():
     return {'status': 'not_started', 'message': '', 'probe': None, 'samples': [], 'queue': [],
             'pulses_per_mm': None, 'summary': None}
@@ -174,7 +188,8 @@ def measure(studio, options=None):
                               calibration_samples=[{'pulses': s['pulses'], 'actual_mm': round(s['camera_mm'], 4),
                                                     'measured_by': 'camera_checkerboard'} for s in samples],
                               auto_calibration=summary, ruler_checks=[])
-    studio.update_config(config)
+    summary['speed_limits_applied'] = fit_speed_limits(config['conveyor'], config.get('scan'))
+    studio.update_config(config, from_operation=True)
     _set(studio, status='done', pulses_per_mm=ppm, summary=summary,
          message=f'{ppm:.3f} pulses/mm from {len(samples)} camera-measured moves. Now do 2-3 ruler checks.')
     studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm', 'success')

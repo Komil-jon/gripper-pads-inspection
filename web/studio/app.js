@@ -23,7 +23,7 @@ async function request(path,body={},options={}){
 async function action(path,body={},options={}){try{await request(path,body,options);await refresh();return true;}catch(error){notify(error.message);return false;}}
 async function refresh(){
   const response=await fetch("/api/state");if(!response.ok)throw new Error("Connection lost");
-  state.station=await response.json();state.online=true;render();showBeltCalibration();
+  state.station=await response.json();state.online=true;render();showBeltCalibration();renderSetup();
   if(state.station.run_id!==state.runId){state.runId=state.station.run_id;state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}
 }
 async function poll(){
@@ -220,6 +220,26 @@ $('belt-auto').onclick=()=>action('/api/calibration/belt-auto',{action:'run'});
 $('belt-auto-reset').onclick=()=>action('/api/calibration/belt-auto',{action:'reset'});
 $('ruler-move').onclick=()=>action('/api/calibration/belt-ruler-move',{distance_mm:Number($('ruler-distance').value)});
 $('ruler-save').onclick=async()=>{if(await action('/api/calibration/belt-ruler-record',{measured_mm:Number($('ruler-measured').value)}))$('ruler-measured').value='';};
+function stepState(id,done,info,attention=false){const row=$(id);row.classList.toggle('done',!!done);row.classList.toggle('attention',!!attention);row.querySelector('.step-tick').textContent=done?'✓':row.dataset.n||(row.dataset.n=row.querySelector('.step-tick').textContent);text(id+'-info',info);}
+function renderSetup(){const st=state.station;if(!st)return;const cam=st.camera||{},cfg=st.config||{},belt=cfg.conveyor||{},c=cfg.camera||{},b=st.belt_calibration||{};
+  const camOk=!!cam.connected,pair=cam.pairing;
+  stepState('step-camera',camOk,camOk?`Streaming ${cam.image_size_px?cam.image_size_px.join(' × '):''}${cam.input_kind==='phone'?' from the phone':''}`:pair?`On the phone (Setup & pads): URL ${(pair.addresses?.length?pair.addresses:['<Mac IP>']).map(a=>`http://${a}:${pair.port}`)[0]} · token ${pair.token} · Save & test → Collect → Start live preview → Start / stop station stream`:'Phone app: Gripper Field Test 0.5.1. Press Connect, then follow the line shown here.',!camOk&&!!pair);
+  $('setup-camera').hidden=camOk||!!pair;
+  const ard=st.conveyor||{};stepState('step-arduino',ard.connected,ard.connected?`Connected on ${ard.port}`:'Plug in the USB cable; the conveyor firmware must be uploaded once.');$('setup-arduino').hidden=!!ard.connected;
+  const calibrated=c.calibrated&&belt.calibrated;let info=calibrated?`Camera error max ${Number(c.check_max_error_mm).toFixed(2)} mm · belt ${Number(belt.pulses_per_mm).toFixed(2)} pulses/mm`:'Tape the checkerboard to the belt near the start of the view, then press Calibrate.';
+  if(b.status==='needs_reposition'||b.status==='running'&&!st.busy){info=b.message;$('setup-calibrate').textContent='Continue';}else if(st.operation==='calibrating'&&st.busy){info=b.message||'Calibrating…';$('setup-calibrate').textContent='Calibrating…';}else $('setup-calibrate').textContent=calibrated?'Recalibrate':'Calibrate';
+  stepState('step-calibrate',calibrated&&!['needs_reposition','running'].includes(b.status),info,b.status==='needs_reposition');
+  const checks=(belt.ruler_checks||[]).filter(k=>k.pulses_per_mm===belt.pulses_per_mm);
+  stepState('step-ruler',checks.length>=2,st.belt_ruler_pending?`Moved ${st.belt_ruler_pending.predicted_mm.toFixed(1)} mm by the belt scale. Read the ruler, type the real travel, Save.`:checks.length?checks.map(k=>`${k.measured_mm.toFixed(1)} mm measured (${k.error_mm>=0?'+':''}${k.error_mm.toFixed(2)} mm, ${k.error_percent>=0?'+':''}${k.error_percent.toFixed(1)}%)`).join(' · '):'Pad on the belt, square on its front face, read a rule fixed to the frame before and after.');
+  const line=cfg.positioning?.stop_line;stepState('step-line',!!line,line?`Clearance ${line.clearance_mm} mm, tolerance ${line.tolerance_mm} mm`:'Two clicks on marks across the belt (Calibration tab).');
+  const ready=camOk&&ard.connected&&calibrated&&line;text('setup-badge',ready?'Ready for trials':'Not ready');}
+$('setup-camera').onclick=()=>action('/api/camera/connect',{kind:'phone',live_detection:false});
+$('setup-arduino').onclick=()=>action('/api/setup/arduino',{});
+for(const id of ['setup-bar','setup-travel']){const saved=localStorage.getItem(id);if(saved)$(id).value=saved;$(id).addEventListener('change',()=>localStorage.setItem(id,$(id).value));}
+$('setup-calibrate').onclick=()=>action('/api/setup/calibrate',{measured_bar_mm:Number($('setup-bar').value),travel:$('setup-travel').value,max_error_mm:1.0,square_mm:18});
+$('setup-ruler-move').onclick=()=>action('/api/calibration/belt-ruler-move',{distance_mm:30});
+$('setup-ruler-save').onclick=async()=>{if(await action('/api/calibration/belt-ruler-record',{measured_mm:Number($('setup-ruler-mm').value)}))$('setup-ruler-mm').value='';};
+$('setup-line').onclick=()=>selectPanel('calibration');
 $('fit-mapping').onclick=async()=>{try{await action('/api/calibration/fit',{points:JSON.parse($('mapping-points').value),max_error_mm:Number($('mapping-max-error').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 $('fit-belt').onclick=async()=>{try{await action('/api/calibration/belt',{samples:JSON.parse($('belt-samples').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 
