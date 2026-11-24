@@ -23,7 +23,7 @@ async function request(path,body={},options={}){
 async function action(path,body={},options={}){try{await request(path,body,options);await refresh();return true;}catch(error){notify(error.message);return false;}}
 async function refresh(){
   const response=await fetch("/api/state");if(!response.ok)throw new Error("Connection lost");
-  state.station=await response.json();state.online=true;render();showBeltCalibration();renderSetup();
+  state.station=await response.json();state.online=true;render();showBeltCalibration();renderSetup();renderQuick();
   if(state.station.run_id!==state.runId){state.runId=state.station.run_id;state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}
 }
 async function poll(){
@@ -240,6 +240,14 @@ $('setup-calibrate').onclick=()=>action('/api/setup/calibrate',{measured_bar_mm:
 $('setup-ruler-move').onclick=()=>action('/api/calibration/belt-ruler-move',{distance_mm:30});
 $('setup-ruler-save').onclick=async()=>{if(await action('/api/calibration/belt-ruler-record',{measured_mm:Number($('setup-ruler-mm').value)}))$('setup-ruler-mm').value='';};
 $('setup-line').onclick=()=>selectPanel('calibration');
+function renderQuick(){const q=state.station?.quick;if(!q)return;text('quick-message',q.message||'Not running.');text('quick-badge',q.auto?(q.phase==='armed'?'Armed':'Auto-start on'):'Auto-start off');
+  if(document.activeElement!==$('quick-auto'))$('quick-auto').checked=!!q.auto;if(q.specimen&&document.activeElement!==$('quick-specimen')&&!$('quick-specimen').value)$('quick-specimen').value=q.specimen==='pad'?'':q.specimen;
+  const s=q.stats;if(!s){$('quick-stats').replaceChildren();return;}const f=v=>v==null?'—':(v>=0?'':'')+v.toFixed(2);
+  const cells=[['Trials',s.trials],['Moved to line',`${s.motion_successes} / ${s.motion_attempts}`],['Stop error n',s.n],['Bias (mm)',f(s.bias_mm)],['MAE (mm)',f(s.mae_mm)],['RMSE (mm)',f(s.rmse_mm)],['SD (mm)',f(s.sd_mm)],['Max |error| (mm)',f(s.max_abs_mm)],['Missed / extra detections',`${s.detection_misses} / ${s.extra_detections}`]];
+  $('quick-stats').replaceChildren(...cells.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('small'),b=document.createElement('strong');a.textContent=k;b.textContent=String(v);d.append(a,b);return d;}));}
+$('quick-run').onclick=()=>action('/api/quick/run',{specimen:$('quick-specimen').value||'pad'});
+$('quick-auto').onchange=()=>action('/api/quick/auto',{enabled:$('quick-auto').checked,specimen:$('quick-specimen').value||'pad'});
+$('quick-specimen').addEventListener('change',()=>{if(state.station?.quick?.auto)action('/api/quick/auto',{enabled:true,specimen:$('quick-specimen').value||'pad'});});
 $('fit-mapping').onclick=async()=>{try{await action('/api/calibration/fit',{points:JSON.parse($('mapping-points').value),max_error_mm:Number($('mapping-max-error').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 $('fit-belt').onclick=async()=>{try{await action('/api/calibration/belt',{samples:JSON.parse($('belt-samples').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
 

@@ -35,6 +35,14 @@
           <div class="step-buttons"><button class="button" id="setup-ruler-move">Move 30 mm</button><button class="button" id="setup-ruler-save">Save</button></div></div>
         <div class="setup-step" id="step-line"><span class="step-tick">5</span><div class="step-text"><b>Stop line</b><small id="step-line-info"></small></div><button class="button" id="setup-line">Set stop line</button></div>
       </div></article>
+    <article class="card setup-card" id="quick-card"><div class="card-head"><h2>Run trials</h2><span class="badge" id="quick-badge">Auto-start off</span></div>
+      <div class="card-body">
+        <p class="helper">Put one pad on the belt upstream of the line. Studio detects it, moves it to the line and records the trial with the camera stop error. Failures are recorded too.</p>
+        <div class="step-fields"><label>Specimen (optional)<input id="quick-specimen" type="text" maxlength="100" placeholder="e.g. P04 or TEX1"></label></div>
+        <div class="settings-actions"><button class="button primary" id="quick-run">Run now</button><label class="checkbox-label"><input type="checkbox" id="quick-auto">Auto-start when a pad is placed (belt must be empty when you tick this)</label></div>
+        <p class="setup-state" id="quick-message">Not running.</p>
+        <div class="field-statistics" id="quick-stats"></div>
+      </div></article>
     <div class="control-layout">
       <article class="card camera-card">
         <div class="card-head"><h2><svg class="icon"><use href="/vendor/fontawesome/icons.svg#camera"/></svg>Camera</h2><span class="badge" id="camera-badge">Sample image</span></div>

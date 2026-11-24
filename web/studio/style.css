@@ -232,3 +232,8 @@ textarea { width: 100%; min-height: 300px; resize: vertical; margin-top: 10px; f
 .step-fields input, .step-fields select { width: 130px; padding: 6px 8px; }
 .step-buttons { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 @media (max-width: 700px) { .setup-step { grid-template-columns: 28px minmax(0, 1fr); } .setup-step > .button, .setup-step > .step-buttons { grid-column: 2; justify-self: start; } }
+
+#quick-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; padding: 12px 0 0; }
+#quick-stats div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--quiet); }
+#quick-stats small { display: block; color: var(--muted); font-size: 10.5px; }
+#quick-stats strong { font-size: 19px; display: block; }

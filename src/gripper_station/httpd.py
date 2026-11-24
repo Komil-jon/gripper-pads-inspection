@@ -141,7 +141,20 @@ def make_handler(studio):
                 if payload is not None and not isinstance(payload, dict):
                     raise ValueError("Send a JSON object")
                 if path == "/api/stop":
+                    if getattr(studio, 'quick_auto', None):
+                        from .quick_run import set_auto
+                        set_auto(studio, False)
                     studio.stop()
+                elif path == '/api/quick/run':
+                    from .quick_run import run_once
+                    specimen = payload.get('specimen')
+                    studio.submit('quick_run', lambda: run_once(studio, specimen))
+                elif path == '/api/quick/auto':
+                    from .quick_run import set_auto, stats, session_id
+                    set_auto(studio, payload.get('enabled') is True, payload.get('specimen'))
+                    with studio.lock:
+                        quick = studio.state['quick']
+                    quick['stats'] = stats(studio, quick.get('session') or session_id())
                 elif path == "/api/mode":
                     studio.set_mode(payload["mode"])
                 elif path == "/api/config":
