@@ -66,6 +66,8 @@ class Studio:
         saved_config = self.output / "station.local.json"
         self.config = json.loads(Path(config or (saved_config if saved_config.is_file() else ROOT / "configs/station/fixed.example.json")).read_text())
         self.token = secrets.token_hex(24)
+        # Phone pairing token for this Studio run; printed at startup so the app can be set up first.
+        self.phone_token = secrets.token_urlsafe(24)
         self.state = {"mode": "simulation", "phase": "idle", "busy": False, "operation": None, "progress": 0,
                       "error": None, "model": {"status": "not_loaded", "name": "active model", "stages": []},
                       "camera": {"connected": False, "index": 0, "live_detection": False, "source": "dataset_preview", "fps": 0},
@@ -296,7 +298,7 @@ class Studio:
         with self.lock:
             self.frame = self.jpeg = self.record = self.overlay = None
             self.state['inspection'] = None
-        self.phone = PhoneCamera(self, port)
+        self.phone = PhoneCamera(self, port, self.phone_token)
         from .phone import lan_addresses, setup_text
         addresses = lan_addresses()
         with self.lock:

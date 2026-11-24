@@ -43,6 +43,8 @@ def lan_addresses():
 def setup_text(port, token, addresses):
     urls = [f'http://{a}:{port}' for a in addresses] or [f'http://<Mac Wi-Fi IP>:{port}']
     lines = ['', '=== Phone camera setup (Gripper Field Test app 0.5.1) ===',
+             '0. In Studio: Control -> Device connections -> "Mobile camera · Wi-Fi" -> Connect camera',
+             '   (the phone receiver only listens after this).',
              '1. Phone and Mac on the same Wi-Fi / hotspot.',
              '2. App -> "Setup & pads" -> Mac server URL:  ' + urls[0]]
     lines += ['   (other Mac address: ' + u + ')' for u in urls[1:]]
@@ -50,13 +52,13 @@ def setup_text(port, token, addresses):
               '4. Tap "Save & test connection". If it offers "Use HTTP for the local Mac server", tap it.',
               '5. Collect tab -> "Start live preview" -> "Start / stop station stream". Studio then shows the stream size.',
               '   Keep "Live detector" unticked, the screen on and the phone fixed on the mount.',
-              'A new token is made every time you press Connect camera in Studio.', '']
+              'This token stays the same until Studio is restarted.', '']
     return '\n'.join(lines)
 
 
 class PhoneCamera:
-    def __init__(self, studio, port=8772):
-        self.studio, self.token = studio, secrets.token_urlsafe(24)
+    def __init__(self, studio, port=8772, token=None):
+        self.studio, self.token = studio, token or secrets.token_urlsafe(24)
         self.lock = threading.Lock()
         self.pending = None
         self.latest = None

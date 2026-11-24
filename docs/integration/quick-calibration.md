@@ -12,12 +12,11 @@ The short route. The software measures the camera mapping and the belt scale fro
 
 Phone app: **Gripper Field Test 0.5.1** (`outputs/Gripper_Field_Test_0.5.1_Offline_40.apk`, the app used for the field photos; it has the station stream).
 
-1. Double-click `Start_studio.command`. Keep its Terminal window visible.
-2. Studio → Control → Device connections → **Mobile camera · Wi-Fi** → **Connect camera**.
-3. The Terminal now prints the exact **Mac server URL** (for example `http://172.22.99.51:8772`) and **Pairing token** to type into the app's *Setup & pads* tab, plus the remaining steps. Studio shows the same URL and token.
-4. App: **Save & test connection** → Collect → **Start live preview** → **Start / stop station stream**. Studio shows the stream size.
+1. Double-click `Start_studio.command`. As soon as it starts, the Terminal prints the **Mac server URL** (for example `http://172.22.99.51:8772`) and the **Pairing token** for the app's *Setup & pads* tab.
+2. Studio → Control → Device connections → **Mobile camera · Wi-Fi** → **Connect camera**. The phone receiver only listens after this.
+3. App: type the URL and token → **Save & test connection** → Collect → **Start live preview** → **Start / stop station stream**. Studio shows the stream size.
 
-A new token is made each time you press Connect camera. If the Mac's Wi-Fi address changes (another network), the URL changes too; the printout is always current.
+The token stays the same until Studio is restarted. If the Mac's Wi-Fi address changes (another network), the URL changes too; the printout is always current.
 
 ## 1. Before anything (5 min)
 
