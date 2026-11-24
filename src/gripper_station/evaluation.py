@@ -130,9 +130,12 @@ def csv_bytes(rows):
     out = io.StringIO(newline='')
     keys = ['trial_id','session','specimen','mode','run_id','baseline_run_id','configuration_changed_during_trial','config_sha256','model_sha256','camera_input',
         'expected','predicted','tp','fp','fn','surface_review','condition','motion_outcome','commanded_mm','actual_mm',
-        'travel_error_mm','independent_stop_error_mm','notes']
+        'travel_error_mm','independent_stop_error_mm','camera_stop_error_mm','camera_positioning_status','notes']
     writer = csv.DictWriter(out, fieldnames=keys, extrasaction='ignore'); writer.writeheader()
     for row in rows:
+        position = row.get('camera_positioning') or {}
+        row = {**row, 'camera_stop_error_mm': position.get('camera_stop_error_mm'),
+               'camera_positioning_status': position.get('status')}
         # Prevent operator text becoming a spreadsheet formula on CSV open.
         writer.writerow({k: ("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v) for k,v in row.items()})
     return out.getvalue().encode()

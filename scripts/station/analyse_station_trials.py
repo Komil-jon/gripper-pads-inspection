@@ -6,6 +6,11 @@ Inputs (all measured by the operator; nothing is inferred):
                 on Studio trial ID written in the sheet, else on specimen + order)
   --belt-log    pulse_test.py log with actual_mm filled in (role fit / validation)
   --config      exported Studio station configuration (camera check errors)
+  --calibration auto_calibrate.py output folder(s) with camera_result.json / belt_result.json
+
+Stop error: Studio's camera estimate (camera_stop_error_mm) is reported for every
+run; ruler readings (independent_stop_error_mm) on spot-check runs validate it,
+and their camera-minus-ruler differences are reported separately.
 
 Writes tables (CSV/JSON), plots and SUMMARY.md to --output. Blank measurements stay
 missing, never zero. Intervals are 95%: Wilson for proportions, t for the mean error.
@@ -82,6 +87,7 @@ def main():
     parser.add_argument('--plan', type=Path)
     parser.add_argument('--belt-log', type=Path)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--calibration', type=Path, nargs='*', default=[])
     parser.add_argument('--session', help='Only analyse this Studio session ID')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -115,6 +121,10 @@ def main():
               'not_attempted': len(trials) - len(attempts)}
     stop_all = error_stats([number(t['independent_stop_error_mm']) for t in trials])
     stop_success = error_stats([number(t['independent_stop_error_mm']) for t in attempts if t['motion_outcome'] == 'success'])
+    camera_stop = error_stats([number(t.get('camera_stop_error_mm')) for t in trials])
+    paired = [(number(t.get('camera_stop_error_mm')), number(t['independent_stop_error_mm'])) for t in trials]
+    paired = [(c, m) for c, m in paired if c is not None and m is not None]
+    agreement = error_stats([c - m for c, m in paired])
     by_group = []
     for key in ('placement', 'specimen'):
         for value in sorted({t[key] for t in trials if t[key]}):
@@ -123,6 +133,7 @@ def main():
                              'motion_successes': sum(t['motion_outcome'] == 'success' for t in subset),
                              **error_stats([number(t['independent_stop_error_mm']) for t in subset])})
     travel = error_stats([number(t['travel_error_mm']) for t in trials])
+    report.update({'stop_error_camera_all_runs': camera_stop, 'camera_minus_ruler_on_spot_checks': agreement})
     report.update({'detection': detection, 'motion': motion, 'stop_error_all_measured': stop_all,
                    'stop_error_successful_moves': stop_success, 'trial_travel_error': travel})
     write_csv(out / 'tables' / 'stop_error_by_group.csv', by_group)
@@ -148,6 +159,10 @@ def main():
             belt['validation_percent'] = error_stats([r['error_percent'] for r in rows])
             write_csv(out / 'tables' / 'belt_scale_validation.csv', rows)
         report['belt_scale'] = belt
+    for folder in args.calibration:
+        for name in ('camera_result.json', 'belt_result.json'):
+            if (folder / name).is_file():
+                report.setdefault('auto_calibration', {})[name[:-5]] = json.loads((folder / name).read_text())
     if args.config:
         config = json.loads(args.config.read_text())
         camera, conveyor = config.get('camera', {}), config.get('conveyor', {})
@@ -196,10 +211,21 @@ def main():
              f'| Precision (95% CI) | {fmt(detection["precision"], 3)} {fmt(detection["precision_95ci"], 3)} |',
              f'| Recall (95% CI) | {fmt(detection["recall"], 3)} {fmt(detection["recall_95ci"], 3)} |',
              f'| Motion success / attempts (95% CI) | {success} / {len(attempts)} {fmt(motion["success_95ci"], 3)} |',
-             f'| Stop error n | {s.get("n")} |',
+             f'| Stop error, ruler spot checks: n | {s.get("n")} |',
              f'| Signed bias (95% CI), mm | {fmt(s.get("bias_mm"))} {fmt(s.get("bias_95ci_mm"))} |',
              f'| MAE / RMSE, mm | {fmt(s.get("mae_mm"))} / {fmt(s.get("rmse_mm"))} |',
-             f'| Sample SD / max abs error, mm | {fmt(s.get("sample_sd_mm"))} / {fmt(s.get("max_abs_mm"))} |']
+             f'| Sample SD / max abs error, mm | {fmt(s.get("sample_sd_mm"))} / {fmt(s.get("max_abs_mm"))} |',
+             f'| Stop error, camera (all runs): n, bias, MAE, RMSE, SD, max abs (mm) | {camera_stop.get("n")}, {fmt(camera_stop.get("bias_mm"))}, '
+             f'{fmt(camera_stop.get("mae_mm"))}, {fmt(camera_stop.get("rmse_mm"))}, {fmt(camera_stop.get("sample_sd_mm"))}, {fmt(camera_stop.get("max_abs_mm"))} |',
+             f'| Camera minus ruler on spot checks: n, mean, SD, max abs (mm) | {agreement.get("n")}, {fmt(agreement.get("bias_mm"))}, '
+             f'{fmt(agreement.get("sample_sd_mm"))}, {fmt(agreement.get("max_abs_mm"))} |']
+    auto = report.get('auto_calibration', {})
+    if 'camera_result' in auto:
+        c = auto['camera_result']
+        lines.append(f'| Camera mapping check (auto, {c["check_points"]} points): max / RMS, mm | {fmt(c["check_max_error_mm"])} / {fmt(c["check_rms_error_mm"])} (limit {c["limit_mm"]}) |')
+    if 'belt_result' in auto:
+        b = auto['belt_result']
+        lines.append(f'| Belt scale (auto, {b["fit_runs"]} camera runs) / ruler check errors, mm | {fmt(b["pulses_per_mm"], 4)} pulses/mm / {b["ruler_error_mm"]} |')
     if 'belt_scale' in report and report['belt_scale'].get('validation'):
         b = report['belt_scale']
         lines += [f'| Belt scale (fit samples) | {fmt(b["pulses_per_mm_total_ratio"], 4)} pulses/mm ({b["fit_samples"]}) |',
@@ -213,7 +239,8 @@ def main():
               '- Placements of the same specimen are repeated measures, not independent specimens; per-specimen groups have only 3–5 runs and per-placement groups 2–12.',
               '- The 95% intervals are wide at this sample size; they bound the bias only for this session and setup.',
               '- It does not establish long-term repeatability, other belt loads/speeds, other camera mounts, or industrial accuracy.',
-              '- Detection counts are operator-matched in the held frame, not a box-IoU benchmark.']
+              '- Detection counts are operator-matched in the held frame, not a box-IoU benchmark.',
+              '- Camera stop errors come from the same camera and mapping that control the stop, so they are trusted only as far as the ruler spot checks agree with them.']
     (out / 'SUMMARY.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
 

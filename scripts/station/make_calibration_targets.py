@@ -18,12 +18,40 @@ from matplotlib.patches import Rectangle
 MM = 1 / 25.4
 
 
+def chessboard(squares_x, squares_y, square_mm, output):
+    """A4 landscape checkerboard for auto_calibrate.py (inner corners = squares - 1)."""
+    width, height = 297, 210
+    fig = plt.figure(figsize=(width * MM, height * MM))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, width); ax.set_ylim(height, 0); ax.axis('off')
+    x0 = (width - squares_x * square_mm) / 2
+    y0 = 12
+    for r in range(squares_y):
+        for c in range(squares_x):
+            if (r + c) % 2 == 0:
+                ax.add_patch(Rectangle((x0 + c * square_mm, y0 + r * square_mm), square_mm, square_mm, color='black', lw=0))
+    y = y0 + squares_y * square_mm + 9
+    ax.plot([x0, x0 + 100], [y, y], color='black', lw=0.8)
+    for k in range(11):
+        ax.plot([x0 + 10 * k] * 2, [y - (2.5 if k % 5 else 4), y], color='black', lw=0.5)
+    ax.text(x0, y + 5, f'{squares_x} x {squares_y} squares of {square_mm:g} mm ({squares_x - 1} x {squares_y - 1} inner corners). '
+            'Print at 100% / actual size, glue flat. Measure this bar (should be 100.0 mm) and pass it to auto_calibrate.py.', fontsize=6)
+    fig.savefig(output)
+    print(f'Checkerboard {squares_x}x{squares_y} squares, {square_mm:g} mm -> {output}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--chessboard', help='Make a checkerboard instead, e.g. 10x8 (squares)')
+    parser.add_argument('--square-mm', type=float, default=18)
     parser.add_argument('--spacing-mm', type=float, default=30)
     parser.add_argument('--size-mm', type=float, default=8, help='Target square size (2 x 2 checker of this width)')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if args.chessboard:
+        sx, sy = (int(v) for v in args.chessboard.lower().split('x'))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        return chessboard(sx, sy, args.square_mm, args.output)
     width, height, margin = 210, 297, 20
     fig = plt.figure(figsize=(width * MM, height * MM))
     ax = fig.add_axes([0, 0, 1, 1])

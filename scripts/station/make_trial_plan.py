@@ -19,7 +19,7 @@ PLACEMENTS = {
     'E': 'near the right belt edge (keep a 10 mm gap), rotated about 30-45 deg',
 }
 DEFAULT_PLACEMENTS_FOR = {'TEX1': 'A,B,C,D,E', 'TEX2': 'A,B,C,D,E'}
-BLANKS = ['specimen_id_entered', 'detected_pads', 'matched_pads', 'motion_outcome',
+BLANKS = ['ruler_check', 'specimen_id_entered', 'detected_pads', 'matched_pads', 'motion_outcome',
           'stop_error_mm_signed', 'measurement_method', 'studio_trial_id', 'notes']
 
 
@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--placements', nargs='+', default=['A', 'B', 'C'], help='Placements for every specimen')
     parser.add_argument('--placements-for', nargs='*', default=[f'{k}={v}' for k, v in DEFAULT_PLACEMENTS_FOR.items()],
                         help='Per-specimen override, e.g. TEX1=A,B,C,D,E')
+    parser.add_argument('--ruler-every', type=int, default=4, help='Ruler spot check on every Nth run')
     parser.add_argument('--seed', type=int, required=True, help='Record this number in the logbook')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -41,7 +42,8 @@ def main():
         writer = csv.writer(stream)
         writer.writerow(['run', 'specimen', 'placement', 'placement_description', 'seed'] + BLANKS)
         for index, (specimen, placement) in enumerate(runs, 1):
-            writer.writerow([index, specimen, placement, PLACEMENTS.get(placement, ''), args.seed] + [''] * len(BLANKS))
+            ruler = 'YES' if index % args.ruler_every == 0 else ''
+            writer.writerow([index, specimen, placement, PLACEMENTS.get(placement, ''), args.seed, ruler] + [''] * (len(BLANKS) - 1))
     print(f'{len(runs)} runs written to {args.output} (seed {args.seed})')
 
 

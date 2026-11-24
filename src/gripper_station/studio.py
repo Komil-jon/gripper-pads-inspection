@@ -568,6 +568,9 @@ class Studio:
                         self.plan = None
                         self.state.update(plan=None, phase="at_line")
                         self.state["positioning"]["status"] = "at_line"
+                        # Signed camera estimate (+ beyond target), unclamped; independent checks stay separate.
+                        self.state["positioning"]["camera_stop_error_mm"] = (
+                            positioned["geometry"]["s_max_mm"] - positioned["positioning"]["target_leading_s_mm"])
                     self.event("Pad positioned", "Camera checked the leading edge before the stop line.", "success")
                     return
                 if iteration == int(options.get("max_corrections", 8)):

@@ -1,5 +1,7 @@
 # Bench calibration and positioning pilot — printable procedure
 
+> Shorter, mostly automatic route: [quick-calibration.md](quick-calibration.md). This page is the full manual version.
+
 For the conveyor station with the camera mount lowered to 35 cm. Do the whole procedure **separately for each camera/stream** (USB webcam, or phone over Wi-Fi at its stream size, normally 960 × 1280). Moving the mount, zoom, crop, resolution or camera invalidates the mapping. Background: [station-trials.md](station-trials.md).
 
 Write everything on the record sheet (end of this page) as you go. Do not fill blanks from memory or nominal values. Keep failed attempts.

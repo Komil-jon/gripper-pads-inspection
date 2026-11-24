@@ -92,6 +92,7 @@ class StationReportTest(unittest.TestCase):
         self.assertEqual(result['stop_error_all_measured']['n'], 2)
         self.assertAlmostEqual(result['stop_error_all_measured']['bias_mm'], -1.25)
         self.assertEqual(result['stop_error_successful_moves']['n'], 1)
+        self.assertEqual(result['stop_error_camera_all_runs'], {'n': 0})
 
 
 if __name__ == '__main__':
