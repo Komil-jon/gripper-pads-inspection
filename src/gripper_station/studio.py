@@ -635,6 +635,8 @@ class Studio:
             self.state["camera"]["live_detection"] = False
         if not plan or not record:
             raise ValueError("Inspect one full pad before starting the simulated cycle")
+        if plan.get("scan_move") is None:
+            raise ValueError(plan.get("scan_error") or "Scan cannot be planned for this pad")
         run_id = secrets.token_hex(8)
         folder = self.runs / run_id
         if not already_positioned and plan["position_move"]["pulses"]:

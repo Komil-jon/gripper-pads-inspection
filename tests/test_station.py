@@ -88,6 +88,7 @@ class ScanPlanTests(unittest.TestCase):
         ]
         for mutation in mutations:
             r, s = copy.deepcopy(record), copy.deepcopy(station)
+            s["scan"]["laser_line_measured"] = True  # scan geometry is enforced once the laser is measured
             mutation(r, s)
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 plan_scan(r, s)

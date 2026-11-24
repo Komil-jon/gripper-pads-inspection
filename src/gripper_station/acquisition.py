@@ -28,6 +28,8 @@ def simulate_scan(plan, output):
     """Write clearly synthetic X/Z profiles with ideal belt positions and audit log."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    if plan.get("scan_move") is None:
+        raise ValueError(plan.get("scan_error") or "Scan cannot be planned for this pad")
     move = plan["scan_move"]
     count = math.floor(move["ideal_duration_s"] * plan["profile_rate_hz"]) + 1
     if count > 200000:

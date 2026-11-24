@@ -81,8 +81,15 @@ class StopLinePlanningTests(unittest.TestCase):
         changed["camera"]["homography_px_to_st_mm"][0][2] += 1
         with self.assertRaisesRegex(ValueError, "different camera mapping"):
             plan_scan(record, changed)
+        measured = with_line(station, 1135)
+        measured["scan"]["laser_line_measured"] = True
         with self.assertRaisesRegex(ValueError, "too close to the laser"):
-            plan_scan(record, with_line(station, 1135))
+            plan_scan(record, measured)
+        # Laser not measured yet: positioning is still planned, scanning carries the reason.
+        plan = plan_scan(record, with_line(station, 1135))
+        self.assertIsNone(plan["scan_move"])
+        self.assertIn("too close to the laser", plan["scan_error"])
+        self.assertGreaterEqual(plan["position_move"]["distance_mm"], 0)
 
     def test_pad_outside_line_span_or_past_boundary_is_rejected(self):
         record, station = fixtures()

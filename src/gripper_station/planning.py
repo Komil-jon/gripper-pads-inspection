@@ -128,16 +128,26 @@ def plan_scan(record, station, positioned=False):
     position = 0 if positioned else math.floor(max(0, gap) * ppm + 1e-8) / ppm
     positioning = (move_spec(position, belt["position_speed_mm_s"], acceleration, ppm) if position > 0
                    else zero_move(belt["position_speed_mm_s"], acceleration, ppm))
-    entry = line - g["s_max_mm"] - positioning["distance_mm"]
-    window_start, window_end = entry - margin, entry + length + margin
-    if window_start < realised_speed**2 / (2 * realised_accel) + 1 / ppm:
-        raise ValueError("Stop line is too close to the laser for steady-speed run-in; move it upstream or reduce scan speed")
-    scan_move = move_spec(window_end + ramp_distance, speed, acceleration, ppm)
-    max_travel = positive(belt["max_cycle_travel_mm"], "maximum cycle travel")
-    if positioning["distance_mm"] + scan_move["distance_mm"] > max_travel:
-        raise ValueError("Cycle exceeds the configured forward travel limit")
-    if window_start < realised_speed**2 / (2 * realised_accel) or scan_move["distance_mm"] - window_end < realised_speed**2 / (2 * realised_accel):
-        raise ValueError("Quantised move has insufficient acceleration/deceleration clearance")
+    # Scan planning needs the measured laser position. Until it is measured (no scanner
+    # mounted yet), a scan problem must not block camera positioning trials: the plan
+    # keeps scan_move=None and the reason; scanning then refuses with that reason.
+    scan_error = None
+    try:
+        entry = line - g["s_max_mm"] - positioning["distance_mm"]
+        window_start, window_end = entry - margin, entry + length + margin
+        if window_start < realised_speed**2 / (2 * realised_accel) + 1 / ppm:
+            raise ValueError("Stop line is too close to the laser for steady-speed run-in; move it upstream or reduce scan speed")
+        scan_move = move_spec(window_end + ramp_distance, speed, acceleration, ppm)
+        max_travel = positive(belt["max_cycle_travel_mm"], "maximum cycle travel")
+        if positioning["distance_mm"] + scan_move["distance_mm"] > max_travel:
+            raise ValueError("Cycle exceeds the configured forward travel limit")
+        if window_start < realised_speed**2 / (2 * realised_accel) or scan_move["distance_mm"] - window_end < realised_speed**2 / (2 * realised_accel):
+            raise ValueError("Quantised move has insufficient acceleration/deceleration clearance")
+    except ValueError as problem:
+        if scan.get("laser_line_measured") is True:
+            raise
+        scan_error = str(problem) + " (laser position not measured yet; positioning is unaffected)"
+        window_start = window_end = scan_move = None
     return {"schema_version": "1.0", "inspection_id": record["inspection_id"],
             "instance_id": obj["instance_id"], "simulation_only": not (camera.get("calibrated") is True and belt.get("calibrated") is True),
             "hardware_ready": False, "scanner_backend": "not_configured",
@@ -149,9 +159,10 @@ def plan_scan(record, station, positioned=False):
                             "tolerance_mm": tolerance, "line_calibrated": bool(stop and stop.get("calibrated") is True),
                             "leading_after_move_mm": g["s_max_mm"] + positioning["distance_mm"],
                             "steady_run_in_mm": window_start},
-            "scan_window_distance_mm": [window_start, window_end],
-            "profile_rate_hz": rate, "nominal_spacing_mm": scan_move["speed_mm_s"] / rate,
-            "expected_profiles_in_window": math.ceil((length + 2 * margin) / scan_move["speed_mm_s"] * rate),
+            "scan_window_distance_mm": None if scan_move is None else [window_start, window_end],
+            "scan_error": scan_error,
+            "profile_rate_hz": rate, "nominal_spacing_mm": None if scan_move is None else scan_move["speed_mm_s"] / rate,
+            "expected_profiles_in_window": None if scan_move is None else math.ceil((length + 2 * margin) / scan_move["speed_mm_s"] * rate),
             "limitations": ["Single stationary pad on the calibrated plane; fixed camera and laser line.",
                             "Commanded pulses do not prove belt displacement; slip and missed steps require measurement.",
                             "Profile spacing is sampling pitch, not measurement accuracy.",
