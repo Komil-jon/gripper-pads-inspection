@@ -1,0 +1,16 @@
+{
+ "scene_id": "trial_38_PLA-P01-A",
+ "trial": 38,
+ "capture_id": "cap_41fbc758-8bc8-4aac-868f-5fb6d50cdccc",
+ "specimen_id": "PLA-P01-A",
+ "material": "PLA",
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "Trial 38 PLA-P01-A (PLA, intact). DRAFT: check the body; the contact face is only the shrunk body - redraw it on the visible contact face only.",
+ "image_sha256": "90d3935a26f7926d0be808ea96c8acfff25e5f700798db2043b23a644e2f23e4"
+}

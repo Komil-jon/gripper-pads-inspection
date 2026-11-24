@@ -153,9 +153,65 @@ def run(args):
 # ---------------------------------------------------------------------------
 # score
 # ---------------------------------------------------------------------------
+def ref_mask(obj, kind, size_wh):
+    """Reference mask from editor pixels (``<kind>_mask``) or Studio polygons."""
+    if obj.get(kind + '_mask') is not None:
+        return obj[kind + '_mask']
+    return polygon_mask(obj.get(kind + '_polygons', []), size_wh, obj.get(kind + '_holes'))
+
+
+def has_ref(obj, kind):
+    mask = obj.get(kind + '_mask')
+    return bool(obj.get(kind + '_polygons')) or (mask is not None and bool(mask.any()))
+
+
+def editor_references(path, rows):
+    """Read a label-editor 'Export dataset' ZIP or folder into per-trial references.
+
+    Image approved -> boxes checked (counts for precision/recall); object ticked ->
+    its body and contact masks checked (counts for IoU). Hardware objects are not pads.
+    """
+    import io
+    import zipfile
+    from PIL import Image
+    path = Path(path)
+    if path.suffix.lower() == '.zip':
+        archive = zipfile.ZipFile(path)
+        coco_name = next(n for n in archive.namelist() if n.endswith('annotations_coco.json'))
+        prefix = coco_name[:-len('annotations_coco.json')]
+        read = lambda name: archive.read(prefix + name)
+    else:
+        root = next(iter(path.glob('**/annotations_coco.json'))).parent
+        read = lambda name: (root / name).read_bytes()
+    coco = json.loads(read('annotations_coco.json'))
+    by_capture = {row['capture_id']: trial for trial, row in rows.items()}
+    refs = {}
+    for image in coco['images']:
+        stem = Path(image['file_name']).stem
+        trial = by_capture.get(image.get('capture_id'), image['id'])
+        meta = json.loads(read(f'metadata/{stem}.json'))
+        body_map = np.array(Image.open(io.BytesIO(read(f'target_instances/{stem}.png'))))
+        contact_map = np.array(Image.open(io.BytesIO(read(f'contact_instances/{stem}.png'))))
+        objects = []
+        for o in meta['objects']:
+            if o['kind'] != 'target_fingertip':
+                continue
+            body = body_map == o['instance_id']
+            ys, xs = np.nonzero(body)
+            if not len(xs):
+                continue
+            objects.append({'bbox_xyxy': [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
+                            'body_mask': body, 'contact_mask': contact_map == o['instance_id'],
+                            'body_reviewed': bool(o.get('reviewed')), 'contact_reviewed': bool(o.get('reviewed'))})
+        refs[trial] = {'boxes_reviewed': meta.get('annotation_status') == 'approved', 'objects': objects}
+    return refs
+
+
 def references_by_trial(path, rows):
     if not path:
         return {}, None
+    if Path(path).suffix.lower() == '.zip' or Path(path).is_dir():
+        return editor_references(path, rows), None
     value = json.loads(Path(path).read_text())
     by_capture = {row['capture_id']: trial for trial, row in rows.items()}
     return {by_capture[c]: v for c, v in value.get('captures', {}).items() if c in by_capture}, value
@@ -182,7 +238,7 @@ def score(args):
     status = args.label_status
     tag = 'reviewed' if status == 'reviewed' else 'draft_provisional'
     report = {'label_status': status, 'reference_file': str(args.references) if args.references else None,
-              'reference_file_sha256': sha256(args.references) if args.references else None,
+              'reference_file_sha256': sha256(args.references) if args.references and Path(args.references).is_file() else None,
               'manifest': manifest | {'rows': None}, 'sizes': {}}
     per_trial_all, sweep_all, damage_all, material_all = [], [], [], []
     for size in args.sizes:
@@ -213,13 +269,13 @@ def score(args):
                 for kind, key, store in [('body', 'body', body_iou), ('contact', 'contact_surface', contact_iou)]:
                     ref_objects = ref.get('objects', [])
                     checked = all(o.get(kind + '_reviewed') for o in ref_objects) if status == 'reviewed' else True
-                    has_geometry = bool(ref_objects) and all(o.get(kind + '_polygons') for o in ref_objects)
+                    has_geometry = bool(ref_objects) and all(has_ref(o, kind) for o in ref_objects)
                     # IoU only over photos with a labelled pad (as in Studio); negatives count as box FPs instead.
                     if not checked or not has_geometry:
                         continue
                     truth = np.zeros((size_wh[1], size_wh[0]), bool); pred = truth.copy()
                     for o in ref_objects:
-                        truth |= polygon_mask(o.get(kind + '_polygons', []), size_wh, o.get(kind + '_holes'))
+                        truth |= ref_mask(o, kind, size_wh)
                     for o in inspection['objects']:
                         pred |= decode_mask(o[key]['mask_rle'], size_wh)
                     union = int((pred | truth).sum())
@@ -227,9 +283,8 @@ def score(args):
                     store.append(value)
                     out_row[f'{kind}_iou_{tag}'] = value
                 ref_body_area = None
-                if ref.get('objects') and ref['objects'][0].get('body_polygons'):
-                    ref_body_area = int(polygon_mask(ref['objects'][0]['body_polygons'], size_wh,
-                                                     ref['objects'][0].get('body_holes')).sum())
+                if ref.get('objects') and has_ref(ref['objects'][0], 'body'):
+                    ref_body_area = int(ref_mask(ref['objects'][0], 'body', size_wh).sum())
                 out_row['reference_body_area_px'] = ref_body_area
             else:
                 matched = {}
@@ -621,7 +676,8 @@ def main():
             p.add_argument('--seg-threshold', type=float, default=0.5)
             p.add_argument('--device', default='auto')
         else:
-            p.add_argument('--references', type=Path)
+            p.add_argument('--references', type=Path,
+                           help='Studio reference_reviews.json, or the label editor export ZIP/folder')
             p.add_argument('--label-status', choices=['draft', 'reviewed'], default='draft')
     args = parser.parse_args()
     {'run': run, 'score': score, 'timing': timing, 'report': report}[args.command](args)

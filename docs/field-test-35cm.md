@@ -17,30 +17,31 @@ Second conveyor batch with the phone fixed 35 cm above the belt (scanCONTROL 270
 .venv/bin/python scripts/compare_field_batches.py --baseline-zip ~/Downloads/Gripper_field_test_1795525453860.zip --per-photo results/field_test_2026-11-24_35cm/tables/per_photo.csv --output results/field_test_2026-11-24_35cm/tables/batch1_vs_35cm_by_specimen.csv
 ```
 
-## Review the draft labels in Studio
+## Review the draft labels in the label editor
 
-The draft labels in `results/field_test_2026-11-24_35cm/labels/reference_reviews_DRAFT.json` were made **without the trained models**: the belt strip was found by thresholding, and the pad body is the largest bright region on it. Contact outlines are only the body outline shrunk inwards, so redraw every contact face. Body drafts are known to miss shadowed side walls on some grey resin pads (photos 12, 13, 16) and part of photo 4. See `labels/draft_preview.jpg`.
+The draft labels were made **without the trained models**: the belt strip was found by thresholding, and the pad body is the largest bright region on it. Contact masks are only the body shrunk inwards, so redraw every contact face. Body drafts are known to miss shadowed side walls on some grey resin pads (photos 12, 13, 16) and part of photo 4. See `results/field_test_2026-11-24_35cm/labels/draft_preview.jpg`.
 
-1. `git pull`, then double-click **Start_studio.command**. Open <http://127.0.0.1:8771> → **Inspection control → Field tests**.
-2. **Import phone ZIP** → choose `~/Downloads/Gripper_field_test_1795532562359.zip`. It must be this exact original file: the labels are bound to its SHA-256, and a re-zipped folder will be rejected.
-3. In the batch list choose **Conveyor test · 2026-11-24 · 50 trials**. Batch 1 has the same name with 37 trials.
-4. **Import reference reviews** → choose `results/field_test_2026-11-24_35cm/labels/reference_reviews_DRAFT.json`.
-5. **Do not press "Declare this batch undamaged".** Three pads are damaged; conditions are already set per photo.
-6. Studio shows "unavailable" and 0 detections for every trial, because the phone saved offline without inference. This is expected. The model predictions are in `results/field_test_2026-11-24_35cm/overlays/size_*/`. The trial title still shows the app placeholder `PLA-P01-A`; the true specimen is in the **notes** box.
-7. For each of trials 1–40:
-   - Check the **condition** drop-down: intact, or damaged for trials 20–22. Correct it if the physical pad differs.
-   - **Zoom to selected pad.** If the green box is wrong, set draw mode to box and drag a new one; it replaces the old box. If you change the body outline, redraw the box to match.
-   - Body: if wrong, choose draw mode **body**, **Clear selected geometry**, click the outline vertices, then **Finish polygon**. Use **Draw a cutout / hole** for through-holes, such as the perforated grey design in photo 19.
-   - Contact: choose draw mode **contact**, **Clear selected geometry**, and trace the visible contact face only. Exclude mounting flanges, lips and side walls. If no contact face is visible, leave it empty.
-   - Tick **I checked every reference box and the target count**, **I checked this object's body outline** and **I checked this object's visible contact outline**. Only ticked items are used.
-   - **Save independent labels**, then **Next**.
-8. For trials 19 and 41–50 (no pads): keep zero objects, set the condition to unknown, tick **I checked every reference box and the target count** and save. Every model box on these photos then counts as a false positive.
-9. **Export results & labels.** Unzip the download and copy its `reference_reviews.json` to `results/field_test_2026-11-24_35cm/labels/reference_reviews_REVIEWED.json`.
-10. Recompute everything from your labels only:
+The review dataset is [data/field_tests/2026-11-24_35cm_label_review/](../data/field_tests/2026-11-24_35cm_label_review/). Its images link to the untouched originals and are named `trial_NN_<specimen>`. The **split** label above each image shows the known condition: intact, damaged or negative. Rebuild it with `scripts/field_label_review.py` if the drafts change.
+
+1. `git pull`, then in Terminal inside the project:
 
 ```bash
-.venv/bin/python scripts/analyse_field_test.py score --manifest data/field_tests/2026-11-24_35cm_manifest.json --output results/field_test_2026-11-24_35cm --references results/field_test_2026-11-24_35cm/labels/reference_reviews_REVIEWED.json --label-status reviewed
+bash Start_label_editor.command --dataset data/field_tests/2026-11-24_35cm_label_review --tag field_35cm_2026-11-24 --edits data/field_tests/2026-11-24_35cm_label_review_edits
+```
+
+   The editor opens at <http://127.0.0.1:8765>. Edits autosave to `data/field_tests/2026-11-24_35cm_label_review_edits/`. Wait for **Saved locally** before closing Terminal.
+2. For each pad photo (trials 1–18 and 20–40), read the yellow note:
+   - **Object body:** check that it covers the whole pad, including shadowed side walls. If not, fix it with Polygon (Replace, Add area or Subtract) or the brush and eraser. Holes: Subtract.
+   - **Contact surface:** **Clear surface**, then trace only the visible contact face with Polygon. Exclude mounting flanges, lips and side walls. If no contact face is visible, leave it empty.
+   - Tick the pad's checkbox, then **Approve image & next** (`A`).
+   - If you find a second pad, use **Add pad**. If something is not a pad, delete it or set it to *Related hardware / distractor*.
+3. For trials 19 and 41–50 (no pad), the image has no objects. Check that, then **Approve image & next**.
+4. When all 50 are approved, click **Export dataset** and save `Gripper_field_35cm_2026-11-24_reviewed.zip` as `results/field_test_2026-11-24_35cm/labels/label_editor_reviewed.zip`.
+5. Recompute everything from your labels only:
+
+```bash
+.venv/bin/python scripts/analyse_field_test.py score --manifest data/field_tests/2026-11-24_35cm_manifest.json --output results/field_test_2026-11-24_35cm --references results/field_test_2026-11-24_35cm/labels/label_editor_reviewed.zip --label-status reviewed
 .venv/bin/python scripts/analyse_field_test.py report --output results/field_test_2026-11-24_35cm
 ```
 
-In reviewed mode, a photo contributes to precision/recall only if its boxes are ticked, and to IoU only if every body (or contact) outline on it is ticked. The SUMMARY banner then changes from DRAFT to REVIEWED.
+In reviewed mode, a photo counts towards precision/recall only if you approved it, and towards body/contact IoU only if its pad is ticked. Reference boxes are taken from your body masks. The SUMMARY banner then changes from DRAFT to REVIEWED.

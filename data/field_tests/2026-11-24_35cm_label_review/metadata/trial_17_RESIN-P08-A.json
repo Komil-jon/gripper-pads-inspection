@@ -1,0 +1,16 @@
+{
+ "scene_id": "trial_17_RESIN-P08-A",
+ "trial": 17,
+ "capture_id": "cap_78c54310-6b97-4a5a-98b8-e3f56db08162",
+ "specimen_id": "RESIN-P08-A",
+ "material": "Grey resin",
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "Trial 17 RESIN-P08-A (Grey resin, intact). DRAFT: check the body; the contact face is only the shrunk body - redraw it on the visible contact face only.",
+ "image_sha256": "cbf3938564e17a5ddaf955433fed565138c3faf2fb7bbf5d549eb1e009868043"
+}

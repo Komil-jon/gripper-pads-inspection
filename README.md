@@ -80,9 +80,9 @@ python scripts/build_damage_model.py --dataset /path/to/Gripper_real_v1_reviewed
 python scripts/evaluate_damage.py --good data/damage/calib/good --damaged data/damage/calib/damaged --set-threshold
 ```
 
-## Review phone field tests in the website
+## Review phone field tests
 
-Inspection control now has a **Field tests** tab. Import the Android ZIP, review every original/overlay, add independent boxes and body/contact polygons (including cutouts), and export a separate results/label pack. Metrics use only checked references. Detector confidence comparisons preserve the original predictions and record checkpoint identity. [The 37-photo conveyor audit and review guide](docs/field-test-review.md) reports the frozen 0.75 baseline, two intact false alarms and the exploratory threshold trade-off.
+Field-test labels are reviewed in the label editor (`Start_label_editor.command`), not in Studio: Studio's Field tests tab was removed on 24 November 2026. Analysis and re-scoring: `scripts/analyse_field_test.py`; batch audit: `scripts/audit_field_test.py`. [35 cm batch review steps](docs/field-test-35cm.md); [37-photo batch audit](docs/field-test-review.md).
 
 ## Android capture and field tests — 24 November 2026
 

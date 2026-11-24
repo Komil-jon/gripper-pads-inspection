@@ -69,7 +69,7 @@ def make_handler(studio):
                 if path in ("/", "/index.html"):
                     content = (WEB / "index.html").read_text().replace("__STATION_TOKEN__", studio.token)
                     return self.respond(200, content.encode(), "text/html; charset=utf-8")
-                if path in ("/app.js", "/field-tests.js", "/style.css", "/vendor/fontawesome/icons.svg"):
+                if path in ("/app.js", "/style.css", "/vendor/fontawesome/icons.svg"):
                     local = WEB / path.lstrip("/")
                     return self.respond(200, local.read_bytes(), mimetypes.guess_type(str(local))[0] or "application/octet-stream")
                 if path == "/api/state":
@@ -93,18 +93,6 @@ def make_handler(studio):
                     return self.respond(200, studio.record, filename="inspection.json")
                 if path == "/api/config":
                     return self.respond(200, studio.config, filename="station.json")
-                if path == '/api/field-tests':
-                    return self.respond(200, {'batches':studio.field_tests.list()})
-                if path.startswith('/api/field-tests/'):
-                    parts=path.split('/');batch=parts[3]
-                    if len(parts)==4:return self.respond(200,studio.field_tests.summary(batch))
-                    if len(parts)==5 and parts[4]=='sweep':return self.respond(200,studio.field_tests.sweep_summary(batch))
-                    if len(parts)==5 and parts[4]=='export.zip':return self.respond(200,studio.field_tests.export(batch),'application/zip',batch+'-reviews.zip')
-                    if len(parts)==6 and parts[4]=='captures':return self.respond(200,studio.field_tests.capture(batch,parts[5]))
-                    if len(parts)==7 and parts[4]=='captures' and parts[6] in ('image','overlay','inspection'):
-                        data=studio.field_tests.asset(batch,parts[5],parts[6]);kind='application/json' if parts[6]=='inspection' else 'image/jpeg'
-                        return self.respond(200,data,kind)
-                    raise ValueError('Unknown field-test route')
                 if path == "/api/frame.jpg":
                     with studio.lock:
                         frame = studio.jpeg
@@ -144,37 +132,15 @@ def make_handler(studio):
             path = urlparse(self.path).path
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                limit=256*1024*1024 if path=='/api/field-tests/import' else MAX_BODY
+                limit=MAX_BODY
                 if not 0 <= length <= limit:
-                    return self.respond(413, {"error": "Request too large (field ZIP: 256 MB; other requests: 25 MB)"})
+                    return self.respond(413, {"error": "Request too large (maximum 25 MB)"})
                 self.connection.settimeout(30)
                 raw = self.rfile.read(length)
-                payload = json.loads(raw or b"{}") if path not in ("/api/inspect", "/api/scan/import", '/api/field-tests/import') else None
+                payload = json.loads(raw or b"{}") if path not in ("/api/inspect", "/api/scan/import") else None
                 if payload is not None and not isinstance(payload, dict):
                     raise ValueError("Send a JSON object")
-                if path == '/api/field-tests/import':
-                    result=studio.field_tests.import_zip(raw,unquote(self.headers.get('X-Filename','field-test.zip'))[:200])
-                    return self.respond(200,result)
-                elif path == '/api/field-tests/review':
-                    return self.respond(200,studio.field_tests.save(payload['batch_id'],payload))
-                elif path == '/api/field-tests/reviews/import':
-                    return self.respond(200,studio.field_tests.import_reviews(payload['batch_id'],payload['reviews'],payload['expected_revision']))
-                elif path == '/api/field-tests/sweep':
-                    batch=payload['batch_id']
-                    size=payload.get('imgsz',768)
-                    if type(size) is not int or size not in (768,1024,1280):raise ValueError('Choose detector input 768, 1024 or 1280')
-                    studio.field_tests.folder(batch)
-                    def compare():
-                        from gripper_cv.coordinates import file_sha256
-                        with studio.model_lock:
-                            pipeline=studio.get_pipeline()
-                            def predict(image,floor):
-                                result=pipeline.inspector.detector.predict(image,conf=floor,imgsz=size,max_det=20,device=str(pipeline.device),verbose=False)[0]
-                                return [{'detection_bbox_xyxy_px':b.tolist(),'detection_score':float(s)} for b,s in zip(result.boxes.xyxy.cpu().numpy(),result.boxes.conf.cpu().numpy())]
-                            studio.field_tests.sweep(batch,predict,file_sha256(pipeline.choice.detector),{'device':str(pipeline.device),'source':'local_studio','imgsz':size})
-                        studio.event('Field detector sweep complete','Separate comparison saved. Original predictions are unchanged.')
-                    studio.submit('field_threshold_comparison',compare)
-                elif path == "/api/stop":
+                if path == "/api/stop":
                     studio.stop()
                 elif path == "/api/mode":
                     studio.set_mode(payload["mode"])

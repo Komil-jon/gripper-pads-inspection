@@ -97,7 +97,7 @@ class FieldReviewTests(unittest.TestCase):
         self.assertEqual(self.store.sweep_summary(self.batch)['runtime']['imgsz'],1280)
 
 
-class FieldReviewHttpTests(unittest.TestCase):
+class StudioWithoutFieldTestsTests(unittest.TestCase):
     def setUp(self):
         from gripper_station.studio import Studio
         from gripper_station.httpd import create_server
@@ -112,28 +112,13 @@ class FieldReviewHttpTests(unittest.TestCase):
         try:
             with urlopen(req) as r:return r.status,r.read()
         except HTTPError as e:return e.code,e.read()
-    def test_import_assets_export_and_auth(self):
-        from test_field_evaluation import export_fixture
-        path=Path(self.temp.name)/'field.zip';export_fixture(path)
-        original=path.read_bytes();self.assertEqual(self.request('/api/field-tests/import',original,False)[0],403)
-        status,raw=self.request('/api/field-tests/import',original);self.assertEqual(status,200,raw)
-        summary=json.loads(raw);batch=summary['batch']['batch_id'];self.assertEqual(summary['batch']['trials'],3)
-        self.assertEqual((self.studio.field_tests.folder(batch)/'original.zip').read_bytes(),original)
-        status,image=self.request('/api/field-tests/'+batch+'/captures/cap_trial1/image');self.assertEqual(status,200);self.assertTrue(image.startswith(b'\xff\xd8'))
-        status,inspection=self.request('/api/field-tests/'+batch+'/captures/cap_trial1/inspection');self.assertEqual(status,200)
-        self.assertEqual(len(json.loads(inspection)['objects']),1)
-        self.assertEqual(self.request('/api/field-tests/'+batch+'/captures/missing/image')[0],404)
-        status,data=self.request('/api/field-tests/'+batch+'/export.zip');self.assertEqual(status,200)
-        with zipfile.ZipFile(io.BytesIO(data)) as z:self.assertIn('reference_reviews.json',z.namelist())
-        self.assertEqual(json.loads(self.request('/api/field-tests/'+batch+'/sweep')[1]),{'available':False})
-    def test_frontend_module_is_served_and_panel_ids_are_unique(self):
+    def test_field_test_review_is_not_part_of_studio(self):
         status,page=self.request('/');self.assertEqual(status,200);html=page.decode()
-        self.assertIn('panel-field-tests',html);self.assertIn('/field-tests.js',html)
+        self.assertNotIn('panel-field-tests',html);self.assertNotIn('field-tests.js',html)
         ids=re.findall(r'id="([^"]+)"',html);self.assertEqual(len(ids),len(set(ids)))
-        self.assertEqual(self.request('/field-tests.js')[0],200)
-    def test_corrupt_zip_returns_an_error_without_partial_batch(self):
-        status,raw=self.request('/api/field-tests/import',b'not-a-zip');self.assertEqual(status,400,raw)
-        self.assertEqual(self.studio.field_tests.list(),[])
-
+        self.assertEqual(self.request('/field-tests.js')[0],404)
+        self.assertNotEqual(self.request('/api/field-tests')[0],200)
+        self.assertNotEqual(self.request('/api/field-tests/import',b'x')[0],200)
+        self.assertFalse(hasattr(self.studio,'field_tests'))
 
 if __name__=='__main__':unittest.main()

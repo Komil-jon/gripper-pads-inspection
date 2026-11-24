@@ -63,8 +63,6 @@ class Studio:
         self.output = Path(output or ROOT / "outputs/studio")
         self.runs = self.output / "runs"
         self.runs.mkdir(parents=True, exist_ok=True)
-        from .field_review import FieldReview
-        self.field_tests = FieldReview(self.output / 'field_tests')
         saved_config = self.output / "station.local.json"
         self.config = json.loads(Path(config or (saved_config if saved_config.is_file() else ROOT / "configs/station/fixed.example.json")).read_text())
         self.token = secrets.token_hex(24)

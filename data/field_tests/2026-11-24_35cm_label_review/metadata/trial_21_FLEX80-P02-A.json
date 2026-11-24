@@ -1,0 +1,16 @@
+{
+ "scene_id": "trial_21_FLEX80-P02-A",
+ "trial": 21,
+ "capture_id": "cap_4191b5ae-82cd-476a-a39e-c4e35ea73dfa",
+ "specimen_id": "FLEX80-P02-A",
+ "material": "Flexible 80A v2",
+ "condition": "damaged",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "Trial 21 FLEX80-P02-A (Flexible 80A v2, damaged). DRAFT: check the body; the contact face is only the shrunk body - redraw it on the visible contact face only.",
+ "image_sha256": "5202f470cf42e00e3675ae97b24351fb4ed4a46920dad8f4c45e57f21954a488"
+}

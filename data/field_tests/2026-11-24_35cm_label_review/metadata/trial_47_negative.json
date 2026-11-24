@@ -1,0 +1,11 @@
+{
+ "scene_id": "trial_47_negative",
+ "trial": 47,
+ "capture_id": "cap_eb90ce99-e6f3-492e-80ff-021853809a82",
+ "specimen_id": "negative",
+ "material": "none (non-target)",
+ "condition": "negative",
+ "objects": [],
+ "review_reason": "Trial 47: NO PAD expected (Station part / non-target object; no pad present). Delete any object; approve the empty image.",
+ "image_sha256": "2383eb53bc00611028b68522a6b346b6e8e837767a7ac2aefb92453ff693df15"
+}

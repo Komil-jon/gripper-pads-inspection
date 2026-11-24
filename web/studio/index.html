@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="station-token" content="__STATION_TOKEN__"><meta name="theme-color" content="#222222">
   <title>Inspection control</title>
-  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/field-tests.js" defer></script>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -18,7 +18,6 @@
     <button data-panel="runs" role="tab" aria-selected="false" aria-controls="panel-runs"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#folder-open"/></svg>Saved runs</button>
     <button data-panel="trials" role="tab" aria-selected="false" aria-controls="panel-trials">Trials &amp; evaluation</button>
     <button data-panel="calibration" role="tab" aria-selected="false" aria-controls="panel-calibration"><svg class="icon"><use href="/vendor/fontawesome/icons.svg#ruler-combined"/></svg>Calibration</button>
-    <button data-panel="field-tests" role="tab" aria-selected="false" aria-controls="panel-field-tests">Field tests</button>
   </nav>
   <div class="statusbar"><span><i id="camera-dot" class="status-dot"></i><span id="camera-state">Camera disconnected</span></span><span id="arduino-badge">Conveyor: simulated</span><span id="scanner-status">Scanner: SDK not connected</span><strong id="phase-label">Idle</strong></div>
   <div id="notice" class="notice" role="status" hidden></div>
@@ -55,29 +54,6 @@
   <section id="panel-runs" class="view-panel" role="tabpanel" aria-label="Saved runs" hidden><div class="run-layout"><article class="card"><div class="card-head"><h2>Saved runs</h2><span class="badge" id="run-count">0 runs</span></div><div id="runs-list" class="runs-list"></div></article><article class="card"><div class="card-head"><h2>Activity</h2></div><ol id="activity-list" class="activity-list"></ol></article></div></section>
 
 
-  <section id="panel-field-tests" class="view-panel" role="tabpanel" aria-label="Field tests" hidden>
-    <article class="card"><div class="card-head"><h2>Phone field tests</h2><button class="button primary" id="field-import">Import phone ZIP</button></div>
-    <p class="helper">Review original photos, saved predictions and independent labels. Import keeps the original ZIP unchanged. Missing detections remain unassessed by PatchCore.</p>
-    <div class="fields"><label>Batch<select id="field-batch"><option value="">Import or choose a batch</option></select></label><label>Show<select id="field-filter"><option value="all">All trials</option><option value="missed">No detection</option><option value="flagged">Surface flagged</option><option value="unreviewed">Reference labels not checked</option></select></label></div>
-    <div id="field-statistics" class="field-statistics"></div><div id="field-materials"></div>
-    <div class="settings-actions"><button class="button" id="field-declare">Declare this batch undamaged</button><button class="button" id="field-import-reviews">Import reference reviews</button><button class="button" id="field-download">Export results &amp; labels</button><label>Detector comparison size<select id="field-comparison-size"><option value="768">768 · original baseline</option><option value="1024">1024</option><option value="1280">1280 · larger input</option></select></label><button class="button" id="field-sweep">Compare detector thresholds</button></div>
-    <p class="subtle" id="field-summary-note">IoU and box-matched precision/recall remain empty until independent labels are checked. Tuning on these photos turns this batch into calibration data.</p><div id="field-sweep-results"></div>
-    </article>
-    <div class="field-review-layout">
-    <article class="card"><div class="card-head"><h2>Trials</h2><span id="field-trial-count"></span></div><div id="field-trial-list" class="field-trial-list"></div></article>
-    <article class="card"><div class="card-head"><h2 id="field-current-title">Choose a trial</h2><div class="settings-actions"><button class="button" id="field-previous">Previous</button><button class="button" id="field-next">Next</button></div></div>
-    <div class="settings-actions"><button class="button" id="field-original">Original</button><button class="button" id="field-overlay">Model overlay</button><button class="button" id="field-zoom">Zoom to selected pad</button><button class="button" id="field-full-image">Full image</button><button class="button" id="field-predictions-toggle">Show/hide prediction boxes</button></div>
-    <div class="field-image-editor" id="field-image-editor"><img id="field-image" alt="Original field-test photograph"><svg id="field-label-canvas" aria-label="Independent annotation editor"></svg></div>
-    <p id="field-capture-details" class="helper"></p><p id="field-model-details" class="subtle"></p>
-    <div class="fields"><label>Reference object<select id="field-object"></select></label><label>Draw<select id="field-draw-mode"><option value="box">Bounding box (drag)</option><option value="body">Body polygon (click vertices)</option><option value="contact">Contact polygon (click vertices)</option></select></label><label>Known physical condition<select id="field-condition"><option value="unknown">Unknown</option><option value="intact">Intact / undamaged</option><option value="damaged">Known damaged</option></select></label></div>
-    <label class="checkbox-label"><input type="checkbox" id="field-polygon-hole">Draw a cutout / hole inside the selected outline</label><div class="settings-actions"><button class="button" id="field-add-object">Add object</button><button class="button" id="field-delete-object">Delete object</button><button class="button" id="field-finish-polygon">Finish polygon</button><button class="button" id="field-undo-point">Undo point</button><button class="button" id="field-clear-geometry">Clear selected geometry</button></div>
-    <p class="subtle">Draw references from the original image. Predictions stay separate and are never copied into labels. Body = whole visible fingertip. Contact = only the visible gripping face, excluding sides, mount and holes. Leave contact empty when hidden.</p>
-    <label class="checkbox-label"><input type="checkbox" id="field-box-reviewed">I checked every reference box and the target count</label>
-    <label class="checkbox-label"><input type="checkbox" id="field-body-reviewed">I checked this object's body outline</label>
-    <label class="checkbox-label"><input type="checkbox" id="field-contact-reviewed">I checked this object's visible contact outline (may be empty)</label>
-    <label>Review notes<textarea id="field-review-notes" rows="2"></textarea></label><button class="button primary full-width" id="field-save-reference">Save independent labels</button><p id="field-review-status" role="status" class="subtle"></p>
-    </article></div>
-  </section>
 
 <section id="panel-trials" class="view-panel" role="tabpanel" aria-label="Trials and evaluation" hidden><article class="card"><div class="card-head"><h2>Repeatable station trials</h2><a class="button" href="/api/trials.csv">Export CSV</a></div><div class="card-body"><p>Capture &amp; hold one placement, run positioning if calibrated, then record the outcome. Keep misses and failed moves. A new held frame is required for every trial. Stop error is independently measured: positive means beyond the intended target, negative means short.</p><div class="fields"><label>Session ID<input id="trial-session" value="conveyor-pilot-01"></label><label>Specimen ID<input id="trial-specimen" placeholder="PLA-P01-A"></label><label>Actual pads present<input id="trial-expected" type="number" min="0" value="1"></label><label>Correctly matched detections<input id="trial-tp" type="number" min="0" value="0"></label><label>Contact mask review<select id="trial-surface"><option value="not_reviewed">Not reviewed</option><option value="correct">Visually correct</option><option value="incorrect">Visually incorrect</option></select></label><label>Specimen condition<select id="trial-condition"><option value="unknown">Not verified</option><option value="intact">Verified intact</option><option value="damaged">Known damage</option></select></label><label>Movement outcome<select id="trial-motion"><option value="not_attempted">Not attempted</option><option value="success">Success</option><option value="failed">Failed / stopped</option></select></label><label>Commanded travel (mm)<input id="trial-command" type="number" step="any"></label><label>Measured travel (mm)<input id="trial-actual" type="number" step="any"></label><label>Independent stop error (mm)<input id="trial-stop" type="number" step="any"></label><label>Measurement method / failure notes<input id="trial-notes"></label></div><button class="button" id="start-trial">Start trial from held frame</button><p id="trial-baseline">No baseline saved</p><button class="button primary" id="record-trial">Record this trial</button><button class="button" id="refresh-trials">Refresh results</button><div id="trial-results" class="trial-results">No trials loaded</div><p>Precision/recall are based on your matched-object counts. Visual mask review is not IoU. Configurations, models and simulation/hardware results are reported separately; missing independent measurements stay blank.</p></div></article></section>
   <section id="panel-calibration" class="view-panel" role="tabpanel" aria-label="Calibration" hidden>
@@ -86,5 +62,5 @@
   </section>
 </div>
 <input type="file" id="image-file" accept="image/jpeg,image/png" hidden><input type="file" id="scan-file" accept=".json,.jsonl,.csv" hidden><input type="file" id="config-file" accept=".json" hidden><div class="toast" id="toast" role="status" hidden></div>
-<input type="file" id="field-zip-file" accept=".zip" hidden><input type="file" id="field-reviews-file" accept=".json" hidden>
+
 </body></html>

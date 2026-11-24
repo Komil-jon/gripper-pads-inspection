@@ -61,6 +61,17 @@ class StatisticsTest(unittest.TestCase):
         self.assertIsNone(field.auroc([], [1]))
 
 
+class ReferenceMaskTest(unittest.TestCase):
+    def test_editor_pixels_and_studio_polygons_give_the_same_mask(self):
+        import numpy as np
+        polygon = {'body_polygons': [[[2, 2], [7, 2], [7, 6], [2, 6]]]}
+        mask = field.ref_mask(polygon, 'body', [10, 10])
+        pixels = {'body_mask': mask.copy(), 'contact_mask': np.zeros_like(mask)}
+        self.assertTrue((field.ref_mask(pixels, 'body', [10, 10]) == mask).all())
+        self.assertTrue(field.has_ref(polygon, 'body') and field.has_ref(pixels, 'body'))
+        self.assertFalse(field.has_ref(pixels, 'contact'))
+
+
 class StationReportTest(unittest.TestCase):
     def test_report_keeps_failures_and_blanks(self):
         keys = ['trial_id', 'session', 'specimen', 'mode', 'run_id', 'baseline_run_id', 'configuration_changed_during_trial',

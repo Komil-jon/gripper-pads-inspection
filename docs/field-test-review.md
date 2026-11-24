@@ -1,5 +1,7 @@
 # Conveyor field-test review — 24 November 2026
 
+> **Update, 24 November 2026:** the Field tests tab described below was removed from Studio. Review labels in the label editor instead (see [field-test-35cm.md](field-test-35cm.md)); the command-line audit at the end of this page still works. The steps below are kept as a record of how this batch was reviewed.
+
 Open **Inspection control → Field tests** after starting `Start_studio.command`.
 
 1. Import the original Android field-test ZIP (up to 256 MB). The ZIP is retained byte-for-byte, and its manifest, photos, masks, overlays and frozen model profile are checked. Repeat imports are idempotent.

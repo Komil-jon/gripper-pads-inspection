@@ -1,0 +1,11 @@
+{
+ "scene_id": "trial_19_negative",
+ "trial": 19,
+ "capture_id": "cap_39ea340e-b571-42a8-b5b2-c20e8e75dc4f",
+ "specimen_id": "negative",
+ "material": "none (non-target)",
+ "condition": "negative",
+ "objects": [],
+ "review_reason": "Trial 19: NO PAD expected (Out-of-catalogue part (curved, perforated, hooked). Recorded as Grey resin P10 in the capture plan of both batches; owner confirmed on 24 November 2026 it is not a target pad.). Delete any object; approve the empty image.",
+ "image_sha256": "83d2f3e517ba24de57192e1590a9f029fc2f010eaf04096a265a50960b30c204"
+}

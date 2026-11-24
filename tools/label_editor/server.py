@@ -50,11 +50,11 @@ def annotation(mask, image_id, iid, category, ann_id, reviewed):
 
 
 class Store:
-    def __init__(self, dataset, edits):
+    def __init__(self, dataset, edits, tag=None):
         self.root=Path(dataset).resolve();self.edits=Path(edits).resolve();self.lock=threading.Lock()
         self.coco=json.loads((self.root/'annotations_coco.json').read_text())
         self.images={Path(i['file_name']).stem:i for i in self.coco['images']}
-        self.tag=self.root.name if self.root.name.startswith('real_v') and self.root.name[6:].isdigit() else 'real_v1'
+        self.tag=tag or dataset_tag(self.root)
         self.fingerprint=hashlib.sha256((self.root/'annotations_coco.json').read_bytes()).hexdigest()
         self.edits.mkdir(parents=True,exist_ok=True)
         marker=self.edits/'dataset.json'
@@ -182,6 +182,10 @@ def make_handler(store):
     return Handler
 
 
+def dataset_tag(root):
+    return root.name if root.name.startswith('real_v') and root.name[6:].isdigit() else 'real_v1'
+
+
 def resolve_dataset(path):
     path=Path(path)
     if path.suffix.lower()=='.zip':
@@ -201,8 +205,10 @@ def resolve_dataset(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--dataset',required=True,type=Path);p.add_argument('--edits',type=Path,default=None,help='Defaults to data/<dataset tag>_review_edits, e.g. data/real_v2_review_edits');p.add_argument('--port',type=int,default=8765);p.add_argument('--no-browser',action='store_true');p.add_argument('--host',default='127.0.0.1',choices=['127.0.0.1','0.0.0.0'],help='Use default local binding on your laptop; 0.0.0.0 is only for managed preview')
-    a=p.parse_args();root=resolve_dataset(a.dataset);tag=root.name if root.name.startswith('real_v') and root.name[6:].isdigit() else 'real_v1'
-    store=Store(root,a.edits or Path(f'data/{tag}_review_edits'))
+    p.add_argument('--tag',help='Name for the edits folder and export ZIP (default: real_vN from the folder name, else real_v1)')
+    a=p.parse_args();root=resolve_dataset(a.dataset);tag=a.tag or dataset_tag(root)
+    if not tag.replace('_','').replace('-','').isalnum():p.error('--tag may contain letters, digits, - and _ only')
+    store=Store(root,a.edits or Path(f'data/{tag}_review_edits'),tag)
     server=ThreadingHTTPServer((a.host,a.port),make_handler(store));url=f'http://127.0.0.1:{a.port}'
     print(f'Label editor: {url}\nEdits: {store.edits}\nOriginal dataset preserved. Ctrl+C stops the server.',flush=True)
     if not a.no_browser:webbrowser.open(url)

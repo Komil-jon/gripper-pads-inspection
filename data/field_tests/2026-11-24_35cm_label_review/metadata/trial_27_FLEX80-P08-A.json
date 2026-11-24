@@ -1,0 +1,16 @@
+{
+ "scene_id": "trial_27_FLEX80-P08-A",
+ "trial": 27,
+ "capture_id": "cap_3a4cd93c-6515-468f-a283-8069989dac80",
+ "specimen_id": "FLEX80-P08-A",
+ "material": "Flexible 80A v2",
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "Trial 27 FLEX80-P08-A (Flexible 80A v2, intact). DRAFT: check the body; the contact face is only the shrunk body - redraw it on the visible contact face only.",
+ "image_sha256": "b46eed6b0e11ebca68353855632d9b816e3f9d2d8ee55d6a011080223268e4df"
+}

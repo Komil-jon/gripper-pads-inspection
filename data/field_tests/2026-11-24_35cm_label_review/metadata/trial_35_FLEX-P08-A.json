@@ -1,0 +1,16 @@
+{
+ "scene_id": "trial_35_FLEX-P08-A",
+ "trial": 35,
+ "capture_id": "cap_170b8e37-e70e-4849-9adc-c0b76fc7d84f",
+ "specimen_id": "FLEX-P08-A",
+ "material": "Flexible 50A",
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "Trial 35 FLEX-P08-A (Flexible 50A, intact). DRAFT: check the body; the contact face is only the shrunk body - redraw it on the visible contact face only.",
+ "image_sha256": "8c07646ea8f3650ee30cdbe9ab4385c443e4ad64da1a19c2e72648ad3f1a068c"
+}
