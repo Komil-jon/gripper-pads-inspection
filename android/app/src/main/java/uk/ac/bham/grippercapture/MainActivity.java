@@ -156,6 +156,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
         } catch(Exception e){throw new IOException(ServerAddress.explain(base,e),e);} finally {c.disconnect();}
     }
     public final class Bridge {
+        @JavascriptInterface public void stationRequest(String endpoint,String body){
+            if(!endpoint.equals("next")&&!endpoint.equals("frame"))return;
+            if(body.length()>6*1024*1024){callback("nativeStation",error("Frame too large"));return;}
+            worker.execute(()->{
+                try{callback("nativeStation",request("/station/"+endpoint,body));}
+                catch(Exception e){callback("nativeStation",error(e.getMessage()));}
+            });
+        }
         @JavascriptInterface public String getConfig(){return new JSONObject(settings.getAll()).toString();}
         @JavascriptInterface public void setConfig(String server,String token){
             try {settings.edit().putString("server",ServerAddress.normalize(server)).putString("token",token.trim()).apply();}

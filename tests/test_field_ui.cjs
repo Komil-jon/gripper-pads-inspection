@@ -36,7 +36,7 @@ ctx.AndroidCapture={
 };
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'field-picker.js'),'utf8'),ctx);vm.runInContext(fs.readFileSync(path.join(root,'field-test.js'),'utf8'),ctx);
 async function main(){
- $('fieldTarget').value='50';$('fieldCount').value='1';$('fieldPosition').value='centre';ctx.FieldTest.init();
+ $('fieldMode').value='connected';$('fieldTarget').value='50';$('fieldCount').value='1';$('fieldPosition').value='centre';ctx.FieldTest.init();
  $('fieldStart').onclick();assert.match(ctx.lastMessage,/Confirm the fixed phone position/);assert.equal(sessions.length,0);
  $('fieldName').value='Conveyor test';$('fieldSetup').value='Phone fixed above belt';$('fieldMounted').checked=true;$('fieldStart').onclick();
  assert.equal(sessions[0].target_trials,50);assert.equal(ctx.state.field_session_id,sessions[0].session_id);
@@ -72,4 +72,5 @@ async function main(){
  secondField('copy_id').value='B';secondField('copy_id').oninput();assert.equal(secondField('specimen_id').value,'PLA-P01-B');assert.equal($('fieldConfirmed').checked,false);
  console.log('PASS: saved specimens, generated IDs, honest unknown conditions, duplicate-copy protection; fixed session, pre-analysis truth, save-before-inference, three-stage review, failed/excluded retention, exact session export and target counter.');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={ctx,$,sessions,records,order};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

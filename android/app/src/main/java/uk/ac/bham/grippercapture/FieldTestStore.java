@@ -45,6 +45,16 @@ final class FieldTestStore {
         s.put("created_at_utc",Instant.now().toString());s.put("setup_notes",setup);s.put("fixed_mount_confirmed",true);
         s.put("collection_role","field_evaluation");s.put("model_policy","First successful inspection locks model hashes, thresholds and implementation for this session");
         s.put("inspection_profile_id",JSONObject.NULL);s.put("inspection_profile",JSONObject.NULL);
+        String mode=input.optString("capture_mode","connected");
+        if(!Arrays.asList("connected","offline_40").contains(mode))throw new IOException("Invalid capture mode");
+        s.put("capture_mode",mode);
+        if("offline_40".equals(mode)){
+            if(target!=OfflineFieldPlan.COUNT||!input.optBoolean("plan_conditions_confirmed"))throw new IOException("Confirm the 40-photo order and known conditions");
+            JSONArray plan=new JSONArray();
+            for(int i=0;i<OfflineFieldPlan.COUNT;i++)plan.put(new JSONObject().put("specimen_id",OfflineFieldPlan.specimenId(i)).put("pad_id",OfflineFieldPlan.padId(i)).put("material",OfflineFieldPlan.material(i)).put("copy_id","A").put("condition",OfflineFieldPlan.condition(i)).put("source_trial_index",OfflineFieldPlan.sourceTrial(i)).put("repeat_index",OfflineFieldPlan.repeat(i)));
+            s.put("capture_plan_id",OfflineFieldPlan.ID);s.put("capture_plan",plan);s.put("plan_conditions_confirmed",true);
+            s.put("analysis_policy","Offline originals only; no automatic inference or live server connection. Analyse the exported ZIP later.");
+        }
         s.put("annotation_policy","Human visual reviews are not reference boxes/masks or quantitative accuracy measurements");
         write(sessionFile(s.getString("session_id")),s);return s;
     }
@@ -67,6 +77,14 @@ final class FieldTestStore {
             if(!Arrays.asList("intact","damaged","unknown").contains(item.optString("condition")))throw new IOException("Record each specimen's condition before analysis");
         }
         if(!m.optBoolean("actual_items_confirmed"))throw new IOException("Confirm the actual items before taking the trial photo");
+        m.put("capture_mode",s.optString("capture_mode","connected"));
+        if("offline_40".equals(s.optString("capture_mode"))){
+            JSONObject expected=s.getJSONArray("capture_plan").getJSONObject(count);
+            if(items.length()!=1)throw new IOException("This plan needs one specimen per photo");
+            for(String key:new String[]{"specimen_id","pad_id","material","copy_id"})if(!expected.getString(key).equals(items.getJSONObject(0).optString(key)))throw new IOException("Use the specimen shown for this planned trial");
+            m.put("capture_plan_id",s.getString("capture_plan_id"));m.put("planned_item",expected);m.put("source_trial_index",expected.getInt("source_trial_index"));m.put("repeat_index",expected.getInt("repeat_index"));
+            m.put("condition_source","Operator confirmed before capture; planned conditions may be corrected by the operator");
+        }
         m.put("schema_version",2);m.put("trial_index",count+1);m.put("trial_id",s.getString("session_id")+String.format(Locale.ROOT,"-%03d",count+1));
         m.put("evaluation_session",s);m.put("collection_role","field_evaluation");m.put("outcome","not_evaluated");
         m.put("prediction_status","not_requested");m.put("inspection_status","pending");m.put("inclusion","include");
@@ -78,6 +96,7 @@ final class FieldTestStore {
         // Preserve a successful first result. Reopening a trial does not run a changed model.
         if("ok".equals(m.optString("inspection_status")))return inspectionView(m,dir);
         JSONObject s=read(sessionFile(m.getString("evaluation_session_id")));
+        if("offline_40".equals(s.optString("capture_mode")))throw new IOException("Offline capture test: export this ZIP for later analysis. No server request was made.");
         try {
             byte[] original=Files.readAllBytes(new File(dir,"image.jpg").toPath());String hash=sha(original);
             if(!hash.equals(m.getString("image_sha256")))throw new IOException("Saved photo hash mismatch");

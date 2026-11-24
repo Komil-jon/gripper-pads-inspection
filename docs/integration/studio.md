@@ -7,6 +7,20 @@ device connections and advanced settings stay collapsed until needed. Selected
 Font Awesome Free 6.7.2 icons are bundled locally with their licence under
 `web/studio/vendor/fontawesome/`. The page loads no external assets.
 
+## Phone camera and station trials — 24 November 2026
+
+The camera source selector now supports USB/laptop cameras and the Android app
+over private Wi-Fi. The phone receiver uses a separate authenticated camera-only
+port; station motion controls remain local. Trials & evaluation records initial
+held-frame evidence, final observations, operator-reviewed detection counts and
+independent displacement/stop errors, with CSV export. Calibration includes
+independent-point camera fitting and measured pulse/displacement samples.
+
+See [connection, calibration and the proposed 36-run protocol](station-trials.md).
+Install Gripper Field Test 0.5.0 for the dedicated fresh-frame streaming mode.
+Existing app versions do not implement this mode. Physical Wi-Fi and conveyor
+accuracy remain to be validated in the lab.
+
 ## Start
 
 Double-click **`Start_studio.command`**, or run:

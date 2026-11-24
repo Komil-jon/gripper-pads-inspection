@@ -34,7 +34,7 @@ PY
 javac -source 17 -target 17 -classpath "$android_jar" -d "$build_dir/classes" android/app/src/main/java/uk/ac/bham/grippercapture/*.java
 jar --create --file "$build_dir/classes.jar" -C "$build_dir/classes" .
 "$build_tools/d8" --lib "$android_jar" --min-api 26 --output "$build_dir/dex" "$build_dir/classes.jar"
-"$build_tools/aapt2" link -o "$build_dir/base.apk" --manifest "$build_dir/AndroidManifest.xml" -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code 6 --version-name 0.4.2 -A android/app/src/main/assets
+"$build_tools/aapt2" link -o "$build_dir/base.apk" --manifest "$build_dir/AndroidManifest.xml" -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code 8 --version-name 0.5.1 -A android/app/src/main/assets
 python3 - "$build_dir" <<'PY'
 import sys,zipfile
 from pathlib import Path

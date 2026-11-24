@@ -137,7 +137,7 @@ window.nativeSaved=result=>{
 window.nativeNotice=result=>show(result.error||result.message||'Updated');
 window.nativeExported=result=>show(result.error||('Exported '+result.exported+' photos with JSON, CSV and the capture plan.'));
 async function liveTick(){
-  if(!stream||!$('live').checked||review||busy||liveBusy)return;
+  if(window.stationStreaming||!stream||!$('live').checked||review||busy||liveBusy)return;
   liveBusy=true;
   try{const image=frame(1280),result=await predict(image,'live');if(!review){$('predictionStatus').textContent='Last analysed preview: '+predictionText(result);$('lastFrame').src=image.jpeg;$('lastFrame').style.display='block';}}
   catch(e){$('predictionStatus').textContent=e.message;}finally{liveBusy=false;}

@@ -36,7 +36,7 @@ async function poll(){
 }
 
 function selectPanel(panel){
-  if(!["control","scans","runs","calibration","field-tests"].includes(panel))panel="control";
+  if(!["control","scans","runs","calibration","trials","field-tests"].includes(panel))panel="control";
   state.panel=panel;
   document.querySelectorAll(".view-panel").forEach(node=>node.hidden=node.id!=="panel-"+panel);
   document.querySelectorAll("[data-panel]").forEach(button=>{const active=button.dataset.panel===panel;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));});
@@ -44,6 +44,7 @@ function selectPanel(panel){
   if(panel==="calibration"&&state.station&&!configDirty)fillSettings(state.station.config);
   if(panel==="scans")drawSurface();
   if(panel==="field-tests")window.FieldTests?.refresh();
+  if(panel==="trials")loadTrials();
 }
 
 function render(){
@@ -52,17 +53,20 @@ function render(){
   const phases={idle:"Idle",inspecting:"Inspecting",moving:"Moving",positioning:"Approaching",scanning:"Steady scan",analysing:"Analysing",complete:"Complete",stopped:"Stopped",at_line:"At stop line",observation_saved:"Observation saved"};
   text("phase-label",phases[s.phase]||words(s.phase));$("notice").hidden=!s.error;text("notice",s.error||"");
   if(s.error&&s.error!==observedError){notify(s.error);observedError=s.error;}if(!s.error)observedError=null;
-  const names={dataset_preview:"Sample",dataset:"Sample · trained CV",uploaded_photo:"Photo",camera:"Camera",camera_live:"Live",camera_capture:"Held frame",camera_disconnected:"Offline frame"};
+  const names={phone_waiting:"Waiting for phone",phone_preview:"Phone preview",dataset_preview:"Sample",dataset:"Sample · trained CV",uploaded_photo:"Photo",camera:"Camera",camera_live:"Live",camera_capture:"Held frame",camera_disconnected:"Offline frame"};
   text("camera-badge",names[camera.source]||"Frame");
-  text("frame-label",camera.source==="camera_live"?"LIVE":camera.source==="camera_capture"?"HELD FRAME":camera.source==="camera_disconnected"?"CAMERA OFFLINE":camera.source==="uploaded_photo"?"PHOTO":"SAMPLE · NOT LIVE");
+  text("frame-label",camera.source==="phone_waiting"?"WAITING FOR PHONE":camera.source==="phone_preview"?"PHONE PREVIEW":camera.source==="camera_live"?"LIVE":camera.source==="camera_capture"?"HELD FRAME":camera.source==="camera_disconnected"?"CAMERA OFFLINE":camera.source==="uploaded_photo"?"PHOTO":"SAMPLE · NOT LIVE");
   text("frame-caption",inspection?`${inspection.objects.length} pad(s) · ${words(inspection.summary.verdict)}`:"No inspection yet");
-  text("frame-resolution",inspection?inspection.image_size_px.join(" × "):"1024 × 768");
+  text("frame-resolution",inspection?inspection.image_size_px.join(" × "):camera.image_size_px?camera.image_size_px.join(" × "):"No held frame");
   text("pad-count",inspection?String(inspection.objects.length):"—");
   text("confidence",inspection?.objects.length?`${fmt(Math.max(...inspection.objects.map(o=>o.detection_score))*100,1)}%`:"—");
   metric("distance-to-line",position.status==="at_line"?position.gap_mm:plan?.positioning?.gap_to_target_mm,"mm",1);
-  $("camera-dot").classList.toggle("on",camera.connected);text("camera-state",camera.connected?`Camera ${camera.index}${camera.live_detection?" · live":" · held/preview"}`:"Camera disconnected");
+  $("camera-kind").disabled=busy||camera.connected||!!camera.pairing;
+  $("phone-pairing").hidden=!camera.pairing;
+  if(camera.pairing){text("phone-address",`http://<Mac Wi-Fi IP>:${camera.pairing.port}`);$("phone-token").value=camera.pairing.token;text("phone-stream-size",camera.image_size_px?`Stream: ${camera.image_size_px.join(" × ")} pixels. Calibrate this stream, not phone still-photo resolution.`:"Waiting for phone preview…");}
+  $("camera-dot").classList.toggle("on",camera.connected);text("camera-state",camera.connected?`${camera.input_kind==="phone"?"Phone Wi-Fi":"Camera "+camera.index}${camera.live_detection?" · live":" · held/preview"}`:"Camera disconnected");
   text("model-state",s.model.status==="ready"?`${s.model.name} · ${s.model.stages.join(" + ")}`:s.model.status==="loading"?"Loading models…":"Models load on first inspection");
-  $("connect-camera").querySelector("span").textContent=camera.connected?"Disconnect camera":"Connect camera";
+  $("connect-camera").querySelector("span").textContent=(camera.connected||camera.pairing)?"Disconnect camera":"Connect camera";
   $("connect-camera").disabled=busy;$("capture-camera").disabled=busy||!camera.connected;$("save-observation").disabled=busy||!inspection;
   $("demo").disabled=busy||hw||camera.connected;$("upload-image").disabled=busy||camera.connected;
   text("arduino-badge",hw?(s.conveyor.connected?"Arduino connected":"Arduino disconnected"):"Conveyor: simulated");
@@ -142,7 +146,7 @@ document.querySelectorAll("[data-panel]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>selectPanel(b.dataset.go)));
 $("mode").addEventListener("change",async()=>{if(await action("/api/mode",{mode:$("mode").value}))refreshPorts();});
 $("stop").addEventListener("click",()=>action("/api/stop"));$("demo").addEventListener("click",()=>action("/api/demo"));
-$("connect-camera").addEventListener("click",()=>state.station?.camera.connected?action("/api/camera/disconnect"):action("/api/camera/connect",{index:Number($("camera-index").value),live_detection:$("live-detection").checked}));
+$("connect-camera").addEventListener("click",()=>(state.station?.camera.connected||state.station?.camera.pairing)?action("/api/camera/disconnect"):action("/api/camera/connect",{kind:$("camera-kind").value,index:Number($("camera-index").value),live_detection:$("live-detection").checked}));
 $("capture-camera").addEventListener("click",()=>action("/api/camera/capture"));$("live-detection").addEventListener("change",()=>{if(state.station?.camera.connected)action("/api/camera/detection",{enabled:$("live-detection").checked});});
 $("save-observation").addEventListener("click",()=>action("/api/observation/save"));
 $("upload-image").addEventListener("click",()=>$("image-file").click());$("image-file").addEventListener("change",async e=>{if(e.target.files[0])await action("/api/inspect",e.target.files[0]);e.target.value="";});
@@ -198,3 +202,19 @@ canvas.addEventListener("wheel",event=>{if(!state.analysis||state.view!=="surfac
 new ResizeObserver(drawSurface).observe(canvas);
 
 selectPanel(location.hash.slice(1));poll();
+
+async function loadTrials(){try{
+  const response=await fetch('/api/trials');if(!response.ok)throw new Error('Could not load trials');const r=await response.json(),box=$('trial-results');box.replaceChildren();text('trial-baseline',r.pending?`Initial placement saved · ${r.pending.objects.length} detections. Review counts against that baseline; then position and finish.`:'No pending trial. Capture & hold, then Start trial.');
+  if(!r.groups.length){box.textContent='No recorded trials yet';return;}
+  for(const g of r.groups){const section=element('section','trial-group');section.append(element('h3','',`${g.session} · ${g.mode} · ${g.trials} trials / ${g.specimens} specimens`));
+    const table=element('table','');const values=[['Correct / extra / missed detections',`${g.tp} / ${g.fp} / ${g.fn}`],['Detection precision',Number.isFinite(g.precision)?fmt(g.precision*100,1)+'%':'—'],['Detection recall',Number.isFinite(g.recall)?fmt(g.recall*100,1)+'%':'—'],['Successful moves / attempts',`${g.motion_successes} / ${g.motion_attempts}`],['Intact frames flagged / scored',`${g.intact_trials_flagged} / ${g.intact_trials_anomaly_scored} (${g.intact_trials} intact trials)`]];
+    for(const [key,title]of [['travel_error_mm','Independent travel'],['independent_stop_error_mm','Independent stop']]){const e=g.errors[key];values.push([title+` (${e.n} measurements)`,e.n?`Bias ${fmt(e.bias)} · MAE ${fmt(e.mae)} · RMS ${fmt(e.rmse)} · worst ${fmt(e.max_absolute)} mm`:'No independent measurements']);}
+    for(const [name,value]of values){const tr=element('tr','');tr.append(element('th','',name),element('td','',value));table.append(tr);}section.append(table,element('p','subtle','Separate group for this model and calibration. Surface IoU requires reviewed masks.'));box.append(section);
+  }
+}catch(e){notify(e.message);}}
+$('refresh-trials').onclick=loadTrials;
+$('record-trial').onclick=async()=>{if(await action('/api/trials',{session:$('trial-session').value,specimen:$('trial-specimen').value,expected:Number($('trial-expected').value),true_positive:Number($('trial-tp').value),surface_review:$('trial-surface').value,condition:$('trial-condition').value,motion_outcome:$('trial-motion').value,commanded_mm:$('trial-command').value,actual_mm:$('trial-actual').value,stop_error_mm:$('trial-stop').value,notes:$('trial-notes').value})){notify('Recording trial; refresh results when complete.');setTimeout(loadTrials,1000);}};
+$('fit-mapping').onclick=async()=>{try{await action('/api/calibration/fit',{points:JSON.parse($('mapping-points').value),max_error_mm:Number($('mapping-max-error').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
+$('fit-belt').onclick=async()=>{try{await action('/api/calibration/belt',{samples:JSON.parse($('belt-samples').value)});settingsLoaded=false;}catch(e){notify(e.message);}};
+
+$('start-trial').onclick=async()=>{if(await action('/api/trials/start'))setTimeout(loadTrials,1000);};

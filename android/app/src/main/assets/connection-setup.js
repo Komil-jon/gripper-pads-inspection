@@ -9,7 +9,7 @@
       el('pair').disabled=false;
       if(result.error){el('connectionStatus').textContent=result.error;show(result.error);return;}
       el('server').value=result.server;
-      el('connectionStatus').textContent='Connected · '+(result.field_inspection_ready?'all three stages ready.':'live detector ready. For all three field-test stages start Start_field_test_server.command on the Mac.');
+      el('connectionStatus').textContent='Connected · '+(result.station_camera?'Studio camera receiver ready. Start preview and Station camera.':result.field_inspection_ready?'all three stages ready.':'live detector ready. For all three field-test stages start Start_field_test_server.command on the Mac.');
       el('useLocalHttp').classList.add('hidden');show('Connection checked and saved.');
     };
     el('pair').onclick=()=>{

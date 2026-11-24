@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const nodes={stationStreamToggle:{},stationStreamStatus:{textContent:''}};
+let frameCallback,frames=0,requests=[],visibility;
+nodes.video={srcObject:{getVideoTracks:()=>[{getSettings:()=>({deviceId:'rear',width:1920,height:1440})}]},requestVideoFrameCallback:cb=>frameCallback=cb};
+const context={window:{AndroidCapture:{stationRequest:(endpoint,body)=>requests.push([endpoint,JSON.parse(body)])}},document:{getElementById:id=>nodes[id],addEventListener:(event,cb)=>visibility=cb},frame:()=>{frames++;return {jpeg:'data:image/jpeg;base64,/9g='};},show:()=>{},setInterval:()=>{},setTimeout:()=>1,clearTimeout:()=>{}};
+vm.createContext(context);vm.runInContext(fs.readFileSync('android/app/src/main/assets/station-camera.js','utf8'),context);
+nodes.stationStreamToggle.onclick();assert.equal(context.window.stationStreaming,true);
+context.window.nativeStation({challenge:'one-use'});
+assert.equal(frames,0,'Do not sample before a newly delivered video frame');
+frameCallback();assert.equal(frames,1);assert.equal(requests[0][0],'frame');assert.equal(requests[0][1].challenge,'one-use');
+context.document.hidden=true;visibility();assert.equal(context.window.stationStreaming,false);
+const studio=fs.readFileSync('web/studio/index.html','utf8');
+for(const id of ['camera-kind','phone-pairing','phone-token','start-trial','record-trial','trial-results','fit-mapping','fit-belt'])assert.ok(studio.includes(`id="${id}"`),id);
+console.log('Station camera fresh-frame UI and control bindings passed');

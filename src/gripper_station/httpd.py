@@ -74,6 +74,14 @@ def make_handler(studio):
                     return self.respond(200, local.read_bytes(), mimetypes.guess_type(str(local))[0] or "application/octet-stream")
                 if path == "/api/state":
                     return self.respond(200, studio.snapshot())
+                if path in ('/api/trials', '/api/trials.csv'):
+                    from .evaluation import trials, summary, csv_bytes
+                    rows = trials(studio)
+                    if path.endswith('.csv'):
+                        return self.respond(200, csv_bytes(rows), 'text/csv', 'station-trials.csv')
+                    pending = studio.output / 'trial-pending.json'
+                    return self.respond(200, {'rows': rows, 'groups': summary(rows),
+                        'pending': json.loads(pending.read_text())['inspection'] if pending.exists() else None})
                 if path == "/health":
                     return self.respond(200, {"ready": True, "mode": studio.state["mode"], "busy": studio.state["busy"]})
                 if path == "/api/ports":
@@ -185,7 +193,49 @@ def make_handler(studio):
                         raise ValueError("Disconnect the camera before inspecting an uploaded photo")
                     studio.submit("inspecting", lambda: studio.inspect(image, "uploaded_photo"))
                 elif path == "/api/camera/connect":
-                    studio.submit("connecting_camera", lambda: studio.start_camera(payload.get("index", 0), payload.get("live_detection", True) is True))
+                    if payload.get('kind', 'usb') == 'phone':
+                        studio.submit('connecting_camera', lambda: studio.start_phone(live=payload.get('live_detection', True) is True))
+                    elif payload.get('kind', 'usb') == 'usb':
+                        studio.submit("connecting_camera", lambda: studio.start_camera(payload.get("index", 0), payload.get("live_detection", True) is True))
+                    else:
+                        raise ValueError('Choose USB or phone camera')
+                elif path == '/api/trials':
+                    from .evaluation import record_trial
+                    studio.submit('recording_trial', lambda: record_trial(studio, payload))
+                elif path == '/api/trials/start':
+                    from .evaluation import begin_trial
+                    studio.submit('starting_trial', lambda: begin_trial(studio))
+                elif path == '/api/calibration/fit':
+                    from .calibration import calibrate
+                    from copy import deepcopy
+                    if studio.state['busy']:
+                        raise StationBusy('Finish the current operation before calibration')
+                    if not studio.frame or studio.state['camera']['source'] != 'camera_capture':
+                        raise ValueError('Capture & hold a frame before calibration')
+                    points = payload['points']
+                    if points['image_size_px'] != list(studio.frame.size):
+                        raise ValueError('Calibration must match the held stream resolution')
+                    config = deepcopy(studio.config)
+                    config['camera'] = calibrate(points, float(payload['max_error_mm']))
+                    if studio.phone:
+                        config['camera']['input_source'] = 'phone:' + str(studio.state['camera'].get('camera_id'))
+                    config.setdefault('positioning', {})['stop_line'] = None
+                    studio.update_config(config)
+                elif path == '/api/calibration/belt':
+                    from copy import deepcopy
+                    if studio.state['busy']:
+                        raise StationBusy('Finish motion before changing calibration')
+                    samples = payload['samples']
+                    if not isinstance(samples, list) or not 3 <= len(samples) <= 100:
+                        raise ValueError('Provide 3–100 independent pulse/displacement measurements')
+                    from .planning import positive
+                    distances = [positive(s['actual_mm'], 'measured displacement') for s in samples]
+                    pulses = [s['pulses'] for s in samples]
+                    if any(type(p) is not int or p <= 0 for p in pulses):
+                        raise ValueError('Pulse counts must be positive integers')
+                    config = deepcopy(studio.config)
+                    config['conveyor'].update(calibrated=True, pulses_per_mm=sum(pulses)/sum(distances), calibration_samples=samples)
+                    studio.update_config(config)
                 elif path == "/api/camera/disconnect":
                     studio.submit("disconnecting_camera", studio.disconnect_camera)
                 elif path == "/api/camera/capture":
