@@ -153,7 +153,7 @@ async function init(){
   $('lighting').value=state.lighting;
   for(const p of plan.catalog){const d=document.createElement('div');d.className='entry';const img=document.createElement('img');img.src=p.reference;img.alt=p.name;const info=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span'),code=document.createElement('code');b.textContent=p.pad_id;span.textContent=p.name;code.textContent=p.filename;info.append(b,span,document.createElement('br'),code);d.append(img,info);$('catalog').append(d);}
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-  $('pair').onclick=()=>{bridge.setConfig($('server').value,$('token').value);show('Connection saved. Start the camera and try a capture.');};
+  window.ConnectionSetup.init(bridge);
   $('saveSetup').onclick=()=>{for(const b of plan.backgrounds)state.backgrounds[b]=$('bg-'+b).value.trim();state.lighting=$('lighting').value;persist();renderTask();show('Collection setup saved.');};
   $('showGuide').onchange=()=>renderTask();
   $('lighting').onchange=()=>{state.lighting=$('lighting').value;persist();};
@@ -166,6 +166,7 @@ async function init(){
   $('newSession').onclick=()=>{if(review)return show('Save or retake the current frame first.');state.session_id='session-'+id();persist();renderTask();show('New session started. Existing photos remain saved.');};
   $('export').onclick=()=>{persist();bridge.exportDataset();};
   if(window.FieldTest)window.FieldTest.init();
+  if(typeof bridge.testConnection==='function')tab('field');
   persist();renderTask();setInterval(liveTick,1200);setInterval(()=>{try{const t=bridge.getTilt();$('tilt').textContent=Number.isFinite(t)?'Approx. tilt '+Math.round(t)+'°':'Tilt unavailable';}catch(_){}},1000);
 }
 init().catch(e=>show('Setup failed: '+e.message));

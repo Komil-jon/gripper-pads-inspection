@@ -1,6 +1,30 @@
 # Gripper Capture — Android data collection
 
-Version 0.4.1 · 23 November 2026
+Released installer: 0.4.1 · 23 November 2026
+
+## 0.4.2 development draft — 24 November 2026
+
+This branch prepares the following changes. **An updated APK has not been built or installed on the phone:** the local build workspace disconnected during implementation. The Java networking changes still require compilation and device checks. The JavaScript workflow fixtures passed in a JavaScript isolate using filesystem/VM adapters, rather than an actual Android WebView.
+
+- The Mac launcher serves plain HTTP. A TLS packet-header error can indicate that `https://` was used against it. In the existing app enter `http://<Mac-IP>:8766` and the same token. The exact phone configuration has not been inspected, so this remains a likely diagnosis.
+- **Save & test connection** checks the authenticated `/health` response before replacing the saved connection. It distinguishes detector-only operation from all-three-stage readiness. Redirects are not followed. Bare local IPv4 addresses and `.local` names expand to HTTP on port 8766. Explicit HTTPS remains HTTPS: a separate user-clicked correction is offered only for local addresses on port 8766; certificate verification is never bypassed.
+- Field test opens first. A dated test name is filled automatically, 50 remains the default target, and extra setup details are optional. Fixed-mount confirmation remains required; lighting is recorded separately.
+- P01–P10 keep their existing geometry IDs and reference pictures. Select a material and physical copy letter once; IDs follow the existing `PLA/RESIN/FLEX-Pxx-A` convention (`FLEX80` for Flexible 80A v2). New specimen conditions default to **unknown**. Saved specimens and the last scene persist for reuse in any order. Other design names remain possible.
+- **Next trial · keep these pads** clears scene notes, keeps the selected specimens and requires another pre-analysis confirmation. It leaves stage reviews pending; it never fills in success ratings. Original-save-before-inference and failed/excluded trial retention are unchanged.
+- The owner's 24 November inventory photograph is not a catalog ordering or a material/condition label. Several pieces show their mounting sides; no per-object P01–P10 or resin-grade mapping has been inferred from it. Match pictures and confirm actual material once, and keep physical A/B identifiers attached to the same objects. A count of 50 still means photo trials, not an asserted 50 distinct specimens.
+
+Pending build validation:
+
+```sh
+node tests/test_field_ui.cjs
+node tests/test_connection_ui.cjs
+mkdir -p /tmp/gripper-server-address-test
+javac -d /tmp/gripper-server-address-test android/app/src/main/java/uk/ac/bham/grippercapture/ServerAddress.java tests/ServerAddressTest.java
+java -cp /tmp/gripper-server-address-test ServerAddressTest
+ANDROID_HOME=/path/to/android-sdk bash scripts/build_android_sdk.sh --standalone-field-test
+```
+
+Build 0.4.2 with the **same signing keystore used for the 0.4.1 standalone APK**, retaining `uk.ac.bham.grippercapture.fieldtest`, to update that app with its captures intact. Do not replace the keystore or ask the owner to uninstall to resolve an update failure. Check APK signature/version/assets, HTTP pairing, wrong-token handling, all-stage readiness, remembered IDs, Camera2 capture and export on the A55 before distributing it.
 
 ## If Android says “App not installed”
 
