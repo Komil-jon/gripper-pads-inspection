@@ -218,3 +218,7 @@ textarea { width: 100%; min-height: 300px; resize: vertical; margin-top: 10px; f
 
 .field-image-editor img{display:none}
 .trial-results{overflow-x:auto}.trial-group{padding:16px 0;border-top:1px solid #444}.trial-group table{width:100%;border-collapse:collapse}.trial-group th,.trial-group td{text-align:left;padding:10px;border-bottom:1px solid #3b3b3b}.trial-group th{font-weight:500;color:#bbb}.trial-group h3{font-size:16px}#mapping-points,#belt-samples{width:100%;min-height:130px;background:#191919;color:#ddd;border:1px solid #555;padding:12px;font:13px monospace}#phone-token{width:100%}
+/* Trial list on the dark theme: the earlier rule set a white background under the inherited white text. */
+.field-trial-list button { color: var(--ink); background: var(--quiet); border-color: var(--line); font-size: 12px; }
+.field-trial-list button:hover { border-color: #ffe4b56b; }
+.field-trial-list button.active { color: #2a2015; background: var(--gold-light); border-color: var(--gold-light); }

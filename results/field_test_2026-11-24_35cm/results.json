@@ -1,19 +1,19 @@
 {
   "label_status": "draft",
   "reference_file": "results/field_test_2026-11-24_35cm/labels/reference_reviews_DRAFT.json",
-  "reference_file_sha256": "4a0ec77ad335c6d11b2a638f2558809b74340cbfd6b705b8392e923c4b6bd6b0",
+  "reference_file_sha256": "82b45570a9c48fab531e48df0ba00dd061bcef511610046b7e3989e4631f4fe9",
   "manifest": {
     "session_id": "field_26d4c6e5-9933-4a0b-b10d-29bce7d085c2",
     "session_name": "Conveyor test \u00b7 2026-11-24",
     "source_zip_sha256": "1ac5f77b14d6908b08a2f1b6e55601624410513ff6798ab993f1d9ae3e5af492",
     "raw_folder": "data/field_tests/2026-11-24_35cm_raw",
     "camera_height_cm": 35,
-    "plan_note": "Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture.",
+    "plan_note": "Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture. Photo 19 is not a target pad (owner confirmed after comparison with the P10 design reference and the P10 training photos); it is treated as a non-target photo.",
     "order_evidence": "trial_index is contiguous 1..N and capture timestamps strictly increase with it; every image SHA-256 matches its phone metadata. The app recorded a placeholder specimen for every photo, so specimen identity comes from the owner-confirmed plan.",
     "photos": 50,
-    "target_photos": 40,
-    "negative_photos": 10,
-    "physical_specimens": 37,
+    "target_photos": 39,
+    "negative_photos": 11,
+    "physical_specimens": 36,
     "damaged_specimens": [
       "FLEX80-P01-A",
       "FLEX80-P02-A",
@@ -58,15 +58,15 @@
       "reference_metrics": {
         "tp": 38,
         "fp": 2,
-        "fn": 2,
+        "fn": 1,
         "precision": 0.95,
-        "recall": 0.95,
-        "f1": 0.95,
+        "recall": 0.9743589743589743,
+        "f1": 0.9620253164556962,
         "label_status": "draft",
-        "body_iou_mean": 0.903152837060316,
-        "contact_iou_mean": 0.730475025733959,
-        "body_iou_images": 40,
-        "contact_iou_images": 40
+        "body_iou_mean": 0.9263106021131446,
+        "contact_iou_mean": 0.7492051545989324,
+        "body_iou_images": 39,
+        "contact_iou_images": 39
       },
       "patchcore": {
         "scored_surfaces_target_photos": 39,
@@ -126,15 +126,15 @@
       "reference_metrics": {
         "tp": 38,
         "fp": 7,
-        "fn": 2,
+        "fn": 1,
         "precision": 0.8444444444444444,
-        "recall": 0.95,
-        "f1": 0.8941176470588236,
+        "recall": 0.9743589743589743,
+        "f1": 0.9047619047619048,
         "label_status": "draft",
-        "body_iou_mean": 0.847279485348065,
-        "contact_iou_mean": 0.6956585746183577,
-        "body_iou_images": 40,
-        "contact_iou_images": 40
+        "body_iou_mean": 0.8690046003569899,
+        "contact_iou_mean": 0.7134959739675463,
+        "body_iou_images": 39,
+        "contact_iou_images": 39
       },
       "patchcore": {
         "scored_surfaces_target_photos": 43,
@@ -194,15 +194,15 @@
       "reference_metrics": {
         "tp": 39,
         "fp": 8,
-        "fn": 1,
+        "fn": 0,
         "precision": 0.8297872340425532,
-        "recall": 0.975,
-        "f1": 0.896551724137931,
+        "recall": 1.0,
+        "f1": 0.9069767441860465,
         "label_status": "draft",
-        "body_iou_mean": 0.8564851267613293,
-        "contact_iou_mean": 0.6996626939197677,
-        "body_iou_images": 40,
-        "contact_iou_images": 40
+        "body_iou_mean": 0.8784462838577733,
+        "contact_iou_mean": 0.7176027629946335,
+        "body_iou_images": 39,
+        "contact_iou_images": 39
       },
       "patchcore": {
         "scored_surfaces_target_photos": 46,

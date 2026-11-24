@@ -38,7 +38,7 @@ Validate the fitted scale on additional travels not used for fitting, at represe
 
 **Stop line:** With measured camera and belt calibration loaded, hold a frame and pick two physical side marks spanning the belt. Set clearance/tolerance larger than the independently measured uncertainty and pulse resolution. The leading edge targets the line minus clearance. Verify laser run-in/clearance if a scan is planned. The existing firmware handshake and measured-calibration gates still apply. Arduino ACK/DONE confirms pulses, not actual millimetres. Direct live laser acquisition remains unavailable until its SDK adapter is validated.
 
-## Proposed 36-run pilot
+## Proposed pilot (now 40 runs: see [station-calibration-procedure.md](station-calibration-procedure.md))
 
 Use the ten original designs at three planned placements each (30 runs), then each of the two new textured specimens at those three placements (6 runs). Label each physical specimen and material; record which are repeated observations. This is 36 placements, not 36 independent physical specimens. If different materials/copies are the main comparison, rebalance the plan before collecting data. Use three placements covering the real working width/starting distances, include realistic rotations, and randomise the order. Add empty-belt/non-target trials separately if time permits.
 

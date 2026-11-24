@@ -210,7 +210,7 @@ def main():
     lines += ['', '![Stop error](stop_error.png)', '',
               '## What this pilot can and cannot claim', '',
               '- It shows whether the camera-guided stop works on this bench, with these specimens and settings, and exposes failure modes.',
-              '- Placements of the same specimen are repeated measures, not independent specimens; per-placement and per-specimen groups have only 3 or 12 runs.',
+              '- Placements of the same specimen are repeated measures, not independent specimens; per-specimen groups have only 3–5 runs and per-placement groups 2–12.',
               '- The 95% intervals are wide at this sample size; they bound the bias only for this session and setup.',
               '- It does not establish long-term repeatability, other belt loads/speeds, other camera mounts, or industrial accuracy.',
               '- Detection counts are operator-matched in the held frame, not a box-IoU benchmark.']

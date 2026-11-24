@@ -391,6 +391,7 @@ def report(args):
              f'{manifest["physical_specimens"]} physical specimens ({manifest["repeat_views"]} repeat views of PLA P01–P03) '
              f'and {manifest["negative_photos"]} negatives (station parts/non-target objects, no pad).',
              f'- Damaged (scratched by the owner): {", ".join(manifest["damaged_specimens"])}. All others intact.',
+             f'- Capture-plan notes: {manifest.get("plan_note", "")}',
              f'- Phone fixed above the conveyor at {manifest["camera_height_cm"]} cm (scanCONTROL 2700-100 working distance); '
              'batch 1 was about 43 cm. Native 3000 × 4000 JPEGs, phone torch on.',
              f'- Original ZIP SHA-256 `{manifest["source_zip_sha256"]}`; per-image hashes in '
@@ -512,13 +513,15 @@ def report(args):
     if comparison:
         base = sum(int(r['baseline_detections_768']) >= 1 for r in comparison if r.get('baseline_detections_768'))
         lines += ['## Comparison with batch 1 (about 43 cm)', '',
-                  f'Same 37 specimens in the same order. Batch 1 saved phone results at input 768, confidence 0.75: '
-                  f'{base}/37 specimens with a detection (reproduced here from the batch-1 ZIP). Batch 1 also gave 34/37 '
-                  'draft-reference matches at input 1280 (detector-only diagnostic, unreviewed labels).', '',
+                  f'Same {len(comparison)} target specimens in the same order (batch 1 had 37 photos; its photo 19 is the '
+                  'same out-of-catalogue part, so it is excluded here as well). Batch 1 saved phone results at input 768, '
+                  f'confidence 0.75: {base}/{len(comparison)} of these specimens had a detection (reproduced from the batch-1 '
+                  'ZIP). Batch 1 also reported 34/37 draft-reference matches at input 1280 (detector-only diagnostic, '
+                  'unreviewed labels, including that part).', '',
                   '| Input | Batch 1 (43 cm) specimens detected | This batch (35 cm), first views detected |', '| --- | --- | --- |']
         for s in sizes:
             new = sum(int(r.get(f'detections_35cm_{s}') or 0) >= 1 for r in comparison)
-            lines.append(f'| {s} | {base if s == "768" else ("34 (draft match)" if s == "1280" else "not run")} | {new} / {len(comparison)} |')
+            lines.append(f'| {s} | {base if s == "768" else ("34/37 draft matches (incl. photo-19 part)" if s == "1280" else "not run")} | {new} / {len(comparison)} |')
         lines += ['', 'Camera height, scene framing, session and the condition of three specimens all changed between '
                   'batches, so the improvement cannot be attributed to camera height alone. The controlled comparison '
                   'is between input sizes on the same new photos.', '']
@@ -536,7 +539,8 @@ def report(args):
                          f'{r.get("tp_" + tag, "—")}-{r.get("fp_" + tag, "—")}-{r.get("fn_" + tag, "—")}')
         lines.append(f'| {c} | ' + ' | '.join(cells) + ' |')
     lines += ['', '## Limitations', '',
-              '- One session, one camera position and lighting; 37 physical specimens (40 pad photos); 10 negatives.',
+              f'- One session, one camera position and lighting; {manifest["physical_specimens"]} physical specimens '
+              f'({manifest["target_photos"]} pad photos); {manifest["negative_photos"]} non-target photos.',
               '- Three damaged specimens, all Flexible 80A v2; damage sensitivity is not established.',
               '- ' + ('Reference labels reviewed by the owner.' if status == 'reviewed' else
                       'Reference labels are unreviewed drafts; reference-based numbers are provisional.'),

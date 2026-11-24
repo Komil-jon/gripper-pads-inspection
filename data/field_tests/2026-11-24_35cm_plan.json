@@ -1,14 +1,130 @@
 {
-  "session": "Conveyor test · 2026-11-24 (second batch, 35 cm)",
+  "session": "Conveyor test \u00b7 2026-11-24 (second batch, 35 cm)",
   "camera_height_cm": 35,
-  "note": "Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture.",
+  "note": "Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture. Photo 19 is not a target pad (owner confirmed after comparison with the P10 design reference and the P10 training photos); it is treated as a non-target photo.",
   "groups": [
-    {"trials": [1, 9], "material": "PLA", "prefix": "PLA", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09"], "condition": "intact"},
-    {"trials": [10, 19], "material": "Grey resin", "prefix": "RESIN", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10"], "condition": "intact"},
-    {"trials": [20, 22], "material": "Flexible 80A v2", "prefix": "FLEX80", "pads": ["P01", "P02", "P03"], "condition": "damaged", "note": "Scratched by the owner before capture"},
-    {"trials": [23, 27], "material": "Flexible 80A v2", "prefix": "FLEX80", "pads": ["P04", "P05", "P06", "P07", "P08"], "condition": "intact"},
-    {"trials": [28, 37], "material": "Flexible 50A", "prefix": "FLEX", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10"], "condition": "intact"},
-    {"trials": [38, 40], "material": "PLA", "prefix": "PLA", "pads": ["P01", "P02", "P03"], "condition": "intact", "note": "Repeat view of a specimen already photographed"},
-    {"trials": [41, 50], "condition": "negative", "note": "Station part / non-target object; no pad present"}
+    {
+      "trials": [
+        1,
+        9
+      ],
+      "material": "PLA",
+      "prefix": "PLA",
+      "pads": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "condition": "intact"
+    },
+    {
+      "trials": [
+        10,
+        18
+      ],
+      "material": "Grey resin",
+      "prefix": "RESIN",
+      "pads": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "condition": "intact"
+    },
+    {
+      "trials": [
+        19,
+        19
+      ],
+      "condition": "negative",
+      "note": "Out-of-catalogue part (curved, perforated, hooked). Recorded as Grey resin P10 in the capture plan of both batches; owner confirmed on 24 November 2026 it is not a target pad."
+    },
+    {
+      "trials": [
+        20,
+        22
+      ],
+      "material": "Flexible 80A v2",
+      "prefix": "FLEX80",
+      "pads": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "condition": "damaged",
+      "note": "Scratched by the owner before capture"
+    },
+    {
+      "trials": [
+        23,
+        27
+      ],
+      "material": "Flexible 80A v2",
+      "prefix": "FLEX80",
+      "pads": [
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "condition": "intact"
+    },
+    {
+      "trials": [
+        28,
+        37
+      ],
+      "material": "Flexible 50A",
+      "prefix": "FLEX",
+      "pads": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10"
+      ],
+      "condition": "intact"
+    },
+    {
+      "trials": [
+        38,
+        40
+      ],
+      "material": "PLA",
+      "prefix": "PLA",
+      "pads": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "condition": "intact",
+      "note": "Repeat view of a specimen already photographed"
+    },
+    {
+      "trials": [
+        41,
+        50
+      ],
+      "condition": "negative",
+      "note": "Station part / non-target object; no pad present"
+    }
   ]
 }

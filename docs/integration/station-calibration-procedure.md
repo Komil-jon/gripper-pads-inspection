@@ -75,9 +75,9 @@ The existing move tool needs a scale before it moves, so use the bounded commiss
 3. **Clearance** must exceed camera check max error + tolerance (Studio enforces this); add 1 mm margin. My clearance: ______ mm.
 4. Mark the physical **target line** = stop line minus clearance on the rail rule. Stop errors are measured from this target, so its position must be measured with the caliper.
 
-## 4. Positioning pilot (36 scored trials)
+## 4. Positioning pilot (40 scored trials)
 
-Run sheet: [positioning_pilot_run_sheet.csv](positioning_pilot_run_sheet.csv) (random order, seed 20261125): 10 original designs P01–P10 + 2 textured specimens (TEX1, TEX2) × placements A/B/C. Write each specimen's material and copy ID on the sheet.
+Run sheet: [positioning_pilot_run_sheet.csv](positioning_pilot_run_sheet.csv) (random order, seed 20261125): 10 original designs P01–P10 at placements A/B/C (30 runs) + 2 textured specimens (TEX1, TEX2) at placements A–E (10 runs). Placements D and E are near the belt edges. Write each specimen's material and copy ID on the sheet.
 
 **Freeze for the session:** camera and stream size, lighting, models, confidence 0.75, segmentation/PatchCore thresholds, mapping, belt scale, approach speed, clearance and tolerance. Start a new Studio session ID (for example `pilot-35cm-<date>`). If anything changes, start a new session; never pool.
 
@@ -102,7 +102,7 @@ Export the Trials CSV from Studio and the station configuration (Calibration →
 
 It reports detection TP/FP/FN with Wilson 95% intervals, motion successes/attempts, signed bias (95% t-interval), MAE, RMSE, sample SD, max |error| and n for stop error, belt validation errors and camera check max/RMS, plus a stop-error plot.
 
-**What 36 runs can claim:** feasibility and failure modes of this bench, with this camera, specimens and settings in one session, with a bias interval roughly ±(2 × SD / 6) wide. They cannot establish long-term repeatability, other loads/speeds/mounts, specimen-independent accuracy (runs of one specimen are repeated measures) or industrial capability.
+**What 40 runs can claim:** feasibility and failure modes of this bench, with this camera, specimens and settings in one session, with a bias interval roughly ±(2 × SD / √40) ≈ ±0.32 SD wide. They cannot establish long-term repeatability, other loads/speeds/mounts, specimen-independent accuracy (runs of one specimen are repeated measures) or industrial capability.
 
 ## Record sheet
 

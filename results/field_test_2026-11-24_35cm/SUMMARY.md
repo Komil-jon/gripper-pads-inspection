@@ -4,8 +4,9 @@
 
 ## Setup
 
-- 50 photos from one session: 40 pad photos of 37 physical specimens (3 repeat views of PLA P01–P03) and 10 negatives (station parts/non-target objects, no pad).
+- 50 photos from one session: 39 pad photos of 36 physical specimens (3 repeat views of PLA P01–P03) and 11 negatives (station parts/non-target objects, no pad).
 - Damaged (scratched by the owner): FLEX80-P01-A, FLEX80-P02-A, FLEX80-P03-A. All others intact.
+- Capture-plan notes: Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture. Photo 19 is not a target pad (owner confirmed after comparison with the P10 design reference and the P10 training photos); it is treated as a non-target photo.
 - Phone fixed above the conveyor at 35 cm (scanCONTROL 2700-100 working distance); batch 1 was about 43 cm. Native 3000 × 4000 JPEGs, phone torch on.
 - Original ZIP SHA-256 `1ac5f77b14d6908b08a2f1b6e55601624410513ff6798ab993f1d9ae3e5af492`; per-image hashes in `data/field_tests/2026-11-24_35cm_manifest.csv`. Specimen identity applied by capture order (contiguous trial index, strictly increasing timestamps), confirmed by the owner.
 - Models (active `weights/v3`, run `v3_20261103_215402_853144`): detector `f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f`, U-Net `7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290`, PatchCore `47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed`.
@@ -18,17 +19,17 @@ Detected / missed are pad photos; FP = extra boxes. Matched at box IoU ≥ 0.5 t
 | Material | Photos (specimens) | 768: det / miss / FP | 1024: det / miss / FP | 1280: det / miss / FP |
 | --- | --- | --- | --- | --- |
 | PLA | 12 (9) | 12 / 0 / 1 | 12 / 0 / 4 | 12 / 0 / 3 |
-| Grey resin | 10 (10) | 9 / 1 / 0 | 9 / 1 / 0 | 9 / 1 / 1 |
+| Grey resin | 9 (9) | 9 / 0 / 0 | 9 / 0 / 0 | 9 / 0 / 1 |
 | Flexible 80A v2 | 8 (8) | 8 / 0 / 0 | 8 / 0 / 1 | 8 / 0 / 3 |
 | Flexible 50A | 10 (10) | 9 / 1 / 0 | 9 / 1 / 0 | 10 / 0 / 0 |
-| **ALL TARGET PHOTOS** | 40 (37) | 38 / 2 / 1 | 38 / 2 / 5 | 39 / 1 / 7 |
-| **NEGATIVES (no pad)** | 10 (0) | — / — / 1 (1 photos) | — / — / 2 (2 photos) | — / — / 1 (1 photos) |
+| **ALL TARGET PHOTOS** | 39 (36) | 38 / 1 / 1 | 38 / 1 / 5 | 39 / 0 / 7 |
+| **NEGATIVES (no pad)** | 11 (0) | — / — / 1 (1 photos) | — / — / 2 (2 photos) | — / — / 1 (1 photos) |
 
 | Input | TP | FP | FN | Precision | Recall | F1 | Body IoU (n) | Contact IoU (n) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 768 | 38 | 2 | 2 | 0.950 | 0.950 | 0.950 | 0.903 (40) | 0.730 (40) |
-| 1024 | 38 | 7 | 2 | 0.844 | 0.950 | 0.894 | 0.847 (40) | 0.696 (40) |
-| 1280 | 39 | 8 | 1 | 0.830 | 0.975 | 0.897 | 0.856 (40) | 0.700 (40) |
+| 768 | 38 | 2 | 1 | 0.950 | 0.974 | 0.962 | 0.926 (39) | 0.749 (39) |
+| 1024 | 38 | 7 | 1 | 0.844 | 0.974 | 0.905 | 0.869 (39) | 0.713 (39) |
+| 1280 | 39 | 8 | 0 | 0.830 | 1.000 | 0.907 | 0.878 (39) | 0.718 (39) |
 
 Precision/recall count every box on all 50 photos (negatives included). IoU is full-image union IoU per pad photo (extra predicted regions and missed labelled regions included), averaged over labelled pad photos. Draft contact outlines are only the body outline shrunk inwards, so the draft contact IoU is not meaningful until contact faces are redrawn.
 
@@ -129,13 +130,13 @@ The first sequential analysis run (one size after another) also recorded times (
 
 ## Comparison with batch 1 (about 43 cm)
 
-Same 37 specimens in the same order. Batch 1 saved phone results at input 768, confidence 0.75: 22/37 specimens with a detection (reproduced here from the batch-1 ZIP). Batch 1 also gave 34/37 draft-reference matches at input 1280 (detector-only diagnostic, unreviewed labels).
+Same 36 target specimens in the same order (batch 1 had 37 photos; its photo 19 is the same out-of-catalogue part, so it is excluded here as well). Batch 1 saved phone results at input 768, confidence 0.75: 22/36 of these specimens had a detection (reproduced from the batch-1 ZIP). Batch 1 also reported 34/37 draft-reference matches at input 1280 (detector-only diagnostic, unreviewed labels, including that part).
 
 | Input | Batch 1 (43 cm) specimens detected | This batch (35 cm), first views detected |
 | --- | --- | --- |
-| 768 | 22 | 35 / 37 |
-| 1024 | not run | 35 / 37 |
-| 1280 | 34 (draft match) | 36 / 37 |
+| 768 | 22 | 35 / 36 |
+| 1024 | not run | 35 / 36 |
+| 1280 | 34/37 draft matches (incl. photo-19 part) | 36 / 36 |
 
 Camera height, scene framing, session and the condition of three specimens all changed between batches, so the improvement cannot be attributed to camera height alone. The controlled comparison is between input sizes on the same new photos.
 
@@ -145,24 +146,24 @@ Candidates generated once at confidence 0.25 per input size and filtered. Explor
 
 | Confidence | 768: target photos with box / negative boxes / TP-FP-FN | 1024: target photos with box / negative boxes / TP-FP-FN | 1280: target photos with box / negative boxes / TP-FP-FN |
 | --- | --- | --- | --- |
-| 0.25 | 40 / 29 / 39-144-1 | 40 / 32 / 39-169-1 | 40 / 42 / 39-215-1 |
-| 0.3 | 40 / 25 / 39-121-1 | 40 / 29 / 39-138-1 | 40 / 33 / 39-175-1 |
-| 0.35 | 40 / 22 / 39-104-1 | 40 / 28 / 39-116-1 | 40 / 29 / 39-136-1 |
-| 0.4 | 40 / 20 / 39-89-1 | 40 / 26 / 39-99-1 | 40 / 18 / 39-99-1 |
-| 0.45 | 40 / 11 / 39-62-1 | 40 / 21 / 39-80-1 | 40 / 12 / 39-77-1 |
-| 0.5 | 40 / 8 / 39-44-1 | 40 / 17 / 39-60-1 | 39 / 7 / 39-56-1 |
-| 0.55 | 39 / 5 / 39-37-1 | 40 / 16 / 39-52-1 | 39 / 5 / 39-41-1 |
-| 0.6 | 39 / 3 / 39-31-1 | 38 / 13 / 38-44-2 | 39 / 5 / 39-31-1 |
-| 0.65 | 39 / 3 / 39-22-1 | 38 / 10 / 38-34-2 | 39 / 4 / 39-22-1 |
-| 0.7 | 39 / 2 / 39-9-1 | 38 / 7 / 38-18-2 | 39 / 4 / 39-16-1 |
-| 0.75 | 38 / 1 / 38-2-2 | 38 / 2 / 38-7-2 | 39 / 1 / 39-8-1 |
-| 0.8 | 36 / 0 / 36-0-4 | 38 / 1 / 38-1-2 | 39 / 1 / 39-6-1 |
-| 0.85 | 34 / 0 / 34-0-6 | 38 / 1 / 38-1-2 | 37 / 0 / 37-5-3 |
-| 0.9 | 29 / 0 / 29-0-11 | 38 / 0 / 38-0-2 | 33 / 0 / 33-0-7 |
+| 0.25 | 39 / 32 / 39-144-0 | 39 / 36 / 39-169-0 | 39 / 43 / 39-215-0 |
+| 0.3 | 39 / 26 / 39-121-0 | 39 / 32 / 39-138-0 | 39 / 34 / 39-175-0 |
+| 0.35 | 39 / 23 / 39-104-0 | 39 / 30 / 39-116-0 | 39 / 30 / 39-136-0 |
+| 0.4 | 39 / 21 / 39-89-0 | 39 / 28 / 39-99-0 | 39 / 19 / 39-99-0 |
+| 0.45 | 39 / 12 / 39-62-0 | 39 / 23 / 39-80-0 | 39 / 13 / 39-77-0 |
+| 0.5 | 39 / 9 / 39-44-0 | 39 / 18 / 39-60-0 | 39 / 7 / 39-56-0 |
+| 0.55 | 39 / 5 / 39-37-0 | 39 / 17 / 39-52-0 | 39 / 5 / 39-41-0 |
+| 0.6 | 39 / 3 / 39-31-0 | 38 / 13 / 38-44-1 | 39 / 5 / 39-31-0 |
+| 0.65 | 39 / 3 / 39-22-0 | 38 / 10 / 38-34-1 | 39 / 4 / 39-22-0 |
+| 0.7 | 39 / 2 / 39-9-0 | 38 / 7 / 38-18-1 | 39 / 4 / 39-16-0 |
+| 0.75 | 38 / 1 / 38-2-1 | 38 / 2 / 38-7-1 | 39 / 1 / 39-8-0 |
+| 0.8 | 36 / 0 / 36-0-3 | 38 / 1 / 38-1-1 | 39 / 1 / 39-6-0 |
+| 0.85 | 34 / 0 / 34-0-5 | 38 / 1 / 38-1-1 | 37 / 0 / 37-5-2 |
+| 0.9 | 29 / 0 / 29-0-10 | 38 / 0 / 38-0-1 | 33 / 0 / 33-0-6 |
 
 ## Limitations
 
-- One session, one camera position and lighting; 37 physical specimens (40 pad photos); 10 negatives.
+- One session, one camera position and lighting; 36 physical specimens (39 pad photos); 11 non-target photos.
 - Three damaged specimens, all Flexible 80A v2; damage sensitivity is not established.
 - Reference labels are unreviewed drafts; reference-based numbers are provisional.
 - Specimens and settings overlap with earlier development work; this is not an untouched held-out test.

@@ -5,7 +5,8 @@ Second conveyor batch with the phone fixed 35 cm above the belt (scanCONTROL 270
 ## Data
 
 - Original phone ZIP: `Gripper_field_test_1795532562359.zip`, SHA-256 `1ac5f77b14d6908b08a2f1b6e55601624410513ff6798ab993f1d9ae3e5af492` (167 MB; above GitHub's 100 MB file limit, so the ZIP itself is not in Git). Its unzipped contents are in [data/field_tests/2026-11-24_35cm_raw/](../data/field_tests/2026-11-24_35cm_raw/), checked byte-identical to the ZIP entries.
-- The session was recorded with a placeholder specimen (`PLA-P01-A`, condition unknown) on every photo. Specimen identity was applied afterwards by capture order: trial indices 1–50 are contiguous and capture timestamps strictly increase with them. The visible sequence did not match the first written plan; I checked it photo by photo and confirmed the order: PLA P01–P09, grey resin P01–P10, Flexible 80A v2 P01–P03 (scratched), P04–P08, Flexible 50A P01–P10, PLA P01–P03 repeats, then 10 negatives. This matches batch 1's order for photos 1–37.
+- The session was recorded with a placeholder specimen (`PLA-P01-A`, condition unknown) on every photo. Specimen identity was applied afterwards by capture order: trial indices 1–50 are contiguous and capture timestamps strictly increase with them. The visible sequence did not match the first written plan; I checked it photo by photo and confirmed the order: PLA P01–P09, grey resin P01–P09, an out-of-catalogue part (photo 19, see below), Flexible 80A v2 P01–P03 (scratched), P04–P08, Flexible 50A P01–P10, PLA P01–P03 repeats, then 10 negatives. This matches batch 1's order for photos 1–37.
+- Photo 19 was registered as grey resin P10 in both batches, but it is a curved, perforated part with a hook. Grey resin P10 in the training photos is a plain V-groove block (4 scenes, all labelled as target pads). I confirmed it is not a target pad, so photo 19 is treated as a non-target photo: 36 physical specimens in 39 pad photos, plus 11 non-target photos.
 - Manifest: [2026-11-24_35cm_manifest.csv](../data/field_tests/2026-11-24_35cm_manifest.csv) / `.json` (trial, specimen, material, condition, repeat index, negative flag, SHA-256), built by `scripts/build_field_test_manifest.py` from [the plan](../data/field_tests/2026-11-24_35cm_plan.json).
 
 ## Reproduce
@@ -33,7 +34,7 @@ The draft labels in `results/field_test_2026-11-24_35cm/labels/reference_reviews
    - Contact: choose draw mode **contact**, **Clear selected geometry**, and trace the visible contact face only. Exclude mounting flanges, lips and side walls. If no contact face is visible, leave it empty.
    - Tick **I checked every reference box and the target count**, **I checked this object's body outline** and **I checked this object's visible contact outline**. Only ticked items are used.
    - **Save independent labels**, then **Next**.
-8. For trials 41–50 (no pads): keep zero objects, set the condition to unknown, tick **I checked every reference box and the target count** and save. Every model box on these photos then counts as a false positive.
+8. For trials 19 and 41–50 (no pads): keep zero objects, set the condition to unknown, tick **I checked every reference box and the target count** and save. Every model box on these photos then counts as a false positive.
 9. **Export results & labels.** Unzip the download and copy its `reference_reviews.json` to `results/field_test_2026-11-24_35cm/labels/reference_reviews_REVIEWED.json`.
 10. Recompute everything from your labels only:
 
