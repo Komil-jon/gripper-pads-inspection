@@ -25,13 +25,22 @@ def stop_line_from_marks(image_xy, camera, clearance_mm=2, tolerance_mm=.5):
     error = float(camera.get("check_max_error_mm", 0))
     if not np.isfinite(error) or error < 0:
         raise ValueError("Invalid camera check error")
-    if clearance <= error + tolerance:
-        raise ValueError("Stop clearance must exceed camera check error plus positioning tolerance")
     if abs(st[0, 1] - st[1, 1]) < 10:
         raise ValueError("Select marks across the two belt sides, at least 10 mm apart")
-    if abs(st[0, 0] - st[1, 0]) > max(tolerance, 2 * error):
-        raise ValueError("The stop line must be transverse to forward belt travel; check the marks and plane mapping")
-    return {"points_xy_px": xy.tolist(), "s_mm": float(st[:, 0].min()),
+    # A hand-placed line is never perfectly square to travel. Accept a small tilt,
+    # put the line at the mean of the two marks and require the clearance to cover
+    # half the tilt as well as the camera error and positioning tolerance.
+    tilt = abs(float(st[0, 0] - st[1, 0]))
+    span = abs(float(st[0, 1] - st[1, 1]))
+    if tilt > 0.05 * span:
+        raise ValueError(f"The stop line must be transverse to forward belt travel: the marks differ by {tilt:.1f} mm "
+                         f"along the belt over {span:.0f} mm ({np.degrees(np.arctan2(tilt, span)):.1f} deg, limit about 3 deg). "
+                         "Click marks straight across the belt and check the plane mapping")
+    needed = error + tolerance + tilt / 2
+    if clearance <= needed:
+        raise ValueError(f"Stop clearance must exceed camera check error + positioning tolerance + half the line tilt "
+                         f"({error:.2f} + {tolerance:.2f} + {tilt / 2:.2f} = {needed:.2f} mm); set at least {np.ceil(needed * 2) / 2 + 0.5:.1f} mm")
+    return {"points_xy_px": xy.tolist(), "s_mm": float(st[:, 0].mean()), "tilt_mm": tilt,
             "t_range_mm": [float(st[:, 1].min()), float(st[:, 1].max())],
             "clearance_mm": clearance, "tolerance_mm": tolerance,
             "camera_mapping_sha256": mapping_fingerprint(camera),

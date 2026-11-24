@@ -43,6 +43,17 @@ class StopLinePlanningTests(unittest.TestCase):
             with self.subTest(marks=marks), self.assertRaises(ValueError):
                 stop_line_from_marks(marks, station["camera"])
 
+    def test_small_hand_tilt_is_accepted_when_clearance_covers_it(self):
+        _, station = fixtures()
+        camera = {**station["camera"], "check_max_error_mm": 0.27}
+        marks = [[1040, 110], [1030, 610]]  # 2 mm along the belt over 100 mm across (about 1.1 deg)
+        with self.assertRaises(ValueError) as refused:
+            stop_line_from_marks(marks, camera, clearance_mm=1.5, tolerance_mm=.5)
+        self.assertIn("set at least", str(refused.exception))
+        line = stop_line_from_marks(marks, camera, clearance_mm=2.5, tolerance_mm=.5)
+        self.assertAlmostEqual(line["tilt_mm"], 2.0, places=3)
+        self.assertAlmostEqual(line["s_mm"], 79.0, places=3)
+
     def test_faster_approach_stops_before_line_then_scans_at_steady_speed(self):
         record, station = fixtures()
         station = with_line(station)
