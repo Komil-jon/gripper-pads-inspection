@@ -297,9 +297,13 @@ class Studio:
             self.frame = self.jpeg = self.record = self.overlay = None
             self.state['inspection'] = None
         self.phone = PhoneCamera(self, port)
+        from .phone import lan_addresses, setup_text
+        addresses = lan_addresses()
         with self.lock:
             self.state['camera'].update(connected=False, input_kind='phone', source='phone_waiting',
-                live_detection=live, pairing={'port': self.phone.server.server_port, 'token': self.phone.token})
+                live_detection=live, pairing={'port': self.phone.server.server_port, 'token': self.phone.token,
+                                              'addresses': addresses})
+        print(setup_text(self.phone.server.server_port, self.phone.token, addresses), flush=True)
         def consume():
             last = None
             while not self.camera_stop.is_set() and not self.shutdown.is_set():

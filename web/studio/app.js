@@ -62,7 +62,7 @@ function render(){
   metric("distance-to-line",position.status==="at_line"?position.gap_mm:plan?.positioning?.gap_to_target_mm,"mm",1);
   $("camera-kind").disabled=busy||camera.connected||!!camera.pairing;
   $("phone-pairing").hidden=!camera.pairing;
-  if(camera.pairing){text("phone-address",`http://<Mac Wi-Fi IP>:${camera.pairing.port}`);$("phone-token").value=camera.pairing.token;text("phone-stream-size",camera.image_size_px?`Stream: ${camera.image_size_px.join(" × ")} pixels. Calibrate this stream, not phone still-photo resolution.`:"Waiting for phone preview…");}
+  if(camera.pairing){text("phone-address",(camera.pairing.addresses?.length?camera.pairing.addresses:["<Mac Wi-Fi IP>"]).map(a=>`http://${a}:${camera.pairing.port}`).join("  or  "));$("phone-token").value=camera.pairing.token;text("phone-stream-size",camera.image_size_px?`Stream: ${camera.image_size_px.join(" × ")} pixels. Calibrate this stream, not phone still-photo resolution.`:"Waiting for phone preview…");}
   $("camera-dot").classList.toggle("on",camera.connected);text("camera-state",camera.connected?`${camera.input_kind==="phone"?"Phone Wi-Fi":"Camera "+camera.index}${camera.live_detection?" · live":" · held/preview"}`:"Camera disconnected");
   text("model-state",s.model.status==="ready"?`${s.model.name} · ${s.model.stages.join(" + ")}`:s.model.status==="loading"?"Loading models…":"Models load on first inspection");
   $("connect-camera").querySelector("span").textContent=(camera.connected||camera.pairing)?"Disconnect camera":"Connect camera";

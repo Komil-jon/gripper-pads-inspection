@@ -10,6 +10,50 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image, ImageOps
 
 
+def lan_addresses():
+    """Private IPv4 addresses of this Mac that a phone on the same Wi-Fi can reach."""
+    import ipaddress
+    import socket
+    import subprocess
+    found = []
+    try:  # primary route; no packet is sent for a UDP connect
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(('10.255.255.255', 1))
+            found.append(probe.getsockname()[0])
+    except OSError:
+        pass
+    for interface in ('en0', 'en1'):
+        try:
+            value = subprocess.run(['ipconfig', 'getifaddr', interface], capture_output=True, text=True, timeout=2).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            value = ''
+        if value:
+            found.append(value)
+    result = []
+    for value in found:
+        try:
+            address = ipaddress.ip_address(value)
+        except ValueError:
+            continue
+        if address.is_private and not address.is_loopback and value not in result:
+            result.append(value)
+    return result
+
+
+def setup_text(port, token, addresses):
+    urls = [f'http://{a}:{port}' for a in addresses] or [f'http://<Mac Wi-Fi IP>:{port}']
+    lines = ['', '=== Phone camera setup (Gripper Field Test app 0.5.1) ===',
+             '1. Phone and Mac on the same Wi-Fi / hotspot.',
+             '2. App -> "Setup & pads" -> Mac server URL:  ' + urls[0]]
+    lines += ['   (other Mac address: ' + u + ')' for u in urls[1:]]
+    lines += ['3. App -> "Setup & pads" -> Pairing token:   ' + token,
+              '4. Tap "Save & test connection". If it offers "Use HTTP for the local Mac server", tap it.',
+              '5. Collect tab -> "Start live preview" -> "Start / stop station stream". Studio then shows the stream size.',
+              '   Keep "Live detector" unticked, the screen on and the phone fixed on the mount.',
+              'A new token is made every time you press Connect camera in Studio.', '']
+    return '\n'.join(lines)
+
+
 class PhoneCamera:
     def __init__(self, studio, port=8772):
         self.studio, self.token = studio, secrets.token_urlsafe(24)

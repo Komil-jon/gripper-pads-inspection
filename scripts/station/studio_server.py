@@ -28,6 +28,11 @@ def main():
     url = f"http://127.0.0.1:{server.server_port}"
     print(f"Gripper Inspection Studio: {url}", flush=True)
     print("Local control only. Starts in simulation; no device is opened until requested.", flush=True)
+    from gripper_station.phone import lan_addresses
+    addresses = lan_addresses()
+    print(f"Phone camera: use the Gripper Field Test app (0.5.1). In Studio choose Control -> Device connections -> "
+          f"Mobile camera · Wi-Fi -> Connect camera; the app's server address"
+          f"{' will be http://' + addresses[0] + ':8772' if addresses else ''} and token are then printed here.", flush=True)
     if args.open:
         webbrowser.open(url)
     try:
