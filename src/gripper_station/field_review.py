@@ -193,7 +193,7 @@ class FieldReview:
         """Restore a portable sidecar only onto the exact original archive."""
         with self.lock:
             current = self.review(batch)
-            if current['revision'] != expected_revision:
+            if type(expected_revision) is not int or current['revision'] != expected_revision:
                 raise ValueError('Review changed; reload before importing')
             if value.get('source_sha256') != self.index(batch)['batch']['sha256']:
                 raise ValueError('These reference labels belong to another ZIP')

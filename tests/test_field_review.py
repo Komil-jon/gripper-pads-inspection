@@ -120,6 +120,8 @@ class FieldReviewHttpTests(unittest.TestCase):
         summary=json.loads(raw);batch=summary['batch']['batch_id'];self.assertEqual(summary['batch']['trials'],3)
         self.assertEqual((self.studio.field_tests.folder(batch)/'original.zip').read_bytes(),original)
         status,image=self.request('/api/field-tests/'+batch+'/captures/cap_trial1/image');self.assertEqual(status,200);self.assertTrue(image.startswith(b'\xff\xd8'))
+        status,inspection=self.request('/api/field-tests/'+batch+'/captures/cap_trial1/inspection');self.assertEqual(status,200)
+        self.assertEqual(len(json.loads(inspection)['objects']),1)
         self.assertEqual(self.request('/api/field-tests/'+batch+'/captures/missing/image')[0],404)
         status,data=self.request('/api/field-tests/'+batch+'/export.zip');self.assertEqual(status,200)
         with zipfile.ZipFile(io.BytesIO(data)) as z:self.assertIn('reference_reviews.json',z.namelist())

@@ -36,7 +36,7 @@ def make_handler(studio):
             pass
 
         def respond(self, status, data, content_type="application/json", filename=None):
-            if content_type == "application/json":
+            if content_type == "application/json" and not isinstance(data, (bytes, bytearray)):
                 data = json.dumps(data, allow_nan=False).encode()
             self.send_response(status)
             self.send_header("Content-Type", content_type)
