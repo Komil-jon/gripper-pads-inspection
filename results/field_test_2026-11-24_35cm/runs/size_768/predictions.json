@@ -1,0 +1,968 @@
+{
+ "size": 768,
+ "confidence": 0.75,
+ "segmentation_threshold": 0.5,
+ "damage_threshold": 2.867703914642334,
+ "device": "mps",
+ "warmup_seconds_excluded": 1.0477548749768175,
+ "environment": {
+  "created_at": "2026-11-24T15:26:09.235347+00:00",
+  "python": "3.13.13",
+  "torch": "2.15.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "ultralytics": "8.4.191"
+ },
+ "models": {
+  "folder": "weights/v3",
+  "run_id": "v3_20261103_215402_853144",
+  "detector": "weights/v3/detector.pt",
+  "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+  "segmenter": "weights/v3/unet.pt",
+  "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+  "damage": "weights/v3/damage.pt",
+  "damage_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed"
+ },
+ "timing_note": "pipeline_seconds = detector + U-Net + PatchCore for one photo already decoded in memory (JPEG decode and overlay drawing excluded), device synchronised before and after. The first photo was run once beforehand as warm-up.",
+ "trials": [
+  {
+   "trial": 1,
+   "pipeline_seconds": 0.2597503750002943,
+   "detector_only_seconds_floor_0_25": 0.08052108396077529,
+   "objects": [
+    {
+     "box": [
+      1294.7908935546875,
+      748.4011840820312,
+      1615.71630859375,
+      1348.494384765625
+     ],
+     "confidence": 0.9118865132331848,
+     "body_area_px": 127635,
+     "contact_area_px": 126086,
+     "damage_status": "within_normal",
+     "damage_score": 2.367159366607666,
+     "damage_normalised": 0.8254545926171402,
+     "scored_cells": 142
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "pipeline_seconds": 0.2749119999934919,
+   "detector_only_seconds_floor_0_25": 0.07916333398316056,
+   "objects": [
+    {
+     "box": [
+      1586.4222412109375,
+      550.0617065429688,
+      1827.5543212890625,
+      1137.129638671875
+     ],
+     "confidence": 0.8848789930343628,
+     "body_area_px": 132063,
+     "contact_area_px": 130579,
+     "damage_status": "within_normal",
+     "damage_score": 2.4601166248321533,
+     "damage_normalised": 0.8578698143385505,
+     "scored_cells": 165
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "pipeline_seconds": 0.4103164579719305,
+   "detector_only_seconds_floor_0_25": 0.11955275002401322,
+   "objects": [
+    {
+     "box": [
+      888.0921630859375,
+      795.3583374023438,
+      1400.721435546875,
+      1365.5128173828125
+     ],
+     "confidence": 0.960098385810852,
+     "body_area_px": 129946,
+     "contact_area_px": 128375,
+     "damage_status": "within_normal",
+     "damage_score": 2.4074394702911377,
+     "damage_normalised": 0.8395007092604254,
+     "scored_cells": 150
+    },
+    {
+     "box": [
+      58.4509162902832,
+      2300.5,
+      186.18698120117188,
+      2555.2255859375
+     ],
+     "confidence": 0.7569533586502075,
+     "body_area_px": 22814,
+     "contact_area_px": 18191,
+     "damage_status": "within_normal",
+     "damage_score": 2.7332217693328857,
+     "damage_normalised": 0.953104591927085,
+     "scored_cells": 233
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "pipeline_seconds": 0.4293762089801021,
+   "detector_only_seconds_floor_0_25": 0.06709787499858066,
+   "objects": [
+    {
+     "box": [
+      1259.7381591796875,
+      649.54931640625,
+      1543.895263671875,
+      1032.5518798828125
+     ],
+     "confidence": 0.9166887998580933,
+     "body_area_px": 63836,
+     "contact_area_px": 46469,
+     "damage_status": "within_normal",
+     "damage_score": 2.5227465629577637,
+     "damage_normalised": 0.8797095648810752,
+     "scored_cells": 275
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "pipeline_seconds": 0.2520290419925004,
+   "detector_only_seconds_floor_0_25": 0.0765141659649089,
+   "objects": [
+    {
+     "box": [
+      1425.097412109375,
+      827.6356201171875,
+      1714.5687255859375,
+      1199.3126220703125
+     ],
+     "confidence": 0.9471230506896973,
+     "body_area_px": 62175,
+     "contact_area_px": 60978,
+     "damage_status": "within_normal",
+     "damage_score": 2.3150546550750732,
+     "damage_normalised": 0.8072851047329311,
+     "scored_cells": 183
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "pipeline_seconds": 0.24458554200828075,
+   "detector_only_seconds_floor_0_25": 0.06994754198240116,
+   "objects": [
+    {
+     "box": [
+      1442.569580078125,
+      1034.1324462890625,
+      1750.1842041015625,
+      1398.555419921875
+     ],
+     "confidence": 0.936705470085144,
+     "body_area_px": 62856,
+     "contact_area_px": 59360,
+     "damage_status": "within_normal",
+     "damage_score": 2.4104392528533936,
+     "damage_normalised": 0.8405467665423292,
+     "scored_cells": 185
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "pipeline_seconds": 0.226676290971227,
+   "detector_only_seconds_floor_0_25": 0.0721584580023773,
+   "objects": [
+    {
+     "box": [
+      1289.4267578125,
+      558.0586547851562,
+      1525.958984375,
+      953.2787475585938
+     ],
+     "confidence": 0.9258148074150085,
+     "body_area_px": 66692,
+     "contact_area_px": 32551,
+     "damage_status": "within_normal",
+     "damage_score": 2.204467296600342,
+     "damage_normalised": 0.7687220725070174,
+     "scored_cells": 74
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "pipeline_seconds": 0.23357199999736622,
+   "detector_only_seconds_floor_0_25": 0.0685902499826625,
+   "objects": [
+    {
+     "box": [
+      1294.6005859375,
+      811.1637573242188,
+      1518.78466796875,
+      1184.0147705078125
+     ],
+     "confidence": 0.896365225315094,
+     "body_area_px": 61264,
+     "contact_area_px": 60602,
+     "damage_status": "within_normal",
+     "damage_score": 2.3722681999206543,
+     "damage_normalised": 0.8272360991690904,
+     "scored_cells": 192
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "pipeline_seconds": 0.24340904201380908,
+   "detector_only_seconds_floor_0_25": 0.07694937498308718,
+   "objects": [
+    {
+     "box": [
+      1086.3739013671875,
+      976.972412109375,
+      1458.4947509765625,
+      1375.802490234375
+     ],
+     "confidence": 0.9523301720619202,
+     "body_area_px": 71500,
+     "contact_area_px": 52667,
+     "damage_status": "within_normal",
+     "damage_score": 2.6761646270751953,
+     "damage_normalised": 0.9332081367992177,
+     "scored_cells": 118
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "pipeline_seconds": 0.32218954199925065,
+   "detector_only_seconds_floor_0_25": 0.07591808401048183,
+   "objects": [
+    {
+     "box": [
+      1183.291259765625,
+      578.8229370117188,
+      1696.9920654296875,
+      1149.927734375
+     ],
+     "confidence": 0.9824782013893127,
+     "body_area_px": 129946,
+     "contact_area_px": 127148,
+     "damage_status": "within_normal",
+     "damage_score": 2.407804012298584,
+     "damage_normalised": 0.8396278290811241,
+     "scored_cells": 150
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "pipeline_seconds": 0.2797581659979187,
+   "detector_only_seconds_floor_0_25": 0.07804058300098404,
+   "objects": [
+    {
+     "box": [
+      924.0760498046875,
+      718.19970703125,
+      1247.0887451171875,
+      1314.1663818359375
+     ],
+     "confidence": 0.9249601364135742,
+     "body_area_px": 130651,
+     "contact_area_px": 129095,
+     "damage_status": "within_normal",
+     "damage_score": 2.3961780071258545,
+     "damage_normalised": 0.8355737127850281,
+     "scored_cells": 146
+    }
+   ]
+  },
+  {
+   "trial": 12,
+   "pipeline_seconds": 0.25855687499279156,
+   "detector_only_seconds_floor_0_25": 0.0720225420081988,
+   "objects": [
+    {
+     "box": [
+      1273.3680419921875,
+      602.3583374023438,
+      1739.6400146484375,
+      1169.7579345703125
+     ],
+     "confidence": 0.9678519368171692,
+     "body_area_px": 128006,
+     "contact_area_px": 114686,
+     "damage_status": "within_normal",
+     "damage_score": 2.3763368129730225,
+     "damage_normalised": 0.8286548694373854,
+     "scored_cells": 171
+    }
+   ]
+  },
+  {
+   "trial": 13,
+   "pipeline_seconds": 0.252449624997098,
+   "detector_only_seconds_floor_0_25": 0.07458362501347438,
+   "objects": [
+    {
+     "box": [
+      1031.298095703125,
+      611.1268310546875,
+      1380.6309814453125,
+      939.8453979492188
+     ],
+     "confidence": 0.9477813243865967,
+     "body_area_px": 67529,
+     "contact_area_px": 50302,
+     "damage_status": "within_normal",
+     "damage_score": 2.5929908752441406,
+     "damage_normalised": 0.9042045317176839,
+     "scored_cells": 187
+    }
+   ]
+  },
+  {
+   "trial": 14,
+   "pipeline_seconds": 0.24775645800400525,
+   "detector_only_seconds_floor_0_25": 0.07340658304747194,
+   "objects": [
+    {
+     "box": [
+      1498.11962890625,
+      768.4402465820312,
+      1727.668701171875,
+      1134.4913330078125
+     ],
+     "confidence": 0.8770373463630676,
+     "body_area_px": 62619,
+     "contact_area_px": 61231,
+     "damage_status": "within_normal",
+     "damage_score": 2.5115041732788086,
+     "damage_normalised": 0.8757892195408356,
+     "scored_cells": 204
+    }
+   ]
+  },
+  {
+   "trial": 15,
+   "pipeline_seconds": 0.24028608400840312,
+   "detector_only_seconds_floor_0_25": 0.0783150409697555,
+   "objects": [
+    {
+     "box": [
+      1021.66650390625,
+      691.80615234375,
+      1216.3101806640625,
+      1044.9193115234375
+     ],
+     "confidence": 0.779262363910675,
+     "body_area_px": 63340,
+     "contact_area_px": 62370,
+     "damage_status": "within_normal",
+     "damage_score": 2.521824359893799,
+     "damage_normalised": 0.8793879824962076,
+     "scored_cells": 219
+    }
+   ]
+  },
+  {
+   "trial": 16,
+   "pipeline_seconds": 0.23430645803455263,
+   "detector_only_seconds_floor_0_25": 0.08038866700371727,
+   "objects": [
+    {
+     "box": [
+      1379.7908935546875,
+      872.1097412109375,
+      1737.2769775390625,
+      1125.145263671875
+     ],
+     "confidence": 0.9470296502113342,
+     "body_area_px": 66423,
+     "contact_area_px": 56693,
+     "damage_status": "within_normal",
+     "damage_score": 2.5543277263641357,
+     "damage_normalised": 0.8907222650573802,
+     "scored_cells": 220
+    }
+   ]
+  },
+  {
+   "trial": 17,
+   "pipeline_seconds": 0.24141349998535588,
+   "detector_only_seconds_floor_0_25": 0.07860541698755696,
+   "objects": [
+    {
+     "box": [
+      980.0173950195312,
+      544.2313842773438,
+      1227.1004638671875,
+      930.9380493164062
+     ],
+     "confidence": 0.8974663615226746,
+     "body_area_px": 63949,
+     "contact_area_px": 63105,
+     "damage_status": "within_normal",
+     "damage_score": 2.5348758697509766,
+     "damage_normalised": 0.883939188006141,
+     "scored_cells": 183
+    }
+   ]
+  },
+  {
+   "trial": 18,
+   "pipeline_seconds": 0.24334779201308265,
+   "detector_only_seconds_floor_0_25": 0.06629595800768584,
+   "objects": [
+    {
+     "box": [
+      1054.6329345703125,
+      695.9993286132812,
+      1421.4058837890625,
+      1120.3638916015625
+     ],
+     "confidence": 0.9568932056427002,
+     "body_area_px": 77250,
+     "contact_area_px": 30377,
+     "damage_status": "within_normal",
+     "damage_score": 2.511754035949707,
+     "damage_normalised": 0.8758763494113995,
+     "scored_cells": 58
+    }
+   ]
+  },
+  {
+   "trial": 19,
+   "pipeline_seconds": 0.06470858299871907,
+   "detector_only_seconds_floor_0_25": 0.07501258398406208,
+   "objects": []
+  },
+  {
+   "trial": 20,
+   "pipeline_seconds": 0.23202633298933506,
+   "detector_only_seconds_floor_0_25": 0.08821883297059685,
+   "objects": [
+    {
+     "box": [
+      1074.1552734375,
+      506.7155456542969,
+      1413.8204345703125,
+      1123.7744140625
+     ],
+     "confidence": 0.8452718257904053,
+     "body_area_px": 133947,
+     "contact_area_px": 132384,
+     "damage_status": "flagged",
+     "damage_score": 2.891378164291382,
+     "damage_normalised": 1.008255472096742,
+     "scored_cells": 139
+    }
+   ]
+  },
+  {
+   "trial": 21,
+   "pipeline_seconds": 0.2525765830068849,
+   "detector_only_seconds_floor_0_25": 0.0852992910076864,
+   "objects": [
+    {
+     "box": [
+      1281.5499267578125,
+      598.6285400390625,
+      1776.0751953125,
+      1150.7568359375
+     ],
+     "confidence": 0.979068398475647,
+     "body_area_px": 128169,
+     "contact_area_px": 115644,
+     "damage_status": "flagged",
+     "damage_score": 2.958484411239624,
+     "damage_normalised": 1.0316561609215547,
+     "scored_cells": 167
+    }
+   ]
+  },
+  {
+   "trial": 22,
+   "pipeline_seconds": 0.2526647500344552,
+   "detector_only_seconds_floor_0_25": 0.08433741598855704,
+   "objects": [
+    {
+     "box": [
+      1223.7537841796875,
+      794.0465698242188,
+      1792.6278076171875,
+      1184.539306640625
+     ],
+     "confidence": 0.9705944657325745,
+     "body_area_px": 131361,
+     "contact_area_px": 122249,
+     "damage_status": "within_normal",
+     "damage_score": 2.6940836906433105,
+     "damage_normalised": 0.9394567120013582,
+     "scored_cells": 154
+    }
+   ]
+  },
+  {
+   "trial": 23,
+   "pipeline_seconds": 0.2575280419550836,
+   "detector_only_seconds_floor_0_25": 0.07949020795058459,
+   "objects": [
+    {
+     "box": [
+      970.7749633789062,
+      588.31982421875,
+      1271.3543701171875,
+      974.0516967773438
+     ],
+     "confidence": 0.9365096092224121,
+     "body_area_px": 65643,
+     "contact_area_px": 61537,
+     "damage_status": "within_normal",
+     "damage_score": 2.32208251953125,
+     "damage_normalised": 0.8097357986209204,
+     "scored_cells": 173
+    }
+   ]
+  },
+  {
+   "trial": 24,
+   "pipeline_seconds": 0.2572984999860637,
+   "detector_only_seconds_floor_0_25": 0.0720530409598723,
+   "objects": [
+    {
+     "box": [
+      1364.4315185546875,
+      633.0114135742188,
+      1709.344970703125,
+      1006.4544067382812
+     ],
+     "confidence": 0.9464525580406189,
+     "body_area_px": 65547,
+     "contact_area_px": 61675,
+     "damage_status": "within_normal",
+     "damage_score": 2.3203277587890625,
+     "damage_normalised": 0.8091238941864257,
+     "scored_cells": 181
+    }
+   ]
+  },
+  {
+   "trial": 25,
+   "pipeline_seconds": 0.32395374996121973,
+   "detector_only_seconds_floor_0_25": 0.07289920799667016,
+   "objects": [
+    {
+     "box": [
+      1554.1922607421875,
+      678.5252685546875,
+      1805.843994140625,
+      1053.2083740234375
+     ],
+     "confidence": 0.9242772459983826,
+     "body_area_px": 63824,
+     "contact_area_px": 62502,
+     "damage_status": "within_normal",
+     "damage_score": 2.3638768196105957,
+     "damage_normalised": 0.8243099322565256,
+     "scored_cells": 198
+    }
+   ]
+  },
+  {
+   "trial": 26,
+   "pipeline_seconds": 0.28048508398933336,
+   "detector_only_seconds_floor_0_25": 0.07613287499407306,
+   "objects": [
+    {
+     "box": [
+      1003.8292846679688,
+      630.9288940429688,
+      1371.184326171875,
+      895.6866455078125
+     ],
+     "confidence": 0.9505680203437805,
+     "body_area_px": 66275,
+     "contact_area_px": 59527,
+     "damage_status": "within_normal",
+     "damage_score": 2.6921634674072266,
+     "damage_normalised": 0.9387871089693717,
+     "scored_cells": 197
+    }
+   ]
+  },
+  {
+   "trial": 27,
+   "pipeline_seconds": 0.24358058301731944,
+   "detector_only_seconds_floor_0_25": 0.07867504202295095,
+   "objects": [
+    {
+     "box": [
+      1333.6201171875,
+      1020.2676391601562,
+      1522.9656982421875,
+      1371.062744140625
+     ],
+     "confidence": 0.8519183397293091,
+     "body_area_px": 58852,
+     "contact_area_px": 58305,
+     "damage_status": "within_normal",
+     "damage_score": 2.801734209060669,
+     "damage_normalised": 0.976995635691388,
+     "scored_cells": 217
+    }
+   ]
+  },
+  {
+   "trial": 28,
+   "pipeline_seconds": 0.2514961669803597,
+   "detector_only_seconds_floor_0_25": 0.0803978749900125,
+   "objects": [
+    {
+     "box": [
+      1206.98876953125,
+      477.5471496582031,
+      1770.8731689453125,
+      1006.7993774414062
+     ],
+     "confidence": 0.901347815990448,
+     "body_area_px": 140434,
+     "contact_area_px": 34548,
+     "damage_status": "within_normal",
+     "damage_score": 2.671785831451416,
+     "damage_normalised": 0.9316812024454229,
+     "scored_cells": 32
+    }
+   ]
+  },
+  {
+   "trial": 29,
+   "pipeline_seconds": 0.248046875,
+   "detector_only_seconds_floor_0_25": 0.07086799998069182,
+   "objects": [
+    {
+     "box": [
+      850.1243286132812,
+      576.7227783203125,
+      1245.9808349609375,
+      1191.3387451171875
+     ],
+     "confidence": 0.8395410180091858,
+     "body_area_px": 134932,
+     "contact_area_px": 126348,
+     "damage_status": "flagged",
+     "damage_score": 3.173811674118042,
+     "damage_normalised": 1.106743153612456,
+     "scored_cells": 118
+    }
+   ]
+  },
+  {
+   "trial": 30,
+   "pipeline_seconds": 0.2531714580254629,
+   "detector_only_seconds_floor_0_25": 0.07851608301280066,
+   "objects": [
+    {
+     "box": [
+      1325.0726318359375,
+      506.95648193359375,
+      1559.415771484375,
+      1090.2535400390625
+     ],
+     "confidence": 0.7800281047821045,
+     "body_area_px": 124206,
+     "contact_area_px": 80913,
+     "damage_status": "flagged",
+     "damage_score": 2.9251761436462402,
+     "damage_normalised": 1.0200412004567334,
+     "scored_cells": 100
+    }
+   ]
+  },
+  {
+   "trial": 31,
+   "pipeline_seconds": 0.23262066597817466,
+   "detector_only_seconds_floor_0_25": 0.05830904096364975,
+   "objects": [
+    {
+     "box": [
+      966.36962890625,
+      574.515380859375,
+      1329.1700439453125,
+      924.719482421875
+     ],
+     "confidence": 0.9545521140098572,
+     "body_area_px": 66664,
+     "contact_area_px": 53984,
+     "damage_status": "within_normal",
+     "damage_score": 2.6447901725769043,
+     "damage_normalised": 0.9222675183001827,
+     "scored_cells": 152
+    }
+   ]
+  },
+  {
+   "trial": 32,
+   "pipeline_seconds": 0.21972691704286262,
+   "detector_only_seconds_floor_0_25": 0.059837875014636666,
+   "objects": [
+    {
+     "box": [
+      1336.1497802734375,
+      924.8317260742188,
+      1629.7181396484375,
+      1310.8746337890625
+     ],
+     "confidence": 0.9232948422431946,
+     "body_area_px": 63329,
+     "contact_area_px": 36106,
+     "damage_status": "within_normal",
+     "damage_score": 2.707831621170044,
+     "damage_normalised": 0.9442507670837317,
+     "scored_cells": 88
+    }
+   ]
+  },
+  {
+   "trial": 33,
+   "pipeline_seconds": 0.23523804201977327,
+   "detector_only_seconds_floor_0_25": 0.09137508302228525,
+   "objects": [
+    {
+     "box": [
+      1025.76171875,
+      765.5316772460938,
+      1389.431640625,
+      1063.128173828125
+     ],
+     "confidence": 0.9456825256347656,
+     "body_area_px": 68526,
+     "contact_area_px": 66985,
+     "damage_status": "within_normal",
+     "damage_score": 2.7872471809387207,
+     "damage_normalised": 0.9719438491216594,
+     "scored_cells": 220
+    }
+   ]
+  },
+  {
+   "trial": 34,
+   "pipeline_seconds": 0.21393025002907962,
+   "detector_only_seconds_floor_0_25": 0.05212420801399276,
+   "objects": [
+    {
+     "box": [
+      1147.3077392578125,
+      757.7990112304688,
+      1523.3681640625,
+      1109.1990966796875
+     ],
+     "confidence": 0.9582127928733826,
+     "body_area_px": 65460,
+     "contact_area_px": 57591,
+     "damage_status": "within_normal",
+     "damage_score": 2.6762337684631348,
+     "damage_normalised": 0.9332322471641639,
+     "scored_cells": 164
+    }
+   ]
+  },
+  {
+   "trial": 35,
+   "pipeline_seconds": 0.25187595904571936,
+   "detector_only_seconds_floor_0_25": 0.07726849999744445,
+   "objects": [
+    {
+     "box": [
+      1365.0419921875,
+      561.3558959960938,
+      1717.42529296875,
+      958.0772705078125
+     ],
+     "confidence": 0.946860671043396,
+     "body_area_px": 65455,
+     "contact_area_px": 57933,
+     "damage_status": "flagged",
+     "damage_score": 3.1977219581604004,
+     "damage_normalised": 1.1150809335067728,
+     "scored_cells": 135
+    }
+   ]
+  },
+  {
+   "trial": 36,
+   "pipeline_seconds": 0.06304591702064499,
+   "detector_only_seconds_floor_0_25": 0.07289666699944064,
+   "objects": []
+  },
+  {
+   "trial": 37,
+   "pipeline_seconds": 0.22990720899542794,
+   "detector_only_seconds_floor_0_25": 0.07862929202383384,
+   "objects": [
+    {
+     "box": [
+      881.0169067382812,
+      562.2747802734375,
+      1331.961181640625,
+      985.81982421875
+     ],
+     "confidence": 0.9264718890190125,
+     "body_area_px": 87298,
+     "contact_area_px": 45149,
+     "damage_status": "within_normal",
+     "damage_score": 2.723633050918579,
+     "damage_normalised": 0.949760900005005,
+     "scored_cells": 88
+    }
+   ]
+  },
+  {
+   "trial": 38,
+   "pipeline_seconds": 0.3037144159898162,
+   "detector_only_seconds_floor_0_25": 0.06898199999704957,
+   "objects": [
+    {
+     "box": [
+      1237.61181640625,
+      693.7691040039062,
+      1693.849609375,
+      1293.2095947265625
+     ],
+     "confidence": 0.9463251233100891,
+     "body_area_px": 130957,
+     "contact_area_px": 127077,
+     "damage_status": "within_normal",
+     "damage_score": 2.322180986404419,
+     "damage_normalised": 0.8097701351061712,
+     "scored_cells": 135
+    }
+   ]
+  },
+  {
+   "trial": 39,
+   "pipeline_seconds": 0.2740966249839403,
+   "detector_only_seconds_floor_0_25": 0.07096670800819993,
+   "objects": [
+    {
+     "box": [
+      770.6588745117188,
+      569.0200805664062,
+      1282.790771484375,
+      1126.6370849609375
+     ],
+     "confidence": 0.9685665965080261,
+     "body_area_px": 132918,
+     "contact_area_px": 130474,
+     "damage_status": "within_normal",
+     "damage_score": 2.1076414585113525,
+     "damage_normalised": 0.7349578342972768,
+     "scored_cells": 163
+    }
+   ]
+  },
+  {
+   "trial": 40,
+   "pipeline_seconds": 0.23345912504009902,
+   "detector_only_seconds_floor_0_25": 0.08408720802981406,
+   "objects": [
+    {
+     "box": [
+      1300.234619140625,
+      723.3165283203125,
+      1760.3055419921875,
+      1321.3680419921875
+     ],
+     "confidence": 0.9678207635879517,
+     "body_area_px": 133378,
+     "contact_area_px": 129098,
+     "damage_status": "within_normal",
+     "damage_score": 2.30733585357666,
+     "damage_normalised": 0.8045934734738597,
+     "scored_cells": 137
+    }
+   ]
+  },
+  {
+   "trial": 41,
+   "pipeline_seconds": 0.06971091701416299,
+   "detector_only_seconds_floor_0_25": 0.08574241696624085,
+   "objects": []
+  },
+  {
+   "trial": 42,
+   "pipeline_seconds": 0.05807699996512383,
+   "detector_only_seconds_floor_0_25": 0.07365712500177324,
+   "objects": []
+  },
+  {
+   "trial": 43,
+   "pipeline_seconds": 0.05784274998586625,
+   "detector_only_seconds_floor_0_25": 0.08026758395135403,
+   "objects": []
+  },
+  {
+   "trial": 44,
+   "pipeline_seconds": 0.06490237498655915,
+   "detector_only_seconds_floor_0_25": 0.08638729201629758,
+   "objects": []
+  },
+  {
+   "trial": 45,
+   "pipeline_seconds": 0.07020675000967458,
+   "detector_only_seconds_floor_0_25": 0.07736116700107232,
+   "objects": []
+  },
+  {
+   "trial": 46,
+   "pipeline_seconds": 0.07220879197120667,
+   "detector_only_seconds_floor_0_25": 0.07989516702946275,
+   "objects": []
+  },
+  {
+   "trial": 47,
+   "pipeline_seconds": 0.06974191701738164,
+   "detector_only_seconds_floor_0_25": 0.08017962501617149,
+   "objects": []
+  },
+  {
+   "trial": 48,
+   "pipeline_seconds": 0.06326099997386336,
+   "detector_only_seconds_floor_0_25": 0.076933000003919,
+   "objects": []
+  },
+  {
+   "trial": 49,
+   "pipeline_seconds": 0.2414292920148,
+   "detector_only_seconds_floor_0_25": 0.0690638329833746,
+   "objects": [
+    {
+     "box": [
+      442.21429443359375,
+      3003.449462890625,
+      646.5982055664062,
+      3426.145751953125
+     ],
+     "confidence": 0.7609665393829346,
+     "body_area_px": 74937,
+     "contact_area_px": 60111,
+     "damage_status": "flagged",
+     "damage_score": 3.0629355907440186,
+     "damage_normalised": 1.0680794398280948,
+     "scored_cells": 186
+    }
+   ]
+  },
+  {
+   "trial": 50,
+   "pipeline_seconds": 0.05928904202301055,
+   "detector_only_seconds_floor_0_25": 0.07637529203202575,
+   "objects": []
+  }
+ ]
+}

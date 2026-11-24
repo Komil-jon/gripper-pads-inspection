@@ -1,0 +1,338 @@
+{
+  "split": "test_real",
+  "annotation_provenance": {
+    "description": "Synthetic v1 + real labels; frozen splits preserved",
+    "real_annotation_status": [
+      "Owner manually reviewed/corrected",
+      "Owner manually reviewed/corrected"
+    ],
+    "real_source_info": [
+      {
+        "description": "Real gripper photographs with assistant-drafted labels; 28 October 2026",
+        "label_quality": "Mixed review states; consult review_manifest.json and per-image annotation_status. Original splits preserved.",
+        "contact_rule": "Visible confirmed CAD contact face only; do not infer hidden surfaces",
+        "split_scope": "Grouped by manually assigned conservative layout families. Same session, backgrounds and physical specimens recur; this does not measure unseen-specimen/material generalisation.",
+        "review_only": "Excluded from training, validation and scored test sets",
+        "source_archive_sha256": "501b51ad22e3b90189d190d1f4f93532e56f8aadc41fdf736a914753681a2dce"
+      },
+      {
+        "description": "Real gripper photos batch 2 (Android guided capture, 2 Nov 2026), assistant-drafted labels, 3 Nov 2026",
+        "label_quality": "Mixed review states; consult review_manifest.json and per-image annotation_status. Original splits preserved.",
+        "contact_rule": "Visible confirmed CAD contact face only; do not infer hidden surfaces",
+        "split_scope": "Single capture session; ~20% held out as test_real_v2 (stratified by material mix), never used for training or checkpoint selection. Shares session, backgrounds and specimens with train, so it is not an independent final test."
+      }
+    ],
+    "real_train_repeat": 4,
+    "unique_real_training_images": 133,
+    "training": "Synthetic train plus real train only. val_real selects adapted checkpoints; test_real is held out.",
+    "limits": "Same capture session and reused physical specimens; no unseen-specimen/material accuracy claim."
+  },
+  "mode": "detected_boxes",
+  "image_count": 17,
+  "detection_at_confidence": 0.25,
+  "matching_box_iou": 0.5,
+  "detections": {
+    "tp": 42,
+    "fp": 4,
+    "fn": 11,
+    "precision": 0.9130434782608695,
+    "recall": 0.7924528301886793
+  },
+  "component": {
+    "tp": 3399705,
+    "fp": 922927,
+    "fn": 1319301,
+    "iou": 0.6025780525929677,
+    "dice": 0.7520108635183138,
+    "precision": 0.7864895739447633,
+    "recall": 0.7204282003455813
+  },
+  "contact": {
+    "tp": 1838367,
+    "fp": 620897,
+    "fn": 1277628,
+    "iou": 0.4919507976147023,
+    "dice": 0.659473219091705,
+    "precision": 0.7475273089835007,
+    "recall": 0.5899775192193826
+  },
+  "matched_hidden_contact_instances": 16,
+  "matched_hidden_contact_instances_with_false_contact": 14,
+  "negative_images": 2,
+  "negative_images_with_detections": 0,
+  "images": [
+    {
+      "image": "images/real_0003.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        631908
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        631759
+      ]
+    },
+    {
+      "image": "images/real_0012.jpg",
+      "gt_count": 5,
+      "pred_count": 4,
+      "matched": 4,
+      "component_counts_tp_fp_fn": [
+        85113,
+        1601,
+        18215
+      ],
+      "contact_counts_tp_fp_fn": [
+        23202,
+        16259,
+        2194
+      ]
+    },
+    {
+      "image": "images/real_0013.jpg",
+      "gt_count": 6,
+      "pred_count": 3,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        50974,
+        1215,
+        32965
+      ],
+      "contact_counts_tp_fp_fn": [
+        13437,
+        1094,
+        9622
+      ]
+    },
+    {
+      "image": "images/real_0019.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        380874,
+        13305,
+        2424
+      ],
+      "contact_counts_tp_fp_fn": [
+        295921,
+        30143,
+        1370
+      ]
+    },
+    {
+      "image": "images/real_0025.jpg",
+      "gt_count": 1,
+      "pred_count": 2,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        281503,
+        482369,
+        318344
+      ],
+      "contact_counts_tp_fp_fn": [
+        75204,
+        368231,
+        296257
+      ]
+    },
+    {
+      "image": "images/real_0027.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        650931,
+        25217,
+        184214
+      ],
+      "contact_counts_tp_fp_fn": [
+        598729,
+        1075,
+        236416
+      ]
+    },
+    {
+      "image": "images/real_0033.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/real_0047.jpg",
+      "gt_count": 5,
+      "pred_count": 5,
+      "matched": 5,
+      "component_counts_tp_fp_fn": [
+        99569,
+        3603,
+        851
+      ],
+      "contact_counts_tp_fp_fn": [
+        55171,
+        10609,
+        6596
+      ]
+    },
+    {
+      "image": "images/real_0049.jpg",
+      "gt_count": 8,
+      "pred_count": 7,
+      "matched": 7,
+      "component_counts_tp_fp_fn": [
+        141410,
+        20582,
+        17349
+      ],
+      "contact_counts_tp_fp_fn": [
+        17253,
+        10653,
+        3533
+      ]
+    },
+    {
+      "image": "images/real_0050.jpg",
+      "gt_count": 3,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        34765,
+        2206,
+        37161
+      ],
+      "contact_counts_tp_fp_fn": [
+        10236,
+        2102,
+        5984
+      ]
+    },
+    {
+      "image": "images/real_0051.jpg",
+      "gt_count": 5,
+      "pred_count": 5,
+      "matched": 5,
+      "component_counts_tp_fp_fn": [
+        107163,
+        3588,
+        699
+      ],
+      "contact_counts_tp_fp_fn": [
+        63518,
+        13328,
+        526
+      ]
+    },
+    {
+      "image": "images/real_0052.jpg",
+      "gt_count": 8,
+      "pred_count": 6,
+      "matched": 6,
+      "component_counts_tp_fp_fn": [
+        184362,
+        13440,
+        16224
+      ],
+      "contact_counts_tp_fp_fn": [
+        96725,
+        4117,
+        6917
+      ]
+    },
+    {
+      "image": "images/real_0058.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        303843,
+        13057,
+        29
+      ],
+      "contact_counts_tp_fp_fn": [
+        153918,
+        5422,
+        470
+      ]
+    },
+    {
+      "image": "images/real_0059.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        462049,
+        12857,
+        15080
+      ],
+      "contact_counts_tp_fp_fn": [
+        293216,
+        4,
+        65881
+      ]
+    },
+    {
+      "image": "images/real_0069.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/real_0071.jpg",
+      "gt_count": 3,
+      "pred_count": 4,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        266418,
+        151808,
+        10278
+      ],
+      "contact_counts_tp_fp_fn": [
+        7932,
+        26283,
+        7309
+      ]
+    },
+    {
+      "image": "images/real_0072.jpg",
+      "gt_count": 4,
+      "pred_count": 5,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        350731,
+        178079,
+        33560
+      ],
+      "contact_counts_tp_fp_fn": [
+        133905,
+        131577,
+        2794
+      ]
+    }
+  ],
+  "note": "Per-instance pixel totals include missed-GT FN and unmatched-prediction FP. Synthetic split is diagnostic, not a real-world accuracy result. This thresholded detection score is not AP."
+}

@@ -1,0 +1,4 @@
+size,device,repeats,all_mean_ms,all_median_ms,all_p90_ms,all_min_ms,all_max_ms,images,one_pad_mean_ms,one_pad_median_ms,one_pad_p90_ms,one_pad_min_ms,one_pad_max_ms,one_pad_images
+768,mps,3,116.3,117.5,168.3,28.1,291.5,50,136.7,120.9,168.4,115.0,199.5,38
+1024,mps,3,133.1,123.7,212.3,34.5,319.8,50,138.4,125.5,174.3,119.5,212.3,35
+1280,mps,3,142.1,131.3,215.6,40.7,302.0,50,149.4,131.4,191.0,127.8,215.6,33

@@ -1,0 +1,14 @@
+[
+  {
+    "box": [
+      417.784912109375,
+      837.946533203125,
+      1119.6787109375,
+      1208.4840087890625
+    ],
+    "detector_confidence": 0.698371171951294,
+    "component_pixels": 0,
+    "contact_pixels": 0,
+    "raw_contact_outside_body_pixels": 0
+  }
+]

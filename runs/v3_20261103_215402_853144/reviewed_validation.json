@@ -1,0 +1,26 @@
+{
+  "images": 100,
+  "annotations": 374,
+  "splits": {
+    "train_real": 56,
+    "test_real": 17,
+    "review_only": 13,
+    "val_real": 14
+  },
+  "instances": {
+    "target_fingertip": 237,
+    "visible_contact_instances": 137,
+    "hardware": 41
+  },
+  "all_images_approved": true,
+  "checks": [
+    "source image hashes",
+    "exact COCO/PNG RLE equality",
+    "areas and boxes",
+    "instance nesting",
+    "review flags",
+    "frozen group-aware splits"
+  ],
+  "annotation_status": "Owner manually reviewed/corrected; not independently metrologically verified",
+  "coco_sha256": "fc43bda4bb0dd77f49e700ba911f4bd6045b40a5d4f0b84cb511b81f985c11c5"
+}

@@ -1,0 +1,231 @@
+{
+  "label_status": "draft",
+  "reference_file": "results/field_test_2026-11-24_35cm/labels/reference_reviews_DRAFT.json",
+  "reference_file_sha256": "4a0ec77ad335c6d11b2a638f2558809b74340cbfd6b705b8392e923c4b6bd6b0",
+  "manifest": {
+    "session_id": "field_26d4c6e5-9933-4a0b-b10d-29bce7d085c2",
+    "session_name": "Conveyor test \u00b7 2026-11-24",
+    "source_zip_sha256": "1ac5f77b14d6908b08a2f1b6e55601624410513ff6798ab993f1d9ae3e5af492",
+    "raw_folder": "data/field_tests/2026-11-24_35cm_raw",
+    "camera_height_cm": 35,
+    "plan_note": "Owner-confirmed on 24 November 2026 after the photo order was checked: PLA P01-P09 first, then one repeat each of PLA P01-P03 at the end. Photos 41-50 are station parts/non-target objects with no pads. Damage: Flexible 80A v2 P01-P03 were scratched by the owner before capture.",
+    "order_evidence": "trial_index is contiguous 1..N and capture timestamps strictly increase with it; every image SHA-256 matches its phone metadata. The app recorded a placeholder specimen for every photo, so specimen identity comes from the owner-confirmed plan.",
+    "photos": 50,
+    "target_photos": 40,
+    "negative_photos": 10,
+    "physical_specimens": 37,
+    "damaged_specimens": [
+      "FLEX80-P01-A",
+      "FLEX80-P02-A",
+      "FLEX80-P03-A"
+    ],
+    "repeat_views": 3,
+    "rows": null
+  },
+  "sizes": {
+    "768": {
+      "models": {
+        "folder": "weights/v3",
+        "run_id": "v3_20261103_215402_853144",
+        "detector": "weights/v3/detector.pt",
+        "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+        "segmenter": "weights/v3/unet.pt",
+        "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+        "damage": "weights/v3/damage.pt",
+        "damage_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed"
+      },
+      "device": "mps",
+      "confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "damage_threshold": 2.867703914642334,
+      "timing_pipeline": {
+        "n": 50,
+        "mean_ms": 217.9302625602577,
+        "median_ms": 243.37841701344587,
+        "p90_ms": 280.48508398933336,
+        "min_ms": 57.84274998586625,
+        "max_ms": 429.3762089801021
+      },
+      "timing_detector_only_floor_0_25": {
+        "n": 50,
+        "mean_ms": 76.6062174772378,
+        "median_ms": 76.9411874935031,
+        "p90_ms": 85.2992910076864,
+        "min_ms": 52.12420801399276,
+        "max_ms": 119.55275002401322
+      },
+      "warmup_seconds_excluded": 1.0477548749768175,
+      "reference_metrics": {
+        "tp": 38,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.95,
+        "recall": 0.95,
+        "f1": 0.95,
+        "label_status": "draft",
+        "body_iou_mean": 0.903152837060316,
+        "contact_iou_mean": 0.730475025733959,
+        "body_iou_images": 40,
+        "contact_iou_images": 40
+      },
+      "patchcore": {
+        "scored_surfaces_target_photos": 39,
+        "scored_surfaces_on_negative_photos": 1,
+        "flagged_on_negative_photos": 1,
+        "undersized_surfaces": 2,
+        "intact_scored_trusted": 34,
+        "intact_flagged_trusted": 3,
+        "damaged_scored_trusted": 3,
+        "damaged_flagged_trusted": 2,
+        "intact_score_range": [
+          2.1076414585113525,
+          3.1977219581604004
+        ],
+        "damaged_scores": [
+          2.6940836906433105,
+          2.891378164291382,
+          2.958484411239624
+        ],
+        "exploratory_auroc_damaged_vs_intact": 0.8823529411764706,
+        "separable_candidate_threshold_development_only": null,
+        "note": "Trusted = scored, on a pad (per reference boxes when supplied) and not undersized. Stored threshold unchanged. Any candidate threshold here is development/calibration only: three damaged specimens cannot validate it."
+      }
+    },
+    "1024": {
+      "models": {
+        "folder": "weights/v3",
+        "run_id": "v3_20261103_215402_853144",
+        "detector": "weights/v3/detector.pt",
+        "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+        "segmenter": "weights/v3/unet.pt",
+        "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+        "damage": "weights/v3/damage.pt",
+        "damage_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed"
+      },
+      "device": "mps",
+      "confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "damage_threshold": 2.867703914642334,
+      "timing_pipeline": {
+        "n": 50,
+        "mean_ms": 238.99275916162878,
+        "median_ms": 252.9812499997206,
+        "p90_ms": 284.8657499998808,
+        "min_ms": 57.305124995764345,
+        "max_ms": 448.9577090134844
+      },
+      "timing_detector_only_floor_0_25": {
+        "n": 50,
+        "mean_ms": 84.08492918126285,
+        "median_ms": 83.15677096834406,
+        "p90_ms": 96.66608303086832,
+        "min_ms": 63.33895795978606,
+        "max_ms": 129.9337919917889
+      },
+      "warmup_seconds_excluded": 0.8526188749819994,
+      "reference_metrics": {
+        "tp": 38,
+        "fp": 7,
+        "fn": 2,
+        "precision": 0.8444444444444444,
+        "recall": 0.95,
+        "f1": 0.8941176470588236,
+        "label_status": "draft",
+        "body_iou_mean": 0.847279485348065,
+        "contact_iou_mean": 0.6956585746183577,
+        "body_iou_images": 40,
+        "contact_iou_images": 40
+      },
+      "patchcore": {
+        "scored_surfaces_target_photos": 43,
+        "scored_surfaces_on_negative_photos": 2,
+        "flagged_on_negative_photos": 2,
+        "undersized_surfaces": 1,
+        "intact_scored_trusted": 34,
+        "intact_flagged_trusted": 3,
+        "damaged_scored_trusted": 3,
+        "damaged_flagged_trusted": 2,
+        "intact_score_range": [
+          2.130657434463501,
+          3.187579393386841
+        ],
+        "damaged_scores": [
+          2.6872949600219727,
+          2.9409592151641846,
+          2.956770896911621
+        ],
+        "exploratory_auroc_damaged_vs_intact": 0.8823529411764706,
+        "separable_candidate_threshold_development_only": null,
+        "note": "Trusted = scored, on a pad (per reference boxes when supplied) and not undersized. Stored threshold unchanged. Any candidate threshold here is development/calibration only: three damaged specimens cannot validate it."
+      }
+    },
+    "1280": {
+      "models": {
+        "folder": "weights/v3",
+        "run_id": "v3_20261103_215402_853144",
+        "detector": "weights/v3/detector.pt",
+        "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+        "segmenter": "weights/v3/unet.pt",
+        "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+        "damage": "weights/v3/damage.pt",
+        "damage_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed"
+      },
+      "device": "mps",
+      "confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "damage_threshold": 2.867703914642334,
+      "timing_pipeline": {
+        "n": 50,
+        "mean_ms": 184.89515076507814,
+        "median_ms": 143.7755000370089,
+        "p90_ms": 263.07404099497944,
+        "min_ms": 42.01858403393999,
+        "max_ms": 1100.1349580474198
+      },
+      "timing_detector_only_floor_0_25": {
+        "n": 50,
+        "mean_ms": 66.19681739946827,
+        "median_ms": 51.624583487864584,
+        "p90_ms": 95.39462503744289,
+        "min_ms": 40.57045798981562,
+        "max_ms": 320.0642089941539
+      },
+      "warmup_seconds_excluded": 0.8984983749687672,
+      "reference_metrics": {
+        "tp": 39,
+        "fp": 8,
+        "fn": 1,
+        "precision": 0.8297872340425532,
+        "recall": 0.975,
+        "f1": 0.896551724137931,
+        "label_status": "draft",
+        "body_iou_mean": 0.8564851267613293,
+        "contact_iou_mean": 0.6996626939197677,
+        "body_iou_images": 40,
+        "contact_iou_images": 40
+      },
+      "patchcore": {
+        "scored_surfaces_target_photos": 46,
+        "scored_surfaces_on_negative_photos": 1,
+        "flagged_on_negative_photos": 1,
+        "undersized_surfaces": 2,
+        "intact_scored_trusted": 35,
+        "intact_flagged_trusted": 3,
+        "damaged_scored_trusted": 3,
+        "damaged_flagged_trusted": 2,
+        "intact_score_range": [
+          2.130657434463501,
+          3.196347951889038
+        ],
+        "damaged_scores": [
+          2.691380739212036,
+          2.9438517093658447,
+          2.956770896911621
+        ],
+        "exploratory_auroc_damaged_vs_intact": 0.8571428571428571,
+        "separable_candidate_threshold_development_only": null,
+        "note": "Trusted = scored, on a pad (per reference boxes when supplied) and not undersized. Stored threshold unchanged. Any candidate threshold here is development/calibration only: three damaged specimens cannot validate it."
+      }
+    }
+  }
+}

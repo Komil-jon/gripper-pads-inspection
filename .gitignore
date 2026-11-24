@@ -53,3 +53,6 @@ data/android_captures/
 data/real_v2/
 data/real_v2_work/
 data/_to_delete/
+
+# Analysis results keep their per-run inspections (the generic runs/ rule targets training runs).
+!results/**/runs/

@@ -1,0 +1,19 @@
+size,material,photos,physical_specimens,count_detected,count_missed,count_extra_boxes,tp_draft_provisional,fp_draft_provisional,fn_draft_provisional,labelled_photos,negative_photos_with_any_box
+768,PLA,12,9,12,0,1,12,1,0,12,
+768,Grey resin,10,10,9,1,0,9,0,1,10,
+768,Flexible 80A v2,8,8,8,0,0,8,0,0,8,
+768,Flexible 50A,10,10,9,1,0,9,0,1,10,
+768,ALL TARGET PHOTOS,40,37,38,2,1,38,1,2,40,
+768,NEGATIVES (no pad),10,0,,,1,,,,,1
+1024,PLA,12,9,12,0,4,12,4,0,12,
+1024,Grey resin,10,10,9,1,0,9,0,1,10,
+1024,Flexible 80A v2,8,8,8,0,1,8,1,0,8,
+1024,Flexible 50A,10,10,9,1,0,9,0,1,10,
+1024,ALL TARGET PHOTOS,40,37,38,2,5,38,5,2,40,
+1024,NEGATIVES (no pad),10,0,,,2,,,,,2
+1280,PLA,12,9,12,0,3,12,3,0,12,
+1280,Grey resin,10,10,9,1,1,9,1,1,10,
+1280,Flexible 80A v2,8,8,8,0,3,8,3,0,8,
+1280,Flexible 50A,10,10,10,0,0,10,0,0,10,
+1280,ALL TARGET PHOTOS,40,37,39,1,7,39,7,1,40,
+1280,NEGATIVES (no pad),10,0,,,1,,,,,1

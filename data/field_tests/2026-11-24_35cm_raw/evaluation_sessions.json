@@ -1,0 +1,15 @@
+[
+  {
+    "session_id": "field_26d4c6e5-9933-4a0b-b10d-29bce7d085c2",
+    "name": "Conveyor test · 2026-11-24",
+    "target_trials": 50,
+    "created_at_utc": "2026-11-24T14:48:57.691744Z",
+    "setup_notes": "Phone fixed above conveyor at intended camera position (confirmed by operator).",
+    "fixed_mount_confirmed": true,
+    "collection_role": "field_evaluation",
+    "model_policy": "First successful inspection locks model hashes, thresholds and implementation for this session",
+    "inspection_profile_id": null,
+    "inspection_profile": null,
+    "annotation_policy": "Human visual reviews are not reference boxes\/masks or quantitative accuracy measurements"
+  }
+]

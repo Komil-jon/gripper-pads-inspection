@@ -1,0 +1,173 @@
+{
+  "split": "val_real",
+  "images": 14,
+  "negative_images": 0,
+  "beta": 0.5,
+  "selection": "Maximum validation F-beta; beta<1 favours precision",
+  "selected_confidence": 0.75,
+  "selected_validation_metrics": {
+    "confidence": 0.75,
+    "tp": 17,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.8095238095238095,
+    "f_beta": 0.9550561797752809
+  },
+  "candidates": [
+    {
+      "confidence": 0.1,
+      "tp": 20,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.8695652173913043,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.8849557522123892
+    },
+    {
+      "confidence": 0.15,
+      "tp": 20,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.8695652173913043,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.8849557522123892
+    },
+    {
+      "confidence": 0.2,
+      "tp": 20,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.9090909090909091,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.9174311926605503
+    },
+    {
+      "confidence": 0.25,
+      "tp": 20,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.9090909090909091,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.9174311926605503
+    },
+    {
+      "confidence": 0.3,
+      "tp": 20,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.9523809523809524
+    },
+    {
+      "confidence": 0.35,
+      "tp": 20,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "f_beta": 0.9523809523809524
+    },
+    {
+      "confidence": 0.4,
+      "tp": 19,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.95,
+      "recall": 0.9047619047619048,
+      "f_beta": 0.9405940594059407
+    },
+    {
+      "confidence": 0.45,
+      "tp": 19,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.95,
+      "recall": 0.9047619047619048,
+      "f_beta": 0.9405940594059407
+    },
+    {
+      "confidence": 0.5,
+      "tp": 19,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.95,
+      "recall": 0.9047619047619048,
+      "f_beta": 0.9405940594059407
+    },
+    {
+      "confidence": 0.55,
+      "tp": 18,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.9473684210526315,
+      "recall": 0.8571428571428571,
+      "f_beta": 0.9278350515463917
+    },
+    {
+      "confidence": 0.6,
+      "tp": 18,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.9473684210526315,
+      "recall": 0.8571428571428571,
+      "f_beta": 0.9278350515463917
+    },
+    {
+      "confidence": 0.65,
+      "tp": 18,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.9473684210526315,
+      "recall": 0.8571428571428571,
+      "f_beta": 0.9278350515463917
+    },
+    {
+      "confidence": 0.7,
+      "tp": 18,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.9473684210526315,
+      "recall": 0.8571428571428571,
+      "f_beta": 0.9278350515463917
+    },
+    {
+      "confidence": 0.75,
+      "tp": 17,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8095238095238095,
+      "f_beta": 0.9550561797752809
+    },
+    {
+      "confidence": 0.8,
+      "tp": 17,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8095238095238095,
+      "f_beta": 0.9550561797752809
+    },
+    {
+      "confidence": 0.85,
+      "tp": 16,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.7619047619047619,
+      "f_beta": 0.9411764705882353
+    },
+    {
+      "confidence": 0.9,
+      "tp": 12,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f_beta": 0.8695652173913042
+    }
+  ],
+  "limits": "Small same-session validation set. No empty-scene robustness guarantee; no test images used."
+}

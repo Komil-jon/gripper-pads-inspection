@@ -7,6 +7,11 @@ surfaces and develop calibrated camera-to-conveyor scan planning. Live laser
 acquisition, physical repeatability and functional severity thresholds remain to
 be validated.
 
+## Field test at 35 cm and station pilot — 24 November 2026
+
+[Results](results/field_test_2026-11-24_35cm/SUMMARY.md) · [data and Studio review steps](docs/field-test-35cm.md) · [bench calibration procedure](docs/integration/station-calibration-procedure.md).
+50 phone photos with the camera at the scanner working distance: 37 physical specimens (3 scratched Flexible 80A v2 pads, 3 repeat views) and 10 negatives, analysed at detector inputs 768/1024/1280 with thresholds unchanged. Limits: one session; three damaged pads only; reference boxes/outlines are unreviewed drafts, so precision/recall and IoU stay provisional until the owner's review. Station calibration and the 36-run positioning pilot are planned, not yet measured.
+
 ## Condition and force-capacity methods — 16 November 2026
 
 [Research shortlist and experiment plan](docs/condition-assessment-methods.md):
