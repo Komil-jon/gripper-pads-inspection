@@ -84,3 +84,16 @@ Same memory-bank data (179 undamaged faces, scratched pads excluded), same 52 un
 | 512 | | 90th pct held-out | 2.829 | 4/52 | 0/3 / 1/3 | |
 
 Scratched scores at 256: 2.74, 2.73, 2.33; at 512: 2.65, 2.77, 2.53. The higher resolution lifts the faint P03 scratch (2.33 → 2.53) but also widens the spread of intact scores (maximum 2.87 → 3.14), so its thresholds rise with it and it catches fewer scratched pads at either rule. With three scratched pads the AUROC difference means nothing. The 256 model stays installed because it misses fewer damaged pads; the 512 file (208 MB, too large for the repository) is kept locally in `weights/v4_patchcore512/` for the station session, where scratched pads of several materials can settle the choice.
+
+## Anomaly score by material, every version, 35 cm station session
+
+![Anomaly score by material for each version](../results/patchcore_comparison/score_by_material_all_versions.png)
+
+The 37 trusted contact faces of the 35 cm session (34 intact, 3 scratched Flexible 80A v2), the same masks for every version (v3 pipeline, input 768), so only the memory bank differs. Each panel shows that version's threshold (v4: the 2.72 operating point) and the recall-first threshold (the highest that still flags every scratched pad). Hollow points were in that version's memory bank and are in-sample. Only v4 has batch 3 in its bank, so 32 of its 34 intact points are in-sample and its low intact scores are not evidence. Scores: `results/patchcore_comparison/scores_35cm_all_versions.json` (`scripts/score_35cm_all_versions.py`, then `scripts/plot_patchcore_by_material.py`).
+
+| Version | Threshold | Unseen intact flagged | Scratched flagged (scores) |
+| --- | ---: | --- | --- |
+| Synthetic baseline | 2.96 | 8/34 (every Flexible 50A face) | 0/3 (2.84, 2.92, 2.67) |
+| Reviewed-v2 | 2.81 | 11/34 | 2/3 (3.14, 3.03, 2.80) |
+| v3 | 2.87 | 3/34 | 2/3 (2.89, 2.96, 2.69) |
+| v4 | 2.72 | 0/2 | 2/3 (2.74, 2.78, 2.36) |
