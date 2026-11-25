@@ -1,0 +1,37 @@
+[
+  {
+    "session_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9",
+    "name": "Conveyor test · 2026-11-24",
+    "target_trials": 50,
+    "created_at_utc": "2026-11-24T12:37:57.291616Z",
+    "setup_notes": "Phone fixed above conveyor at intended camera position (confirmed by operator).",
+    "fixed_mount_confirmed": true,
+    "collection_role": "field_evaluation",
+    "model_policy": "First successful inspection locks model hashes, thresholds and implementation for this session",
+    "inspection_profile_id": "9ec0b031f9f3bd676f35284cc17dc3f1de3bcc7fe52e13c7e1909674b839b3ff",
+    "inspection_profile": {
+      "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+      "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+      "damage_model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+      "detector_confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "damage_threshold": 2.867703914642334,
+      "damage_threshold_source": "provisional: highest score among held-out UNDAMAGED surfaces; replace with evaluate_damage.py --set-threshold",
+      "implementation_sha256": "fd5d223a310e2f8ae60f8f3dea0623b5346f1ef51c97b669e23d059eda646e47",
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "model_folder": "v3",
+      "device": "mps",
+      "runtime_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.191",
+        "segmentation-models-pytorch": "0.6.0"
+      }
+    },
+    "annotation_policy": "Human visual reviews are not reference boxes\/masks or quantitative accuracy measurements"
+  }
+]

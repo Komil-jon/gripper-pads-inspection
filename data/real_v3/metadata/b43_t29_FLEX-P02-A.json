@@ -1,0 +1,25 @@
+{
+ "scene_id": "b43_t29_FLEX-P02-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b43 trial 29 \u00b7 FLEX-P02-A \u00b7 Flexible 50A \u00b7 intact \u00b7 camera 43 cm. Draft: model draft (agrees with classical, IoU 0.96): check body and contact.",
+ "batch": "2026-11-24_43cm",
+ "camera_height_cm": 43,
+ "trial": 29,
+ "capture_id": "cap_6e9539fd-0269-41ba-a7eb-895a1b88ffdc",
+ "specimen_id": "FLEX-P02-A",
+ "material": "Flexible 50A",
+ "pad_id": "P02",
+ "condition": "intact",
+ "repeat_index": 1,
+ "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact",
+ "original_sha256": "0295df2e9036a85bde7caed531c3f10dfb48e890c124d6fe0baadba98b5805c6",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "scene_id": "b35_t46_negative",
+ "objects": [],
+ "review_reason": "b35 trial 46 \u00b7 negative \u00b7 none (non-target) \u00b7 negative \u00b7 camera 35 cm. Draft: non-target photo: no pad (check for missed pads, then approve empty).",
+ "batch": "2026-11-24_35cm",
+ "camera_height_cm": 35,
+ "trial": 46,
+ "capture_id": "cap_c117f917-cdb2-4427-88ce-85d371e82b44",
+ "specimen_id": "negative",
+ "material": "none (non-target)",
+ "pad_id": "",
+ "condition": "negative",
+ "repeat_index": 0,
+ "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)",
+ "original_sha256": "751f72a0c8b5b151ca3537de7db8364288e8a33ce15cb19410d8b5c4a27927a5",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

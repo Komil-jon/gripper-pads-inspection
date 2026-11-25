@@ -29,7 +29,7 @@ Detected / missed are pad photos; FP = extra boxes. Matched at box IoU ≥ 0.5 t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 768 | 38 | 2 | 1 | 0.950 | 0.974 | 0.962 | 0.926 (39) | 0.749 (39) |
 | 1024 | 38 | 7 | 1 | 0.844 | 0.974 | 0.905 | 0.869 (39) | 0.713 (39) |
-| 1280 | 39 | 8 | 0 | 0.830 | 1.000 | 0.907 | 0.878 (39) | 0.718 (39) |
+| 1280 | 39 | 8 | 0 | 0.830 | 1.000 | 0.907 | 0.879 (39) | 0.718 (39) |
 
 Precision/recall count every box on all 50 photos (negatives included). IoU is full-image union IoU per pad photo (extra predicted regions and missed labelled regions included), averaged over labelled pad photos. Draft contact outlines are only the body outline shrunk inwards, so the draft contact IoU is not meaningful until contact faces are redrawn.
 

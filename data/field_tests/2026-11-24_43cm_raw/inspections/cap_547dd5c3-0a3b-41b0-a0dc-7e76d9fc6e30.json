@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "inspection_id": "9501afaa178c4196a835882257120705",
+  "created_at_utc": "2026-11-24T12:52:21.453850+00:00",
+  "image": {
+    "inspection_id": "9501afaa178c4196a835882257120705",
+    "sha256": "ecf272d85bd411c2e7139538d394d2373cf2e7ee8ad3884a3c84c38aa68c73a4",
+    "request_id": "cap_547dd5c3-0a3b-41b0-a0dc-7e76d9fc6e30",
+    "width_px": 3000,
+    "height_px": 4000
+  },
+  "coordinate_system": {
+    "units": "pixels",
+    "origin": "top_left",
+    "x_direction": "right",
+    "y_direction": "down",
+    "image_orientation": "upright_saved_source",
+    "bbox_convention": "xyxy; upper bounds exclusive for mask boxes",
+    "contours": "pixel-centre coordinates; parent_index=-1 means outer ring; nested rings alternate holes\/islands",
+    "centroids": "mean foreground pixel centres; may lie outside a concave region"
+  },
+  "model": {
+    "model_folder": "v3",
+    "run_id": "v3_20261103_215402_853144",
+    "detector_file": "detector.pt",
+    "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+    "segmenter_file": "unet.pt",
+    "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+    "device": "mps",
+    "damage_model_file": "damage.pt",
+    "damage_model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+    "damage_threshold": 2.867703914642334,
+    "damage_threshold_source": "provisional: highest score among held-out UNDAMAGED surfaces; replace with evaluate_damage.py --set-threshold"
+  },
+  "settings": {
+    "detector_confidence": 0.75,
+    "segmentation_threshold": 0.5
+  },
+  "objects": [],
+  "object_count": 0,
+  "machine_mapping": {
+    "calibrated": false,
+    "scanner_coordinates": null,
+    "laser_command_ready": false
+  },
+  "limitations": [
+    "Predictions need review; scores are not calibrated probabilities.",
+    "No depth, physical units, defect severity or scanner commands are produced.",
+    "Empty contact masks do not prove there is no physical contact surface.",
+    "Camera-to-machine calibration and a fixed known inspection plane or 3D registration are required before scanner localisation.",
+    "surface_damage scores dissimilarity to stored undamaged surfaces; it is not a crack\/scratch classification, probability or severity."
+  ],
+  "summary": {
+    "pads": 0,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 0,
+    "surfaces_not_scored": 0,
+    "verdict": "no_pads"
+  },
+  "inference_seconds": 0.13493566599208862,
+  "request_id": "cap_547dd5c3-0a3b-41b0-a0dc-7e76d9fc6e30",
+  "status": "ok",
+  "image_sha256": "ecf272d85bd411c2e7139538d394d2373cf2e7ee8ad3884a3c84c38aa68c73a4",
+  "width": 3000,
+  "height": 4000,
+  "inspection_profile": {
+    "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+    "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+    "damage_model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+    "detector_confidence": 0.75,
+    "segmentation_threshold": 0.5,
+    "damage_threshold": 2.867703914642334,
+    "damage_threshold_source": "provisional: highest score among held-out UNDAMAGED surfaces; replace with evaluate_damage.py --set-threshold",
+    "implementation_sha256": "fd5d223a310e2f8ae60f8f3dea0623b5346f1ef51c97b669e23d059eda646e47",
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "model_folder": "v3",
+    "device": "mps",
+    "runtime_versions": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "ultralytics": "8.4.191",
+      "segmentation-models-pytorch": "0.6.0"
+    }
+  },
+  "inspection_profile_id": "9ec0b031f9f3bd676f35284cc17dc3f1de3bcc7fe52e13c7e1909674b839b3ff",
+  "overlay_path": "overlays\/cap_547dd5c3-0a3b-41b0-a0dc-7e76d9fc6e30.jpg",
+  "overlay_sha256": "9290da82042e52b16b696185a4327bb0698ff103e85c2d88d04aa4ea99ef3e60"
+}

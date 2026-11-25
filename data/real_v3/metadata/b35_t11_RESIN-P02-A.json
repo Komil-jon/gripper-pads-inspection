@@ -1,0 +1,25 @@
+{
+ "scene_id": "b35_t11_RESIN-P02-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b35 trial 11 \u00b7 RESIN-P02-A \u00b7 Grey resin \u00b7 intact \u00b7 camera 35 cm. Draft: model draft (agrees with classical, IoU 0.98): check body and contact.",
+ "batch": "2026-11-24_35cm",
+ "camera_height_cm": 35,
+ "trial": 11,
+ "capture_id": "cap_e0f5f052-cf51-41a5-a244-d887d79885c9",
+ "specimen_id": "RESIN-P02-A",
+ "material": "Grey resin",
+ "pad_id": "P02",
+ "condition": "intact",
+ "repeat_index": 1,
+ "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact",
+ "original_sha256": "ef6d995ecb788d0e2597fb022fd40cfb4f2cf3c1fa9bde35aa16de48107dcd48",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

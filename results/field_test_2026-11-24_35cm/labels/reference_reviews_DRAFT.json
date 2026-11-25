@@ -295,7 +295,7 @@
   "cap_d4d5e7c5-692e-44ae-98e2-b87f0f964dea": {
    "condition": "intact",
    "boxes_reviewed": false,
-   "notes": "DRAFT trial 4 PLA-P04-A (intact). Check box and body; contact is only the shrunk body - redraw it. [belt median V 73]",
+   "notes": "DRAFT trial 4 PLA-P04-A (intact). Check box and body; contact is only the shrunk body - redraw it. [belt median V 74]",
    "objects": [
     {
      "bbox_xyxy": [
@@ -319,8 +319,8 @@
         657
        ],
        [
-        1316,
-        758
+        1300,
+        786
        ],
        [
         1284,
@@ -332,23 +332,23 @@
        ],
        [
         1260,
-        890
+        886
        ],
        [
         1272,
         905
        ],
        [
+        1272,
+        946
+       ],
+       [
         1268,
-        974
+        949
        ],
        [
-        1277,
-        983
-       ],
-       [
-        1294,
-        987
+        1272,
+        978
        ],
        [
         1373,
@@ -379,8 +379,8 @@
         926
        ],
        [
-        1515,
-        793
+        1467,
+        881
        ],
        [
         1523,
@@ -420,31 +420,35 @@
        ],
        [
         1271,
-        884
+        871
+       ],
+       [
+        1275,
+        892
        ],
        [
         1283,
         902
        ],
        [
-        1280,
-        970
+        1283,
+        949
+       ],
+       [
+        1279,
+        955
+       ],
+       [
+        1283,
+        972
        ],
        [
         1379,
         1016
        ],
        [
-        1405,
-        964
-       ],
-       [
-        1419,
-        950
-       ],
-       [
-        1524,
-        756
+        1511,
+        782
        ],
        [
         1532,
@@ -1281,7 +1285,7 @@
   "cap_7d89ec4c-4d5a-461b-8450-1d51565ce4b2": {
    "condition": "intact",
    "boxes_reviewed": false,
-   "notes": "DRAFT trial 10 RESIN-P01-A (intact). Check box and body; contact is only the shrunk body - redraw it. [belt median V 73]",
+   "notes": "DRAFT trial 10 RESIN-P01-A (intact). Check box and body; contact is only the shrunk body - redraw it. [belt median V 74]",
    "objects": [
     {
      "bbox_xyxy": [
@@ -1305,8 +1309,8 @@
         738
        ],
        [
-        1545,
-        1151
+        1541,
+        1147
        ],
        [
         1558,
@@ -5830,5 +5834,5 @@
    "draft_source": "assistant draft, unreviewed"
   }
  },
- "draft_note": "Assistant DRAFT references created 2026-11-24 from the original photos with classical thresholding only (no trained model). Nothing is checked. Metrics from these drafts are provisional until the owner reviews/corrects them in Studio."
+ "draft_note": "Assistant DRAFT references created 2026-11-25 from the original photos with classical thresholding only (no trained model). Nothing is checked. Metrics from these drafts are provisional until the owner reviews/corrects them in Studio."
 }

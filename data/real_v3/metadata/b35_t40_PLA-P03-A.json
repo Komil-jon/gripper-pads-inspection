@@ -1,0 +1,25 @@
+{
+ "scene_id": "b35_t40_PLA-P03-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b35 trial 40 \u00b7 PLA-P03-A \u00b7 PLA \u00b7 intact \u00b7 camera 35 cm. Draft: model draft (agrees with classical, IoU 0.95): check body and contact.",
+ "batch": "2026-11-24_35cm",
+ "camera_height_cm": 35,
+ "trial": 40,
+ "capture_id": "cap_36b61de0-5635-4a2d-9180-c023de8f9aa8",
+ "specimen_id": "PLA-P03-A",
+ "material": "PLA",
+ "pad_id": "P03",
+ "condition": "intact",
+ "repeat_index": 2,
+ "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact",
+ "original_sha256": "46ba43a7275697ce01885f8625c192029845a35f635b7ee7280e4b3a7f7cd706",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

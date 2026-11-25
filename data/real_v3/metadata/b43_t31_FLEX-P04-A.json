@@ -1,0 +1,25 @@
+{
+ "scene_id": "b43_t31_FLEX-P04-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b43 trial 31 \u00b7 FLEX-P04-A \u00b7 Flexible 50A \u00b7 intact \u00b7 camera 43 cm. Draft: classical body draft; contact is only the shrunk body: REDRAW the contact face.",
+ "batch": "2026-11-24_43cm",
+ "camera_height_cm": 43,
+ "trial": 31,
+ "capture_id": "cap_bb2c0568-463a-4e99-b6da-cfd30866aca6",
+ "specimen_id": "FLEX-P04-A",
+ "material": "Flexible 50A",
+ "pad_id": "P04",
+ "condition": "intact",
+ "repeat_index": 1,
+ "draft_source": "classical body draft; contact is only the shrunk body: REDRAW the contact face",
+ "original_sha256": "00a9ece6cbe29f560eea36e519c7785acef98d1856c761c18ecf2d08a8422aae",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "scene_id": "b35_t30_FLEX-P03-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b35 trial 30 \u00b7 FLEX-P03-A \u00b7 Flexible 50A \u00b7 intact \u00b7 camera 35 cm. Draft: model draft (agrees with classical, IoU 0.97): check body and contact.",
+ "batch": "2026-11-24_35cm",
+ "camera_height_cm": 35,
+ "trial": 30,
+ "capture_id": "cap_abbf47a2-ac55-48fe-add8-e93f5c05979c",
+ "specimen_id": "FLEX-P03-A",
+ "material": "Flexible 50A",
+ "pad_id": "P03",
+ "condition": "intact",
+ "repeat_index": 1,
+ "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact",
+ "original_sha256": "892f0e1e6d6d054e2cbbf73e1f23b267e03f33b205e61312ebdbfeea522cb4d2",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

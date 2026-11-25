@@ -56,11 +56,25 @@ def segment(image_bgr):
     if not runs or max(runs)[0] < 0.2 * sw:
         return None, 'belt strip not found'
     _, left, right = max(runs)
-    # Top edge: first row (from the top) where most of the strip is dark.
+    # Belt rows: the longest run of rows where most of the strip is dark (the belt
+    # can end inside the frame; a pad on it lightens only part of a row).
     rows = dark[:, left:right + 1].mean(axis=1) > 0.6
-    top = int(np.argmax(rows))
+    # Bridge short gaps where a wide pad lightens most of a row (up to 20% of the height).
+    gap = int(0.2 * len(rows))
+    on = np.flatnonzero(rows)
+    for a, b in zip(on[:-1], on[1:]):
+        if 1 < b - a <= gap:
+            rows[a:b] = True
+    rows = list(rows) + [False]
+    best, start = (0, 0, 0), None
+    for y, on in enumerate(rows):
+        if on and start is None:
+            start = y
+        elif not on and start is not None:
+            best = max(best, (y - start, start, y - 1)); start = None
+    _, top, bottom = best
     region = np.zeros(dark.shape, np.uint8)
-    region[top + 4:, left + 4:right - 3] = 1
+    region[top + 4:max(top + 5, bottom - 3), left + 4:right - 3] = 1
     belt = dark & (region > 0)
     belt_level = float(np.median(value[belt]))
     bright = ((value > belt_level + 28) & (region > 0)).astype(np.uint8)

@@ -1,0 +1,25 @@
+{
+ "scene_id": "b35_t26_FLEX80-P07-A",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip"
+  }
+ ],
+ "review_reason": "b35 trial 26 \u00b7 FLEX80-P07-A \u00b7 Flexible 80A v2 \u00b7 intact \u00b7 camera 35 cm. Draft: model draft (agrees with classical, IoU 0.96): check body and contact.",
+ "batch": "2026-11-24_35cm",
+ "camera_height_cm": 35,
+ "trial": 26,
+ "capture_id": "cap_8a816215-408c-495b-b403-aaca3fc516b9",
+ "specimen_id": "FLEX80-P07-A",
+ "material": "Flexible 80A v2",
+ "pad_id": "P07",
+ "condition": "intact",
+ "repeat_index": 1,
+ "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact",
+ "original_sha256": "9655cf0e497dadef35021f3a2ea2cb2242bf9c0bd87aebc6f7d19561160e0eb0",
+ "original_size": [
+  3000,
+  4000
+ ]
+}

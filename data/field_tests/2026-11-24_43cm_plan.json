@@ -1,0 +1,12 @@
+{
+  "session": "Conveyor test · 2026-11-24 (first batch, about 43 cm)",
+  "camera_height_cm": 43,
+  "note": "Specimen IDs as recorded by the app in capture order (PLA P01-P09, grey resin P01-P10, Flexible 80A v2 P01-P08, Flexible 50A P01-P10). The owner declared after capture that every specimen in this batch was undamaged (the Flexible 80A v2 P01-P03 scratches were made later, before the 35 cm batch). Photo 19, registered as grey resin P10, is the same out-of-catalogue curved perforated part as in the 35 cm batch and is treated as a non-target photo (owner confirmed 24 November 2026). Camera height about 43 cm (not precisely measured).",
+  "groups": [
+    {"trials": [1, 9], "material": "PLA", "prefix": "PLA", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09"], "condition": "intact"},
+    {"trials": [10, 18], "material": "Grey resin", "prefix": "RESIN", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09"], "condition": "intact"},
+    {"trials": [19, 19], "condition": "negative", "note": "Out-of-catalogue part (curved, perforated, hooked) registered as grey resin P10; not a target pad"},
+    {"trials": [20, 27], "material": "Flexible 80A v2", "prefix": "FLEX80", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08"], "condition": "intact"},
+    {"trials": [28, 37], "material": "Flexible 50A", "prefix": "FLEX", "pads": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10"], "condition": "intact"}
+  ]
+}

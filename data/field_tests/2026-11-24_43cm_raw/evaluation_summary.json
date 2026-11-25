@@ -1,0 +1,9 @@
+{
+  "saved_trials": 37,
+  "inspected_trials": 37,
+  "unscored_trials": 0,
+  "excluded_but_preserved": 0,
+  "visually_reviewed": 0,
+  "quantitative_accuracy": null,
+  "note": "Visual ratings are subjective. Detection precision\/recall and mask IoU need independent reference annotations; these exports contain predictions, not ground truth. Repeated views of a specimen are not independent specimens."
+}

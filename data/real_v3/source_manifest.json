@@ -1,0 +1,358 @@
+{
+ "images": [
+  {
+   "stem": "b43_t01_PLA-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.92): check body and contact"
+  },
+  {
+   "stem": "b43_t02_PLA-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t03_PLA-P03-A",
+   "draft_source": "model draft (classical draft disagreed): check carefully"
+  },
+  {
+   "stem": "b43_t04_PLA-P04-A",
+   "draft_source": "model draft (classical draft disagreed): check carefully"
+  },
+  {
+   "stem": "b43_t05_PLA-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b43_t06_PLA-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b43_t07_PLA-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b43_t08_PLA-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b43_t09_PLA-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b43_t10_RESIN-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.88): check body and contact"
+  },
+  {
+   "stem": "b43_t11_RESIN-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b43_t12_RESIN-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b43_t13_RESIN-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.81): check body and contact"
+  },
+  {
+   "stem": "b43_t14_RESIN-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.76): check body and contact"
+  },
+  {
+   "stem": "b43_t15_RESIN-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t16_RESIN-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.93): check body and contact"
+  },
+  {
+   "stem": "b43_t17_RESIN-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.92): check body and contact"
+  },
+  {
+   "stem": "b43_t18_RESIN-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.90): check body and contact"
+  },
+  {
+   "stem": "b43_t19_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b43_t20_FLEX80-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t21_FLEX80-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b43_t22_FLEX80-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t23_FLEX80-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b43_t24_FLEX80-P05-A",
+   "draft_source": "classical body draft; contact is only the shrunk body: REDRAW the contact face"
+  },
+  {
+   "stem": "b43_t25_FLEX80-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b43_t26_FLEX80-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b43_t27_FLEX80-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.92): check body and contact"
+  },
+  {
+   "stem": "b43_t28_FLEX-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b43_t29_FLEX-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t30_FLEX-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.93): check body and contact"
+  },
+  {
+   "stem": "b43_t31_FLEX-P04-A",
+   "draft_source": "classical body draft; contact is only the shrunk body: REDRAW the contact face"
+  },
+  {
+   "stem": "b43_t32_FLEX-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b43_t33_FLEX-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b43_t34_FLEX-P07-A",
+   "draft_source": "classical body draft; contact is only the shrunk body: REDRAW the contact face"
+  },
+  {
+   "stem": "b43_t35_FLEX-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b43_t36_FLEX-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.84): check body and contact"
+  },
+  {
+   "stem": "b43_t37_FLEX-P10-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t01_PLA-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t02_PLA-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t03_PLA-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t04_PLA-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t05_PLA-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t06_PLA-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b35_t07_PLA-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t08_PLA-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b35_t09_PLA-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.93): check body and contact"
+  },
+  {
+   "stem": "b35_t10_RESIN-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t11_RESIN-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t12_RESIN-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.90): check body and contact"
+  },
+  {
+   "stem": "b35_t13_RESIN-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.76): check body and contact"
+  },
+  {
+   "stem": "b35_t14_RESIN-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t15_RESIN-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t16_RESIN-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.90): check body and contact"
+  },
+  {
+   "stem": "b35_t17_RESIN-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t18_RESIN-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.89): check body and contact"
+  },
+  {
+   "stem": "b35_t19_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t20_FLEX80-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t21_FLEX80-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t22_FLEX80-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t23_FLEX80-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t24_FLEX80-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t25_FLEX80-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t26_FLEX80-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t27_FLEX80-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.94): check body and contact"
+  },
+  {
+   "stem": "b35_t28_FLEX-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.79): check body and contact"
+  },
+  {
+   "stem": "b35_t29_FLEX-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.96): check body and contact"
+  },
+  {
+   "stem": "b35_t30_FLEX-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t31_FLEX-P04-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t32_FLEX-P05-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.99): check body and contact"
+  },
+  {
+   "stem": "b35_t33_FLEX-P06-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t34_FLEX-P07-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t35_FLEX-P08-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t36_FLEX-P09-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t37_FLEX-P10-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact"
+  },
+  {
+   "stem": "b35_t38_PLA-P01-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b35_t39_PLA-P02-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact"
+  },
+  {
+   "stem": "b35_t40_PLA-P03-A",
+   "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact"
+  },
+  {
+   "stem": "b35_t41_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t42_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t43_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t44_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t45_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t46_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t47_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t48_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t49_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  },
+  {
+   "stem": "b35_t50_negative",
+   "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)"
+  }
+ ],
+ "model_draft_input_size": 1280,
+ "draft_counts": {
+  "model draft": 72,
+  "non-target photo": 12,
+  "classical body draft; contact is only the shrunk body": 3
+ }
+}

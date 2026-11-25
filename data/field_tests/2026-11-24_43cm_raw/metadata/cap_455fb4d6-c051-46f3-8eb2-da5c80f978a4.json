@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "collection_role": "field_evaluation",
+  "evaluation_session_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9",
+  "session_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9",
+  "sequence_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9",
+  "task_id": "FIELD-30",
+  "actual_items": [
+    {
+      "pad_id": "P03",
+      "material": "Flexible 50A",
+      "copy_id": "A",
+      "specimen_id": "FLEX-P03-A",
+      "condition": "unknown"
+    }
+  ],
+  "actual_target_count": 1,
+  "actual_items_confirmed": true,
+  "captured_at_utc": "2026-11-24T12:59:55.310Z",
+  "saved_at_utc": "2026-11-24T12:59:56.222Z",
+  "width": 3000,
+  "height": 4000,
+  "camera_settings": {
+    "capture_api": "Camera2 TEMPLATE_STILL_CAPTURE",
+    "camera_id": "0",
+    "native_jpeg_width": 4080,
+    "native_jpeg_height": 3060,
+    "upright_native_width": 3060,
+    "upright_native_height": 4080,
+    "output_width": 3000,
+    "output_height": 4000,
+    "megapixels": 12,
+    "aspect_ratio": "3:4 portrait",
+    "downsampled_to_exact_12mp": true,
+    "upscaled": false,
+    "jpeg_reencoded": true,
+    "jpeg_quality": 95,
+    "torch_enabled": true,
+    "torch_available": true,
+    "scene_guide_task_id": "Conveyor test · 2026-11-24 \/ trial 30",
+    "position_guide_shown": false,
+    "lighting_mode": "continuous_phone_torch",
+    "sensor_orientation": 90,
+    "applied_rotation": 90,
+    "af_state": "4",
+    "focus_distance_dioptres": null,
+    "exposure_ns": null,
+    "iso": null
+  },
+  "camera_stream_width": null,
+  "camera_stream_height": null,
+  "phone_torch_enabled": true,
+  "phone_tilt_from_horizontal_degrees": 0.6317255667814011,
+  "actual_lighting": "normal_lab",
+  "belt_position": "centre",
+  "background": "conveyor",
+  "notes": "",
+  "annotation_status": "unlabelled",
+  "prediction_status": "not_requested",
+  "capture_format": "Native Camera2 12 MP JPEG; no upscaling",
+  "device_user_agent": "Mozilla\/5.0 (Linux; Android 17; SM-A556E Build\/CP2A.260605.016; wv) AppleWebKit\/537.36 (KHTML, like Gecko) Version\/4.0 Chrome\/158.0.8127.46 Mobile Safari\/537.36",
+  "trial_index": 30,
+  "trial_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9-030",
+  "evaluation_session": {
+    "session_id": "field_3ea3f06d-5e36-40e9-bc0b-7d80320291c9",
+    "name": "Conveyor test · 2026-11-24",
+    "target_trials": 50,
+    "created_at_utc": "2026-11-24T12:37:57.291616Z",
+    "setup_notes": "Phone fixed above conveyor at intended camera position (confirmed by operator).",
+    "fixed_mount_confirmed": true,
+    "collection_role": "field_evaluation",
+    "model_policy": "First successful inspection locks model hashes, thresholds and implementation for this session",
+    "inspection_profile_id": "9ec0b031f9f3bd676f35284cc17dc3f1de3bcc7fe52e13c7e1909674b839b3ff",
+    "inspection_profile": {
+      "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+      "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+      "damage_model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+      "detector_confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "damage_threshold": 2.867703914642334,
+      "damage_threshold_source": "provisional: highest score among held-out UNDAMAGED surfaces; replace with evaluate_damage.py --set-threshold",
+      "implementation_sha256": "fd5d223a310e2f8ae60f8f3dea0623b5346f1ef51c97b669e23d059eda646e47",
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "model_folder": "v3",
+      "device": "mps",
+      "runtime_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "ultralytics": "8.4.191",
+        "segmentation-models-pytorch": "0.6.0"
+      }
+    },
+    "annotation_policy": "Human visual reviews are not reference boxes\/masks or quantitative accuracy measurements"
+  },
+  "outcome": "not_evaluated",
+  "inspection_status": "ok",
+  "inclusion": "include",
+  "stage_review": {
+    "detection": "not_reviewed",
+    "segmentation": "not_reviewed",
+    "damage": "not_reviewed"
+  },
+  "capture_id": "cap_455fb4d6-c051-46f3-8eb2-da5c80f978a4",
+  "image_path": "images\/cap_455fb4d6-c051-46f3-8eb2-da5c80f978a4.jpg",
+  "image_sha256": "f62e44d7a468cc5babb5b98fa161e475e875187cdd1b5f9498309afc42e80860",
+  "inspection_profile_id": "9ec0b031f9f3bd676f35284cc17dc3f1de3bcc7fe52e13c7e1909674b839b3ff",
+  "inspection_path": "inspections\/cap_455fb4d6-c051-46f3-8eb2-da5c80f978a4.json",
+  "inspection_sha256": "5115c25cc419704b2b24b94d1bfd5f4136281c3a7c45d94a6bbf6b0615c7c0a5",
+  "overlay_path": "overlays\/cap_455fb4d6-c051-46f3-8eb2-da5c80f978a4.jpg",
+  "overlay_sha256": "2cedd5a76688ebb54ed05a618a24382ebd365b5e0ecbfb1f7e9061d718fc13cf",
+  "inspection_summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 1,
+    "surfaces_not_scored": 0,
+    "verdict": "surfaces_ok"
+  },
+  "inspection_model": {
+    "model_folder": "v3",
+    "run_id": "v3_20261103_215402_853144",
+    "detector_file": "detector.pt",
+    "detector_sha256": "f4f8fe6d8918ff8aad05714940ac0fc2872e366a4bf3b6f431ccbb6d307e007f",
+    "segmenter_file": "unet.pt",
+    "segmenter_sha256": "7c2f70bf7f03fd48f02ed770cccf107fa22f381f2ecc3a5107ddffef72f55290",
+    "device": "mps",
+    "damage_model_file": "damage.pt",
+    "damage_model_sha256": "47a530dd4bf89e908bdb9b6fb8029ba28b196f30d7e2a59cf6499cdff772f5ed",
+    "damage_threshold": 2.867703914642334,
+    "damage_threshold_source": "provisional: highest score among held-out UNDAMAGED surfaces; replace with evaluate_damage.py --set-threshold"
+  },
+  "inspection_seconds": 0.25478595797903836,
+  "inspection_attempts": [
+    {
+      "at_utc": "2026-11-24T12:59:59.188735Z",
+      "status": "ok",
+      "error": ""
+    }
+  ]
+}
