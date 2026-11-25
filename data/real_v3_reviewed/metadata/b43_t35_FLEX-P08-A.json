@@ -1,0 +1,32 @@
+{
+  "scene_id": "b43_t35_FLEX-P08-A",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 10094,
+      "contact_pixels": 9902,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real",
+  "batch": "2026-11-24_43cm",
+  "camera_height_cm": 43,
+  "trial": 35,
+  "capture_id": "cap_3fe2227d-a1a7-4bdd-872a-7047d251eee8",
+  "specimen_id": "FLEX-P08-A",
+  "material": "Flexible 50A",
+  "pad_id": "P08",
+  "condition": "intact",
+  "repeat_index": 1,
+  "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact",
+  "original_sha256": "865b6ba816ea5dc27efe6d07edd1f90d84852d213d0e9663540ac4a092c846ad",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

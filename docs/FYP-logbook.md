@@ -310,3 +310,8 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Split proposal: group by physical specimen (each pad appears at both heights), stratify by material, about 25% of specimens for test and 4 for validation, fixed before training. A random photo split would leak the same pad into train and test. The same pads appear in earlier batches, so a batch 3 test measures the station setting, not unseen pads; that needs fresh prints. [Dataset and split notes](real-v3-dataset.md).
 - Froze the batch 3 split before training (seed 20261125): 24 pads / 59 photos train, 4 pads / 9 photos validation, 8 pads of 8 different designs / 19 photos test, with non-target photos grouped by object.
 - Collected the earlier model versions for a like-for-like comparison: synthetic baseline, reviewed-v2 and v3 are on this Mac (fingerprints recorded); the first mixed model is only on Google Drive. PatchCore has one version so far; a rebuilt memory bank with station photos is planned. [Model versions](model-versions.md).
+
+### Real batch 3 reviewed — 25 November 2026
+
+- Reviewed all 87 batch 3 images in the label editor: 75 pads (one, Flex50 P03 at 43 cm, with no visible contact face) and 12 non-target photos. I changed 30 body outlines and 54 contact faces relative to the drafts; the images are byte-identical to the prepared ones. Stored as `data/real_v3_reviewed` with the frozen specimen-grouped split (59 / 9 / 19); the dataset validator now checks 885 images.
+- All model versions (synthetic baseline, first mixed, reviewed-v2, v3 and the PatchCore model) are now in the repository with their fingerprints, so every comparison can be rerun from GitHub alone.

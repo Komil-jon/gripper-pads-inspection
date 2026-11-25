@@ -1,0 +1,32 @@
+{
+  "scene_id": "b35_t21_FLEX80-P02-A",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 33406,
+      "contact_pixels": 29300,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real",
+  "batch": "2026-11-24_35cm",
+  "camera_height_cm": 35,
+  "trial": 21,
+  "capture_id": "cap_4191b5ae-82cd-476a-a39e-c4e35ea73dfa",
+  "specimen_id": "FLEX80-P02-A",
+  "material": "Flexible 80A v2",
+  "pad_id": "P02",
+  "condition": "damaged",
+  "repeat_index": 1,
+  "draft_source": "model draft (agrees with classical, IoU 0.97): check body and contact",
+  "original_sha256": "5202f470cf42e00e3675ae97b24351fb4ed4a46920dad8f4c45e57f21954a488",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

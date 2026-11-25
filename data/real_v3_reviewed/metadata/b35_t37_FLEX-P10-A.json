@@ -1,0 +1,32 @@
+{
+  "scene_id": "b35_t37_FLEX-P10-A",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 22769,
+      "contact_pixels": 9121,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "test_real_v3",
+  "batch": "2026-11-24_35cm",
+  "camera_height_cm": 35,
+  "trial": 37,
+  "capture_id": "cap_05755bde-8d0d-4014-b8fd-eb9c92445121",
+  "specimen_id": "FLEX-P10-A",
+  "material": "Flexible 50A",
+  "pad_id": "P10",
+  "condition": "intact",
+  "repeat_index": 1,
+  "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact",
+  "original_sha256": "6ada1bdca91d8ac11ab40e020b2d26cef820c4505b57f37f2b90c5b6834be295",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

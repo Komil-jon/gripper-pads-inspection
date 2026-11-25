@@ -19,6 +19,8 @@ DATASETS = {
                          "splits": {"train_real": 56, "val_real": 14, "test_real": 17, "review_only": 13}},
     "real_v2_reviewed": {"images": 98, "reviewed": True,
                          "splits": {"train_real": 77, "test_real_v2": 21}},
+    "real_v3_reviewed": {"images": 87, "reviewed": True,
+                         "splits": {"train_real": 59, "val_real_v3": 9, "test_real_v3": 19}},
 }
 EXTRAS = {
     "synthetic_source_assets": "assets",
@@ -26,6 +28,8 @@ EXTRAS = {
     "real_v1_review_edits": "data/real_v1_review_edits",
     "real_v2_review_edits": "data/real_v2_review_edits",
     "real_v2_collection": "data/collection/real_v2",
+    "real_v3_review_edits": "data/real_v3_review_edits",
+    "real_v3_drafts": "data/real_v3",
 }
 
 
@@ -153,7 +157,7 @@ def main():
         catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")
     else:
         require(catalog == json.loads(catalog_path.read_text()), "Dataset catalog changed")
-    print(f"Verified {catalog['total_dataset_images']} images across all three datasets and supporting-data inventories.")
+    print(f"Verified {catalog['total_dataset_images']} images across all datasets and supporting-data inventories.")
 
 
 if __name__ == "__main__":

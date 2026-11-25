@@ -1,0 +1,32 @@
+{
+  "scene_id": "b43_t08_PLA-P08-A",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 10961,
+      "contact_pixels": 8838,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "train_real",
+  "batch": "2026-11-24_43cm",
+  "camera_height_cm": 43,
+  "trial": 8,
+  "capture_id": "cap_630348b9-8359-47bb-b2db-c8510e915051",
+  "specimen_id": "PLA-P08-A",
+  "material": "PLA",
+  "pad_id": "P08",
+  "condition": "intact",
+  "repeat_index": 1,
+  "draft_source": "model draft (agrees with classical, IoU 0.95): check body and contact",
+  "original_sha256": "04838229173dc571f0931404ca09be4c6e3b08e601c41971d3e26f8b788e6be0",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

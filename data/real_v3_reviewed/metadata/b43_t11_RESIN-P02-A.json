@@ -1,0 +1,32 @@
+{
+  "scene_id": "b43_t11_RESIN-P02-A",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 20548,
+      "contact_pixels": 20003,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "val_real_v3",
+  "batch": "2026-11-24_43cm",
+  "camera_height_cm": 43,
+  "trial": 11,
+  "capture_id": "cap_8751b9a3-c4cb-4f05-9bcb-2df2b6a0c085",
+  "specimen_id": "RESIN-P02-A",
+  "material": "Grey resin",
+  "pad_id": "P02",
+  "condition": "intact",
+  "repeat_index": 1,
+  "draft_source": "model draft (agrees with classical, IoU 0.98): check body and contact",
+  "original_sha256": "6d963ccb770b2a99e9201302d8169c3751ef10de9a80ba13920b48ada1b747f6",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scene_id": "b35_t42_negative",
+  "objects": [],
+  "annotation_status": "approved",
+  "note": "",
+  "original_split_preserved": "test_real_v3",
+  "batch": "2026-11-24_35cm",
+  "camera_height_cm": 35,
+  "trial": 42,
+  "capture_id": "cap_417ee69f-4d82-4f55-9480-0f4edf759e9e",
+  "specimen_id": "negative",
+  "material": "none (non-target)",
+  "pad_id": "",
+  "condition": "negative",
+  "repeat_index": 0,
+  "draft_source": "non-target photo: no pad (check for missed pads, then approve empty)",
+  "original_sha256": "c759e6a0df17703c395868c93dc974ffecda41a5688c4e0200d64b2075c86338",
+  "original_size": [
+    3000,
+    4000
+  ]
+}

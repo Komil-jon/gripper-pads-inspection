@@ -1,0 +1,6 @@
+{
+  "run_id": "20261028_184429_507931",
+  "description": "Synthetic-only baseline (600 rendered scenes); U-Net is the portable re-save of the same checkpoint (epoch 62)",
+  "detector": {"sha256": "b25a8f51689b878c450240a0d6a7b7c5b099651043480c513c08813009fcad62", "file": "detector.pt"},
+  "segmenter": {"sha256": "b8ac1dc4add220e282e1be271f451163169b1d92e297c22cf6fde176b9c49a2a", "file": "unet.pt", "original_sha256": "b7b0f1e0557a9440985719c96fa2f608d62bf5e0b8215e0583f7c7974b67a73d"}
+}

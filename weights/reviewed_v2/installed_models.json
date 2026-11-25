@@ -1,0 +1,13 @@
+{
+  "run_id": "reviewed_v2_20261029_170110_204609",
+  "description": "Reviewed real labels + synthetic; trained 29 October 2026",
+  "note": "Confidence 0.5 is a demonstration starting point, not a validated optimum. Test comparisons used 0.25. Validation-selected 0.75 lost substantial test recall.",
+  "detector": {
+    "sha256": "377059891dd72452c3629823c3633ce370b2906e93a99d4bdf3bf8695705d75d",
+    "file": "detector.pt"
+  },
+  "segmenter": {
+    "sha256": "36987b9b7c0a223169af65dbc534a77c27870ca9a37bd45275fa9c9aa6a934b2",
+    "file": "unet.pt"
+  }
+}

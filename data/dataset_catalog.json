@@ -46,6 +46,21 @@
       "file_count": 495,
       "bytes": 137893555,
       "manifest": "data/manifests/real_v2_reviewed.json"
+    },
+    "real_v3_reviewed": {
+      "path": "data/real_v3_reviewed",
+      "images": 87,
+      "annotations": 149,
+      "splits": {
+        "train_real": 59,
+        "val_real_v3": 9,
+        "test_real_v3": 19
+      },
+      "owner_reviewed": true,
+      "coco_sha256": "151b273710deba0bc6c254e0e6bf905e9d054363e0cc55b41af75b408e3fb861",
+      "file_count": 441,
+      "bytes": 77642720,
+      "manifest": "data/manifests/real_v3_reviewed.json"
     }
   },
   "supporting_data": {
@@ -78,7 +93,19 @@
       "file_count": 103,
       "bytes": 1365211,
       "manifest": "data/manifests/real_v2_collection.json"
+    },
+    "real_v3_review_edits": {
+      "path": "data/real_v3_review_edits",
+      "file_count": 88,
+      "bytes": 962208,
+      "manifest": "data/manifests/real_v3_review_edits.json"
+    },
+    "real_v3_drafts": {
+      "path": "data/real_v3",
+      "file_count": 437,
+      "bytes": 77643736,
+      "manifest": "data/manifests/real_v3_drafts.json"
     }
   },
-  "total_dataset_images": 798
+  "total_dataset_images": 885
 }
