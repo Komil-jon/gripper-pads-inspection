@@ -84,7 +84,8 @@ def run(args):
     except ImportError:
         pass
     for size in args.sizes:
-        pipe = InspectionPipeline.from_args(conf=args.conf, device=args.device, threshold=args.seg_threshold, imgsz=size)
+        pipe = InspectionPipeline.from_args(model_dir=args.model_dir, conf=args.conf, device=args.device,
+                                            threshold=args.seg_threshold, imgsz=size)
         device = pipe.device
         sync = (torch.mps.synchronize if device.type == 'mps' else
                 torch.cuda.synchronize if device.type == 'cuda' else (lambda: None))
@@ -675,6 +676,8 @@ def main():
             p.add_argument('--conf', type=float, default=0.75)
             p.add_argument('--seg-threshold', type=float, default=0.5)
             p.add_argument('--device', default='auto')
+            p.add_argument('--model-dir', type=Path,
+                           help='model version folder, e.g. weights/v4 (default: the one in weights/active.json)')
         else:
             p.add_argument('--references', type=Path,
                            help='Studio reference_reviews.json, or the label editor export ZIP/folder')

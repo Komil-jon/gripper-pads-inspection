@@ -9,10 +9,19 @@ Four versions are reported. A fifth model trained in between ("first mixed", run
 | --- | --- | --- | --- | --- |
 | Synthetic baseline (run 20261028_184429_507931) | 480 synthetic | `b25a8f51…fcad62` | `b8ac1dc4…a2a` (portable re-save of `b7b0f1e0…a73d`, epoch 62) | `weights/synthetic_baseline` |
 | Reviewed-v2 (reviewed_v2_20261029_170110_204609) | synthetic + 56 real (owner-reviewed) | `37705989…d75d` | `36987b9b…34b2` | `weights/reviewed_v2` |
-| **v3** (v3_20261103_215402_853144, current) | synthetic + 56 + 77 real | `f4f8fe6d…007f` | `7c2f70bf…5290` | `weights/v3` |
+| v3 (v3_20261103_215402_853144) | synthetic + 56 + 77 real | `f4f8fe6d…007f` | `7c2f70bf…5290` | `weights/v3` |
+| **v4** (v4_20261125_211111_521623, live in Studio) | synthetic + 56 + 77 + 78 real | `84563316…1b5536` | `cdbb648e…27c6` | `weights/v4` |
 | PatchCore damage model (damage_20261104_005919) | 129 undamaged contact faces, real v1 + v2 | — | — | `weights/v3/damage.pt` (`47a530dd…f5ed`) |
 
-Weights are kept local (not in Git); the hashes above identify them. The baseline detector hash matches the starting-model hash recorded in the v3 run; its U-Net was re-saved once to remove a Python-version-specific path object, with the weights unchanged.
+Weights are in the repository (`weights/<version>/`); the hashes above identify them. The baseline detector hash matches the starting-model hash recorded in the v3 run; its U-Net was re-saved once to remove a Python-version-specific path object, with the weights unchanged.
+
+## v4 training run (25 November 2026)
+
+Colab T4, run `v4_20261125_211111_521623`, bundle SHA-256 `62b9ef7c…eda0e`, results ZIP `d8686f43…07a0`; record in `runs/v4_20261125_211111_521623/`. Same recipe as v3 (starts from the synthetic baseline, learning rate 5e-5, real photos repeated 4×, at most 50 epochs, patience 12, detector input 768). 211 unique real training photos; validation 23 real photos (14 batch 1 + 9 station). Early stopping ended the detector at epoch 38 and the U-Net at epoch 29.
+
+- Detector confidence chosen on validation only: **0.75** (maximum F0.5), precision 1.000, recall 0.862 (25 / 0 / 4).
+- U-Net, best validation epoch: contact Dice 0.942, IoU 0.891.
+- On the hand-held test sets (never trained on), v4 matches v3: batch 1 at 0.75 precision 0.971 / recall 0.623 (v3 0.969 / 0.585); batch 2 at 0.75 precision 1.000 / recall 1.000, contact IoU 0.899 (v3 0.895). Full table: `results/model_comparison/COMPARISON.md`. The 19 earlier station photos are in v4's training data, so v4 is not scored on them; the 26 November session is its station test ([station-session-2026-11-26.md](station-session-2026-11-26.md)).
 
 ## What each version was trained on (for the report)
 
@@ -23,7 +32,7 @@ Stages 1–2 (detector = YOLO11n, COCO-pretrained; contact segmenter = U-Net wit
 | 1 | Synthetic baseline | pretrained YOLO11n / ResNet-18 | 480 rendered scenes | generated, exact | 60 synthetic |
 | 2 | Reviewed-v2 | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 real batch 1 (repeated 4×) | real labels **owner-reviewed** | 14 real batch 1 |
 | 3 | v3 (current) | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 batch 1 + 77 batch 2 (repeated 4×) | owner-reviewed | 14 real batch 1 |
-| 4 | v4 (to train) | the synthetic baseline, same recipe as v3 | 480 rendered + 56 + 77 + **78 conveyor-station photos** (repeated 4×) | owner-reviewed | 14 batch 1 + 9 station |
+| 4 | v4 | the synthetic baseline, same recipe as v3 | 480 rendered + 56 + 77 + **78 conveyor-station photos** (repeated 4×) | owner-reviewed | 14 batch 1 + 9 station |
 
 Real batch 1: 100 hand-held phone photos on cloth backgrounds (28–29 Oct). Batch 2: 98 guided phone photos, two towel backgrounds, more Flexible 50A (1–3 Nov). Batch 3: the 24 Nov conveyor sessions at 43 and 35 cm, including 12 non-target photos. Each step adds one thing: 1 → 2 adds real photos with reviewed labels, 2 → 3 a second real batch, 3 → 4 the conveyor station.
 
@@ -31,7 +40,7 @@ Stage 3 (PatchCore: Wide-ResNet-50 features, memory bank of undamaged contact fa
 
 | # | Version | Memory bank | Threshold | File |
 | --- | --- | --- | ---: | --- |
-| 1 | Synthetic baseline | 506 rendered contact faces (synthetic train + validation) | 2.963 | `weights/synthetic_baseline/damage.pt` |
+| 1 | Synthetic baseline | 506 rendered contact faces (synthetic train + validation) | 2.961 | `weights/synthetic_baseline/damage.pt` |
 | 2 | Reviewed-v2 | 62 undamaged faces, real batch 1 train + validation | 2.815 | `weights/reviewed_v2/damage.pt` |
 | 3 | v3 | 129 undamaged faces, batches 1–2 train + validation (built 4 Nov) | 2.868 | `weights/v3/damage.pt` |
 | 4 | v4 | 179 undamaged faces, batches 1–3 train + validation; the 3 scratched pads excluded | 2.858 | `weights/patchcore_v2/damage.pt` |
@@ -70,7 +79,7 @@ Reviewed contact masks, 1536 × 2048 photos, each version's own stored threshold
 | P03, scratched | 2.59 | 2.33 |
 | Same three pads intact (43 cm; in the v2 memory bank) | 2.39–2.47 | 1.62–1.79 |
 
-v2 lowers every score because it has learned the station's appearance, including these pads intact. The gap between scratched and intact grows (about 0.9 versus 0.2–0.5), but the single all-material threshold, set by the noisiest undamaged faces (translucent Flexible 50A), now sits above the scratches. The intact scores of the same pads are in-sample for v2 and only illustrate the gap. The likely remedy is a per-material threshold, which needs scratched examples of each material for calibration and a separate session to test it. Until then v1 stays the station default.
+v2 lowers every score because it has learned the station's appearance, including these pads intact. The gap between scratched and intact grows (about 0.9 versus 0.2–0.5), but the single all-material threshold, set by the noisiest undamaged faces (translucent Flexible 50A), now sits above the scratches. The intact scores of the same pads are in-sample for v2 and only illustrate the gap. The likely remedy is a per-material threshold, which needs scratched examples of each material for calibration and a separate session to test it. Later the same day v4 was given an operating threshold of 2.72 (90th percentile of its held-out undamaged scores), which flags P01 and P02; that choice is tested on the 26 November session.
 
 ## v4 PatchCore at 256 versus 512 pixel crops
 

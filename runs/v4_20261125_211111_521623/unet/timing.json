@@ -1,0 +1,7 @@
+{
+  "device": "cuda",
+  "epochs_completed": 29,
+  "median_epoch_seconds_excluding_first": 117.51917380899977,
+  "projected_100_epoch_minutes": 195.86528968166627,
+  "note": "Projection, not a measured full run; same crop count, batch and hardware only. Excludes setup/downloads."
+}

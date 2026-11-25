@@ -1,0 +1,1046 @@
+[
+  {
+    "epoch": 1,
+    "seconds": 112.72153985400018,
+    "train_loss": 0.2189551212592902,
+    "val_loss": 0.10445266962051392,
+    "component": {
+      "tp": 608999,
+      "fp": 12384,
+      "fn": 6098,
+      "iou": 0.9705457217031273,
+      "dice": 0.985052730331263,
+      "precision": 0.9800702626238568,
+      "recall": 0.9900861164986986
+    },
+    "contact_clipped": {
+      "tp": 453632,
+      "fp": 40341,
+      "fn": 31178,
+      "iou": 0.8638125034513883,
+      "dice": 0.9269306884161249,
+      "precision": 0.9183335931316084,
+      "recall": 0.9356902704152142
+    },
+    "contact_raw": {
+      "tp": 453633,
+      "fp": 40347,
+      "fn": 31177,
+      "iou": 0.8638045384523104,
+      "dice": 0.9269261026369293,
+      "precision": 0.9183226041540143,
+      "recall": 0.9356923330789382
+    },
+    "raw_contact_outside_body_fraction": 1.4170614194906677e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 2,
+    "seconds": 112.22487170300019,
+    "train_loss": 0.14668305458297384,
+    "val_loss": 0.08892971559845168,
+    "component": {
+      "tp": 609134,
+      "fp": 11403,
+      "fn": 5963,
+      "iou": 0.9722809257781325,
+      "dice": 0.9859456764705407,
+      "precision": 0.9816239805200979,
+      "recall": 0.9903055940770318
+    },
+    "contact_clipped": {
+      "tp": 461722,
+      "fp": 38699,
+      "fn": 23088,
+      "iou": 0.8819752860027239,
+      "dice": 0.937286788580546,
+      "precision": 0.922667114289768,
+      "recall": 0.9523772199418329
+    },
+    "contact_raw": {
+      "tp": 461723,
+      "fp": 38705,
+      "fn": 23087,
+      "iou": 0.8819670878580366,
+      "dice": 0.9372821592346214,
+      "precision": 0.922656206287418,
+      "recall": 0.9523792826055568
+    },
+    "raw_contact_outside_body_fraction": 1.3988026249530402e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 3,
+    "seconds": 111.56851773500011,
+    "train_loss": 0.13380395219922792,
+    "val_loss": 0.07991557234320147,
+    "component": {
+      "tp": 609544,
+      "fp": 11117,
+      "fn": 5553,
+      "iou": 0.9733797072566247,
+      "dice": 0.9865103037973454,
+      "precision": 0.9820884508612592,
+      "recall": 0.9909721556112288
+    },
+    "contact_clipped": {
+      "tp": 469400,
+      "fp": 39130,
+      "fn": 15410,
+      "iou": 0.8959041111577661,
+      "dice": 0.945094328225985,
+      "precision": 0.9230527205867893,
+      "recall": 0.9682143520141911
+    },
+    "contact_raw": {
+      "tp": 469400,
+      "fp": 39134,
+      "fn": 15410,
+      "iou": 0.8958972714641259,
+      "dice": 0.945090522517879,
+      "precision": 0.9230454600872311,
+      "recall": 0.9682143520141911
+    },
+    "raw_contact_outside_body_fraction": 7.8657474229845e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 4,
+    "seconds": 115.91855555300026,
+    "train_loss": 0.12388994362491362,
+    "val_loss": 0.08371694129088829,
+    "component": {
+      "tp": 609516,
+      "fp": 10461,
+      "fn": 5581,
+      "iou": 0.974355695235294,
+      "dice": 0.9870113045857981,
+      "precision": 0.983126793413304,
+      "recall": 0.9909266343357227
+    },
+    "contact_clipped": {
+      "tp": 462517,
+      "fp": 37819,
+      "fn": 22293,
+      "iou": 0.8849815069580907,
+      "dice": 0.9389816331792445,
+      "precision": 0.9244127946020274,
+      "recall": 0.9540170376023597
+    },
+    "contact_raw": {
+      "tp": 462517,
+      "fp": 37820,
+      "fn": 22293,
+      "iou": 0.8849798136348851,
+      "dice": 0.9389806800406437,
+      "precision": 0.9244109470217073,
+      "recall": 0.9540170376023597
+    },
+    "raw_contact_outside_body_fraction": 1.9986529079400486e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 5,
+    "seconds": 116.54449106399989,
+    "train_loss": 0.11902908896683,
+    "val_loss": 0.07179091857938931,
+    "component": {
+      "tp": 609742,
+      "fp": 10009,
+      "fn": 5355,
+      "iou": 0.9754217684680678,
+      "dice": 0.9875579828448522,
+      "precision": 0.9838499655506808,
+      "recall": 0.9912940560594508
+    },
+    "contact_clipped": {
+      "tp": 474332,
+      "fp": 39363,
+      "fn": 10478,
+      "iou": 0.9049149803595378,
+      "dice": 0.9500843761423328,
+      "precision": 0.9233728185012507,
+      "recall": 0.9783874095006291
+    },
+    "contact_raw": {
+      "tp": 474332,
+      "fp": 39367,
+      "fn": 10478,
+      "iou": 0.9049080749441506,
+      "dice": 0.950080570130064,
+      "precision": 0.9233656285100809,
+      "recall": 0.9783874095006291
+    },
+    "raw_contact_outside_body_fraction": 7.786661060270703e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 6,
+    "seconds": 114.34822992000045,
+    "train_loss": 0.11052421242761593,
+    "val_loss": 0.07331380916052851,
+    "component": {
+      "tp": 609559,
+      "fp": 9520,
+      "fn": 5538,
+      "iou": 0.9758924268791915,
+      "dice": 0.9877991469612114,
+      "precision": 0.9846223179917264,
+      "recall": 0.9909965420088214
+    },
+    "contact_clipped": {
+      "tp": 470333,
+      "fp": 35751,
+      "fn": 14477,
+      "iou": 0.9035117882438369,
+      "dice": 0.9493104206908105,
+      "precision": 0.9293575770030271,
+      "recall": 0.9701388172686207
+    },
+    "contact_raw": {
+      "tp": 470333,
+      "fp": 35751,
+      "fn": 14477,
+      "iou": 0.9035117882438369,
+      "dice": 0.9493104206908105,
+      "precision": 0.9293575770030271,
+      "recall": 0.9701388172686207
+    },
+    "raw_contact_outside_body_fraction": 0.0,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 7,
+    "seconds": 113.15780440099934,
+    "train_loss": 0.10666197147379315,
+    "val_loss": 0.07182323110514674,
+    "component": {
+      "tp": 609979,
+      "fp": 9680,
+      "fn": 5118,
+      "iou": 0.9763147491024797,
+      "dice": 0.9880154459666525,
+      "precision": 0.9843785049519171,
+      "recall": 0.9916793611414134
+    },
+    "contact_clipped": {
+      "tp": 471364,
+      "fp": 36792,
+      "fn": 13446,
+      "iou": 0.9036851852561915,
+      "dice": 0.9494061226668385,
+      "precision": 0.92759703713033,
+      "recall": 0.9722654235679957
+    },
+    "contact_raw": {
+      "tp": 471364,
+      "fp": 36793,
+      "fn": 13446,
+      "iou": 0.9036834527408777,
+      "dice": 0.9494051665362494,
+      "precision": 0.9275952117160642,
+      "recall": 0.9722654235679957
+    },
+    "raw_contact_outside_body_fraction": 1.967895748754814e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 8,
+    "seconds": 117.24396680900009,
+    "train_loss": 0.10403353220464155,
+    "val_loss": 0.07260264122280581,
+    "component": {
+      "tp": 609691,
+      "fp": 9109,
+      "fn": 5406,
+      "iou": 0.976746458701134,
+      "dice": 0.9882364573380112,
+      "precision": 0.9852795733678087,
+      "recall": 0.9912111423076361
+    },
+    "contact_clipped": {
+      "tp": 467051,
+      "fp": 33349,
+      "fn": 17759,
+      "iou": 0.9013661829670043,
+      "dice": 0.9481247652784686,
+      "precision": 0.933355315747402,
+      "recall": 0.9633691549266723
+    },
+    "contact_raw": {
+      "tp": 467051,
+      "fp": 33349,
+      "fn": 17759,
+      "iou": 0.9013661829670043,
+      "dice": 0.9481247652784686,
+      "precision": 0.933355315747402,
+      "recall": 0.9633691549266723
+    },
+    "raw_contact_outside_body_fraction": 0.0,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 9,
+    "seconds": 111.30592800799968,
+    "train_loss": 0.10130078354316821,
+    "val_loss": 0.07185004137713334,
+    "component": {
+      "tp": 610197,
+      "fp": 9846,
+      "fn": 4900,
+      "iou": 0.9764042480674238,
+      "dice": 0.9880612724063669,
+      "precision": 0.9841204561619114,
+      "recall": 0.9920337767864256
+    },
+    "contact_clipped": {
+      "tp": 470173,
+      "fp": 34257,
+      "fn": 14637,
+      "iou": 0.9058040676829774,
+      "dice": 0.950574178156969,
+      "precision": 0.9320877029518466,
+      "recall": 0.9698087910727914
+    },
+    "contact_raw": {
+      "tp": 470173,
+      "fp": 34257,
+      "fn": 14637,
+      "iou": 0.9058040676829774,
+      "dice": 0.950574178156969,
+      "precision": 0.9320877029518466,
+      "recall": 0.9698087910727914
+    },
+    "raw_contact_outside_body_fraction": 0.0,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 10,
+    "seconds": 112.9679470609999,
+    "train_loss": 0.09821936950444787,
+    "val_loss": 0.07978260774036934,
+    "component": {
+      "tp": 609655,
+      "fp": 8605,
+      "fn": 5442,
+      "iou": 0.9774780263651551,
+      "dice": 0.9886107590908391,
+      "precision": 0.9860819072881959,
+      "recall": 0.9911526149534139
+    },
+    "contact_clipped": {
+      "tp": 463587,
+      "fp": 33426,
+      "fn": 21223,
+      "iou": 0.894548043748408,
+      "dice": 0.9443392546314356,
+      "precision": 0.9327462259538483,
+      "recall": 0.9562240877869681
+    },
+    "contact_raw": {
+      "tp": 463587,
+      "fp": 33430,
+      "fn": 21223,
+      "iou": 0.8945411392405064,
+      "dice": 0.9443354073579154,
+      "precision": 0.9327387191987396,
+      "recall": 0.9562240877869681
+    },
+    "raw_contact_outside_body_fraction": 8.04801445423396e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 11,
+    "seconds": 116.33920579000005,
+    "train_loss": 0.09336086056372685,
+    "val_loss": 0.07375072533714361,
+    "component": {
+      "tp": 610544,
+      "fp": 9794,
+      "fn": 4553,
+      "iou": 0.9770407959148075,
+      "dice": 0.9883870863299162,
+      "precision": 0.9842118329039975,
+      "recall": 0.9925979154507338
+    },
+    "contact_clipped": {
+      "tp": 466165,
+      "fp": 30417,
+      "fn": 18645,
+      "iou": 0.9047759531235746,
+      "dice": 0.9500077441022547,
+      "precision": 0.9387472763813428,
+      "recall": 0.9615416348672676
+    },
+    "contact_raw": {
+      "tp": 466165,
+      "fp": 30417,
+      "fn": 18645,
+      "iou": 0.9047759531235746,
+      "dice": 0.9500077441022547,
+      "precision": 0.9387472763813428,
+      "recall": 0.9615416348672676
+    },
+    "raw_contact_outside_body_fraction": 0.0,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 12,
+    "seconds": 110.73806473399964,
+    "train_loss": 0.09180107821734249,
+    "val_loss": 0.0717532183846523,
+    "component": {
+      "tp": 610480,
+      "fp": 9337,
+      "fn": 4617,
+      "iou": 0.977653362885429,
+      "dice": 0.9887004277220924,
+      "precision": 0.9849358762344369,
+      "recall": 0.9924938668210055
+    },
+    "contact_clipped": {
+      "tp": 469793,
+      "fp": 32513,
+      "fn": 15017,
+      "iou": 0.9081231648312563,
+      "dice": 0.951849630641181,
+      "precision": 0.9352725231233551,
+      "recall": 0.9690249788576968
+    },
+    "contact_raw": {
+      "tp": 469793,
+      "fp": 32522,
+      "fn": 15017,
+      "iou": 0.9081073662560986,
+      "dice": 0.951840952260352,
+      "precision": 0.935255765804326,
+      "recall": 0.9690249788576968
+    },
+    "raw_contact_outside_body_fraction": 1.7917044085882363e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 13,
+    "seconds": 115.69151624000006,
+    "train_loss": 0.08761323989345891,
+    "val_loss": 0.07559050683831346,
+    "component": {
+      "tp": 610314,
+      "fp": 9085,
+      "fn": 4783,
+      "iou": 0.9777821212402793,
+      "dice": 0.9887662657473171,
+      "precision": 0.9853325562359642,
+      "recall": 0.9922239906876477
+    },
+    "contact_clipped": {
+      "tp": 466391,
+      "fp": 30601,
+      "fn": 18419,
+      "iou": 0.9048914361548357,
+      "dice": 0.9500713993249148,
+      "precision": 0.9384275803232245,
+      "recall": 0.9620077968688765
+    },
+    "contact_raw": {
+      "tp": 466393,
+      "fp": 30604,
+      "fn": 18417,
+      "iou": 0.9048900495523986,
+      "dice": 0.9500706350637141,
+      "precision": 0.9384221635140655,
+      "recall": 0.9620119221963244
+    },
+    "raw_contact_outside_body_fraction": 1.0060422899937022e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 14,
+    "seconds": 119.63960443199994,
+    "train_loss": 0.08734467579297833,
+    "val_loss": 0.07496165908102331,
+    "component": {
+      "tp": 610437,
+      "fp": 9081,
+      "fn": 4660,
+      "iou": 0.9779854464591832,
+      "dice": 0.988870214601313,
+      "precision": 0.9853418302615905,
+      "recall": 0.9924239591479067
+    },
+    "contact_clipped": {
+      "tp": 464504,
+      "fp": 29860,
+      "fn": 20306,
+      "iou": 0.9025278333689548,
+      "dice": 0.9487670220001757,
+      "precision": 0.9395991617512602,
+      "recall": 0.9581155504218147
+    },
+    "contact_raw": {
+      "tp": 464504,
+      "fp": 29862,
+      "fn": 20306,
+      "iou": 0.9025243261727858,
+      "dice": 0.9487650841115387,
+      "precision": 0.939595360522366,
+      "recall": 0.9581155504218147
+    },
+    "raw_contact_outside_body_fraction": 4.0455856592079555e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 15,
+    "seconds": 117.73589743699995,
+    "train_loss": 0.08619434087681412,
+    "val_loss": 0.07874269115513768,
+    "component": {
+      "tp": 610404,
+      "fp": 8986,
+      "fn": 4693,
+      "iou": 0.9780814410903678,
+      "dice": 0.9889192838806727,
+      "precision": 0.9854921777878235,
+      "recall": 0.9923703090732031
+    },
+    "contact_clipped": {
+      "tp": 463667,
+      "fp": 30762,
+      "fn": 21143,
+      "iou": 0.8993254094481469,
+      "dice": 0.9469945539342285,
+      "precision": 0.9377827756867012,
+      "recall": 0.9563891008848827
+    },
+    "contact_raw": {
+      "tp": 463670,
+      "fp": 30765,
+      "fn": 21140,
+      "iou": 0.899325995248024,
+      "dice": 0.9469948787075757,
+      "precision": 0.9377774631650267,
+      "recall": 0.9563952888760545
+    },
+    "raw_contact_outside_body_fraction": 1.213506325401721e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 16,
+    "seconds": 121.49450705000072,
+    "train_loss": 0.08139597201452707,
+    "val_loss": 0.07666692189101515,
+    "component": {
+      "tp": 610108,
+      "fp": 8715,
+      "fn": 4989,
+      "iou": 0.9780318429270357,
+      "dice": 0.9888939315352697,
+      "precision": 0.9859168130467032,
+      "recall": 0.9918890841607096
+    },
+    "contact_clipped": {
+      "tp": 464933,
+      "fp": 31574,
+      "fn": 19877,
+      "iou": 0.9003629082233376,
+      "dice": 0.947569439844617,
+      "precision": 0.9364077445030986,
+      "recall": 0.959000433159382
+    },
+    "contact_raw": {
+      "tp": 464934,
+      "fp": 31579,
+      "fn": 19876,
+      "iou": 0.9003561268733454,
+      "dice": 0.9475656842853983,
+      "precision": 0.9363984427396664,
+      "recall": 0.9590024958231059
+    },
+    "raw_contact_outside_body_fraction": 1.2084275739003812e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 17,
+    "seconds": 117.66078089700022,
+    "train_loss": 0.08318812551172901,
+    "val_loss": 0.07252901497072187,
+    "component": {
+      "tp": 610173,
+      "fp": 8840,
+      "fn": 4924,
+      "iou": 0.9779400804888955,
+      "dice": 0.9888470233609645,
+      "precision": 0.9857192013737999,
+      "recall": 0.9919947585502774
+    },
+    "contact_clipped": {
+      "tp": 470586,
+      "fp": 32560,
+      "fn": 14224,
+      "iou": 0.9095734194097068,
+      "dice": 0.9526456643818145,
+      "precision": 0.935287173106812,
+      "recall": 0.9706606711907758
+    },
+    "contact_raw": {
+      "tp": 470588,
+      "fp": 32569,
+      "fn": 14222,
+      "iou": 0.9095614626801629,
+      "dice": 0.9526391063669131,
+      "precision": 0.9352707007951793,
+      "recall": 0.9706647965182237
+    },
+    "raw_contact_outside_body_fraction": 2.1861963562069096e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 18,
+    "seconds": 118.68165735100047,
+    "train_loss": 0.07814001301375408,
+    "val_loss": 0.07528216571643434,
+    "component": {
+      "tp": 610440,
+      "fp": 8682,
+      "fn": 4657,
+      "iou": 0.9786158238735193,
+      "dice": 0.9891923556516307,
+      "precision": 0.9859769156967447,
+      "recall": 0.9924288364274253
+    },
+    "contact_clipped": {
+      "tp": 465830,
+      "fp": 32479,
+      "fn": 18980,
+      "iou": 0.9005217586300888,
+      "dice": 0.9476574046478605,
+      "precision": 0.9348215665380316,
+      "recall": 0.96085064251975
+    },
+    "contact_raw": {
+      "tp": 465832,
+      "fp": 32483,
+      "fn": 18978,
+      "iou": 0.9005186615709085,
+      "dice": 0.9476556897647807,
+      "precision": 0.9348143242727993,
+      "recall": 0.9608547678471979
+    },
+    "raw_contact_outside_body_fraction": 1.204057674362602e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 19,
+    "seconds": 117.71833477899963,
+    "train_loss": 0.07550760824498197,
+    "val_loss": 0.0865879026723319,
+    "component": {
+      "tp": 610860,
+      "fp": 9369,
+      "fn": 4237,
+      "iou": 0.9782117841483764,
+      "dice": 0.9889859033162096,
+      "precision": 0.9848942890448528,
+      "recall": 0.9931116555600173
+    },
+    "contact_clipped": {
+      "tp": 459578,
+      "fp": 30491,
+      "fn": 25232,
+      "iou": 0.8918632022837137,
+      "dice": 0.942841111563589,
+      "precision": 0.9377822306654777,
+      "recall": 0.9479548689177203
+    },
+    "contact_raw": {
+      "tp": 459578,
+      "fp": 30493,
+      "fn": 25232,
+      "iou": 0.8918597407738748,
+      "dice": 0.9428391772944595,
+      "precision": 0.9377784035374466,
+      "recall": 0.9479548689177203
+    },
+    "raw_contact_outside_body_fraction": 4.081041318502829e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 20,
+    "seconds": 121.09142121700006,
+    "train_loss": 0.07687562508815093,
+    "val_loss": 0.07996356962569828,
+    "component": {
+      "tp": 610764,
+      "fp": 9057,
+      "fn": 4333,
+      "iou": 0.9785469611666352,
+      "dice": 0.9891571748083678,
+      "precision": 0.9853877167762951,
+      "recall": 0.9929555826154249
+    },
+    "contact_clipped": {
+      "tp": 462848,
+      "fp": 30077,
+      "fn": 21962,
+      "iou": 0.8989312218020653,
+      "dice": 0.9467759669030975,
+      "precision": 0.9389826038443982,
+      "recall": 0.9546997792949815
+    },
+    "contact_raw": {
+      "tp": 462849,
+      "fp": 30081,
+      "fn": 21961,
+      "iou": 0.8989261804925702,
+      "dice": 0.9467731707815984,
+      "precision": 0.9389751080275089,
+      "recall": 0.9547018419587054
+    },
+    "raw_contact_outside_body_fraction": 1.0143428072951534e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 21,
+    "seconds": 123.4860453680003,
+    "train_loss": 0.0753421222610185,
+    "val_loss": 0.08031309909861663,
+    "component": {
+      "tp": 610965,
+      "fp": 9023,
+      "fn": 4132,
+      "iou": 0.9789223226302635,
+      "dice": 0.9893489112085403,
+      "precision": 0.9854464925127583,
+      "recall": 0.9932823603431654
+    },
+    "contact_clipped": {
+      "tp": 463513,
+      "fp": 33508,
+      "fn": 21297,
+      "iou": 0.8942637531399643,
+      "dice": 0.9441808213429806,
+      "precision": 0.932582325495301,
+      "recall": 0.9560714506713971
+    },
+    "contact_raw": {
+      "tp": 463519,
+      "fp": 33514,
+      "fn": 21291,
+      "iou": 0.894264977118559,
+      "dice": 0.9441815035601415,
+      "precision": 0.9325718815450885,
+      "recall": 0.9560838266537406
+    },
+    "raw_contact_outside_body_fraction": 2.4143266141282368e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 22,
+    "seconds": 119.02961541500008,
+    "train_loss": 0.07107866839125407,
+    "val_loss": 0.08504497568155157,
+    "component": {
+      "tp": 610603,
+      "fp": 8954,
+      "fn": 4494,
+      "iou": 0.9784504792076288,
+      "dice": 0.9891078796164755,
+      "precision": 0.9855477381419304,
+      "recall": 0.9926938352812645
+    },
+    "contact_clipped": {
+      "tp": 461851,
+      "fp": 29998,
+      "fn": 22959,
+      "iou": 0.8971325231931128,
+      "dice": 0.9457773900614237,
+      "precision": 0.9390097367281421,
+      "recall": 0.9526433035622203
+    },
+    "contact_raw": {
+      "tp": 461853,
+      "fp": 30001,
+      "fn": 22957,
+      "iou": 0.8971311801806877,
+      "dice": 0.9457766437587543,
+      "precision": 0.9390042573609242,
+      "recall": 0.9526474288896681
+    },
+    "raw_contact_outside_body_fraction": 1.0165618252570885e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 23,
+    "seconds": 120.3473535789999,
+    "train_loss": 0.07050375814168543,
+    "val_loss": 0.0805326517799805,
+    "component": {
+      "tp": 610467,
+      "fp": 8564,
+      "fn": 4630,
+      "iou": 0.9788442759768529,
+      "dice": 0.9893090506009101,
+      "precision": 0.9861654747500529,
+      "recall": 0.9924727319430919
+    },
+    "contact_clipped": {
+      "tp": 462814,
+      "fp": 28994,
+      "fn": 21996,
+      "iou": 0.9007598228118116,
+      "dice": 0.9477892072437739,
+      "precision": 0.9410460992907801,
+      "recall": 0.9546296487283679
+    },
+    "contact_raw": {
+      "tp": 462815,
+      "fp": 28997,
+      "fn": 21995,
+      "iou": 0.9007565097400386,
+      "dice": 0.947787373210925,
+      "precision": 0.9410404788821745,
+      "recall": 0.9546317113920918
+    },
+    "raw_contact_outside_body_fraction": 8.133189104779875e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 24,
+    "seconds": 117.86966647000008,
+    "train_loss": 0.06959749096592041,
+    "val_loss": 0.08676068844466374,
+    "component": {
+      "tp": 610557,
+      "fp": 8396,
+      "fn": 4540,
+      "iou": 0.9792523733225553,
+      "dice": 0.9895174425671569,
+      "precision": 0.9864351574352173,
+      "recall": 0.9926190503286474
+    },
+    "contact_clipped": {
+      "tp": 459969,
+      "fp": 28463,
+      "fn": 24841,
+      "iou": 0.8961488330771344,
+      "dice": 0.9452304771064134,
+      "precision": 0.9417257673534903,
+      "recall": 0.9487613704337782
+    },
+    "contact_raw": {
+      "tp": 459971,
+      "fp": 28469,
+      "fn": 24839,
+      "iou": 0.8961422540177953,
+      "dice": 0.9452268173645004,
+      "precision": 0.9417144378019818,
+      "recall": 0.948765495761226
+    },
+    "raw_contact_outside_body_fraction": 1.6378674965195316e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 3
+  },
+  {
+    "epoch": 25,
+    "seconds": 118.98668927900053,
+    "train_loss": 0.06840198000530458,
+    "val_loss": 0.09583024500772871,
+    "component": {
+      "tp": 610532,
+      "fp": 8484,
+      "fn": 4565,
+      "iou": 0.9790740898135126,
+      "dice": 0.9894264139507485,
+      "precision": 0.9862943768820192,
+      "recall": 0.9925784063326597
+    },
+    "contact_clipped": {
+      "tp": 451326,
+      "fp": 27051,
+      "fn": 33484,
+      "iou": 0.8817354711533014,
+      "dice": 0.9371513527487394,
+      "precision": 0.9434525489310732,
+      "recall": 0.9309337678678246
+    },
+    "contact_raw": {
+      "tp": 451326,
+      "fp": 27051,
+      "fn": 33484,
+      "iou": 0.8817354711533014,
+      "dice": 0.9371513527487394,
+      "precision": 0.9434525489310732,
+      "recall": 0.9309337678678246
+    },
+    "raw_contact_outside_body_fraction": 0.0,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 2
+  },
+  {
+    "epoch": 26,
+    "seconds": 122.3638467790006,
+    "train_loss": 0.06914593538209608,
+    "val_loss": 0.09215746845664649,
+    "component": {
+      "tp": 610391,
+      "fp": 8525,
+      "fn": 4706,
+      "iou": 0.9787836221300724,
+      "dice": 0.989278070814489,
+      "precision": 0.9862259175720131,
+      "recall": 0.9923491741952896
+    },
+    "contact_clipped": {
+      "tp": 457418,
+      "fp": 30443,
+      "fn": 27392,
+      "iou": 0.8877541712517928,
+      "dice": 0.9405400181561905,
+      "precision": 0.9375990292316869,
+      "recall": 0.9434995152740249
+    },
+    "contact_raw": {
+      "tp": 457423,
+      "fp": 30463,
+      "fn": 27387,
+      "iou": 0.8877294172215505,
+      "dice": 0.9405261253258983,
+      "precision": 0.9375612335668578,
+      "recall": 0.9435098285926445
+    },
+    "raw_contact_outside_body_fraction": 5.124147854211845e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 2
+  },
+  {
+    "epoch": 27,
+    "seconds": 117.37756672099931,
+    "train_loss": 0.06784417619796267,
+    "val_loss": 0.09492510325949767,
+    "component": {
+      "tp": 610110,
+      "fp": 8189,
+      "fn": 4987,
+      "iou": 0.9788604268345511,
+      "dice": 0.9893172995534281,
+      "precision": 0.9867555988283986,
+      "recall": 0.9918923356803886
+    },
+    "contact_clipped": {
+      "tp": 453404,
+      "fp": 27980,
+      "fn": 31406,
+      "iou": 0.8841904093293551,
+      "dice": 0.938536153194907,
+      "precision": 0.9418759244179283,
+      "recall": 0.9352199830861575
+    },
+    "contact_raw": {
+      "tp": 453407,
+      "fp": 27984,
+      "fn": 31403,
+      "iou": 0.8841893625900459,
+      "dice": 0.9385355635111121,
+      "precision": 0.9418684603575888,
+      "recall": 0.9352261710773293
+    },
+    "raw_contact_outside_body_fraction": 1.4541194164411051e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 2
+  },
+  {
+    "epoch": 28,
+    "seconds": 118.28852695299975,
+    "train_loss": 0.06721742109087898,
+    "val_loss": 0.08797189696081753,
+    "component": {
+      "tp": 610153,
+      "fp": 8490,
+      "fn": 4944,
+      "iou": 0.978456895349005,
+      "dice": 0.9891111579425163,
+      "precision": 0.9862764146688802,
+      "recall": 0.9919622433534874
+    },
+    "contact_clipped": {
+      "tp": 458466,
+      "fp": 26451,
+      "fn": 26344,
+      "iou": 0.8967357181556974,
+      "dice": 0.9455568422865405,
+      "precision": 0.9454525207406629,
+      "recall": 0.9456611868567067
+    },
+    "contact_raw": {
+      "tp": 458469,
+      "fp": 26456,
+      "fn": 26341,
+      "iou": 0.8967328161857038,
+      "dice": 0.9455552290058624,
+      "precision": 0.9454431097592412,
+      "recall": 0.9456673748478786
+    },
+    "raw_contact_outside_body_fraction": 1.6497396504614116e-05,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 2
+  },
+  {
+    "epoch": 29,
+    "seconds": 117.12788632299998,
+    "train_loss": 0.06716181099269507,
+    "val_loss": 0.09232279260096879,
+    "component": {
+      "tp": 610688,
+      "fp": 8861,
+      "fn": 4409,
+      "iou": 0.9787325428955154,
+      "dice": 0.9892519799197502,
+      "precision": 0.9856976607177156,
+      "recall": 0.9928320248676225
+    },
+    "contact_clipped": {
+      "tp": 455408,
+      "fp": 26590,
+      "fn": 29402,
+      "iou": 0.8905123191239734,
+      "dice": 0.9420857088480856,
+      "precision": 0.9448337959908547,
+      "recall": 0.9393535611889193
+    },
+    "contact_raw": {
+      "tp": 455408,
+      "fp": 26592,
+      "fn": 29402,
+      "iou": 0.8905088364926222,
+      "dice": 0.9420837599942078,
+      "precision": 0.9448298755186721,
+      "recall": 0.9393535611889193
+    },
+    "raw_contact_outside_body_fraction": 4.149377593360996e-06,
+    "empty_contact_crops": 4,
+    "empty_contact_crops_with_prediction": 2
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "run_id": "v4_20261125_211111_521623",
+  "bundle_sha256": "62b9ef7c2a1cfc0be4259fadc6100c2d1f7e5e569a70ac21ef2cdead137eda0e",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "smoke_test": false,
+  "recipe": {
+    "epochs_max": 50,
+    "patience": 12,
+    "learning_rate": 5e-05,
+    "real_train_repeat": 4,
+    "detector_size": 768,
+    "start": "synthetic baseline (as v3)",
+    "validation": "val_real = 14 batch-1 + 9 station photos"
+  },
+  "sha256": {
+    "detector.pt": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536",
+    "unet.pt": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6"
+  }
+}

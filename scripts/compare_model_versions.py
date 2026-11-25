@@ -14,7 +14,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ['synthetic_baseline', 'reviewed_v2', 'v3']  # first mixed excluded: trained on unreviewed draft labels
+VERSIONS = ['synthetic_baseline', 'reviewed_v2', 'v3', 'v4']  # first mixed excluded: trained on unreviewed draft labels
+# v4 trained on every batch 3 photo, including the original station test: scoring it there would be in-sample
+IN_SAMPLE = {('v4', 'test_real_v3')}
 TESTS = [('real_v1_reviewed', 'test_real', 'Hand-held, batch 1 (17 photos)'),
          ('real_v2_reviewed', 'test_real_v2', 'Hand-held, batch 2 (21 photos)'),
          ('real_v3_original_test_view', 'test_real_v3', 'Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)')]
@@ -65,6 +67,8 @@ def main():
     for version in args.versions:
         folder = ROOT / 'weights' / version
         for dataset, split, label in TESTS:
+            if (version, split) in IN_SAMPLE:
+                continue
             for mode, conf in [('detected', c) for c in args.confs] + [('oracle', None)]:
                 out = args.output / (f'{split}_{version}_detected_conf{conf:.2f}.json' if conf is not None else f'{split}_{version}_oracle.json')
                 if not out.is_file():
@@ -91,6 +95,9 @@ def main():
             lines += [f'Detector confidence {conf}:', '', '| Version | Precision | Recall | TP / FP / FN | Body IoU | Contact IoU | Contact IoU, reference boxes |',
                       '| --- | ---: | ---: | --- | ---: | ---: | ---: |']
             for version in args.versions:
+                if (version, split) in IN_SAMPLE:
+                    lines.append(f'| {version} | not scored: these photos are in its training data | | | | | |')
+                    continue
                 det = next(r for r in rows if r['test_set'] == split and r['version'] == version and r['confidence'] == conf)
                 ora = next(r for r in rows if r['test_set'] == split and r['version'] == version and r['mode'] == 'oracle')
                 lines.append(f'| {version} | {f(det["precision"])} | {f(det["recall"])} | {det["tp"]} / {det["fp"]} / {det["fn"]} | '

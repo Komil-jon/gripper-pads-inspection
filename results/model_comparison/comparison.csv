@@ -26,3 +26,9 @@ test_real_v2,"Hand-held, batch 2 (21 photos)",v3,oracle,,1.0,1.0,24,0,0,0.961550
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,detected,0.25,0.25,1.0,17,51,0,0.48232087455671346,0.5160212562518388,2,2
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,detected,0.75,1.0,0.8823529411764706,15,0,2,0.8691304626515023,0.7814863619638269,0,2
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,oracle,,1.0,1.0,17,0,0,0.9666924562643675,0.8721287295916312,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v4,detected,0.25,0.9347826086956522,0.8113207547169812,43,3,10,0.6506405795348301,0.5812521921713495,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v4,detected,0.75,0.9705882352941176,0.6226415094339622,33,1,20,0.3676133959834047,0.2729164846636851,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v4,oracle,,1.0,1.0,53,0,0,0.9622371921169394,0.8851041146230461,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v4,detected,0.25,0.96,1.0,24,1,0,0.9663618823608272,0.8991557462416275,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v4,detected,0.75,1.0,1.0,24,0,0,0.9663618823608272,0.8991557462416275,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v4,oracle,,1.0,1.0,24,0,0,0.9656462768170494,0.8992532318004327,0,2

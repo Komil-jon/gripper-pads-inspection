@@ -1,0 +1,14 @@
+{
+  "images_including_training_aliases": 1518,
+  "splits": {
+    "test_synthetic": 60,
+    "train": 1324,
+    "val_synthetic": 60,
+    "test_real": 17,
+    "review_only": 13,
+    "val_real": 23,
+    "test_real_v2": 21
+  },
+  "real_train_repeat": 4,
+  "unique_real_training_images": 211
+}

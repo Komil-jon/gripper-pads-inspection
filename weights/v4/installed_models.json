@@ -1,12 +1,26 @@
 {
-  "run_id": "pending: v4 detector and U-Net from the Colab run",
-  "description": "v4 pipeline: detector and U-Net trained with real batches 1-3 (to be added), PatchCore v2 memory bank (batches 1-3, scratched pads excluded)",
+  "run_id": "v4_20261125_211111_521623",
+  "description": "v4 pipeline: detector and U-Net trained (Colab T4, v3 recipe) on synthetic + real batches 1-3 training splits; PatchCore v2 memory bank (batches 1-3, scratched pads excluded)",
   "recommended_demo_confidence": 0.75,
-  "damage": {"file": "damage.pt", "source": "weights/patchcore_v2/damage.pt"},
+  "confidence_selection": "0.75: maximum F0.5 on val_real (14 batch-1 + 9 station photos): precision 1.000, recall 0.862 (25/0/4)",
+  "detector": {
+    "source": "runs/v4_20261125_211111_521623/detector/best.pt",
+    "sha256": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536"
+  },
+  "segmenter": {
+    "source": "runs/v4_20261125_211111_521623/unet/best.pt",
+    "sha256": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6"
+  },
+  "damage": {
+    "file": "damage.pt",
+    "source": "weights/patchcore_v2/damage.pt"
+  },
   "damage_operating_threshold": {
     "value": 2.718941164016724,
     "rule": "90th percentile of the 55 held-out undamaged scores (stored provisional threshold 2.858 = their maximum)",
     "status": "calibration choice made 25 Nov 2026 after seeing the three scratched pads; must be confirmed on the fresh station session before it is reported",
     "expected_from_existing_data": "2 of 3 scratched pads flagged; 8 of 52 unseen intact hand-held faces flagged (15%)"
-  }
+  },
+  "results_zip_sha256": "d8686f433609b643e9d4a761c0e563292fe4268ad0c879fa411cdc6ee7ab07a0",
+  "bundle_sha256": "62b9ef7c2a1cfc0be4259fadc6100c2d1f7e5e569a70ac21ef2cdead137eda0e"
 }

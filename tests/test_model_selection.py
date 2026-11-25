@@ -16,7 +16,7 @@ class ModelSelectionTests(unittest.TestCase):
                        ("weights/detector.pt", "weights/unet.pt"),
                        ("detector.pt", "unet.pt")):
             with self.subTest(layout=layout), tempfile.TemporaryDirectory(prefix="model run ") as d:
-                root = Path(d)
+                root = Path(d).resolve()  # macOS: /var is a link to /private/var
                 for name in layout:
                     p = root / name
                     p.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,17 @@
+{
+  "train": {
+    "images": 1324,
+    "objects": 1824,
+    "negative_images": 196
+  },
+  "val": {
+    "images": 23,
+    "objects": 29,
+    "negative_images": 1
+  },
+  "test": {
+    "images": 17,
+    "objects": 53,
+    "negative_images": 2
+  }
+}
