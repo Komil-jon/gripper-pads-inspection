@@ -201,6 +201,13 @@ class InspectionPipeline:
             from .anomaly import SurfaceDamageModel
 
             self.damage = SurfaceDamageModel.load(choice.damage, self.device)
+            # Optional operating point chosen for this model folder; the model's own
+            # stored (provisional) threshold is kept in the record for comparison.
+            operating = _manifest(choice.folder).get("damage_operating_threshold")
+            if operating:
+                self.damage.info["stored_threshold"] = self.damage.threshold
+                self.damage.threshold = float(operating["value"])
+                self.damage.info["threshold_source"] = f"operating point: {operating['rule']}"
         self._hashes = {}
 
     @classmethod
