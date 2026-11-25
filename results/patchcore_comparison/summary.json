@@ -1,8 +1,8 @@
 [
  {
   "version": "synthetic_baseline",
-  "threshold": 2.962820053100586,
-  "memory_patches": 20000,
+  "threshold": 2.9606003761291504,
+  "memory_patches": 33502,
   "fit_crops": 506,
   "intact_false_alarms": 12,
   "intact_surfaces": 52,
@@ -16,13 +16,13 @@
    "unrecorded": "0/28"
   },
   "damaged_scores": [
-   2.949,
-   2.92,
+   2.828,
+   2.897,
    2.65
   ],
-  "intact_score_median": 2.684842348098755,
+  "intact_score_median": 2.639400601387024,
   "intact_score_max": 3.826805830001831,
-  "auroc_damaged_vs_intact_exploratory": 0.6346153846153846
+  "auroc_damaged_vs_intact_exploratory": 0.6410256410256411
  },
  {
   "version": "reviewed_v2",

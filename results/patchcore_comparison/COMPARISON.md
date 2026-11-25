@@ -12,7 +12,7 @@ its own (detector/U-Net errors excluded). Surfaces used:
 
 | Version | Memory bank (faces / patches) | Threshold | Intact false alarms | Scratched pads flagged | Scratched scores | Intact median / max | AUROC (exploratory) |
 | --- | --- | ---: | --- | --- | --- | --- | ---: |
-| synthetic_baseline | 506 / 20000 | 2.963 | 12/52 | 0/3 | 2.95, 2.92, 2.65 | 2.68 / 3.83 | 0.63 |
+| synthetic_baseline | 506 / 33502 | 2.961 | 12/52 | 0/3 | 2.83, 2.90, 2.65 | 2.64 / 3.83 | 0.64 |
 | reviewed_v2 | 62 / 4070 | 2.815 | 17/52 | 2/3 | 3.16, 2.94, 2.76 | 2.59 / 3.79 | 0.77 |
 | v3 | 129 / 9740 | 2.868 | 1/52 | 2/3 | 2.94, 2.95, 2.59 | 2.46 / 2.97 | 0.91 |
 | v4 | 179 / 13739 | 2.858 | 1/52 | 0/3 | 2.74, 2.73, 2.33 | 2.47 / 2.87 | 0.71 |

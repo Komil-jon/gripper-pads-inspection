@@ -1,59 +1,59 @@
 version,set,surface,condition,material,score,threshold,flagged
-synthetic_baseline,test_real,real_0003#1,intact,unrecorded,2.3966901302337646,2.962820053100586,False
-synthetic_baseline,test_real,real_0012#1,intact,unrecorded,2.4737517833709717,2.962820053100586,False
-synthetic_baseline,test_real,real_0012#6,intact,unrecorded,2.4847664833068848,2.962820053100586,False
-synthetic_baseline,test_real,real_0013#6,intact,unrecorded,2.303851366043091,2.962820053100586,False
-synthetic_baseline,test_real,real_0019#1,intact,unrecorded,2.743354320526123,2.962820053100586,False
-synthetic_baseline,test_real,real_0025#1,intact,unrecorded,2.8852272033691406,2.962820053100586,False
-synthetic_baseline,test_real,real_0027#1,intact,unrecorded,2.828528881072998,2.962820053100586,False
-synthetic_baseline,test_real,real_0047#1,intact,unrecorded,2.639451742172241,2.962820053100586,False
-synthetic_baseline,test_real,real_0047#2,intact,unrecorded,2.561002731323242,2.962820053100586,False
-synthetic_baseline,test_real,real_0047#3,intact,unrecorded,2.3940954208374023,2.962820053100586,False
-synthetic_baseline,test_real,real_0047#4,intact,unrecorded,2.2892398834228516,2.962820053100586,False
-synthetic_baseline,test_real,real_0047#5,intact,unrecorded,2.424118757247925,2.962820053100586,False
-synthetic_baseline,test_real,real_0049#3,intact,unrecorded,2.8418025970458984,2.962820053100586,False
-synthetic_baseline,test_real,real_0049#6,intact,unrecorded,2.5062448978424072,2.962820053100586,False
-synthetic_baseline,test_real,real_0050#1,intact,unrecorded,2.6322498321533203,2.962820053100586,False
-synthetic_baseline,test_real,real_0050#2,intact,unrecorded,2.4069771766662598,2.962820053100586,False
-synthetic_baseline,test_real,real_0051#1,intact,unrecorded,2.684704303741455,2.962820053100586,False
-synthetic_baseline,test_real,real_0051#2,intact,unrecorded,2.348050355911255,2.962820053100586,False
-synthetic_baseline,test_real,real_0051#4,intact,unrecorded,2.4331469535827637,2.962820053100586,False
-synthetic_baseline,test_real,real_0052#1,intact,unrecorded,2.6849803924560547,2.962820053100586,False
-synthetic_baseline,test_real,real_0052#5,intact,unrecorded,2.34425950050354,2.962820053100586,False
-synthetic_baseline,test_real,real_0052#6,intact,unrecorded,2.7238082885742188,2.962820053100586,False
-synthetic_baseline,test_real,real_0052#7,intact,unrecorded,2.5704658031463623,2.962820053100586,False
-synthetic_baseline,test_real,real_0058#1,intact,unrecorded,2.555819511413574,2.962820053100586,False
-synthetic_baseline,test_real,real_0059#1,intact,unrecorded,2.939934015274048,2.962820053100586,False
-synthetic_baseline,test_real,real_0071#3,intact,unrecorded,2.5668392181396484,2.962820053100586,False
-synthetic_baseline,test_real,real_0072#1,intact,unrecorded,2.9186809062957764,2.962820053100586,False
-synthetic_baseline,test_real,real_0072#3,intact,unrecorded,2.6830692291259766,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_113d541d-62d4-446b-a6e1-f9880f71a0b1#1,intact,Flexible 50A,3.487180233001709,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_292e630b-b84e-4868-877a-87db820d055a#1,intact,Flexible 50A,3.177250623703003,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_60194d8f-4dbf-4b25-afe5-f3323a047b73#1,intact,Grey resin,2.6244258880615234,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_670eeedd-e987-4b91-875a-a9cd52db87de#1,intact,Flexible 50A,3.326519727706909,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_6a483c23-946f-40fe-954f-c76f0bf8c652#1,intact,mixed,2.9704604148864746,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_6a483c23-946f-40fe-954f-c76f0bf8c652#2,intact,mixed,3.0800602436065674,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_7acf37ce-ad92-4cf7-bf5b-10b36dad427c#1,intact,Grey resin,2.7946293354034424,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_820001ab-5af1-42b6-a214-800f590e4c76#1,intact,Grey resin,2.765947103500366,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_9494ac4e-0346-4a57-9b33-ed7808f39410#1,intact,PLA,2.5406103134155273,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_b6b52f7a-ce66-425f-934c-a7a83304d4b3#1,intact,Flexible 50A,3.1940488815307617,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_ba7afce2-4e51-4b07-9a9b-4962861a1139#1,intact,mixed,3.826805830001831,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_ba7afce2-4e51-4b07-9a9b-4962861a1139#2,intact,mixed,2.9412028789520264,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_baa754aa-063a-4228-884b-7337addf7fd2#1,intact,Grey resin,3.021254539489746,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_c38e06c4-f1bd-4e9c-ac99-a2d20a428497#1,intact,Grey resin,2.954303503036499,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_dc1de21c-0cfa-4416-8e23-3a1f4fdff4d0#1,intact,Flexible 50A,3.4716103076934814,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_dfb4ddcb-8220-4e3f-bbb1-b85ebedce433#1,intact,PLA,2.4539740085601807,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_e24f899f-ff12-4890-9751-137a6d483d8e#1,intact,PLA,2.9148287773132324,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209#1,intact,mixed,2.444056272506714,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209#2,intact,mixed,3.0994789600372314,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_f9eb2f17-dd4d-4cd1-a267-7e7308552775#1,intact,PLA,3.2136335372924805,2.962820053100586,True
-synthetic_baseline,test_real_v2,cap_fb407404-a238-45c6-82c0-45fdea320017#1,intact,Grey resin,2.791205644607544,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#1,intact,mixed,2.447887420654297,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#2,intact,mixed,2.682084798812866,2.962820053100586,False
-synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#3,intact,mixed,3.323303699493408,2.962820053100586,True
-synthetic_baseline,scratched,b35_t20_FLEX80-P01-A,damaged,Flexible 80A v2,2.9485626220703125,2.962820053100586,False
-synthetic_baseline,scratched,b35_t21_FLEX80-P02-A,damaged,Flexible 80A v2,2.920280694961548,2.962820053100586,False
-synthetic_baseline,scratched,b35_t22_FLEX80-P03-A,damaged,Flexible 80A v2,2.6500303745269775,2.962820053100586,False
+synthetic_baseline,test_real,real_0003#1,intact,unrecorded,2.396008014678955,2.9606003761291504,False
+synthetic_baseline,test_real,real_0012#1,intact,unrecorded,2.373152494430542,2.9606003761291504,False
+synthetic_baseline,test_real,real_0012#6,intact,unrecorded,2.4875028133392334,2.9606003761291504,False
+synthetic_baseline,test_real,real_0013#6,intact,unrecorded,2.303851366043091,2.9606003761291504,False
+synthetic_baseline,test_real,real_0019#1,intact,unrecorded,2.642814874649048,2.9606003761291504,False
+synthetic_baseline,test_real,real_0025#1,intact,unrecorded,2.6905202865600586,2.9606003761291504,False
+synthetic_baseline,test_real,real_0027#1,intact,unrecorded,2.7895901203155518,2.9606003761291504,False
+synthetic_baseline,test_real,real_0047#1,intact,unrecorded,2.621201515197754,2.9606003761291504,False
+synthetic_baseline,test_real,real_0047#2,intact,unrecorded,2.5470995903015137,2.9606003761291504,False
+synthetic_baseline,test_real,real_0047#3,intact,unrecorded,2.3940954208374023,2.9606003761291504,False
+synthetic_baseline,test_real,real_0047#4,intact,unrecorded,2.3280913829803467,2.9606003761291504,False
+synthetic_baseline,test_real,real_0047#5,intact,unrecorded,2.342076301574707,2.9606003761291504,False
+synthetic_baseline,test_real,real_0049#3,intact,unrecorded,2.8073790073394775,2.9606003761291504,False
+synthetic_baseline,test_real,real_0049#6,intact,unrecorded,2.4539308547973633,2.9606003761291504,False
+synthetic_baseline,test_real,real_0050#1,intact,unrecorded,2.514420747756958,2.9606003761291504,False
+synthetic_baseline,test_real,real_0050#2,intact,unrecorded,2.393493890762329,2.9606003761291504,False
+synthetic_baseline,test_real,real_0051#1,intact,unrecorded,2.635986328125,2.9606003761291504,False
+synthetic_baseline,test_real,real_0051#2,intact,unrecorded,2.1021251678466797,2.9606003761291504,False
+synthetic_baseline,test_real,real_0051#4,intact,unrecorded,2.5311622619628906,2.9606003761291504,False
+synthetic_baseline,test_real,real_0052#1,intact,unrecorded,2.6849803924560547,2.9606003761291504,False
+synthetic_baseline,test_real,real_0052#5,intact,unrecorded,2.2930448055267334,2.9606003761291504,False
+synthetic_baseline,test_real,real_0052#6,intact,unrecorded,2.720231533050537,2.9606003761291504,False
+synthetic_baseline,test_real,real_0052#7,intact,unrecorded,2.555795907974243,2.9606003761291504,False
+synthetic_baseline,test_real,real_0058#1,intact,unrecorded,2.488022565841675,2.9606003761291504,False
+synthetic_baseline,test_real,real_0059#1,intact,unrecorded,2.7508716583251953,2.9606003761291504,False
+synthetic_baseline,test_real,real_0071#3,intact,unrecorded,2.56274676322937,2.9606003761291504,False
+synthetic_baseline,test_real,real_0072#1,intact,unrecorded,2.910736322402954,2.9606003761291504,False
+synthetic_baseline,test_real,real_0072#3,intact,unrecorded,2.5914788246154785,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_113d541d-62d4-446b-a6e1-f9880f71a0b1#1,intact,Flexible 50A,3.4699671268463135,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_292e630b-b84e-4868-877a-87db820d055a#1,intact,Flexible 50A,3.1697211265563965,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_60194d8f-4dbf-4b25-afe5-f3323a047b73#1,intact,Grey resin,2.580395221710205,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_670eeedd-e987-4b91-875a-a9cd52db87de#1,intact,Flexible 50A,3.3070900440216064,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_6a483c23-946f-40fe-954f-c76f0bf8c652#1,intact,mixed,2.9649829864501953,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_6a483c23-946f-40fe-954f-c76f0bf8c652#2,intact,mixed,3.080683469772339,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_7acf37ce-ad92-4cf7-bf5b-10b36dad427c#1,intact,Grey resin,2.7743754386901855,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_820001ab-5af1-42b6-a214-800f590e4c76#1,intact,Grey resin,2.6332345008850098,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_9494ac4e-0346-4a57-9b33-ed7808f39410#1,intact,PLA,2.4426848888397217,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_b6b52f7a-ce66-425f-934c-a7a83304d4b3#1,intact,Flexible 50A,3.1940488815307617,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_ba7afce2-4e51-4b07-9a9b-4962861a1139#1,intact,mixed,3.826805830001831,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_ba7afce2-4e51-4b07-9a9b-4962861a1139#2,intact,mixed,2.929837226867676,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_baa754aa-063a-4228-884b-7337addf7fd2#1,intact,Grey resin,2.9883828163146973,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_c38e06c4-f1bd-4e9c-ac99-a2d20a428497#1,intact,Grey resin,2.868807554244995,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_dc1de21c-0cfa-4416-8e23-3a1f4fdff4d0#1,intact,Flexible 50A,3.3745124340057373,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_dfb4ddcb-8220-4e3f-bbb1-b85ebedce433#1,intact,PLA,2.5241286754608154,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_e24f899f-ff12-4890-9751-137a6d483d8e#1,intact,PLA,2.9103519916534424,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209#1,intact,mixed,2.4384357929229736,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_f7b59db8-579f-4ef9-a6c8-b54a33c2a209#2,intact,mixed,3.079333782196045,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_f9eb2f17-dd4d-4cd1-a267-7e7308552775#1,intact,PLA,3.199573516845703,2.9606003761291504,True
+synthetic_baseline,test_real_v2,cap_fb407404-a238-45c6-82c0-45fdea320017#1,intact,Grey resin,2.7224159240722656,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#1,intact,mixed,2.4038212299346924,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#2,intact,mixed,2.6923811435699463,2.9606003761291504,False
+synthetic_baseline,test_real_v2,cap_fc714048-e0c6-4367-9b9b-750ba76928fb#3,intact,mixed,3.288579225540161,2.9606003761291504,True
+synthetic_baseline,scratched,b35_t20_FLEX80-P01-A,damaged,Flexible 80A v2,2.8280463218688965,2.9606003761291504,False
+synthetic_baseline,scratched,b35_t21_FLEX80-P02-A,damaged,Flexible 80A v2,2.897402286529541,2.9606003761291504,False
+synthetic_baseline,scratched,b35_t22_FLEX80-P03-A,damaged,Flexible 80A v2,2.649681568145752,2.9606003761291504,False
 reviewed_v2,test_real,real_0003#1,intact,unrecorded,2.3750193119049072,2.8149938583374023,False
 reviewed_v2,test_real,real_0012#1,intact,unrecorded,2.2241389751434326,2.8149938583374023,False
 reviewed_v2,test_real,real_0012#6,intact,unrecorded,2.5097055435180664,2.8149938583374023,False
