@@ -71,3 +71,16 @@ Reviewed contact masks, 1536 × 2048 photos, each version's own stored threshold
 | Same three pads intact (43 cm; in the v2 memory bank) | 2.39–2.47 | 1.62–1.79 |
 
 v2 lowers every score because it has learned the station's appearance, including these pads intact. The gap between scratched and intact grows (about 0.9 versus 0.2–0.5), but the single all-material threshold, set by the noisiest undamaged faces (translucent Flexible 50A), now sits above the scratches. The intact scores of the same pads are in-sample for v2 and only illustrate the gap. The likely remedy is a per-material threshold, which needs scratched examples of each material for calibration and a separate session to test it. Until then v1 stays the station default.
+
+## v4 PatchCore at 256 versus 512 pixel crops
+
+Same memory-bank data (179 undamaged faces, scratched pads excluded), same 52 unseen intact hand-held faces and 3 scratched pads. The 512 model was built from all 658,624 patches before the 10% coreset (no random cap). Scores and thresholds: `results/patchcore_comparison/v4_256_vs_512.json`.
+
+| Crop | Memory patches | Threshold rule | Threshold | Intact false alarms | Scratched flagged (1536 photo / 12 MP original) | AUROC (1536 / 12 MP, exploratory) |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| 256 | 13,739 | max held-out | 2.858 | 1/52 | 0/3 / 0/3 | 0.71 / 0.75 |
+| 256 | | 90th pct held-out (installed) | 2.719 | 8/52 | 2/3 / 2/3 | |
+| 512 | 65,862 | max held-out | 2.978 | 1/52 | 0/3 / 0/3 | 0.74 / 0.78 |
+| 512 | | 90th pct held-out | 2.829 | 4/52 | 0/3 / 1/3 | |
+
+Scratched scores at 256: 2.74, 2.73, 2.33; at 512: 2.65, 2.77, 2.53. The higher resolution lifts the faint P03 scratch (2.33 → 2.53) but also widens the spread of intact scores (maximum 2.87 → 3.14), so its thresholds rise with it and it catches fewer scratched pads at either rule. With three scratched pads the AUROC difference means nothing. The 256 model stays installed because it misses fewer damaged pads; the 512 file (208 MB, too large for the repository) is kept locally in `weights/v4_patchcore512/` for the station session, where scratched pads of several materials can settle the choice.
