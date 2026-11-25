@@ -2,6 +2,10 @@
 
 The short route. The software measures the camera mapping and the belt scale from a printed checkerboard, and Studio measures the stop error after every run. A ruler is still used for one reading of the print scale, two belt checks and every 4th stop. Those are the independent checks that make the camera numbers trustworthy. The full manual procedure remains in [station-calibration-procedure.md](station-calibration-procedure.md).
 
+![How the station turns camera pixels into motor pulses](positioning_flow.png)
+
+*Figure: calibration (A) and the per-pad positioning loop (B), with this station's values. Regenerate with `python scripts/plot_positioning_flow.py`.*
+
 ## You need
 
 - [calibration_checkerboard_A4.pdf](calibration_checkerboard_A4.pdf), printed at **100% / actual size** and glued flat to stiff card (10 × 8 squares of 18 mm).

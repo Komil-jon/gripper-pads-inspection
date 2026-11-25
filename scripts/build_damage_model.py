@@ -126,6 +126,8 @@ def main():
                         choices=["wide_resnet50_2", "resnet18"])
     parser.add_argument("--size", type=int, default=256)
     parser.add_argument("--coreset", type=float, default=0.1)
+    parser.add_argument("--max-patches", type=int, default=200_000,
+                        help="Random cap on patches before coreset selection (raise it for --size 512; 0 = no cap)")
     parser.add_argument("--holdout", type=float, default=0.2,
                         help="Fraction of images held out to set the provisional threshold")
     parser.add_argument("--min-contact-px", type=int, default=400)
@@ -177,7 +179,7 @@ def main():
     model = SurfaceDamageModel(args.backbone, device, args.size,
                                pretrained=not args.no_pretrained)
     rotations = (0,) if args.no_rotations else (0, 1, 2, 3)
-    model.fit(fit, args.coreset, rotations=rotations, seed=args.seed,
+    model.fit(fit, args.coreset, max_patches=args.max_patches or 10**12, rotations=rotations, seed=args.seed,
               progress=lambda n: print(f"\r  embedded {n}/{len(fit)}", end="", flush=True))
     print(flush=True)
     held_scores = [s for s in (model.score_crop(c, m)[0] for c, m in holdout) if s is not None]

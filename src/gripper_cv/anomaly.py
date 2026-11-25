@@ -212,6 +212,7 @@ class SurfaceDamageModel:
             {
                 "fit_crops": used,
                 "fit_patches_before_coreset": int(total),
+                "patches_after_random_cap": int(features.shape[0]),
                 "memory_patches": int(self.memory.shape[0]),
                 "coreset_ratio": coreset_ratio,
                 "rotations_deg": [90 * k for k in rotations],
