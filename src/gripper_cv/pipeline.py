@@ -108,18 +108,29 @@ def _text_scale(image):
     return max(0.55, max(image.shape[:2]) / 1400)
 
 
+HEAT_RANGE = (0.6, 1.1)  # PatchCore score / threshold shown from dark (0.6) to bright (1.1); 1.0 = threshold
+
+
 def render_overlay(frame, predictions, show_masks=True):
+    """Boxes and masks. Pads with a damage result get outlines only: render_damage
+    paints their contact face with the heat map, so no tint is mixed into it."""
     from .inference import instance_maps
 
     out = frame.copy()
-    if show_masks:
-        body, contact = instance_maps(predictions, (frame.shape[1], frame.shape[0]))
-        foreground = body > 0
-        out[foreground] = (0.6 * out[foreground] + 0.4 * np.array([245, 170, 20])).astype("uint8")
-        foreground = contact > 0
-        out[foreground] = (0.4 * out[foreground] + 0.6 * np.array([25, 130, 255])).astype("uint8")
     k = _text_scale(out)
     thick = max(2, round(2 * k / 0.55))
+    if show_masks:
+        plain = [p for p in predictions if not p.get("damage")]
+        if plain:
+            body, contact = instance_maps(plain, (frame.shape[1], frame.shape[0]))
+            foreground = body > 0
+            out[foreground] = (0.6 * out[foreground] + 0.4 * np.array([245, 170, 20])).astype("uint8")
+            foreground = contact > 0
+            out[foreground] = (0.4 * out[foreground] + 0.6 * np.array([25, 130, 255])).astype("uint8")
+        for p in predictions:
+            if p.get("damage"):
+                contours, _ = cv2.findContours(np.asarray(p["component"], np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                cv2.drawContours(out, contours, -1, (245, 170, 20), max(1, thick // 2))
     for index, p in enumerate(predictions, 1):
         x1, y1, x2, y2 = np.round(p["box"]).astype(int)
         cv2.rectangle(out, (x1, y1), (x2, y2), (245, 170, 20), thick)
@@ -130,33 +141,72 @@ def render_overlay(frame, predictions, show_masks=True):
     return out
 
 
+def _heat_legend(out, k):
+    """Small colour key: PatchCore score relative to the threshold."""
+    h, w = out.shape[:2]
+    bar_w, bar_h = round(220 * k), round(14 * k)
+    x0, y0 = round(12 * k), h - round(46 * k)
+    if x0 + bar_w + round(20 * k) > w or y0 - round(30 * k) < 0:
+        return  # frame too small for a readable key
+    ramp = (255 * (0.12 + 0.88 * np.linspace(0, 1, bar_w))).astype(np.uint8)[None, :].repeat(bar_h, 0)
+    colours = cv2.applyColorMap(ramp, cv2.COLORMAP_INFERNO)
+    pad = round(6 * k)
+    cv2.rectangle(out, (x0 - pad, y0 - round(26 * k)), (x0 + bar_w + pad, y0 + bar_h + round(30 * k)), (30, 30, 30), -1)
+    out[y0:y0 + bar_h, x0:x0 + bar_w] = colours
+    lo, hi = HEAT_RANGE
+    at = x0 + round((1.0 - lo) / (hi - lo) * bar_w)
+    cv2.line(out, (at, y0 - round(4 * k)), (at, y0 + bar_h + round(4 * k)), (255, 255, 255), max(1, round(2 * k)))
+    small = 0.5 * k
+    cv2.putText(out, "surface score / threshold", (x0, y0 - round(8 * k)), cv2.FONT_HERSHEY_SIMPLEX, small, (235, 235, 235), 1)
+    for value, x in ((lo, x0), (1.0, at), (hi, x0 + bar_w)):
+        label = f"{value:.1f}"
+        (tw, _), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, small, 1)
+        left = min(max(x - tw // 2, x0 - pad), x0 + bar_w + pad - tw)  # keep inside the key box
+        cv2.putText(out, label, (left, y0 + bar_h + round(20 * k)), cv2.FONT_HERSHEY_SIMPLEX, small, (235, 235, 235), 1)
+
+
 def render_damage(out, predictions):
-    """Red heat where a contact surface differs from the stored undamaged ones."""
+    """Heat map inside each scored contact face (inferno colours on a fixed scale
+    relative to the threshold), contact outline, strongest point and verdict."""
     out = out.copy()
+    k = _text_scale(out)
+    thick = max(2, round(2 * k / 0.55))
+    drawn = False
+    lo, hi = HEAT_RANGE
     for p in predictions:
         d = p.get("damage")
         if not d:
             continue
         heat = d["heatmap"]
+        contact = np.asarray(p.get("contact", heat > 0), bool)
         scale = d["threshold"] or float(heat.max()) or 1.0
-        alpha = np.clip((heat / scale - 0.5) / 0.5, 0, 1) * 0.75
-        region = alpha > 0
-        if region.any():
-            red = np.array([30, 30, 235], np.float32)
-            a = alpha[region][:, None]
-            out[region] = ((1 - a) * out[region] + a * red).astype("uint8")
+        scored = contact & (heat > 0)
+        if scored.any():
+            level = 0.12 + 0.88 * np.clip((heat[scored] / scale - lo) / (hi - lo), 0, 1)  # floor: scored-normal reads purple, not masked
+            colours = cv2.applyColorMap((level * 255).astype(np.uint8)[:, None], cv2.COLORMAP_INFERNO)[:, 0, :]
+            out[scored] = (0.35 * out[scored] + 0.65 * colours).astype("uint8")
+        unscored = contact & ~scored  # edge band PatchCore does not score
+        out[unscored] = (0.55 * out[unscored]).astype("uint8")
+        contours, _ = cv2.findContours(contact.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        cv2.drawContours(out, contours, -1, (255, 200, 0), max(1, thick // 2))
+        flagged = bool(d.get("flagged"))
+        if scored.any():
+            py, px = np.unravel_index(int(np.argmax(np.where(scored, heat, 0))), heat.shape)
+            cv2.drawMarker(out, (int(px), int(py)), (40, 40, 240) if flagged else (60, 200, 60),
+                           cv2.MARKER_CROSS, round(34 * k), max(2, thick))
         x1, y1, x2, y2 = np.round(p["box"]).astype(int)
         if d["normalised_score"] is None:
             text, colour = f"surface {d['score']:.2f} (no threshold)", (200, 200, 200)
-        elif d["flagged"]:
+        elif flagged:
             text, colour = f"CHECK surface {d['normalised_score']:.2f}", (40, 40, 240)
         else:
             text, colour = f"surface OK {d['normalised_score']:.2f}", (60, 200, 60)
-        k = _text_scale(out)
-        thick = max(2, round(2 * k / 0.55))
         y = min(out.shape[0] - 6, y2 + round(30 * k))
         cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, k, (0, 0, 0), thick + 2)
         cv2.putText(out, text, (max(0, x1), y), cv2.FONT_HERSHEY_SIMPLEX, k, colour, thick)
+        drawn = True
+    if drawn:
+        _heat_legend(out, k)
     return out
 
 

@@ -123,5 +123,20 @@ class DamageModelTests(unittest.TestCase):
         self.assertTrue(np.all(out[5, 5] == 80))
 
 
+    def test_heat_overlay_on_contact_face_with_colour_key(self):
+        from gripper_cv.pipeline import render_damage, render_overlay
+        frame = np.full((1600, 1200, 3), 80, np.uint8)
+        body = np.zeros((1600, 1200), bool); body[400:900, 300:700] = True
+        contact = np.zeros_like(body); contact[450:850, 350:650] = True
+        heat = np.zeros((1600, 1200), np.float32); heat[470:830, 370:630] = 0.8; heat[600:640, 480:520] = 1.2
+        prediction = {"box": [300, 400, 700, 900], "score": 0.9, "component": body, "contact": contact,
+                      "damage": {"heatmap": heat, "threshold": 1.0, "score": 1.2, "normalised_score": 1.2, "flagged": True}}
+        out = render_damage(render_overlay(frame, [prediction]), [prediction])
+        self.assertFalse(np.array_equal(out[620, 500], out[500, 400]))  # hot spot differs from normal area
+        self.assertTrue(np.all(out[200, 1000] == 80))                    # outside the pad untouched
+        self.assertTrue(np.all(out[500, 400] != 80))                      # scored contact face is coloured, not tinted blue
+        self.assertFalse(np.all(out[1600 - 60, 150] == 80))               # colour key drawn bottom-left
+
+
 if __name__ == "__main__":
     unittest.main()
