@@ -2,10 +2,12 @@
 
 ## Versions available (25 November 2026)
 
+Four versions are reported. A fifth model trained in between ("first mixed", run mixed_20261029_001128_246106) is excluded: it was trained on unreviewed draft labels, so its results would not be valid evidence.
+
+
 | Version | Trained on | Detector SHA-256 | U-Net SHA-256 | Local folder |
 | --- | --- | --- | --- | --- |
 | Synthetic baseline (run 20261028_184429_507931) | 480 synthetic | `b25a8f51…fcad62` | `b8ac1dc4…a2a` (portable re-save of `b7b0f1e0…a73d`, epoch 62) | `weights/synthetic_baseline` |
-| First mixed model (mixed_20261029_001128_246106) | synthetic + 56 real (draft labels) | `924ec1a5…99d7` | `afbfa89d…3bee` | `weights/first_mixed` (downloaded from Drive `FYP/runs/mixed_20261029_001128_246106`, fingerprints match the v3 run record) |
 | Reviewed-v2 (reviewed_v2_20261029_170110_204609) | synthetic + 56 real (owner-reviewed) | `37705989…d75d` | `36987b9b…34b2` | `weights/reviewed_v2` |
 | **v3** (v3_20261103_215402_853144, current) | synthetic + 56 + 77 real | `f4f8fe6d…007f` | `7c2f70bf…5290` | `weights/v3` |
 | PatchCore damage model (damage_20261104_005919) | 129 undamaged contact faces, real v1 + v2 | — | — | `weights/v3/damage.pt` (`47a530dd…f5ed`) |
@@ -19,12 +21,11 @@ Stages 1–2 (detector = YOLO11n, COCO-pretrained; contact segmenter = U-Net wit
 | # | Version | Starts from | Training photos | Labels | Selection (validation) |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Synthetic baseline | pretrained YOLO11n / ResNet-18 | 480 rendered scenes | generated, exact | 60 synthetic |
-| 2 | First mixed | the synthetic baseline (30-epoch adaptation) | 480 rendered + 56 real batch 1 | real labels were **drafts** (not reviewed) | 14 real batch 1 |
-| 3 | Reviewed-v2 | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 real batch 1 (repeated 4×) | real labels **owner-reviewed** | 14 real batch 1 |
-| 4 | v3 (current) | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 batch 1 + 77 batch 2 (repeated 4×) | owner-reviewed | 14 real batch 1 |
-| 5 | v4 (to train) | the synthetic baseline, same recipe as v3 | 480 rendered + 56 + 77 + **78 conveyor-station photos** (repeated 4×) | owner-reviewed | 14 batch 1 + 9 station |
+| 2 | Reviewed-v2 | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 real batch 1 (repeated 4×) | real labels **owner-reviewed** | 14 real batch 1 |
+| 3 | v3 (current) | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 batch 1 + 77 batch 2 (repeated 4×) | owner-reviewed | 14 real batch 1 |
+| 4 | v4 (to train) | the synthetic baseline, same recipe as v3 | 480 rendered + 56 + 77 + **78 conveyor-station photos** (repeated 4×) | owner-reviewed | 14 batch 1 + 9 station |
 
-Real batch 1: 100 hand-held phone photos on cloth backgrounds (28–29 Oct). Batch 2: 98 guided phone photos, two towel backgrounds, more Flexible 50A (1–3 Nov). Batch 3: the 24 Nov conveyor sessions at 43 and 35 cm, including 12 non-target photos. Changing only one thing at a time is the point: 2 → 3 isolates label review, 3 → 4 adds a second real batch, 4 → 5 adds the station domain.
+Real batch 1: 100 hand-held phone photos on cloth backgrounds (28–29 Oct). Batch 2: 98 guided phone photos, two towel backgrounds, more Flexible 50A (1–3 Nov). Batch 3: the 24 Nov conveyor sessions at 43 and 35 cm, including 12 non-target photos. Each step adds one thing: 1 → 2 adds real photos with reviewed labels, 2 → 3 a second real batch, 3 → 4 the conveyor station.
 
 Stage 3 (PatchCore, Wide-ResNet-50 features, memory bank of undamaged contact faces only):
 
@@ -40,11 +41,9 @@ From `runs/v3_20261103_215402_853144/comparison_v3.csv`, detected boxes, confide
 | Test set | Version | Precision | Recall | Body IoU | Contact IoU |
 | --- | --- | ---: | ---: | ---: | ---: |
 | test_real (17 photos) | Synthetic baseline | 0.745 | 0.774 | 0.501 | 0.353 |
-| | First mixed | 0.913 | 0.792 | 0.603 | 0.492 |
 | | Reviewed-v2 | 0.917 | 0.830 | 0.631 | 0.601 |
 | | v3 | 0.915 | 0.811 | 0.578 | 0.526 |
 | test_real_v2 (21 photos) | Synthetic baseline | 0.923 | 0.500 | 0.477 | 0.505 |
-| | First mixed | 0.667 | 0.333 | 0.297 | 0.327 |
 | | Reviewed-v2 | 0.900 | 0.375 | 0.302 | 0.330 |
 | | v3 | 0.923 | 1.000 | 0.960 | 0.895 |
 

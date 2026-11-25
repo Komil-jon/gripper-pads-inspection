@@ -8,15 +8,6 @@ test_real_v2,"Hand-held, batch 2 (21 photos)",synthetic_baseline,oracle,,1.0,1.0
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,detected,0.25,0.16494845360824742,0.9411764705882353,16,81,1,0.4354964524809163,0.5348078031613118,2,2
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,detected,0.75,0.4444444444444444,0.9411764705882353,16,20,1,0.693031543377912,0.6907336875597562,0,2
 test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,oracle,,1.0,1.0,17,0,0,0.8403643177081024,0.8876225303468942,0,2
-test_real,"Hand-held, batch 1 (17 photos)",first_mixed,detected,0.25,0.9130434782608695,0.7924528301886793,42,4,11,0.5990182788295615,0.46160320359102586,0,2
-test_real,"Hand-held, batch 1 (17 photos)",first_mixed,detected,0.75,1.0,0.6226415094339622,33,0,20,0.37536779288193906,0.2682904554321313,0,2
-test_real,"Hand-held, batch 1 (17 photos)",first_mixed,oracle,,1.0,1.0,53,0,0,0.967587635836273,0.8627051100889651,0,2
-test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,detected,0.25,0.6153846153846154,0.3333333333333333,8,5,16,0.28304354825726474,0.306981440781684,1,2
-test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,detected,0.75,0.75,0.125,3,1,21,0.16195964328899637,0.15711629120495477,1,2
-test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,oracle,,1.0,1.0,24,0,0,0.4822154583224273,0.4792025441938287,0,2
-test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,detected,0.25,0.3191489361702128,0.8823529411764706,15,32,2,0.6576596689865704,0.7531613209137052,2,2
-test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,detected,0.75,0.9333333333333333,0.8235294117647058,14,1,3,0.7892703708711236,0.8858558709894171,0,2
-test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,oracle,,1.0,1.0,17,0,0,0.8129437245124083,0.8760155517732608,0,2
 test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,detected,0.25,0.8979591836734694,0.8301886792452831,44,5,9,0.6395389527382414,0.6167682032475358,0,2
 test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,detected,0.75,0.9705882352941176,0.6226415094339622,33,1,20,0.3620066683445142,0.272047975470079,0,2
 test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,oracle,,1.0,1.0,53,0,0,0.9659956983262799,0.9092560127606328,0,2

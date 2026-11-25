@@ -1,6 +1,0 @@
-{
-  "run_id": "mixed_20261029_001128_246106",
-  "description": "First mixed model: synthetic baseline fine-tuned on synthetic + 56 real photos with draft (unreviewed) labels; U-Net best epoch 16",
-  "detector": {"sha256": "924ec1a5a4a71fd752e94d700ef2a4f86bea61d2dc92f56cba55a0044b9f99d7", "file": "detector.pt"},
-  "segmenter": {"sha256": "afbfa89df958a9b87c15615d9dc83c8c6a50169799b992f8f7539e0411163bee", "file": "unet.pt"}
-}

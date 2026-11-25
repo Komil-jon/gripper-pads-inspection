@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ['synthetic_baseline', 'first_mixed', 'reviewed_v2', 'v3']
+VERSIONS = ['synthetic_baseline', 'reviewed_v2', 'v3']  # first mixed excluded: trained on unreviewed draft labels
 TESTS = [('real_v1_reviewed', 'test_real', 'Hand-held, batch 1 (17 photos)'),
          ('real_v2_reviewed', 'test_real_v2', 'Hand-held, batch 2 (21 photos)'),
          ('real_v3_original_test_view', 'test_real_v3', 'Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)')]
