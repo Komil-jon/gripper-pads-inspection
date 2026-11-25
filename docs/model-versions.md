@@ -5,7 +5,7 @@
 | Version | Trained on | Detector SHA-256 | U-Net SHA-256 | Local folder |
 | --- | --- | --- | --- | --- |
 | Synthetic baseline (run 20261028_184429_507931) | 480 synthetic | `b25a8f51…fcad62` | `b8ac1dc4…a2a` (portable re-save of `b7b0f1e0…a73d`, epoch 62) | `weights/synthetic_baseline` |
-| First mixed model (mixed_20261029_001128_246106) | synthetic + 56 real (draft labels) | `924ec1a5…99d7` | `afbfa89d…3bee` | **not on this Mac** (Google Drive) |
+| First mixed model (mixed_20261029_001128_246106) | synthetic + 56 real (draft labels) | `924ec1a5…99d7` | `afbfa89d…3bee` | `weights/first_mixed` (downloaded from Drive `FYP/runs/mixed_20261029_001128_246106`, fingerprints match the v3 run record) |
 | Reviewed-v2 (reviewed_v2_20261029_170110_204609) | synthetic + 56 real (owner-reviewed) | `37705989…d75d` | `36987b9b…34b2` | `weights/reviewed_v2` |
 | **v3** (v3_20261103_215402_853144, current) | synthetic + 56 + 77 real | `f4f8fe6d…007f` | `7c2f70bf…5290` | `weights/v3` |
 | PatchCore damage model (damage_20261104_005919) | 129 undamaged contact faces, real v1 + v2 | — | — | `weights/v3/damage.pt` (`47a530dd…f5ed`) |
