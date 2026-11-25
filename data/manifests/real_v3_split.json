@@ -1,0 +1,468 @@
+{
+ "rule": "Freeze the specimen-grouped train/validation/test split of real_v3.\n\nRule (agreed 25 November 2026, before any training on real_v3):\n  * unit = physical specimen: all its photos (both camera heights, repeats) share a split;\n    non-target photos are grouped by object, with look-alike objects grouped together;\n  * per material: 2 specimens to test, 1 to validation, the rest to training;\n  * the 8 test specimens must all be different pad designs (P01-P10), so the test covers\n    as many geometries as possible;\n  * non-target object groups: 2 test, 1 validation, the rest training;\n  * random choice under these constraints with the recorded seed.",
+ "seed": 20261125,
+ "attempts": 62,
+ "counts": {
+  "train_real": {
+   "images": 59,
+   "pad_photos": 50,
+   "non_target_photos": 9,
+   "specimens": 24
+  },
+  "val_real_v3": {
+   "images": 9,
+   "pad_photos": 8,
+   "non_target_photos": 1,
+   "specimens": 4
+  },
+  "test_real_v3": {
+   "images": 19,
+   "pad_photos": 17,
+   "non_target_photos": 2,
+   "specimens": 8
+  }
+ },
+ "groups": [
+  {
+   "group": "FLEX-P09-A",
+   "material": "Flexible 50A",
+   "design": "P09",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P10-A",
+   "material": "Flexible 50A",
+   "design": "P10",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX80-P01-A",
+   "material": "Flexible 80A v2",
+   "design": "P01",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 1
+  },
+  {
+   "group": "FLEX80-P05-A",
+   "material": "Flexible 80A v2",
+   "design": "P05",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P03-A",
+   "material": "Grey resin",
+   "design": "P03",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P06-A",
+   "material": "Grey resin",
+   "design": "P06",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P02-A",
+   "material": "PLA",
+   "design": "P02",
+   "photos": 3,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P04-A",
+   "material": "PLA",
+   "design": "P04",
+   "photos": 2,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "small_grey_part",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 1,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "white_bracket",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 1,
+   "split": "test_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P01-A",
+   "material": "Flexible 50A",
+   "design": "P01",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P02-A",
+   "material": "Flexible 50A",
+   "design": "P02",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P03-A",
+   "material": "Flexible 50A",
+   "design": "P03",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P04-A",
+   "material": "Flexible 50A",
+   "design": "P04",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P05-A",
+   "material": "Flexible 50A",
+   "design": "P05",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P06-A",
+   "material": "Flexible 50A",
+   "design": "P06",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P08-A",
+   "material": "Flexible 50A",
+   "design": "P08",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX80-P02-A",
+   "material": "Flexible 80A v2",
+   "design": "P02",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 1
+  },
+  {
+   "group": "FLEX80-P03-A",
+   "material": "Flexible 80A v2",
+   "design": "P03",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 1
+  },
+  {
+   "group": "FLEX80-P04-A",
+   "material": "Flexible 80A v2",
+   "design": "P04",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX80-P07-A",
+   "material": "Flexible 80A v2",
+   "design": "P07",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX80-P08-A",
+   "material": "Flexible 80A v2",
+   "design": "P08",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P01-A",
+   "material": "Grey resin",
+   "design": "P01",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P04-A",
+   "material": "Grey resin",
+   "design": "P04",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P05-A",
+   "material": "Grey resin",
+   "design": "P05",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P07-A",
+   "material": "Grey resin",
+   "design": "P07",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P08-A",
+   "material": "Grey resin",
+   "design": "P08",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P09-A",
+   "material": "Grey resin",
+   "design": "P09",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P01-A",
+   "material": "PLA",
+   "design": "P01",
+   "photos": 3,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P03-A",
+   "material": "PLA",
+   "design": "P03",
+   "photos": 3,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P06-A",
+   "material": "PLA",
+   "design": "P06",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P07-A",
+   "material": "PLA",
+   "design": "P07",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P08-A",
+   "material": "PLA",
+   "design": "P08",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P09-A",
+   "material": "PLA",
+   "design": "P09",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "grey_bent_parts",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 3,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "grey_bracket",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 1,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "perforated_part",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "small_white_block",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 2,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "white_plate",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 1,
+   "split": "train_real",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX-P07-A",
+   "material": "Flexible 50A",
+   "design": "P07",
+   "photos": 2,
+   "split": "val_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "FLEX80-P06-A",
+   "material": "Flexible 80A v2",
+   "design": "P06",
+   "photos": 2,
+   "split": "val_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "RESIN-P02-A",
+   "material": "Grey resin",
+   "design": "P02",
+   "photos": 2,
+   "split": "val_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "PLA-P05-A",
+   "material": "PLA",
+   "design": "P05",
+   "photos": 2,
+   "split": "val_real_v3",
+   "damaged_photos": 0
+  },
+  {
+   "group": "grey_holed_plate",
+   "material": "none (non-target)",
+   "design": "",
+   "photos": 1,
+   "split": "val_real_v3",
+   "damaged_photos": 0
+  }
+ ],
+ "image_split": {
+  "b35_t01_PLA-P01-A": "train_real",
+  "b35_t38_PLA-P01-A": "train_real",
+  "b43_t01_PLA-P01-A": "train_real",
+  "b35_t02_PLA-P02-A": "test_real_v3",
+  "b35_t39_PLA-P02-A": "test_real_v3",
+  "b43_t02_PLA-P02-A": "test_real_v3",
+  "b35_t03_PLA-P03-A": "train_real",
+  "b35_t40_PLA-P03-A": "train_real",
+  "b43_t03_PLA-P03-A": "train_real",
+  "b35_t04_PLA-P04-A": "test_real_v3",
+  "b43_t04_PLA-P04-A": "test_real_v3",
+  "b35_t05_PLA-P05-A": "val_real_v3",
+  "b43_t05_PLA-P05-A": "val_real_v3",
+  "b35_t06_PLA-P06-A": "train_real",
+  "b43_t06_PLA-P06-A": "train_real",
+  "b35_t07_PLA-P07-A": "train_real",
+  "b43_t07_PLA-P07-A": "train_real",
+  "b35_t08_PLA-P08-A": "train_real",
+  "b43_t08_PLA-P08-A": "train_real",
+  "b35_t09_PLA-P09-A": "train_real",
+  "b43_t09_PLA-P09-A": "train_real",
+  "b35_t10_RESIN-P01-A": "train_real",
+  "b43_t10_RESIN-P01-A": "train_real",
+  "b35_t11_RESIN-P02-A": "val_real_v3",
+  "b43_t11_RESIN-P02-A": "val_real_v3",
+  "b35_t12_RESIN-P03-A": "test_real_v3",
+  "b43_t12_RESIN-P03-A": "test_real_v3",
+  "b35_t13_RESIN-P04-A": "train_real",
+  "b43_t13_RESIN-P04-A": "train_real",
+  "b35_t14_RESIN-P05-A": "train_real",
+  "b43_t14_RESIN-P05-A": "train_real",
+  "b35_t15_RESIN-P06-A": "test_real_v3",
+  "b43_t15_RESIN-P06-A": "test_real_v3",
+  "b35_t16_RESIN-P07-A": "train_real",
+  "b43_t16_RESIN-P07-A": "train_real",
+  "b35_t17_RESIN-P08-A": "train_real",
+  "b43_t17_RESIN-P08-A": "train_real",
+  "b35_t18_RESIN-P09-A": "train_real",
+  "b43_t18_RESIN-P09-A": "train_real",
+  "b35_t20_FLEX80-P01-A": "test_real_v3",
+  "b43_t20_FLEX80-P01-A": "test_real_v3",
+  "b35_t21_FLEX80-P02-A": "train_real",
+  "b43_t21_FLEX80-P02-A": "train_real",
+  "b35_t22_FLEX80-P03-A": "train_real",
+  "b43_t22_FLEX80-P03-A": "train_real",
+  "b35_t23_FLEX80-P04-A": "train_real",
+  "b43_t23_FLEX80-P04-A": "train_real",
+  "b35_t24_FLEX80-P05-A": "test_real_v3",
+  "b43_t24_FLEX80-P05-A": "test_real_v3",
+  "b35_t25_FLEX80-P06-A": "val_real_v3",
+  "b43_t25_FLEX80-P06-A": "val_real_v3",
+  "b35_t26_FLEX80-P07-A": "train_real",
+  "b43_t26_FLEX80-P07-A": "train_real",
+  "b35_t27_FLEX80-P08-A": "train_real",
+  "b43_t27_FLEX80-P08-A": "train_real",
+  "b35_t28_FLEX-P01-A": "train_real",
+  "b43_t28_FLEX-P01-A": "train_real",
+  "b35_t29_FLEX-P02-A": "train_real",
+  "b43_t29_FLEX-P02-A": "train_real",
+  "b35_t30_FLEX-P03-A": "train_real",
+  "b43_t30_FLEX-P03-A": "train_real",
+  "b35_t31_FLEX-P04-A": "train_real",
+  "b43_t31_FLEX-P04-A": "train_real",
+  "b35_t32_FLEX-P05-A": "train_real",
+  "b43_t32_FLEX-P05-A": "train_real",
+  "b35_t33_FLEX-P06-A": "train_real",
+  "b43_t33_FLEX-P06-A": "train_real",
+  "b35_t34_FLEX-P07-A": "val_real_v3",
+  "b43_t34_FLEX-P07-A": "val_real_v3",
+  "b35_t35_FLEX-P08-A": "train_real",
+  "b43_t35_FLEX-P08-A": "train_real",
+  "b35_t36_FLEX-P09-A": "test_real_v3",
+  "b43_t36_FLEX-P09-A": "test_real_v3",
+  "b35_t37_FLEX-P10-A": "test_real_v3",
+  "b43_t37_FLEX-P10-A": "test_real_v3",
+  "b35_t19_negative": "train_real",
+  "b43_t19_negative": "train_real",
+  "b35_t41_negative": "train_real",
+  "b35_t48_negative": "train_real",
+  "b35_t42_negative": "test_real_v3",
+  "b35_t43_negative": "test_real_v3",
+  "b35_t44_negative": "train_real",
+  "b35_t45_negative": "val_real_v3",
+  "b35_t46_negative": "train_real",
+  "b35_t47_negative": "train_real",
+  "b35_t50_negative": "train_real",
+  "b35_t49_negative": "train_real"
+ }
+}

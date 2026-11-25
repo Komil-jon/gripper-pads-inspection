@@ -33,7 +33,19 @@ bash Start_label_editor.command --dataset data/real_v3
 
 Opens <http://127.0.0.1:8765>; edits autosave to `data/real_v3_review_edits/`. For each image: fix the **object body** (whole pad including visible side walls), then **Clear surface** and trace the **visible contact face only** (no flanges or side walls; leave empty if hidden). Tick the pad, then **Approve image & next**. Non-target photos: check that nothing is labelled (or mark a visible station part as *Related hardware / distractor*), then approve. When all 87 are approved, **Export dataset** gives `Gripper_real_v3_reviewed.zip`.
 
-## Split: proposal (decide before training, then freeze)
+## Split (agreed and frozen 25 November 2026)
+
+`scripts/split_real_v3.py` (seed 20261125) wrote `data/real_v3_splits/{train_real,val_real_v3,test_real_v3}.txt` and `data/manifests/real_v3_split.json` before any training on batch 3. The dataset folder itself is untouched (the label editor fingerprints it); the split is applied when the reviewed export is prepared for training.
+
+| Split | Photos | Pad photos | Pads | Non-target photos |
+| --- | ---: | ---: | ---: | ---: |
+| Train | 59 | 50 | 24 | 9 |
+| Validation | 9 | 8 | 4 (PLA P05, resin P02, Flex80 P06, Flex50 P07) | 1 (grey holed plate) |
+| Test | 19 | 17 | 8: PLA P02, P04; resin P03, P06; Flex80 P01 (scratched at 35 cm), P05; Flex50 P09, P10 | 2 (white bracket, small grey part) |
+
+The 8 test pads are 8 different designs. Non-target photos were grouped by object, with look-alike parts kept together (small white block 41/48; grey bent parts 46/47/50; the perforated part in both sessions).
+
+## Split: reasoning
 
 ### Why not a random photo split
 
