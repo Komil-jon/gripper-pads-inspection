@@ -1,0 +1,4 @@
+{
+  "description": "PatchCore v2 memory bank: undamaged contact faces from real batches 1-3 (train/validation splits), the 3 scratched Flexible 80A v2 photos excluded; provisional threshold = highest held-out undamaged score",
+  "damage": {"file": "damage.pt"}
+}

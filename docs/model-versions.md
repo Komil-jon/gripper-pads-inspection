@@ -31,7 +31,7 @@ Stage 3 (PatchCore, Wide-ResNet-50 features, memory bank of undamaged contact fa
 | Version | Memory bank | Threshold |
 | --- | --- | --- |
 | PatchCore v1 (damage_20261104) | 129 undamaged contact faces from 82 real batch 1 + 2 training/validation photos | highest score on 34 held-out undamaged faces (2.868) |
-| PatchCore v2 (to build) | v1 sources + 63 undamaged station faces from batch 3 training photos; the 3 scratched Flexible 80A v2 photos (35 cm, trials 20–22) are excluded automatically | same rule, then checked on the fresh station session |
+| PatchCore v2 (built 25 Nov, `weights/patchcore_v2/damage.pt`, SHA-256 `51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2`) | 179 undamaged faces from 138 batch 1–3 training/validation photos (13,739 patches); the 3 scratched Flexible 80A v2 photos excluded automatically | highest score on 55 held-out undamaged faces (2.858) |
 
 ## Results that already exist (same test photos for every version)
 
@@ -55,3 +55,16 @@ From `runs/v3_20261103_215402_853144/comparison_v3.csv`, detected boxes, confide
 3. **PatchCore v2**: rebuild the memory bank with the undamaged batch 3 training contact faces (excluding damaged pads and every test image), then compare intact false alarms and the damaged pads in test against the current model at the stored threshold.
 
 Different test sets measure different things: test_real and test_real_v2 are hand-held photos on cloth backgrounds; test_real_v3 is the conveyor station. No single number should be pooled across them.
+
+## PatchCore v1 vs v2 on the three scratched pads (never in either memory bank)
+
+Reviewed contact masks, 1536 × 2048 photos, each version's own stored threshold:
+
+| Pad | v1 score | v2 score |
+| --- | ---: | ---: |
+| Flexible 80A v2 P01, scratched | 2.94 (flagged) | 2.74 |
+| P02, scratched | 2.95 (flagged) | 2.73 |
+| P03, scratched | 2.59 | 2.33 |
+| Same three pads intact (43 cm; in the v2 memory bank) | 2.39–2.47 | 1.62–1.79 |
+
+v2 lowers every score because it has learned the station's appearance, including these pads intact. The gap between scratched and intact grows (about 0.9 versus 0.2–0.5), but the single all-material threshold, set by the noisiest undamaged faces (translucent Flexible 50A), now sits above the scratches. The intact scores of the same pads are in-sample for v2 and only illustrate the gap. The likely remedy is a per-material threshold, which needs scratched examples of each material for calibration and a separate session to test it. Until then v1 stays the station default.
