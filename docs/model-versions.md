@@ -27,12 +27,16 @@ Stages 1–2 (detector = YOLO11n, COCO-pretrained; contact segmenter = U-Net wit
 
 Real batch 1: 100 hand-held phone photos on cloth backgrounds (28–29 Oct). Batch 2: 98 guided phone photos, two towel backgrounds, more Flexible 50A (1–3 Nov). Batch 3: the 24 Nov conveyor sessions at 43 and 35 cm, including 12 non-target photos. Each step adds one thing: 1 → 2 adds real photos with reviewed labels, 2 → 3 a second real batch, 3 → 4 the conveyor station.
 
-Stage 3 (PatchCore, Wide-ResNet-50 features, memory bank of undamaged contact faces only):
+Stage 3 (PatchCore: Wide-ResNet-50 features, memory bank of undamaged contact faces only, 10% coreset, threshold = highest score on the 20% of faces held out, seed 0). Each version's memory bank uses the data that version's stages 1–2 were trained with:
 
-| Version | Memory bank | Threshold |
-| --- | --- | --- |
-| PatchCore v1 (damage_20261104) | 129 undamaged contact faces from 82 real batch 1 + 2 training/validation photos | highest score on 34 held-out undamaged faces (2.868) |
-| PatchCore v2 (built 25 Nov, `weights/patchcore_v2/damage.pt`, SHA-256 `51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2`) | 179 undamaged faces from 138 batch 1–3 training/validation photos (13,739 patches); the 3 scratched Flexible 80A v2 photos excluded automatically | highest score on 55 held-out undamaged faces (2.858) |
+| # | Version | Memory bank | Threshold | File |
+| --- | --- | --- | ---: | --- |
+| 1 | Synthetic baseline | 506 rendered contact faces (synthetic train + validation) | 2.963 | `weights/synthetic_baseline/damage.pt` |
+| 2 | Reviewed-v2 | 62 undamaged faces, real batch 1 train + validation | 2.815 | `weights/reviewed_v2/damage.pt` |
+| 3 | v3 | 129 undamaged faces, batches 1–2 train + validation (built 4 Nov) | 2.868 | `weights/v3/damage.pt` |
+| 4 | v4 | 179 undamaged faces, batches 1–3 train + validation; the 3 scratched pads excluded | 2.858 | `weights/patchcore_v2/damage.pt` |
+
+Stage-3-only comparison on surfaces no memory bank saw: `results/patchcore_comparison/COMPARISON.md`. Intact false alarms on 52 hand-held test faces: 12, 17, 1, 1 (versions 1–4). Batch 2 brought translucent Flexible 50A into the bank, which removed most false alarms; the batch-1-only bank flags every Flexible 50A face. Scratched pads flagged: 0, 2, 2, 0 of 3. Version 4 lowers all scores (its bank holds these same pads intact), so its single all-material threshold misses the scratches; see below.
 
 ## Results that already exist (same test photos for every version)
 

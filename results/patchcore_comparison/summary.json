@@ -1,0 +1,102 @@
+[
+ {
+  "version": "synthetic_baseline",
+  "threshold": 2.962820053100586,
+  "memory_patches": 20000,
+  "fit_crops": 506,
+  "intact_false_alarms": 12,
+  "intact_surfaces": 52,
+  "damaged_flagged": 0,
+  "damaged_surfaces": 3,
+  "intact_false_alarms_by_material": {
+   "Flexible 50A": "5/5",
+   "Grey resin": "1/6",
+   "PLA": "1/4",
+   "mixed": "5/9",
+   "unrecorded": "0/28"
+  },
+  "damaged_scores": [
+   2.949,
+   2.92,
+   2.65
+  ],
+  "intact_score_median": 2.684842348098755,
+  "intact_score_max": 3.826805830001831,
+  "auroc_damaged_vs_intact_exploratory": 0.6346153846153846
+ },
+ {
+  "version": "reviewed_v2",
+  "threshold": 2.8149938583374023,
+  "memory_patches": 4070,
+  "fit_crops": 62,
+  "intact_false_alarms": 17,
+  "intact_surfaces": 52,
+  "damaged_flagged": 2,
+  "damaged_surfaces": 3,
+  "intact_false_alarms_by_material": {
+   "Flexible 50A": "5/5",
+   "Grey resin": "3/6",
+   "PLA": "2/4",
+   "mixed": "6/9",
+   "unrecorded": "1/28"
+  },
+  "damaged_scores": [
+   3.163,
+   2.94,
+   2.756
+  ],
+  "intact_score_median": 2.5863239765167236,
+  "intact_score_max": 3.7949979305267334,
+  "auroc_damaged_vs_intact_exploratory": 0.7692307692307693
+ },
+ {
+  "version": "v3",
+  "threshold": 2.867703914642334,
+  "memory_patches": 9740,
+  "fit_crops": 129,
+  "intact_false_alarms": 1,
+  "intact_surfaces": 52,
+  "damaged_flagged": 2,
+  "damaged_surfaces": 3,
+  "intact_false_alarms_by_material": {
+   "Flexible 50A": "1/5",
+   "Grey resin": "0/6",
+   "PLA": "0/4",
+   "mixed": "0/9",
+   "unrecorded": "0/28"
+  },
+  "damaged_scores": [
+   2.944,
+   2.947,
+   2.591
+  ],
+  "intact_score_median": 2.45820152759552,
+  "intact_score_max": 2.9735710620880127,
+  "auroc_damaged_vs_intact_exploratory": 0.9102564102564102
+ },
+ {
+  "version": "v4",
+  "threshold": 2.8580920696258545,
+  "memory_patches": 13739,
+  "fit_crops": 179,
+  "intact_false_alarms": 1,
+  "intact_surfaces": 52,
+  "damaged_flagged": 0,
+  "damaged_surfaces": 3,
+  "intact_false_alarms_by_material": {
+   "Flexible 50A": "0/5",
+   "Grey resin": "0/6",
+   "PLA": "0/4",
+   "mixed": "0/9",
+   "unrecorded": "1/28"
+  },
+  "damaged_scores": [
+   2.744,
+   2.732,
+   2.333
+  ],
+  "intact_score_median": 2.468373417854309,
+  "intact_score_max": 2.866898536682129,
+  "auroc_damaged_vs_intact_exploratory": 0.7115384615384616
+ }
+]
