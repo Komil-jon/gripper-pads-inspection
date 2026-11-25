@@ -68,11 +68,23 @@ def open_upright(path):
         return ImageOps.exif_transpose(opened).convert("RGB")
 
 
+EXCLUDED_DAMAGED = []
+
+
 def dataset_surfaces(root, splits, min_pixels):
     """Yield (image key, PIL image, full-size contact mask) from a reviewed export."""
     root = Path(root)
     coco = json.loads((root / "annotations_coco.json").read_text())
-    images = {im["id"]: im for im in coco["images"] if im.get("split") in splits}
+    images = {}
+    for im in coco["images"]:
+        if im.get("split") not in splits:
+            continue
+        meta_path = root / "metadata" / f"{Path(im['file_name']).stem}.json"
+        condition = im.get("condition") or (json.loads(meta_path.read_text()).get("condition") if meta_path.is_file() else None)
+        if condition == "damaged":  # the memory bank must only hold undamaged surfaces
+            EXCLUDED_DAMAGED.append(f"dataset:{im['file_name']}")
+            continue
+        images[im["id"]] = im
     by_image = {}
     for a in coco["annotations"]:
         if a["category_id"] == 1 and a["image_id"] in images:
@@ -188,6 +200,7 @@ def main():
         "heldout_good_scores": held_scores,
         "threshold_source": source,
         "assumption": "All input pads were undamaged when photographed.",
+        "excluded_known_damaged": list(EXCLUDED_DAMAGED),
         "pretrained_backbone": not args.no_pretrained,
     })
     if inspector is not None:

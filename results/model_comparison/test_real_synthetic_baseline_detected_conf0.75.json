@@ -1,0 +1,319 @@
+{
+  "split": "test_real",
+  "annotation_provenance": {
+    "description": "Real gripper photographs with assistant-drafted labels; 28 October 2026",
+    "label_quality": "Mixed review states; consult review_manifest.json and per-image annotation_status. Original splits preserved.",
+    "contact_rule": "Visible confirmed CAD contact face only; do not infer hidden surfaces",
+    "split_scope": "Grouped by manually assigned conservative layout families. Same session, backgrounds and physical specimens recur; this does not measure unseen-specimen/material generalisation.",
+    "review_only": "Excluded from training, validation and scored test sets",
+    "source_archive_sha256": "501b51ad22e3b90189d190d1f4f93532e56f8aadc41fdf736a914753681a2dce"
+  },
+  "mode": "detected_boxes",
+  "image_count": 17,
+  "detection_at_confidence": 0.75,
+  "matching_box_iou": 0.5,
+  "detections": {
+    "tp": 34,
+    "fp": 2,
+    "fn": 19,
+    "precision": 0.9444444444444444,
+    "recall": 0.6415094339622641
+  },
+  "component": {
+    "tp": 1843718,
+    "fp": 118733,
+    "fn": 2875288,
+    "iou": 0.3811115068423493,
+    "dice": 0.5518910022170314,
+    "precision": 0.939497597647024,
+    "recall": 0.39070049921530087
+  },
+  "contact": {
+    "tp": 856912,
+    "fp": 193627,
+    "fn": 2259083,
+    "iou": 0.25891536858287745,
+    "dice": 0.4113308567744797,
+    "precision": 0.8156879468539483,
+    "recall": 0.2750042923688902
+  },
+  "matched_hidden_contact_instances": 13,
+  "matched_hidden_contact_instances_with_false_contact": 13,
+  "negative_images": 2,
+  "negative_images_with_detections": 0,
+  "images": [
+    {
+      "image": "images/real_0003.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        631908
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        631759
+      ]
+    },
+    {
+      "image": "images/real_0012.jpg",
+      "gt_count": 5,
+      "pred_count": 3,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        73281,
+        1873,
+        30047
+      ],
+      "contact_counts_tp_fp_fn": [
+        23265,
+        18455,
+        2131
+      ]
+    },
+    {
+      "image": "images/real_0013.jpg",
+      "gt_count": 6,
+      "pred_count": 3,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        49785,
+        2340,
+        34154
+      ],
+      "contact_counts_tp_fp_fn": [
+        14678,
+        8598,
+        8381
+      ]
+    },
+    {
+      "image": "images/real_0019.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        361064,
+        17999,
+        22234
+      ],
+      "contact_counts_tp_fp_fn": [
+        295045,
+        24175,
+        2246
+      ]
+    },
+    {
+      "image": "images/real_0025.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        599847
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        371461
+      ]
+    },
+    {
+      "image": "images/real_0027.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        835145
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        835145
+      ]
+    },
+    {
+      "image": "images/real_0033.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/real_0047.jpg",
+      "gt_count": 5,
+      "pred_count": 4,
+      "matched": 4,
+      "component_counts_tp_fp_fn": [
+        78716,
+        2464,
+        21704
+      ],
+      "contact_counts_tp_fp_fn": [
+        53194,
+        7019,
+        8573
+      ]
+    },
+    {
+      "image": "images/real_0049.jpg",
+      "gt_count": 8,
+      "pred_count": 5,
+      "matched": 5,
+      "component_counts_tp_fp_fn": [
+        117524,
+        20979,
+        41235
+      ],
+      "contact_counts_tp_fp_fn": [
+        19077,
+        17300,
+        1709
+      ]
+    },
+    {
+      "image": "images/real_0050.jpg",
+      "gt_count": 3,
+      "pred_count": 2,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        34330,
+        3183,
+        37596
+      ],
+      "contact_counts_tp_fp_fn": [
+        10259,
+        3982,
+        5961
+      ]
+    },
+    {
+      "image": "images/real_0051.jpg",
+      "gt_count": 5,
+      "pred_count": 5,
+      "matched": 5,
+      "component_counts_tp_fp_fn": [
+        105974,
+        4123,
+        1888
+      ],
+      "contact_counts_tp_fp_fn": [
+        48547,
+        15064,
+        15497
+      ]
+    },
+    {
+      "image": "images/real_0052.jpg",
+      "gt_count": 8,
+      "pred_count": 5,
+      "matched": 5,
+      "component_counts_tp_fp_fn": [
+        165427,
+        13368,
+        35159
+      ],
+      "contact_counts_tp_fp_fn": [
+        100633,
+        4897,
+        3009
+      ]
+    },
+    {
+      "image": "images/real_0058.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        303855,
+        20630,
+        17
+      ],
+      "contact_counts_tp_fp_fn": [
+        152955,
+        10830,
+        1433
+      ]
+    },
+    {
+      "image": "images/real_0059.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        477129
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        359097
+      ]
+    },
+    {
+      "image": "images/real_0069.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/real_0071.jpg",
+      "gt_count": 3,
+      "pred_count": 3,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        262145,
+        18108,
+        14551
+      ],
+      "contact_counts_tp_fp_fn": [
+        10262,
+        49560,
+        4979
+      ]
+    },
+    {
+      "image": "images/real_0072.jpg",
+      "gt_count": 4,
+      "pred_count": 4,
+      "matched": 3,
+      "component_counts_tp_fp_fn": [
+        291617,
+        13666,
+        92674
+      ],
+      "contact_counts_tp_fp_fn": [
+        128997,
+        33747,
+        7702
+      ]
+    }
+  ],
+  "note": "Per-instance pixel totals include missed-GT FN and unmatched-prediction FP. Synthetic split is diagnostic, not a real-world accuracy result. This thresholded detection score is not AP."
+}

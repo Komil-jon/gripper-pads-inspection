@@ -56,3 +56,4 @@ data/_to_delete/
 
 # Analysis results keep their per-run inspections (the generic runs/ rule targets training runs).
 !results/**/runs/
+results/model_comparison/real_v3_original_test_view/

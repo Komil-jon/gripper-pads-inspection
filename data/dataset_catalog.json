@@ -52,14 +52,13 @@
       "images": 87,
       "annotations": 149,
       "splits": {
-        "train_real": 59,
-        "val_real_v3": 9,
-        "test_real_v3": 19
+        "train_real": 78,
+        "val_real_v3": 9
       },
       "owner_reviewed": true,
-      "coco_sha256": "151b273710deba0bc6c254e0e6bf905e9d054363e0cc55b41af75b408e3fb861",
+      "coco_sha256": "54d9d35ff251ea4079f1a692dbac319e23a088f15386290628076ee7479017a4",
       "file_count": 441,
-      "bytes": 77642720,
+      "bytes": 77643331,
       "manifest": "data/manifests/real_v3_reviewed.json"
     }
   },

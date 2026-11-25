@@ -20,7 +20,7 @@ DATASETS = {
     "real_v2_reviewed": {"images": 98, "reviewed": True,
                          "splits": {"train_real": 77, "test_real_v2": 21}},
     "real_v3_reviewed": {"images": 87, "reviewed": True,
-                         "splits": {"train_real": 59, "val_real_v3": 9, "test_real_v3": 19}},
+                         "splits": {"train_real": 78, "val_real_v3": 9}},
 }
 EXTRAS = {
     "synthetic_source_assets": "assets",
@@ -126,7 +126,11 @@ def validate_dataset(folder, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-manifests", action="store_true", help="Explicitly regenerate inventories after intentional dataset changes")
+    parser.add_argument("--datasets-only", action="store_true",
+                        help="Check the training datasets and their inventories only (e.g. in the Colab bundle without supporting folders)")
     args = parser.parse_args()
+    if args.datasets_only and args.write_manifests:
+        parser.error("--datasets-only cannot rewrite manifests")
     catalog = {"schema_version": 1, "assembled_on": "15 November 2026", "datasets": {}, "supporting_data": {}}
     manifests = ROOT / "data/manifests"
     for name, expected in DATASETS.items():
@@ -134,7 +138,8 @@ def main():
         result = validate_dataset(folder, expected)
         catalog["datasets"][name] = result
         print(f"{name}: {result['images']} images, {result['annotations']} exact COCO/mask annotations verified", flush=True)
-    for name, relative in {**{k: v["path"] for k, v in catalog["datasets"].items()}, **EXTRAS}.items():
+    extras = {} if args.datasets_only else EXTRAS
+    for name, relative in {**{k: v["path"] for k, v in catalog["datasets"].items()}, **extras}.items():
         files = inventory(ROOT / relative)
         require(bool(files), f"Missing files: {relative}")
         require(all(f["bytes"] < 100 * 1024**2 for f in files), f"File exceeds regular GitHub file limit: {relative}")
@@ -155,9 +160,12 @@ def main():
     catalog_path = ROOT / "data/dataset_catalog.json"
     if args.write_manifests:
         catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")
+    elif args.datasets_only:
+        print("Supporting-data inventories and the catalog were not checked (--datasets-only).")
     else:
         require(catalog == json.loads(catalog_path.read_text()), "Dataset catalog changed")
-    print(f"Verified {catalog['total_dataset_images']} images across all datasets and supporting-data inventories.")
+    scope = "datasets" if args.datasets_only else "datasets and supporting-data inventories"
+    print(f"Verified {catalog['total_dataset_images']} images across all {scope}.")
 
 
 if __name__ == "__main__":

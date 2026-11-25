@@ -1,0 +1,37 @@
+test_set,conditions,version,mode,confidence,precision,recall,tp,fp,fn,body_iou,contact_iou,negative_images_with_detections,negative_images
+test_real,"Hand-held, batch 1 (17 photos)",synthetic_baseline,detected,0.25,0.7321428571428571,0.7735849056603774,41,15,12,0.41772515286086875,0.27358873049541826,1,2
+test_real,"Hand-held, batch 1 (17 photos)",synthetic_baseline,detected,0.75,0.9444444444444444,0.6415094339622641,34,2,19,0.3811115068423493,0.25891536858287745,0,2
+test_real,"Hand-held, batch 1 (17 photos)",synthetic_baseline,oracle,,1.0,1.0,53,0,0,0.9484795326958999,0.8371757824374801,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",synthetic_baseline,detected,0.25,0.9230769230769231,0.5,12,1,12,0.46788173479364054,0.4848720729889799,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",synthetic_baseline,detected,0.75,0.9,0.375,9,1,15,0.37761594264471193,0.3926944872987775,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",synthetic_baseline,oracle,,1.0,1.0,24,0,0,0.48696269615081245,0.49292694301819734,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,detected,0.25,0.16494845360824742,0.9411764705882353,16,81,1,0.4354964524809163,0.5348078031613118,2,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,detected,0.75,0.4444444444444444,0.9411764705882353,16,20,1,0.693031543377912,0.6907336875597562,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",synthetic_baseline,oracle,,1.0,1.0,17,0,0,0.8403643177081024,0.8876225303468942,0,2
+test_real,"Hand-held, batch 1 (17 photos)",first_mixed,detected,0.25,0.9130434782608695,0.7924528301886793,42,4,11,0.5990182788295615,0.46160320359102586,0,2
+test_real,"Hand-held, batch 1 (17 photos)",first_mixed,detected,0.75,1.0,0.6226415094339622,33,0,20,0.37536779288193906,0.2682904554321313,0,2
+test_real,"Hand-held, batch 1 (17 photos)",first_mixed,oracle,,1.0,1.0,53,0,0,0.967587635836273,0.8627051100889651,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,detected,0.25,0.6153846153846154,0.3333333333333333,8,5,16,0.28304354825726474,0.306981440781684,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,detected,0.75,0.75,0.125,3,1,21,0.16195964328899637,0.15711629120495477,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",first_mixed,oracle,,1.0,1.0,24,0,0,0.4822154583224273,0.4792025441938287,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,detected,0.25,0.3191489361702128,0.8823529411764706,15,32,2,0.6576596689865704,0.7531613209137052,2,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,detected,0.75,0.9333333333333333,0.8235294117647058,14,1,3,0.7892703708711236,0.8858558709894171,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",first_mixed,oracle,,1.0,1.0,17,0,0,0.8129437245124083,0.8760155517732608,0,2
+test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,detected,0.25,0.8979591836734694,0.8301886792452831,44,5,9,0.6395389527382414,0.6167682032475358,0,2
+test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,detected,0.75,0.9705882352941176,0.6226415094339622,33,1,20,0.3620066683445142,0.272047975470079,0,2
+test_real,"Hand-held, batch 1 (17 photos)",reviewed_v2,oracle,,1.0,1.0,53,0,0,0.9659956983262799,0.9092560127606328,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",reviewed_v2,detected,0.25,0.9,0.375,9,1,15,0.29762281714751815,0.3257828685441843,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",reviewed_v2,detected,0.75,0.6666666666666666,0.08333333333333333,2,1,22,0.10691875376680295,0.10318790918320905,1,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",reviewed_v2,oracle,,1.0,1.0,24,0,0,0.4988575067356772,0.5281349252676106,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",reviewed_v2,detected,0.25,0.29411764705882354,0.8823529411764706,15,36,2,0.6819155519588709,0.760936851570065,2,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",reviewed_v2,detected,0.75,0.875,0.8235294117647058,14,2,3,0.7843727755571374,0.8781015853378695,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",reviewed_v2,oracle,,1.0,1.0,17,0,0,0.7963359604647401,0.8852628729954666,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v3,detected,0.25,0.9148936170212766,0.8113207547169812,43,4,10,0.5787364783035095,0.5250726428331947,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v3,detected,0.75,0.96875,0.5849056603773585,31,1,22,0.3601379642582291,0.269132920052227,0,2
+test_real,"Hand-held, batch 1 (17 photos)",v3,oracle,,1.0,1.0,53,0,0,0.9615890766542506,0.8929030631613216,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v3,detected,0.25,0.9230769230769231,1.0,24,2,0,0.9601110384247166,0.8947817241986643,2,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v3,detected,0.75,1.0,1.0,24,0,0,0.9620009723483072,0.8953696571743059,0,2
+test_real_v2,"Hand-held, batch 2 (21 photos)",v3,oracle,,1.0,1.0,24,0,0,0.9615502216786425,0.8950091731934037,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,detected,0.25,0.25,1.0,17,51,0,0.48232087455671346,0.5160212562518388,2,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,detected,0.75,1.0,0.8823529411764706,15,0,2,0.8691304626515023,0.7814863619638269,0,2
+test_real_v3,"Conveyor station, batch 3 (19 photos of 8 pads; earlier models never trained on them)",v3,oracle,,1.0,1.0,17,0,0,0.9666924562643675,0.8721287295916312,0,2

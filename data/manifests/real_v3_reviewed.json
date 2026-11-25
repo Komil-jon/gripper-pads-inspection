@@ -438,8 +438,8 @@
     },
     {
       "path": "annotations_coco.json",
-      "bytes": 348255,
-      "sha256": "151b273710deba0bc6c254e0e6bf905e9d054363e0cc55b41af75b408e3fb861"
+      "bytes": 348331,
+      "sha256": "54d9d35ff251ea4079f1a692dbac319e23a088f15386290628076ee7479017a4"
     },
     {
       "path": "contact_instances/b35_t01_PLA-P01-A.png",
@@ -1318,8 +1318,8 @@
     },
     {
       "path": "metadata/b35_t02_PLA-P02-A.json",
-      "bytes": 843,
-      "sha256": "9fd5a0e9c9c6d870f89b189c6598e56a0caaa9925338939171af0a6e1b72ba2a"
+      "bytes": 841,
+      "sha256": "5f24c87ea36d08b494af62d303ae3fae6f02c653397d6ab98588483191f3465c"
     },
     {
       "path": "metadata/b35_t03_PLA-P03-A.json",
@@ -1328,8 +1328,8 @@
     },
     {
       "path": "metadata/b35_t04_PLA-P04-A.json",
-      "bytes": 843,
-      "sha256": "b7bcda488ba362be371ce705040ba6fe0bdc37b3043a4eb5b0c11bef657774fc"
+      "bytes": 841,
+      "sha256": "301f75c8a14008664642897585d1b9b2d93b5a96fae17f05c4bd98175d16886f"
     },
     {
       "path": "metadata/b35_t05_PLA-P05-A.json",
@@ -1368,8 +1368,8 @@
     },
     {
       "path": "metadata/b35_t12_RESIN-P03-A.json",
-      "bytes": 855,
-      "sha256": "b7d3cef7335df096e5f1c5ad07e0230aa9ef318e9d74019e08cd2642f10f9683"
+      "bytes": 853,
+      "sha256": "5efb5fced27a918a044d816531ef6d8df02ba72fde3a0eda1a431d5be58079f9"
     },
     {
       "path": "metadata/b35_t13_RESIN-P04-A.json",
@@ -1383,8 +1383,8 @@
     },
     {
       "path": "metadata/b35_t15_RESIN-P06-A.json",
-      "bytes": 855,
-      "sha256": "e87602720919ecf7cb2437aaaf7e95a5aab16da42547b650cf771748a0033f5e"
+      "bytes": 853,
+      "sha256": "1c9cd150e9083cdef70dd04434dcdd198bf0db4c9cb08ee464a5f3ce47eafde3"
     },
     {
       "path": "metadata/b35_t16_RESIN-P07-A.json",
@@ -1408,8 +1408,8 @@
     },
     {
       "path": "metadata/b35_t20_FLEX80-P01-A.json",
-      "bytes": 863,
-      "sha256": "be073c7d2949e935fd63c50fe4aa15b19774650cc0c67942cfa05054f45f571f"
+      "bytes": 861,
+      "sha256": "f7ba1e0fbc8d238892196c5e5a95ac437f68f674b1dd3e09d52ea22e4d903861"
     },
     {
       "path": "metadata/b35_t21_FLEX80-P02-A.json",
@@ -1428,8 +1428,8 @@
     },
     {
       "path": "metadata/b35_t24_FLEX80-P05-A.json",
-      "bytes": 862,
-      "sha256": "4a67c3647d576dde2793237ae3fda0afcde40eda846257b6417c66583e1850a4"
+      "bytes": 860,
+      "sha256": "dc0e4b35f4c479111848d351afce5dea55e000ff40b5e77ff45b9282a0440579"
     },
     {
       "path": "metadata/b35_t25_FLEX80-P06-A.json",
@@ -1488,13 +1488,13 @@
     },
     {
       "path": "metadata/b35_t36_FLEX-P09-A.json",
-      "bytes": 854,
-      "sha256": "8b7771994230d8ebcbf70b7b1ab058a6820871c511bae1c200ea55cae5a5beb6"
+      "bytes": 852,
+      "sha256": "0bffecaf026c279de324161920f9c7336ea0e65086be19c717189d149e2c67c6"
     },
     {
       "path": "metadata/b35_t37_FLEX-P10-A.json",
-      "bytes": 854,
-      "sha256": "956fff41dd583c72c1a2c5d057cb9699488c9b17e222a44a45519318dea4c10e"
+      "bytes": 852,
+      "sha256": "5d92c281df3468cca535852d63b89a09c0b859da4e0ce773e8b7b942ccb72caa"
     },
     {
       "path": "metadata/b35_t38_PLA-P01-A.json",
@@ -1503,8 +1503,8 @@
     },
     {
       "path": "metadata/b35_t39_PLA-P02-A.json",
-      "bytes": 844,
-      "sha256": "7377640185b44add876e544f7c009d5b944c832e87fcc2233a16f7dd46cf5289"
+      "bytes": 842,
+      "sha256": "a381f4be7a8049de7833550c073b2521699814c455dbd614aaedbe357dcbf5ea"
     },
     {
       "path": "metadata/b35_t40_PLA-P03-A.json",
@@ -1518,13 +1518,13 @@
     },
     {
       "path": "metadata/b35_t42_negative.json",
-      "bytes": 631,
-      "sha256": "574708a9ef1c9e4186914efd36cd7df2173cbac6568c8ffb53f7f8ed1d8e226a"
+      "bytes": 629,
+      "sha256": "af178f24a41caacc6a8b8fb211b75730d7895e62c5b015ad04f5dc918ca67652"
     },
     {
       "path": "metadata/b35_t43_negative.json",
-      "bytes": 631,
-      "sha256": "f0dd61768190e28d9d92ea2f01829e28cd2ffabc4f9f9d62c73597a5e618f076"
+      "bytes": 629,
+      "sha256": "c56a0b2ea682f275b55bff75fb70bc84e0eae5d54ee826eea5c80d6683559021"
     },
     {
       "path": "metadata/b35_t44_negative.json",
@@ -1568,8 +1568,8 @@
     },
     {
       "path": "metadata/b43_t02_PLA-P02-A.json",
-      "bytes": 843,
-      "sha256": "e96c5ca7961bbd96bfdd172a5d53a73343e24192dbf96a84cbdefb8d533e0f63"
+      "bytes": 841,
+      "sha256": "e5dbea6cb75bc3abe85574b4e5655af8c37360b4689316ba3741010a27762260"
     },
     {
       "path": "metadata/b43_t03_PLA-P03-A.json",
@@ -1578,8 +1578,8 @@
     },
     {
       "path": "metadata/b43_t04_PLA-P04-A.json",
-      "bytes": 829,
-      "sha256": "04c3ad0c17120bf797022009bd5f348856f54cb230f5576f810c337232571bed"
+      "bytes": 827,
+      "sha256": "ce0511d3a19b1246867951494b8b61a0b128a54267f88dd6f9c09a9232c15a44"
     },
     {
       "path": "metadata/b43_t05_PLA-P05-A.json",
@@ -1618,8 +1618,8 @@
     },
     {
       "path": "metadata/b43_t12_RESIN-P03-A.json",
-      "bytes": 855,
-      "sha256": "ac0b6bd78c6fc95d4f630777cec2a6ae34b938f5229997f66a7d9d05824b6e54"
+      "bytes": 853,
+      "sha256": "47a4b9e6cab93dbb1c1bc88de560c1db6673333ad6599615165f9efed5c06e60"
     },
     {
       "path": "metadata/b43_t13_RESIN-P04-A.json",
@@ -1633,8 +1633,8 @@
     },
     {
       "path": "metadata/b43_t15_RESIN-P06-A.json",
-      "bytes": 854,
-      "sha256": "36ce49557e960885d8cd1672f8c456c5959889c0fe3c1f415021699c4901cb6f"
+      "bytes": 852,
+      "sha256": "e2ef970e1ad2f4e1020a915e8f91781ab5af45aac017f2c0f6eed8438f29ce68"
     },
     {
       "path": "metadata/b43_t16_RESIN-P07-A.json",
@@ -1658,8 +1658,8 @@
     },
     {
       "path": "metadata/b43_t20_FLEX80-P01-A.json",
-      "bytes": 862,
-      "sha256": "1bcd95a6bd16d7e9b921fedfdcd27a5d51ca391432c6842ca4f4680afad2f5ec"
+      "bytes": 860,
+      "sha256": "96db956aec2ae03741ac20bacd1c03b90a0ab2e51cfbc54d5670e5bb045bff1e"
     },
     {
       "path": "metadata/b43_t21_FLEX80-P02-A.json",
@@ -1678,8 +1678,8 @@
     },
     {
       "path": "metadata/b43_t24_FLEX80-P05-A.json",
-      "bytes": 870,
-      "sha256": "33147e6e35316ab7c8e4d5f910a87772252127bc7289ce807c8fa1d8022fb387"
+      "bytes": 868,
+      "sha256": "25a062ff0e030e455bbef63a296c2a9ef2195652dfa789e431ba8af41adb265c"
     },
     {
       "path": "metadata/b43_t25_FLEX80-P06-A.json",
@@ -1738,13 +1738,13 @@
     },
     {
       "path": "metadata/b43_t36_FLEX-P09-A.json",
-      "bytes": 854,
-      "sha256": "92829d257d7faebc97c9720a271df728a0c18630947ba55407dbecfa95143373"
+      "bytes": 852,
+      "sha256": "37713ad19275adfc1fb9da6d38270c478dcacc949da95aff95a049b6afdb2d3c"
     },
     {
       "path": "metadata/b43_t37_FLEX-P10-A.json",
-      "bytes": 854,
-      "sha256": "9cd6451829d5cbe450b1786e07a1a3b90b5ae76d0a7e1881cf955ed9ac773ccd"
+      "bytes": 852,
+      "sha256": "d1166317338962bd806aa6f3023f8be5285711d263bfd483f46387c4e90329f8"
     },
     {
       "path": "review_manifest.json",
@@ -2192,14 +2192,14 @@
       "sha256": "bd39afffeabe4f039f5dcf9898c5de6a52c2d1c0c15984354a1823457256a24c"
     },
     {
-      "path": "test_real_v3.txt",
+      "path": "test_real_v3_original.txt",
       "bytes": 573,
       "sha256": "31a0e2d7bf36eea1e32ef3a09501e6409851c16b28034f5aca9395ee4380e1ef"
     },
     {
       "path": "train_real.txt",
-      "bytes": 1770,
-      "sha256": "ae183942625bd94e658dc4e1a4651a393d9ac2a63ecd470b7ca35ed24ca6bc06"
+      "bytes": 2343,
+      "sha256": "729fcd8ea7e2c83e455de852b2fe56fdc2d8afda2f39a6c4263d4474cd630508"
     },
     {
       "path": "val_real_v3.txt",

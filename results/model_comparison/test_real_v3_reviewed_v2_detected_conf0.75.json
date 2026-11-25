@@ -1,0 +1,356 @@
+{
+  "split": "test_real_v3",
+  "annotation_provenance": {
+    "description": "real_v3: conveyor field batches of 24 November 2026 (43 cm and 35 cm)",
+    "label_quality": "All 87 images approved by the owner in the label editor (25 November 2026).",
+    "source_zip_sha256": {
+      "2026-11-24_43cm": "c2ef1d01af94761f05b55a1ffc9da44b5293e81a884ea6c903fb5940a4aa6c09",
+      "2026-11-24_35cm": "1ac5f77b14d6908b08a2f1b6e55601624410513ff6798ab993f1d9ae3e5af492"
+    },
+    "split": "Specimen-grouped split frozen before training: scripts/split_real_v3.py, seed 20261125 (data/manifests/real_v3_split.json) Revised 25 November 2026 before training: original test photos moved to training; validation kept (see manifest).",
+    "source_archive": {
+      "name": "Gripper_real_v3_reviewed.zip",
+      "sha256": "a9a0eb06e05b43d9e80498513a4370cfe4f85403deea14c90b22822936229c08"
+    }
+  },
+  "mode": "detected_boxes",
+  "image_count": 19,
+  "detection_at_confidence": 0.75,
+  "matching_box_iou": 0.5,
+  "detections": {
+    "tp": 14,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.875,
+    "recall": 0.8235294117647058
+  },
+  "component": {
+    "tp": 286500,
+    "fp": 9394,
+    "fn": 69366,
+    "iou": 0.7843727755571374,
+    "dice": 0.8791579722597275,
+    "precision": 0.9682521443489899,
+    "recall": 0.8050783159953465
+  },
+  "contact": {
+    "tp": 264039,
+    "fp": 10208,
+    "fn": 26446,
+    "iou": 0.8781015853378695,
+    "dice": 0.9350948768619451,
+    "precision": 0.9627780796143622,
+    "recall": 0.9089591545174449
+  },
+  "matched_hidden_contact_instances": 0,
+  "matched_hidden_contact_instances_with_false_contact": 0,
+  "negative_images": 2,
+  "negative_images_with_detections": 0,
+  "images": [
+    {
+      "image": "images/b43_t02_PLA-P02-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        21205,
+        244,
+        108
+      ],
+      "contact_counts_tp_fp_fn": [
+        19241,
+        596,
+        18
+      ]
+    },
+    {
+      "image": "images/b43_t04_PLA-P04-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        11225,
+        257,
+        8
+      ],
+      "contact_counts_tp_fp_fn": [
+        9944,
+        393,
+        14
+      ]
+    },
+    {
+      "image": "images/b43_t12_RESIN-P03-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        22557,
+        339,
+        79
+      ],
+      "contact_counts_tp_fp_fn": [
+        22222,
+        211,
+        89
+      ]
+    },
+    {
+      "image": "images/b43_t15_RESIN-P06-A.jpg",
+      "gt_count": 1,
+      "pred_count": 2,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        10366,
+        745,
+        19
+      ],
+      "contact_counts_tp_fp_fn": [
+        9840,
+        642,
+        53
+      ]
+    },
+    {
+      "image": "images/b43_t20_FLEX80-P01-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        22791,
+        235,
+        56
+      ],
+      "contact_counts_tp_fp_fn": [
+        20299,
+        317,
+        101
+      ]
+    },
+    {
+      "image": "images/b43_t24_FLEX80-P05-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        10556,
+        107,
+        123
+      ],
+      "contact_counts_tp_fp_fn": [
+        8171,
+        153,
+        40
+      ]
+    },
+    {
+      "image": "images/b43_t36_FLEX-P09-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        12649
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        4645
+      ]
+    },
+    {
+      "image": "images/b43_t37_FLEX-P10-A.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        13325
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        4863
+      ]
+    },
+    {
+      "image": "images/b35_t02_PLA-P02-A.jpg",
+      "gt_count": 1,
+      "pred_count": 2,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        34547,
+        6174,
+        140
+      ],
+      "contact_counts_tp_fp_fn": [
+        34055,
+        4788,
+        138
+      ]
+    },
+    {
+      "image": "images/b35_t04_PLA-P04-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        16582,
+        138,
+        138
+      ],
+      "contact_counts_tp_fp_fn": [
+        11730,
+        413,
+        45
+      ]
+    },
+    {
+      "image": "images/b35_t12_RESIN-P03-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        33477,
+        413,
+        78
+      ],
+      "contact_counts_tp_fp_fn": [
+        29416,
+        661,
+        65
+      ]
+    },
+    {
+      "image": "images/b35_t15_RESIN-P06-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        16595,
+        204,
+        64
+      ],
+      "contact_counts_tp_fp_fn": [
+        16302,
+        180,
+        86
+      ]
+    },
+    {
+      "image": "images/b35_t20_FLEX80-P01-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        34933,
+        170,
+        176
+      ],
+      "contact_counts_tp_fp_fn": [
+        34517,
+        167,
+        195
+      ]
+    },
+    {
+      "image": "images/b35_t24_FLEX80-P05-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        17041,
+        124,
+        142
+      ],
+      "contact_counts_tp_fp_fn": [
+        15501,
+        514,
+        58
+      ]
+    },
+    {
+      "image": "images/b35_t36_FLEX-P09-A.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        19249
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        6831
+      ]
+    },
+    {
+      "image": "images/b35_t37_FLEX-P10-A.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        22769
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        9121
+      ]
+    },
+    {
+      "image": "images/b35_t39_PLA-P02-A.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        34625,
+        244,
+        243
+      ],
+      "contact_counts_tp_fp_fn": [
+        32801,
+        1173,
+        84
+      ]
+    },
+    {
+      "image": "images/b35_t42_negative.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/b35_t43_negative.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "note": "Per-instance pixel totals include missed-GT FN and unmatched-prediction FP. Synthetic split is diagnostic, not a real-world accuracy result. This thresholded detection score is not AP."
+}

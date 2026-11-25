@@ -12,6 +12,27 @@
 
 Weights are kept local (not in Git); the hashes above identify them. The baseline detector hash matches the starting-model hash recorded in the v3 run; its U-Net was re-saved once to remove a Python-version-specific path object, with the weights unchanged.
 
+## What each version was trained on (for the report)
+
+Stages 1–2 (detector = YOLO11n, COCO-pretrained; contact segmenter = U-Net with an ImageNet ResNet-18 encoder):
+
+| # | Version | Starts from | Training photos | Labels | Selection (validation) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Synthetic baseline | pretrained YOLO11n / ResNet-18 | 480 rendered scenes | generated, exact | 60 synthetic |
+| 2 | First mixed | the synthetic baseline (30-epoch adaptation) | 480 rendered + 56 real batch 1 | real labels were **drafts** (not reviewed) | 14 real batch 1 |
+| 3 | Reviewed-v2 | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 real batch 1 (repeated 4×) | real labels **owner-reviewed** | 14 real batch 1 |
+| 4 | v3 (current) | the synthetic baseline (fresh fine-tune) | 480 rendered + 56 batch 1 + 77 batch 2 (repeated 4×) | owner-reviewed | 14 real batch 1 |
+| 5 | v4 (to train) | the synthetic baseline, same recipe as v3 | 480 rendered + 56 + 77 + **78 conveyor-station photos** (repeated 4×) | owner-reviewed | 14 batch 1 + 9 station |
+
+Real batch 1: 100 hand-held phone photos on cloth backgrounds (28–29 Oct). Batch 2: 98 guided phone photos, two towel backgrounds, more Flexible 50A (1–3 Nov). Batch 3: the 24 Nov conveyor sessions at 43 and 35 cm, including 12 non-target photos. Changing only one thing at a time is the point: 2 → 3 isolates label review, 3 → 4 adds a second real batch, 4 → 5 adds the station domain.
+
+Stage 3 (PatchCore, Wide-ResNet-50 features, memory bank of undamaged contact faces only):
+
+| Version | Memory bank | Threshold |
+| --- | --- | --- |
+| PatchCore v1 (damage_20261104) | 129 undamaged contact faces from 82 real batch 1 + 2 training/validation photos | highest score on 34 held-out undamaged faces (2.868) |
+| PatchCore v2 (to build) | v1 sources + 63 undamaged station faces from batch 3 training photos; the 3 scratched Flexible 80A v2 photos (35 cm, trials 20–22) are excluded automatically | same rule, then checked on the fresh station session |
+
 ## Results that already exist (same test photos for every version)
 
 From `runs/v3_20261103_215402_853144/comparison_v3.csv`, detected boxes, confidence 0.25:

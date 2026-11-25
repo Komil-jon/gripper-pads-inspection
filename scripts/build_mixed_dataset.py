@@ -12,7 +12,9 @@ def copy_or_link(source, target):
         shutil.copy2(source, target)
 
 
-def build(synthetic, real, output, real_train_repeat=1):
+def build(synthetic, real, output, real_train_repeat=1, split_aliases=None):
+    """split_aliases maps a real split name to another (e.g. val_real_v3 -> val_real) to pool validation photos."""
+    split_aliases = dict(split_aliases or {})
     reals = real if isinstance(real, (list, tuple)) else [real]
     if not 1 <= real_train_repeat <= 10:
         raise ValueError("real_train_repeat must be in 1..10")
@@ -35,6 +37,8 @@ def build(synthetic, real, output, real_train_repeat=1):
             used.add(im["id"])
             im = dict(im)
             im["domain"] = domain
+            if domain == "real":
+                im["split"] = split_aliases.get(im["split"], im["split"])
             if domain == "real" and im["split"] == "train_real":
                 im["split"] = "train"
             stem = Path(im["file_name"]).stem
@@ -122,5 +126,8 @@ if __name__ == "__main__":
     p.add_argument("--real", type=Path, nargs="+", required=True, help="One or more real datasets (e.g. real_v1 reviewed and real_v2 reviewed)")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--real-train-repeat", type=int, default=1)
+    p.add_argument("--split-alias", action="append", default=[], metavar="OLD=NEW",
+                   help="Rename a real split while merging, e.g. val_real_v3=val_real to pool validation photos")
     a = p.parse_args()
-    build(a.synthetic, a.real, a.output, a.real_train_repeat)
+    aliases = dict(item.split("=", 1) for item in a.split_alias)
+    build(a.synthetic, a.real, a.output, a.real_train_repeat, aliases)

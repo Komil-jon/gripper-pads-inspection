@@ -3,7 +3,7 @@
   "objects": [],
   "annotation_status": "approved",
   "note": "",
-  "original_split_preserved": "test_real_v3",
+  "original_split_preserved": "train_real",
   "batch": "2026-11-24_35cm",
   "camera_height_cm": 35,
   "trial": 42,

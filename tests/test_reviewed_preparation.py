@@ -31,6 +31,10 @@ class ReviewedPreparationTests(unittest.TestCase):
    self.assertEqual(len({a['id'] for a in c['annotations']}),len(c['annotations']))
    for i in c['images']:
     self.assertTrue((root/'mixed'/i['file_name']).is_file())
+   pooled=builder.build(root/'synthetic',root/'real',root/'pooled',real_train_repeat=1,split_aliases={'test_real':'val_real'})
+   self.assertEqual(len([i for i in pooled['images'] if i['split']=='val_real']),2)
+   self.assertEqual(len([i for i in pooled['images'] if i['split']=='test_real']),0)
+   self.assertEqual(len([i for i in pooled['images'] if i['split']=='train']),2)
  def test_duplicate_boxes_negatives_and_misses_counted(self):
   predictions=[{'box':[0,0,10,10]},{'box':[0,0,10,10]},{'box':[20,20,30,30]}]
   self.assertEqual(thresholds.matched_counts(predictions,[[0,0,10,10],[40,40,50,50]]),(1,2,1))
