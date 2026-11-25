@@ -1,0 +1,376 @@
+{
+ "v3_threshold": 2.867703914642334,
+ "v4_threshold": 2.8580920696258545,
+ "surfaces": [
+  {
+   "trial": 1,
+   "specimen": "PLA-P01-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.367159366607666,
+   "v3": 2.367159366607666,
+   "v4": 1.8340561389923096,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 2,
+   "specimen": "PLA-P02-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.4601166248321533,
+   "v3": 2.4601166248321533,
+   "v4": 1.5311839580535889,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 3,
+   "specimen": "PLA-P03-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.4074394702911377,
+   "v3": 2.4074394702911377,
+   "v4": 1.7030835151672363,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 4,
+   "specimen": "PLA-P04-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.5227465629577637,
+   "v3": 2.5227465629577637,
+   "v4": 1.762738823890686,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 5,
+   "specimen": "PLA-P05-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.3150546550750732,
+   "v3": 2.3150546550750732,
+   "v4": 1.7408326864242554,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 6,
+   "specimen": "PLA-P06-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.4104392528533936,
+   "v3": 2.4104392528533936,
+   "v4": 2.3355307579040527,
+   "v4_status": "held out (threshold)"
+  },
+  {
+   "trial": 7,
+   "specimen": "PLA-P07-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.204467296600342,
+   "v3": 2.204467296600342,
+   "v4": 1.788199782371521,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 8,
+   "specimen": "PLA-P08-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.3722681999206543,
+   "v3": 2.3722681999206543,
+   "v4": 1.8111345767974854,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 9,
+   "specimen": "PLA-P09-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.6761646270751953,
+   "v3": 2.6761646270751953,
+   "v4": 2.4648866653442383,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 10,
+   "specimen": "RESIN-P01-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.407804012298584,
+   "v3": 2.407804012298584,
+   "v4": 1.9844005107879639,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 11,
+   "specimen": "RESIN-P02-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.3961780071258545,
+   "v3": 2.3961780071258545,
+   "v4": 2.120384931564331,
+   "v4_status": "held out (threshold)"
+  },
+  {
+   "trial": 12,
+   "specimen": "RESIN-P03-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.3763368129730225,
+   "v3": 2.3763368129730225,
+   "v4": 1.6865864992141724,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 13,
+   "specimen": "RESIN-P04-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.5929908752441406,
+   "v3": 2.5929908752441406,
+   "v4": 1.7520315647125244,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 14,
+   "specimen": "RESIN-P05-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.5115041732788086,
+   "v3": 2.5115041732788086,
+   "v4": 1.8690717220306396,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 15,
+   "specimen": "RESIN-P06-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.521824359893799,
+   "v3": 2.521824359893799,
+   "v4": 1.7972395420074463,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 16,
+   "specimen": "RESIN-P07-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.5543277263641357,
+   "v3": 2.5543277263641357,
+   "v4": 1.7322349548339844,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 17,
+   "specimen": "RESIN-P08-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.5348758697509766,
+   "v3": 2.5348758697509766,
+   "v4": 1.6928298473358154,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 18,
+   "specimen": "RESIN-P09-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "v3_saved": 2.511754035949707,
+   "v3": 2.511754035949707,
+   "v4": 2.3286795616149902,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 20,
+   "specimen": "FLEX80-P01-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "v3_saved": 2.891378164291382,
+   "v3": 2.891378164291382,
+   "v4": 2.737273931503296,
+   "v4_status": "never seen (excluded)"
+  },
+  {
+   "trial": 21,
+   "specimen": "FLEX80-P02-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "v3_saved": 2.958484411239624,
+   "v3": 2.958484411239624,
+   "v4": 2.7751173973083496,
+   "v4_status": "never seen (excluded)"
+  },
+  {
+   "trial": 22,
+   "specimen": "FLEX80-P03-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "v3_saved": 2.6940836906433105,
+   "v3": 2.6940836906433105,
+   "v4": 2.3633174896240234,
+   "v4_status": "never seen (excluded)"
+  },
+  {
+   "trial": 23,
+   "specimen": "FLEX80-P04-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "v3_saved": 2.32208251953125,
+   "v3": 2.32208251953125,
+   "v4": 1.7818655967712402,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 24,
+   "specimen": "FLEX80-P05-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "v3_saved": 2.3203277587890625,
+   "v3": 2.3203277587890625,
+   "v4": 1.79069185256958,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 25,
+   "specimen": "FLEX80-P06-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "v3_saved": 2.3638768196105957,
+   "v3": 2.3638768196105957,
+   "v4": 1.7204043865203857,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 26,
+   "specimen": "FLEX80-P07-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "v3_saved": 2.6921634674072266,
+   "v3": 2.6921634674072266,
+   "v4": 1.7080119848251343,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 27,
+   "specimen": "FLEX80-P08-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "v3_saved": 2.801734209060669,
+   "v3": 2.801734209060669,
+   "v4": 1.5956803560256958,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 29,
+   "specimen": "FLEX-P02-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 3.173811674118042,
+   "v3": 3.173811674118042,
+   "v4": 1.7384941577911377,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 30,
+   "specimen": "FLEX-P03-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.9251761436462402,
+   "v3": 2.9251761436462402,
+   "v4": 1.6583319902420044,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 31,
+   "specimen": "FLEX-P04-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.6447901725769043,
+   "v3": 2.6447901725769043,
+   "v4": 1.7735542058944702,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 32,
+   "specimen": "FLEX-P05-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.707831621170044,
+   "v3": 2.707831621170044,
+   "v4": 1.6879464387893677,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 33,
+   "specimen": "FLEX-P06-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.7872471809387207,
+   "v3": 2.7872471809387207,
+   "v4": 2.6205787658691406,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 34,
+   "specimen": "FLEX-P07-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.6762337684631348,
+   "v3": 2.6762337684631348,
+   "v4": 1.9288382530212402,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 35,
+   "specimen": "FLEX-P08-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 3.1977219581604004,
+   "v3": 3.1977219581604004,
+   "v4": 1.8019152879714966,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 37,
+   "specimen": "FLEX-P10-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "v3_saved": 2.723633050918579,
+   "v3": 2.723633050918579,
+   "v4": 2.646958827972412,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 38,
+   "specimen": "PLA-P01-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.322180986404419,
+   "v3": 2.322180986404419,
+   "v4": 1.8156836032867432,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 39,
+   "specimen": "PLA-P02-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.1076414585113525,
+   "v3": 2.1076414585113525,
+   "v4": 1.7944202423095703,
+   "v4_status": "in v4 memory bank"
+  },
+  {
+   "trial": 40,
+   "specimen": "PLA-P03-A",
+   "material": "PLA",
+   "condition": "intact",
+   "v3_saved": 2.30733585357666,
+   "v3": 2.30733585357666,
+   "v4": 1.7882333993911743,
+   "v4_status": "in v4 memory bank"
+  }
+ ]
+}
