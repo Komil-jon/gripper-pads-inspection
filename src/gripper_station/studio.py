@@ -603,7 +603,7 @@ class Studio:
         with self.lock:
             belt = self.state["conveyor"]
             if belt["position_known"] and not self.cancel.is_set():
-                belt["position_mm"] += spec["distance_mm"]
+                belt["position_mm"] += -spec["distance_mm"] if spec.get("direction") == "reverse" else spec["distance_mm"]
             self.state["progress"] = 1 if not self.cancel.is_set() else self.state["progress"]
         self.event("Move stopped" if self.cancel.is_set() else "Move complete",
                    f"{receipt['pulses_emitted']} pulses emitted; belt displacement remains unmeasured." if hardware else "Simulated travel only.")
@@ -679,7 +679,7 @@ class Studio:
                                                  "moves": iteration, "steps": steps, "simulated": False,
                                                  "initial_gap_mm": steps[0]["gap_before_mm"] if steps else gap,
                                                  "elapsed_s": time.monotonic() - started}
-                if gap <= plan["positioning"]["tolerance_mm"]:
+                if -plan["positioning"]["tolerance_mm"] <= gap <= plan["positioning"]["tolerance_mm"]:
                     positioned = plan_scan(self.record, self.config, positioned=True)
                     with self.lock:
                         self.positioned_plan = positioned
@@ -698,6 +698,40 @@ class Studio:
                     return
                 if iteration == int(options.get("max_corrections", 8)):
                     break
+                if gap < -plan["positioning"]["tolerance_mm"]:
+                    # Past the target: back off beyond it, then the next moves come forward
+                    # again, so every stop ends on a forward move (belt slack taken up).
+                    if not getattr(self.conveyor, "can_reverse", self.state["mode"] != "hardware"):
+                        raise ValueError(f"Pad is {-gap:.1f} mm past the target and this firmware cannot reverse; "
+                                         "upload firmware/conveyor/conveyor.ino")
+                    back = -gap + float(options.get("reverse_extra_mm", 3))
+                    spec = {**self.make_move(back, fine_speed * 2 if back > 4 else fine_speed), "direction": "reverse"}
+                    travelled += spec["distance_mm"]
+                    if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
+                        raise ValueError("Camera-guided approach exceeds the cycle travel limit")
+                    before_s = plan["positioning"]["leading_s_mm"]
+                    moved_at = time.monotonic()
+                    self.move(spec)
+                    move_s = time.monotonic() - moved_at
+                    if self.cancel.is_set():
+                        return
+                    step = {"step": iteration + 1, "kind": "reverse", "gap_before_mm": gap,
+                            "commanded_mm": -spec["distance_mm"], "pulses": -spec["pulses"],
+                            "speed_mm_s": spec["speed_mm_s"], "move_s": move_s}
+                    self.cancel.wait(options.get("settle_time_s", .15))
+                    self.inspect(self._capture_for_position(time.monotonic()), "camera_capture")
+                    plan = self.plan
+                    if not plan:
+                        steps.append({**step, "measured_progress_mm": None, "gap_after_mm": None,
+                                      "check_error": self.state["plan_error"]})
+                        raise ValueError(self.state["plan_error"] or "Pad could not be verified after reversing")
+                    actual_progress = plan["positioning"]["leading_s_mm"] - before_s
+                    steps.append({**step, "measured_progress_mm": actual_progress,
+                                  "progress_error_mm": actual_progress + spec["distance_mm"],
+                                  "gap_after_mm": plan["positioning"]["gap_to_target_mm"]})
+                    if actual_progress > -min(back * .2, .2):
+                        raise ValueError("Camera did not confirm the reverse movement; check slip and direction")
+                    continue
                 # Long approaches: the belt runs ~1-2 % long over 200+ mm, so stop short by
                 # a margin that grows with distance (never less than the verify window), and
                 # scale by the travel/command ratio learnt from earlier approaches.

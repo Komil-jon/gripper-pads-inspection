@@ -93,7 +93,17 @@ class StopLinePlanningTests(unittest.TestCase):
 
     def test_pad_outside_line_span_or_past_boundary_is_rejected(self):
         record, station = fixtures()
+        # 17.9 mm past the target: planned as a reverse (backed off, then re-approached) ...
         config = with_line(station, 500)
+        plan = plan_scan(record, config)
+        self.assertAlmostEqual(plan["positioning"]["beyond_target_mm"], 17.9, places=1)
+        self.assertLess(plan["positioning"]["gap_to_target_mm"], 0)
+        with self.assertRaisesRegex(ValueError, "stop boundary"):
+            plan_scan(record, config, positioned=True)  # never "at the line" while past it
+        # ... 37.9 mm past is beyond the reverse limit, and reversing can be switched off.
+        with self.assertRaisesRegex(ValueError, "reverse limit"):
+            plan_scan(record, with_line(station, 400))
+        config["positioning"]["allow_reverse"] = False
         with self.assertRaisesRegex(ValueError, "stop boundary"):
             plan_scan(record, config)
         config = with_line(station)
@@ -163,6 +173,34 @@ class CameraGuidedPositionTests(unittest.TestCase):
         self.assertLessEqual(self.studio.state["positioning"]["camera_stop_error_mm"], .5)
         if log["steps"][0]["gap_before_mm"] > 50:
             self.assertGreater(self.studio.approach_gain, 1.0)  # learnt for the next pad
+
+    def test_pad_past_the_line_is_backed_off_then_reapproached_forward(self):
+        pipeline = self.pipeline
+        class Belt(FakeBelt):
+            can_reverse, distance = True, 0
+            def move(inner, spec, **kwargs):
+                result = super().move(spec, **kwargs)
+                if spec.get("direction") == "reverse":
+                    inner.distance -= spec["distance_mm"]
+                else:  # forward moves overshoot by 12 %
+                    inner.distance += spec["distance_mm"] * 1.12
+                pipeline.offset_x = int(round(inner.distance / .2))
+                return result
+        self.studio.conveyor = Belt()
+        with patch.object(self.studio, "_capture_for_position", return_value=self.image):
+            self.studio.position()
+        log = self.studio.state["positioning"]
+        kinds = [st["kind"] for st in log["steps"]]
+        self.assertEqual(log["status"], "at_line")
+        self.assertIn("reverse", kinds)
+        self.assertNotEqual(kinds[-1], "reverse")  # the final move is forward
+        self.assertLessEqual(abs(log["camera_stop_error_mm"]), .5)
+
+    def test_old_firmware_without_reverse_reports_the_overshoot(self):
+        belt = self.studio.conveyor = self.belt(multiplier=1.12)
+        with patch.object(self.studio, "_capture_for_position", return_value=self.image):
+            with self.assertRaisesRegex(ValueError, "cannot reverse"):
+                self.studio.position()
 
     def test_no_visual_movement_stops_without_blind_retry(self):
         belt = self.studio.conveyor = self.belt(multiplier=0)

@@ -1,5 +1,9 @@
 // Arduino Uno / common-anode TB6600: D5=PUL-, D6=DIR-; PUL+/DIR+=5V.
 // ENA is intentionally untouched. Upload separately; this never runs at boot.
+// MOVE id n rate accel  -> n pulses forward (+s, DIR high)
+// BACK id n rate accel  -> n pulses in reverse (DIR low); Studio uses it only to back a
+//                          pad off after it passed the stop line, then re-approaches forward.
+// CAPS                  -> "CAPS REVERSE" (firmware supports BACK)
 // Software pulse timing is a prototype, not precision/encoder motion control.
 #include <Arduino.h>
 #include <math.h>
@@ -38,10 +42,12 @@ void command(char *line) {
   if (!strcmp(line, "HELLO")) {
     Serial.println(moving ? "STATION 1 BUSY" : "STATION 1 IDLE"); return;
   }
+  if (!strcmp(line, "CAPS")) { Serial.println("CAPS REVERSE"); return; }
   char id[9], extra;
   unsigned long n, rate, ramp;
-  int fields = sscanf(line, "MOVE %8s %lu %lu %lu %c", id, &n, &rate, &ramp, &extra);
-  bool validId = fields == 4;
+  bool reverse = !strncmp(line, "BACK ", 5);
+  int fields = sscanf(line + 5, "%8s %lu %lu %lu %c", id, &n, &rate, &ramp, &extra);
+  bool validId = (reverse || !strncmp(line, "MOVE ", 5)) && fields == 4;
   if (validId) for (byte i = 0; id[i]; i++) {
     if (!((id[i] >= '0' && id[i] <= '9') || (id[i] >= 'a' && id[i] <= 'z'))) validId = false;
   }
@@ -52,6 +58,8 @@ void command(char *line) {
   if (moving) { Serial.println("ERROR busy"); return; }
   if (!strcmp(id, lastId)) { Serial.println("ERROR duplicate_id"); return; }
   strcpy(commandId, id); strcpy(lastId, id);
+  digitalWrite(DIR_PIN, reverse ? LOW : HIGH);
+  delayMicroseconds(50);  // TB6600 needs >= 5 us direction setup before the first pulse
   total = n; emitted = 0; maxRate = rate; acceleration = ramp;
   lastHeartbeat = millis(); lastPulse = micros();
   nextInterval(); moving = true;

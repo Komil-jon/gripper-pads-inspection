@@ -137,8 +137,15 @@ def plan_scan(record, station, positioned=False):
         stop_s, stop_clearance, tolerance = line, clearance, .5
         target = line - clearance
     gap = target - (g["leading_s_mm"] if stop else g["s_max_mm"])
-    if (stop and gap < -tolerance) or (not stop and gap <= 0):
-        raise ValueError("Pad is at or beyond the stop boundary; forward positioning is not permitted")
+    beyond = bool(stop and gap < -tolerance)
+    # A pad past the target may be backed off (reverse move, then a forward re-approach)
+    # when the firmware supports it; bounded so a wrong detection cannot drive far back.
+    max_reverse = float(positioning_config.get("max_reverse_mm", 30))
+    reverse_ok = beyond and not positioned and positioning_config.get("allow_reverse", True) and -gap <= max_reverse
+    if (beyond and not reverse_ok) or (not stop and gap <= 0):
+        raise ValueError("Pad is at or beyond the stop boundary" +
+                         (f" by {-gap:.1f} mm (more than the {max_reverse:.0f} mm reverse limit)" if beyond and -gap > max_reverse else "") +
+                         "; forward positioning is not permitted")
     if positioned and gap > tolerance:
         raise ValueError("Pad has not reached the calibrated stop tolerance")
     # Always round approach travel DOWN; never command a pulse beyond the target.
@@ -172,7 +179,8 @@ def plan_scan(record, station, positioned=False):
             "position_move": positioning, "scan_move": scan_move,
             "positioning": {"source": "side_marks" if stop else "laser_offset",
                             "stop_line_s_mm": stop_s, "clearance_mm": stop_clearance,
-                            "target_leading_s_mm": target, "gap_to_target_mm": max(0, gap),
+                            "target_leading_s_mm": target, "gap_to_target_mm": gap if beyond else max(0, gap),
+                            "beyond_target_mm": -gap if beyond else 0.0,
                             "tolerance_mm": tolerance, "line_calibrated": bool(stop and stop.get("calibrated") is True),
                             "leading_s_mm": g["leading_s_mm"] if stop else g["s_max_mm"],
                             "leading_after_move_mm": (g["leading_s_mm"] if stop else g["s_max_mm"]) + positioning["distance_mm"],

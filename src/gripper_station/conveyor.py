@@ -30,6 +30,18 @@ class SerialConveyor:
                     raise RuntimeError("Conveyor already busy; inspect and stop it before reconnecting")
             else:
                 raise RuntimeError("No STATION 1 handshake; upload the bounded-move firmware first")
+            # Reverse support: firmware that knows BACK answers CAPS; older firmware
+            # answers "ERROR invalid_command" and stays forward-only.
+            self.can_reverse = False
+            self._send("CAPS")
+            caps_deadline = time.monotonic() + .6
+            while time.monotonic() < caps_deadline:
+                response = self._read()
+                if response == "CAPS REVERSE":
+                    self.can_reverse = True
+                    break
+                if response.startswith("ERROR"):
+                    break
         except BaseException:
             self.close()
             raise
@@ -71,6 +83,9 @@ class SerialConveyor:
 
     def move(self, spec, stop_event=None, on_progress=None):
         count, rate, accel = (spec[k] for k in ("pulses", "rate_pulses_s", "acceleration_pulses_s2"))
+        reverse = spec.get("direction") == "reverse"
+        if reverse and not getattr(self, "can_reverse", False):
+            raise RuntimeError("This Arduino firmware cannot reverse; upload firmware/conveyor/conveyor.ino again")
         if any(type(x) is not int for x in (count, rate, accel)):
             raise ValueError("Pulse command values must be integers")
         if not 1 <= count <= 1000000 or not 1 <= rate <= 2000 or not 1 <= accel <= 20000:
@@ -93,7 +108,7 @@ class SerialConveyor:
         try:
             if stop_event is not None and stop_event.is_set():
                 raise RuntimeError("Move was cancelled before it started")
-            self._send(f"MOVE {command_id} {count} {rate} {accel}")
+            self._send(f"{'BACK' if reverse else 'MOVE'} {command_id} {count} {rate} {accel}")
             while time.monotonic() < deadline:
                 now = time.monotonic()
                 if stop_event is not None and stop_event.is_set():
