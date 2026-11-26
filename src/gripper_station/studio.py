@@ -61,6 +61,7 @@ class Studio:
         self.inspection_config = None
         self.analysis = None
         self.pipeline = None
+        self.approach_gain = 1.0  # measured/commanded travel on long approaches (learnt per session)
         self.pipeline_factory = pipeline_factory
         self.conveyor_factory = conveyor_factory
         self.conveyor = None
@@ -697,7 +698,12 @@ class Studio:
                     return
                 if iteration == int(options.get("max_corrections", 8)):
                     break
-                distance = gap - window if gap > window else min(2, gap * .75)
+                # Long approaches: the belt runs ~1-2 % long over 200+ mm, so stop short by
+                # a margin that grows with distance (never less than the verify window), and
+                # scale by the travel/command ratio learnt from earlier approaches.
+                margin = max(window, options.get("approach_margin_fraction", .04) * gap)
+                gain = self.approach_gain if gap > 50 else 1.0
+                distance = (gap - margin) / gain if gap > window else min(2, gap * .75)
                 ppm = self.config["conveyor"]["pulses_per_mm"]
                 distance = math.floor(distance * ppm) / ppm
                 if distance <= 0:
@@ -713,19 +719,26 @@ class Studio:
                 move_s = time.monotonic() - moved_at
                 if self.cancel.is_set():
                     return
+                step = {"step": iteration + 1, "kind": "approach" if iteration == 0 else "correction",
+                        "gap_before_mm": gap, "commanded_mm": spec["distance_mm"], "pulses": spec["pulses"],
+                        "speed_mm_s": spec["speed_mm_s"], "move_s": move_s, "approach_gain_used": gain if gap > window else 1.0}
                 self.cancel.wait(options.get("settle_time_s", .15))
                 image = self._capture_for_position(time.monotonic())
                 self.inspect(image, "camera_capture")
                 plan = self.plan
                 if not plan:
+                    # Keep the move in the record even when the check after it fails.
+                    steps.append({**step, "measured_progress_mm": None, "gap_after_mm": None,
+                                  "check_error": self.state["plan_error"]})
                     raise ValueError(self.state["plan_error"] or "Pad or stop line could not be verified")
                 actual_progress = plan["positioning"]["leading_s_mm"] - before_s
-                steps.append({"step": iteration + 1, "kind": "approach" if iteration == 0 else "correction",
-                              "gap_before_mm": gap, "commanded_mm": spec["distance_mm"], "pulses": spec["pulses"],
-                              "speed_mm_s": spec["speed_mm_s"], "move_s": move_s,
-                              "measured_progress_mm": actual_progress,
+                steps.append({**step, "measured_progress_mm": actual_progress,
                               "progress_error_mm": actual_progress - spec["distance_mm"],
                               "gap_after_mm": plan["positioning"]["gap_to_target_mm"]})
+                if spec["distance_mm"] > 50 and actual_progress > 0:
+                    # Learn the belt's long-move travel ratio (bounded), used by the next approach.
+                    ratio = min(1.05, max(.95, actual_progress / spec["distance_mm"]))
+                    self.approach_gain = .5 * self.approach_gain + .5 * ratio
                 if actual_progress < min(distance * .2, .2):
                     raise ValueError("Camera did not confirm forward pad movement; check slip, direction and detection")
             raise ValueError("Pad did not reach the stop tolerance within the correction limit")

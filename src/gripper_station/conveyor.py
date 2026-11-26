@@ -82,7 +82,13 @@ class SerialConveyor:
         ideal_duration = count / peak + peak / accel
         deadline = started + 2 * ideal_duration + 5
         acknowledged = False
-        ack_deadline = time.monotonic() + 1
+        # Stale replies (PING answers, an earlier status line) must not delay this ACK.
+        self._input = b""
+        try:
+            self.link.reset_input_buffer()
+        except Exception:
+            pass
+        ack_deadline = time.monotonic() + 3
         next_ping = time.monotonic() + .2
         try:
             if stop_event is not None and stop_event.is_set():
@@ -95,7 +101,7 @@ class SerialConveyor:
                 if on_progress:
                     on_progress(min(.95, (now - started) / ideal_duration))
                 if not acknowledged and now >= ack_deadline:
-                    raise TimeoutError("Conveyor did not acknowledge move within one second")
+                    raise TimeoutError("Conveyor did not acknowledge the move within 3 s; check the USB cable")
                 if now >= next_ping:
                     self._send("PING")
                     next_ping = now + .2

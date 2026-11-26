@@ -153,6 +153,17 @@ class CameraGuidedPositionTests(unittest.TestCase):
             self.assertIn(key, log["steps"][0])
         self.assertGreaterEqual(log["total_s"], log["move_time_s"])
 
+    def test_belt_running_long_on_the_approach_still_stops_before_the_line(self):
+        # On the station the belt travelled 1-2 % further than commanded over 240 mm.
+        belt = self.studio.conveyor = self.belt(multiplier=1.03)
+        with patch.object(self.studio, "_capture_for_position", return_value=self.image):
+            self.studio.position()
+        log = self.studio.state["positioning"]
+        self.assertEqual(log["status"], "at_line")
+        self.assertLessEqual(self.studio.state["positioning"]["camera_stop_error_mm"], .5)
+        if log["steps"][0]["gap_before_mm"] > 50:
+            self.assertGreater(self.studio.approach_gain, 1.0)  # learnt for the next pad
+
     def test_no_visual_movement_stops_without_blind_retry(self):
         belt = self.studio.conveyor = self.belt(multiplier=0)
         with patch.object(self.studio, "_capture_for_position", return_value=self.image):
