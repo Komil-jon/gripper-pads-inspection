@@ -33,6 +33,8 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+_CONNECTING = threading.Lock()
+
 class StationBusy(ValueError):
     pass
 
@@ -465,7 +467,15 @@ class Studio:
         # Only ports discovered on this computer may be opened from the UI.
         if port not in [p["device"] for p in self.ports()]:
             raise ValueError("Select an available serial port")
-        self.conveyor = (self.conveyor_factory or SerialConveyor)(port)
+        # One connection attempt at a time: a double click must not open the port twice.
+        if not _CONNECTING.acquire(blocking=False):
+            raise ValueError("Already connecting to the Arduino; wait a few seconds")
+        try:
+            if self.conveyor:
+                raise ValueError("Arduino is already connected")
+            self.conveyor = (self.conveyor_factory or SerialConveyor)(port)
+        finally:
+            _CONNECTING.release()
         with self.lock:
             self.state["conveyor"].update(connected=True, port=port, position_known=False, position_mm=None)
         self.event("Arduino connected", "Bounded-move firmware handshake verified; absolute belt position is unknown.")

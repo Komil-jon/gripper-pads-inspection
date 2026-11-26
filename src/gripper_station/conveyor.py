@@ -13,7 +13,7 @@ class SerialConveyor:
         if serial_factory is None:
             import serial  # optional; planning and simulation do not need pyserial
             serial_factory = serial.Serial
-        self.link = serial_factory(port, baudrate=115200, timeout=.05, write_timeout=1)
+        self.link = self._open(serial_factory, port)
         self._input = b""
         self._write_lock = threading.Lock()
         try:
@@ -33,6 +33,27 @@ class SerialConveyor:
         except BaseException:
             self.close()
             raise
+
+    @staticmethod
+    def _open(serial_factory, port, attempts=4, wait_s=.8):
+        """Open the port, retrying the transient macOS USB-serial errors.
+
+        CH340 (and some FTDI) adapters on macOS intermittently refuse the first
+        open/configure with errno 22 "Invalid argument" or 16 "Resource busy",
+        typically just after plugging in or after a previous connection closed.
+        """
+        last = None
+        for attempt in range(attempts):
+            try:
+                return serial_factory(port, baudrate=115200, timeout=.05, write_timeout=1)
+            except Exception as error:  # serial.SerialException wraps the OSError
+                text = str(error)
+                if not any(code in text for code in ("22", "Invalid argument", "16", "busy")):
+                    raise
+                last = error
+                time.sleep(wait_s * (attempt + 1))
+        raise RuntimeError(f"Could not open {port} after {attempts} tries ({last}). Unplug the Arduino USB cable, "
+                           "wait 3 s, plug it back in, and make sure the Arduino IDE serial monitor is closed.") from last
 
     def _send(self, message):
         with self._write_lock:
