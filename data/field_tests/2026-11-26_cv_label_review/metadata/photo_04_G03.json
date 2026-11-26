@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_04_G03",
+ "photo": 4,
+ "original_file": "04_20261126_165349.jpg",
+ "content": "G03 (Grey resin), centre",
+ "pad_ids": [
+  "G03"
+ ],
+ "materials": [
+  "Grey resin"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9688624739646912
+  }
+ ],
+ "review_reason": "Photo 4: G03 (Grey resin), centre. DRAFT from v4. 1 pad(s) expected (G03); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "545815821d5b94b15a4960ba7fa9ed49da719982d4d3f6115861f3a50efcedad"
+}

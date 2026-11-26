@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_02_P04",
+ "photo": 2,
+ "original_file": "02_20261126_165318.jpg",
+ "content": "P04 (PLA), rotated about 45 deg",
+ "pad_ids": [
+  "P04"
+ ],
+ "materials": [
+  "PLA"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9481183290481567
+  }
+ ],
+ "review_reason": "Photo 2: P04 (PLA), rotated about 45 deg. DRAFT from v4. 1 pad(s) expected (P04); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "b9771b5b68ccc7e221d5c9eb570cd06b5e48aeed2322c8e9cab2a622a8dcac29"
+}

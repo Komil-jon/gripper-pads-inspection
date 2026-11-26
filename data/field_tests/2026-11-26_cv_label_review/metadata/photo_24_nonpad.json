@@ -1,0 +1,12 @@
+{
+ "scene_id": "photo_24_nonpad",
+ "photo": 24,
+ "original_file": "24_20261126_165847.jpg",
+ "content": "non-pad object",
+ "pad_ids": [],
+ "materials": [],
+ "condition": "none",
+ "objects": [],
+ "review_reason": "Photo 24: non-pad object. DRAFT from v4. No pad expected: delete any outline.",
+ "image_sha256": "ddff035adbfad1a5b596ba1d74b3f96266bd2f48d40fcc2eef9b7a7e3a17374b"
+}

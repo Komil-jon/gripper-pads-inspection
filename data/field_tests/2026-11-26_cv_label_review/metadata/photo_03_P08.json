@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_03_P08",
+ "photo": 3,
+ "original_file": "03_20261126_165335.jpg",
+ "content": "P08 (PLA), near the side",
+ "pad_ids": [
+  "P08"
+ ],
+ "materials": [
+  "PLA"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9474238157272339
+  }
+ ],
+ "review_reason": "Photo 3: P08 (PLA), near the side. DRAFT from v4. 1 pad(s) expected (P08); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "75caddf620478ee1885e01c6892a78ee9ef25b0f41e70b37b9c9a700271d4c80"
+}

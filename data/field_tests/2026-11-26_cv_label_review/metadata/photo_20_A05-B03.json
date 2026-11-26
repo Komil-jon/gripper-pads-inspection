@@ -1,0 +1,29 @@
+{
+ "scene_id": "photo_20_A05-B03",
+ "photo": 20,
+ "original_file": "20_20261126_165801.jpg",
+ "content": "A05 (Flexible 80A) + B03 (Flexible 50A)",
+ "pad_ids": [
+  "A05",
+  "B03"
+ ],
+ "materials": [
+  "Flexible 80A",
+  "Flexible 50A"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.94327712059021
+  },
+  {
+   "instance_id": 2,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.8870095610618591
+  }
+ ],
+ "review_reason": "Photo 20: A05 (Flexible 80A) + B03 (Flexible 50A). DRAFT from v4. 2 pad(s) expected (A05, B03); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "b5920e3b70316bbd484e3936783bf4b25f35790892b835549a7509f6d4eaa7d7"
+}

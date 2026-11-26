@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_05_G05",
+ "photo": 5,
+ "original_file": "05_20261126_165400.jpg",
+ "content": "G05 (Grey resin), rotated about 45 deg",
+ "pad_ids": [
+  "G05"
+ ],
+ "materials": [
+  "Grey resin"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9325424432754517
+  }
+ ],
+ "review_reason": "Photo 5: G05 (Grey resin), rotated about 45 deg. DRAFT from v4. 1 pad(s) expected (G05); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "5dc9af9ac8e926b9cb98c05da5b01d33507975b9392061ca8adfc8d0f81ee61e"
+}

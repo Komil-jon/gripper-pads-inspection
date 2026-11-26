@@ -1,0 +1,12 @@
+{
+ "scene_id": "photo_21_nonpad",
+ "photo": 21,
+ "original_file": "21_20261126_165808.jpg",
+ "content": "empty belt",
+ "pad_ids": [],
+ "materials": [],
+ "condition": "none",
+ "objects": [],
+ "review_reason": "Photo 21: empty belt. DRAFT from v4. No pad expected: delete any outline.",
+ "image_sha256": "a838c92b9b41f649c20618bf00239fae36fd9a65a83ada3871a6d718144a3651"
+}

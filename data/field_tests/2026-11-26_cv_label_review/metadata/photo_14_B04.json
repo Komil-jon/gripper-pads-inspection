@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_14_B04",
+ "photo": 14,
+ "original_file": "14_20261126_165617.jpg",
+ "content": "B04 (Flexible 50A), rotated about 45 deg",
+ "pad_ids": [
+  "B04"
+ ],
+ "materials": [
+  "Flexible 50A"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9517822265625
+  }
+ ],
+ "review_reason": "Photo 14: B04 (Flexible 50A), rotated about 45 deg. DRAFT from v4. 1 pad(s) expected (B04); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "47468b8b4113f1622c3ff67e4662292979297d97e69edbdbef2295d935734c38"
+}

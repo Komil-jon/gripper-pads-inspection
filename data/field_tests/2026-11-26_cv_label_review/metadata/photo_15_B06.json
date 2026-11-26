@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_15_B06",
+ "photo": 15,
+ "original_file": "15_20261126_165625.jpg",
+ "content": "B06 (Flexible 50A), near the side",
+ "pad_ids": [
+  "B06"
+ ],
+ "materials": [
+  "Flexible 50A"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.8615950345993042
+  }
+ ],
+ "review_reason": "Photo 15: B06 (Flexible 50A), near the side. DRAFT from v4. 1 pad(s) expected (B06); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "89f0e0e5257bab34b068f7dca16b654b6a98ccd33df5de5d9dd7888f8d1b4391"
+}

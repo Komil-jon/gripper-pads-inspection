@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_12_A07",
+ "photo": 12,
+ "original_file": "12_20261126_165545.jpg",
+ "content": "A07 (Flexible 80A), rotated about 45 deg",
+ "pad_ids": [
+  "A07"
+ ],
+ "materials": [
+  "Flexible 80A"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9649328589439392
+  }
+ ],
+ "review_reason": "Photo 12: A07 (Flexible 80A), rotated about 45 deg. DRAFT from v4. 1 pad(s) expected (A07); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "5b2377e317d52c661c5ec0d6a70e973818e5cc113f5ab21eba0f470b43ee4c5d"
+}

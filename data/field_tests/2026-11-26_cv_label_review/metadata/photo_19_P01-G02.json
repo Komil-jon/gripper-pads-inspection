@@ -1,0 +1,29 @@
+{
+ "scene_id": "photo_19_P01-G02",
+ "photo": 19,
+ "original_file": "19_20261126_165731.jpg",
+ "content": "P01 (PLA) + G02 (Grey resin)",
+ "pad_ids": [
+  "P01",
+  "G02"
+ ],
+ "materials": [
+  "PLA",
+  "Grey resin"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9703684449195862
+  },
+  {
+   "instance_id": 2,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9615058898925781
+  }
+ ],
+ "review_reason": "Photo 19: P01 (PLA) + G02 (Grey resin). DRAFT from v4. 2 pad(s) expected (P01, G02); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "a7225c244b0befc42397ae8170963992ad81b61dd471133271a14a0ec2648eb0"
+}

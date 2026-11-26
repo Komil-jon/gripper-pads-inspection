@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_10_A03",
+ "photo": 10,
+ "original_file": "10_20261126_165513.jpg",
+ "content": "A03 (Flexible 80A), scratched",
+ "pad_ids": [
+  "A03"
+ ],
+ "materials": [
+  "Flexible 80A"
+ ],
+ "condition": "damaged",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.9664968848228455
+  }
+ ],
+ "review_reason": "Photo 10: A03 (Flexible 80A), scratched. DRAFT from v4. 1 pad(s) expected (A03); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "54a6a124c300266cba602e8601deb88e4934d17f3e6d7ddd2b4693c7e824dd3b"
+}

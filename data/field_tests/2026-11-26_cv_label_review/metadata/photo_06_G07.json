@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_06_G07",
+ "photo": 6,
+ "original_file": "06_20261126_165413.jpg",
+ "content": "G07 (Grey resin), near the side",
+ "pad_ids": [
+  "G07"
+ ],
+ "materials": [
+  "Grey resin"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.935393214225769
+  }
+ ],
+ "review_reason": "Photo 6: G07 (Grey resin), near the side. DRAFT from v4. 1 pad(s) expected (G07); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "0fdb7e4c709ceec21bad7c9ba21e33bad1ba3f9a6df1b4475a091a3ab1ded734"
+}

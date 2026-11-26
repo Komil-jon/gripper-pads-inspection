@@ -1,0 +1,22 @@
+{
+ "scene_id": "photo_01_P02",
+ "photo": 1,
+ "original_file": "01_20261126_165256.jpg",
+ "content": "P02 (PLA), centre",
+ "pad_ids": [
+  "P02"
+ ],
+ "materials": [
+  "PLA"
+ ],
+ "condition": "intact",
+ "objects": [
+  {
+   "instance_id": 1,
+   "kind": "target_fingertip",
+   "draft_detection_score": 0.961641252040863
+  }
+ ],
+ "review_reason": "Photo 1: P02 (PLA), centre. DRAFT from v4. 1 pad(s) expected (P02); check every outline. Contact face = the visible face that touches the gripper, inside the body.",
+ "image_sha256": "d8ff6bc739da3e08b3b22eadfd8fdc984f0971b2e5e3afba88257b29b813b0b0"
+}
