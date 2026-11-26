@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from .calibration import project, rotate_mapping, stop_line_from_marks
+from .calibration import project, rotate_mapping, same_phone_stream, stop_line_from_marks
 from .checkerboard import board_s, detect_board
 
 DEFAULT = {'inner': (9, 7), 'square_mm': 18.0, 'probe_pulses': 400, 'fit_mm': (10, 20, 30), 'repeats': 3,
@@ -64,8 +64,8 @@ def _check_ready(studio):
     camera = studio.config['camera']
     if camera.get('calibrated') is not True:
         raise ValueError('Calibrate the camera first (Auto-calibrate camera)')
-    if studio.phone and camera.get('input_source') != 'phone:' + str(studio.state['camera'].get('camera_id')):
-        raise ValueError('The camera mapping belongs to another camera or stream; recalibrate this camera first')
+    if studio.phone and not same_phone_stream(camera.get('input_source'), studio.state['camera'].get('camera_id')):
+        raise ValueError('The phone stream resolution differs from the calibrated one; recalibrate the camera first')
     if not studio.state['camera'].get('connected'):
         raise ValueError('Connect the camera and keep it streaming')
 

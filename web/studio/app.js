@@ -5,7 +5,7 @@ const token = document.querySelector('meta[name="station-token"]').content;
 const state = {station:null, analysis:null, runId:null, frameVersion:null, layer:"overlay", view:"surface", panel:"control", online:false};
 const plot = {yaw:-.7, elevation:.7, zoom:1, drag:null};
 const lineDraft = {points:[], frameVersion:null, size:null};
-let toastTimer, observedError=null, configDirty=false, settingsLoaded=false;
+let toastTimer, observedError=null, configDirty=false, settingsLoaded=false, editorEdited=false;
 const fmt = (n,d=2) => Number.isFinite(n)?n.toFixed(d):"—";
 const words = value => String(value||"").replaceAll("_"," ");
 const timeLabel = value => value?new Date(value).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}):"—";
@@ -98,7 +98,7 @@ function render(){
   const stop=c.positioning?.stop_line;
   const align=state.station.config.camera?.travel_alignment;text("line-status",stop?`${fmt(stop.clearance_mm,1)} mm clearance · line ${fmt(stop.tilt_deg??0,1)}° to travel · ${align?`belt direction corrected ${fmt(align.total_rotation_deg,1)}°`:"belt direction not measured yet"} · ${stop.calibrated?"registered":"unmeasured"}`:"Select the two belt-side marks");
   text("calibration-state",c.camera.calibrated&&c.conveyor.calibrated&&stop?.calibrated?"Calibrated":"Set up calibration");
-  text("plan-status",plan?`${fmt(plan.position_move.distance_mm,1)} mm approach · ${fmt(plan.scan_move.distance_mm,1)} mm scan`:position.status==="at_line"?"Position verified. Scan phase ready.":inspection?s.plan_error||"Capture again":"Capture one pad to calculate travel");
+  text("plan-status",plan?`${fmt(plan.position_move.distance_mm,1)} mm approach · ${plan.scan_move?fmt(plan.scan_move.distance_mm,1)+" mm scan":"scan not planned (laser position not measured)"}`:position.status==="at_line"?"Position verified. Scan phase ready.":inspection?s.plan_error||"Capture again":"Capture one pad to calculate travel");
   text("position-status",position.status==="at_line"?(position.simulated?"Simulated stop position":"Camera verified stop"):position.status==="verification_failed"?"Position verification failed":position.corrections?`${position.corrections} camera correction(s)`:"");
   $("position-pad").disabled=busy||!plan||(hw&&(!s.conveyor.connected||!camera.connected||plan.simulation_only||!plan.positioning.line_calibrated||inspection?.source!=="camera_capture"));
   $("run-cycle").disabled=busy||hw||(!plan&&position.status!=="at_line");
@@ -176,10 +176,11 @@ $("export-run").addEventListener("click",()=>{if(state.station?.run_id)location.
 document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{state.layer=b.dataset.layer;document.querySelectorAll("[data-layer]").forEach(n=>n.classList.toggle("selected",n===b));updateFrame();}));
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(n=>n.classList.toggle("selected",n===b));drawSurface();}));
 $("import-config").addEventListener("click",()=>$("config-file").click());
-$("config-file").addEventListener("change",async e=>{try{if(e.target.files[0]){fillSettings(JSON.parse(await e.target.files[0].text()));configDirty=true;notify("Mapping loaded. Save settings to apply.");}}catch(error){notify(error.message);}e.target.value="";});
-$("config-editor").addEventListener("input",()=>{configDirty=true;try{const c=JSON.parse($("config-editor").value);$("setup-approach-speed").value=c.conveyor.position_speed_mm_s;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-rate").value=c.scan.profile_rate_hz;}catch{/* Allow partial JSON while typing. */}});
+$("config-file").addEventListener("change",async e=>{try{if(e.target.files[0]){fillSettings(JSON.parse(await e.target.files[0].text()));configDirty=true;editorEdited=true;notify("Mapping loaded. Save settings to apply.");}}catch(error){notify(error.message);}e.target.value="";});
+$("config-editor").addEventListener("input",()=>{configDirty=true;editorEdited=true;try{const c=JSON.parse($("config-editor").value);$("setup-approach-speed").value=c.conveyor.position_speed_mm_s;$("setup-scan-speed").value=c.scan.speed_mm_s;$("setup-offset").value=c.scan.laser_line_s_mm;$("setup-rate").value=c.scan.profile_rate_hz;}catch{/* Allow partial JSON while typing. */}});
 for(const id of ["setup-approach-speed","setup-scan-speed","setup-offset","setup-rate"])$(id).addEventListener("input",()=>configDirty=true);
-$("save-config").addEventListener("click",async()=>{try{const c=JSON.parse($("config-editor").value);c.conveyor.position_speed_mm_s=Number($("setup-approach-speed").value);c.scan.speed_mm_s=Number($("setup-scan-speed").value);c.scan.laser_line_s_mm=Number($("setup-offset").value);c.scan.profile_rate_hz=Number($("setup-rate").value);const camH=$("setup-camera-height").value;if(camH)c.camera.mount_height_mm=Number(camH);else delete c.camera.mount_height_mm;c.positioning=c.positioning||{};c.positioning.pad_height_mm=Number($("setup-pad-height").value||0);if(await action("/api/config",c)){fillSettings(state.station.config);notify("Settings saved. Capture the pad again.");}}catch(error){notify(error.message);}});
+$("save-config").addEventListener("click",async()=>{try{// never write back an old copy: start from the live settings unless the JSON box was edited
+const c=editorEdited?JSON.parse($("config-editor").value):structuredClone(state.station.config);c.conveyor.position_speed_mm_s=Number($("setup-approach-speed").value);c.scan.speed_mm_s=Number($("setup-scan-speed").value);c.scan.laser_line_s_mm=Number($("setup-offset").value);c.scan.profile_rate_hz=Number($("setup-rate").value);const camH=$("setup-camera-height").value;if(camH)c.camera.mount_height_mm=Number(camH);else delete c.camera.mount_height_mm;c.positioning=c.positioning||{};c.positioning.pad_height_mm=Number($("setup-pad-height").value||0);if(await action("/api/config",c)){editorEdited=false;configDirty=false;fillSettings(state.station.config);notify("Settings saved. Capture the pad again.");}}catch(error){notify(error.message);}});
 
 const canvas=$("surface-canvas"),ctx=canvas.getContext("2d");
 function colour(fraction,alpha=1) {const f=Math.max(0,Math.min(1,fraction));return `rgba(${Math.round(120+135*f)},${Math.round(105+123*f)},${Math.round(80+101*f)},${alpha})`;}

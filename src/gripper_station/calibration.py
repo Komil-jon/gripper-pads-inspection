@@ -8,6 +8,20 @@ import json
 MAX_LINE_TILT_DEG = 15
 
 
+def same_phone_stream(input_source, camera_id):
+    """True when the live phone stream has the calibrated geometry.
+
+    The app's camera id is "<device id>:<width>:<height>:<mode>". Android's WebView can
+    issue a new device id after an app update or restart although the phone (and so the
+    mapping) is unchanged; the mapping depends on the stream geometry and on the phone
+    not moving, which no id can show (the ruler checks do). So compare the geometry.
+    """
+    source = str(input_source or '')
+    if not source.startswith('phone:') or not camera_id:
+        return False
+    return source[len('phone:'):].split(':')[1:] == str(camera_id).split(':')[1:]
+
+
 def line_offset(stop, t):
     """Along-belt offset of the (possibly tilted) stop line at transverse position t,
     relative to its value s_mm at the middle of the two marks."""

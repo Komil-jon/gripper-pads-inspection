@@ -56,6 +56,12 @@ def setup_text(port, token, addresses):
     return '\n'.join(lines)
 
 
+def stream_key(identity):
+    """Stream geometry from '<device id>:<w>:<h>:<mode>'; ids without that form compare whole."""
+    parts = str(identity).split(':')
+    return parts[1:] if len(parts) >= 4 else parts
+
+
 class PhoneCamera:
     def __init__(self, studio, port=8772, token=None):
         self.studio, self.token = studio, token or secrets.token_urlsafe(24)
@@ -128,8 +134,9 @@ class PhoneCamera:
         identity = str(payload.get('camera_id', ''))
         if not identity or len(identity) > 200: raise ValueError('Camera identity required')
         with self.lock:
-            if self.identity is not None and identity != self.identity:
-                raise ValueError('Phone camera changed; reconnect and recalibrate')
+            # Compare stream geometry only: the WebView device id can change after an app update.
+            if self.identity is not None and stream_key(identity) != stream_key(self.identity):
+                raise ValueError('Phone stream resolution changed; reconnect and recalibrate')
             if self.latest and image.size != self.latest[0].size:
                 raise ValueError('Phone resolution changed; reconnect and recalibrate')
             self.identity = identity

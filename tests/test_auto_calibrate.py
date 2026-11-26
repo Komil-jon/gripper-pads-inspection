@@ -129,6 +129,38 @@ class StopLineWidthTest(StudioAutoCameraTest):
         self.assertEqual(self.studio.config['scan']['usable_t_range_mm'], [-10, 10])
 
 
+    def test_marking_the_line_keeps_settings_changed_after_the_frame_was_held(self):
+        from copy import deepcopy
+        from PIL import Image
+        self.hold(render())
+        status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertLess(status, 300)
+        self.studio.inspect(Image.fromarray(render()[:, :, ::-1].copy()), 'camera_capture')
+        version = self.studio.state['camera'].get('frame_version')
+        # The belt scale is measured while this frame is held.
+        config = deepcopy(self.studio.config)
+        config['conveyor'].update(calibrated=True, pulses_per_mm=147.9)
+        self.studio.update_config(config)
+        self.studio.define_stop_line([[230, 950], [740, 950]], [960, 1280], version, clearance=5, tolerance=.5)
+        self.assertEqual(self.studio.config['conveyor']['pulses_per_mm'], 147.9)
+        # A new camera mapping after the frame was held: the marks must be redone on a new frame.
+        config = deepcopy(self.studio.config)
+        config['camera']['homography_px_to_st_mm'][0][2] += 1.0
+        config['positioning']['stop_line'] = None
+        self.studio.update_config(config)
+        with self.assertRaisesRegex(ValueError, 'capture & hold a camera frame again'):
+            self.studio.define_stop_line([[230, 950], [740, 950]], [960, 1280], version, clearance=5, tolerance=.5)
+
+
+class PhoneIdentityTest(unittest.TestCase):
+    def test_new_webview_device_id_with_same_stream_is_the_same_camera(self):
+        from gripper_station.calibration import same_phone_stream
+        source = 'phone:ad23:1920:1440:portrait-1280'
+        self.assertTrue(same_phone_stream(source, 'ff91:1920:1440:portrait-1280'))
+        self.assertFalse(same_phone_stream(source, 'ad23:1280:720:portrait-1280'))
+        self.assertFalse(same_phone_stream(None, 'ad23:1920:1440:portrait-1280'))
+
+
 class FakeConveyor:
     def __init__(self, world, true_ppm):
         self.world, self.true_ppm, self.moves = world, true_ppm, []

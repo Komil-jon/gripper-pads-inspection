@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image
 
 from .acquisition import simulate_scan
+from .calibration import same_phone_stream
 from .planning import move_spec, plan_scan, positive
 from .surface import analyse, import_profiles, normalise_profiles
 
@@ -459,7 +460,15 @@ class Studio:
                 raise ValueError("The camera frame changed; capture and mark it again")
             if self.state["camera"]["connected"] and self.state["camera"]["source"] != "camera_capture":
                 raise ValueError("Capture and hold the camera frame before selecting marks")
-            config = deepcopy(self.inspection_config)
+            # Save into the CURRENT settings (belt scale, direction, heights may have been
+            # updated since the frame was held); the held frame only supplies the marks.
+            from .calibration import mapping_fingerprint
+            config = deepcopy(self.config)
+            if mapping_fingerprint(self.inspection_config["camera"]) != mapping_fingerprint(config["camera"]):
+                if config["camera"].get("calibrated") is True:
+                    raise ValueError("The camera mapping changed after this frame was held (or this is a sample image); "
+                                     "capture & hold a camera frame again, then mark the line")
+                config["camera"] = deepcopy(self.inspection_config["camera"])  # simulation: the sample's own mapping
             stop = stop_line_from_marks(marks, config["camera"], clearance, tolerance)
             stop["calibrated"] = (stop["calibrated"] and self.state["camera"]["connected"] and
                                    self.state["inspection"]["source"] == "camera_capture")
@@ -570,8 +579,8 @@ class Studio:
         if not plan or not record:
             raise ValueError("Inspect one stationary pad and calculate a plan first")
         if self.state["mode"] == "hardware":
-            if self.phone and self.config['camera'].get('input_source') != 'phone:' + str(self.state['camera'].get('camera_id')):
-                raise ValueError('Calibrate this phone camera and stream before hardware positioning')
+            if self.phone and not same_phone_stream(self.config['camera'].get('input_source'), self.state['camera'].get('camera_id')):
+                raise ValueError('The phone stream resolution differs from the calibrated one; recalibrate the camera')
             if not self.phone and str(self.config['camera'].get('input_source', '')).startswith('phone:'):
                 raise ValueError('This mapping belongs to the phone. Recalibrate the USB camera')
             if plan["simulation_only"] or not record.get("image") or self.state["inspection"]["source"] != "camera_capture" or time.monotonic() - self.inspected_at > 30:
