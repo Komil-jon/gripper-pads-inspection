@@ -46,7 +46,8 @@ def apply_camera_points(studio, points, max_error_mm, auto=None, from_operation=
     if points['image_size_px'] != list(studio.frame.size):
         raise ValueError('Calibration must match the held stream resolution')
     config = deepcopy(studio.config)
-    config['camera'] = calibrate(points, float(max_error_mm))
+    kept = {k: config['camera'][k] for k in ('mount_height_mm',) if k in config['camera']}  # physical, not part of the mapping
+    config['camera'] = {**calibrate(points, float(max_error_mm)), **kept}
     if auto:
         config['camera']['auto_calibration'] = auto
     if studio.phone:

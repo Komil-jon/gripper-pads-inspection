@@ -9,13 +9,25 @@ let stationPending = false, stationTimeout = null, stationSent = 0, stationError
 try { document.getElementById('appVersion').textContent = 'v' + window.AndroidCapture.appVersion(); } catch (error) { /* older shell */ }
 // Torch (flash) for the live stream, applied to the preview track.
 async function stationTorch(on) {
+  // 1) torch on the WebView camera track, when the phone offers it;
+  // 2) otherwise Android's own torch switch (same as the quick-settings tile).
   const video = document.getElementById('video');
   const track = video.srcObject && video.srcObject.getVideoTracks()[0];
-  if (!track) return false;
-  const caps = track.getCapabilities ? track.getCapabilities() : {};
-  if (!caps.torch) { if (on) show('This camera does not offer a torch in the preview.'); return false; }
-  try { await track.applyConstraints({advanced: [{torch: on}]}); return true; }
-  catch (error) { show('Torch: ' + error.message); return false; }
+  if (track) {
+    try {
+      await track.applyConstraints({advanced: [{torch: on}]});
+      const settings = track.getSettings ? track.getSettings() : {};
+      if (settings.torch === on) return true;
+    } catch (error) { /* not offered on this phone: use the system torch */ }
+  }
+  if (typeof window.AndroidCapture.setTorch === 'function') {
+    const problem = window.AndroidCapture.setTorch(on);
+    if (!problem) return true;
+    if (on) show('Flash: ' + problem + '. Use the torch in the Android quick settings.');
+    return false;
+  }
+  if (on) show('Flash not available from the app. Use the torch in the Android quick settings.');
+  return false;
 }
 const stationStatus = text => { document.getElementById('stationStreamStatus').textContent = text; };
 function stationReset(message) {

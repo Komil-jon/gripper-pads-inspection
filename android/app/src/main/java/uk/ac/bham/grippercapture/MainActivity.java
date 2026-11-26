@@ -12,6 +12,8 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.hardware.Sensor;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
@@ -163,6 +165,20 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 try{callback("nativeStation",request("/station/"+endpoint,body));}
                 catch(Exception e){callback("nativeStation",error(e.getMessage()));}
             });
+        }
+        // Android's own torch switch (what the quick-settings tile uses), for phones whose
+        // WebView camera track offers no torch control. Returns "" or an error message.
+        @JavascriptInterface public String setTorch(boolean on){
+            try{
+                CameraManager manager=(CameraManager)getSystemService(CAMERA_SERVICE);
+                for(String id:manager.getCameraIdList()){
+                    CameraCharacteristics c=manager.getCameraCharacteristics(id);
+                    Boolean flash=c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+                    Integer facing=c.get(CameraCharacteristics.LENS_FACING);
+                    if(Boolean.TRUE.equals(flash)&&facing!=null&&facing==CameraCharacteristics.LENS_FACING_BACK){manager.setTorchMode(id,on);return "";}
+                }
+                return "No rear flash found";
+            }catch(Exception e){return String.valueOf(e.getMessage());}
         }
         @JavascriptInterface public String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "";}}
         @JavascriptInterface public String getConfig(){return new JSONObject(settings.getAll()).toString();}

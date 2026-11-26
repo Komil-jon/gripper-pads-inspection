@@ -3,6 +3,8 @@
 import hmac
 import io
 import json
+import logging
+import math
 import mimetypes
 from pathlib import Path
 import zipfile
@@ -14,6 +16,25 @@ from PIL import Image, ImageOps
 from .studio import ROOT, StationBusy
 
 WEB = ROOT / "web/studio"
+log = logging.getLogger("gripper_studio")
+
+
+def json_safe(value):
+    """Plain JSON: NaN/inf become null and numpy scalars/arrays become Python values,
+    so one odd number never makes the whole state unreadable."""
+    if isinstance(value, dict):
+        return {str(k): json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, (str, int, bool)) or value is None:
+        return value
+    if hasattr(value, "tolist"):  # numpy scalar or array
+        return json_safe(value.tolist())
+    if isinstance(value, Path):
+        return str(value)
+    return str(value)
 MAX_BODY = 25 * 1024 * 1024
 DOWNLOADS = {"manifest.json", "analysis.json", "inspection.json", "plan.json", "profiles.jsonl", "points.csv",
              "source.png", "overlay.jpg", "original_import.bin"}
@@ -37,7 +58,7 @@ def make_handler(studio):
 
         def respond(self, status, data, content_type="application/json", filename=None):
             if content_type == "application/json" and not isinstance(data, (bytes, bytearray)):
-                data = json.dumps(data, allow_nan=False).encode()
+                data = json.dumps(json_safe(data), allow_nan=False).encode()
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(data)))
@@ -121,6 +142,9 @@ def make_handler(studio):
                 return self.respond(404, {"error": "Not found"})
             except (ValueError, FileNotFoundError, KeyError) as error:
                 return self.respond(404, {"error": str(error)})
+            except Exception as error:  # never drop the connection without an answer
+                log.exception("GET %s failed", path)
+                return self.respond(500, {"error": f"Studio error: {error}"})
 
         def do_POST(self):
             if not self.local_request():
@@ -272,6 +296,9 @@ def make_handler(studio):
                 return self.respond(409, {"error": str(error)})
             except (ValueError, TypeError, KeyError, OSError, zipfile.BadZipFile) as error:
                 return self.respond(400, {"error": str(error)})
+            except Exception as error:
+                log.exception("POST %s failed", self.path)
+                return self.respond(500, {"error": f"Studio error: {error}"})
 
     return Handler
 

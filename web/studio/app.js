@@ -21,18 +21,36 @@ async function request(path,body={},options={}){
   const result=await response.json();if(!response.ok)throw new Error(result.error||`Request failed (${response.status})`);return result;
 }
 async function action(path,body={},options={}){try{await request(path,body,options);await refresh();return true;}catch(error){notify(error.message);return false;}}
+// Network problems and drawing problems are kept apart: only the first means the
+// server is unreachable. A drawing error is logged and shown, controls stay usable.
+async function fetchState(){
+  const control=new AbortController(),timer=setTimeout(()=>control.abort(),6000);
+  try{const response=await fetch("/api/state",{signal:control.signal,cache:"no-store"});
+    if(!response.ok){let detail="";try{detail=(await response.json()).error||"";}catch{}const e=new Error(detail||`Studio answered ${response.status}`);e.serverError=true;throw e;}
+    return await response.json();}
+  finally{clearTimeout(timer);}
+}
+function drawAll(){
+  for(const [name,fn] of [["view",render],["belt calibration",showBeltCalibration],["setup",renderSetup],["trials",renderQuick]]){
+    try{fn();}catch(error){console.error("Display error in",name,error);if(!drawAll.shown){drawAll.shown=true;notify(`Display error (${name}): ${error.message}. Controls still work.`);setTimeout(()=>drawAll.shown=false,15000);}}
+  }
+}
 async function refresh(){
-  const response=await fetch("/api/state");if(!response.ok)throw new Error("Connection lost");
-  state.station=await response.json();state.online=true;render();showBeltCalibration();renderSetup();renderQuick();
-  if(state.station.run_id!==state.runId){state.runId=state.station.run_id;state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}
+  state.station=await fetchState();state.online=true;state.failures=0;drawAll();
+  if(state.station.run_id!==state.runId){state.runId=state.station.run_id;try{state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}catch(error){console.error(error);}}
 }
 async function poll(){
-  try{await refresh();}catch{
-    state.online=false;text("connection-label","Disconnected");$("server-dot").classList.remove("on");
-    $("notice").hidden=false;text("notice","Local server disconnected. Controls are unavailable.");
-    for(const id of ["move","run-cycle","position-pad","connect-arduino","connect-camera","demo","capture-camera","save-line"])$(id).disabled=true;
+  try{await refresh();}  // render() resets the notice from the server state
+  catch(error){
+    state.failures=(state.failures||0)+1;console.warn("State refresh failed",state.failures,error);
+    if(error.serverError){$("notice").hidden=false;text("notice",`Studio reported a problem (details in outputs/studio/studio.log): ${error.message}`);}
+    else if(state.failures>=4){  // about 4 s without any answer: the server really is unreachable
+      state.online=false;text("connection-label","Disconnected");$("server-dot").classList.remove("on");
+      $("notice").hidden=false;text("notice","Studio is not answering. Is its Terminal window still open? Reconnecting automatically…");
+      for(const id of ["move","run-cycle","position-pad","connect-arduino","connect-camera","demo","capture-camera","save-line"])$(id).disabled=true;
+    }
   }
-  setTimeout(poll,state.online?800:1800);
+  setTimeout(poll,state.online?800:1500);
 }
 
 function selectPanel(panel){

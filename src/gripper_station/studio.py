@@ -9,6 +9,7 @@ import math
 import platform
 from pathlib import Path
 import secrets
+import logging
 import threading
 import time
 
@@ -93,6 +94,17 @@ class Studio:
             self.state["events"] = self.state["events"][-60:]
 
     def snapshot(self):
+        # Background threads (phone frames, moves) can change nested state while it is
+        # copied; retry instead of failing the request.
+        for attempt in range(5):
+            try:
+                return self._snapshot()
+            except RuntimeError:
+                if attempt == 4:
+                    raise
+                time.sleep(.01)
+
+    def _snapshot(self):
         with self.lock:
             if self.phone:
                 with self.phone.lock:
@@ -119,6 +131,8 @@ class Studio:
                     elif self.state["phase"] == name:
                         self.state["phase"] = "idle"
             except Exception as error:
+                logging.getLogger("gripper_studio").warning("Operation %s ended: %s", name, error,
+                                                            exc_info=not isinstance(error, (ValueError, RuntimeError)))
                 with self.lock:
                     self.state.update(phase="stopped" if self.cancel.is_set() else "error",
                                       error=None if self.cancel.is_set() else str(error))

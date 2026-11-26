@@ -1,5 +1,6 @@
 """Run the local inspection studio: camera, vision, conveyor, scan data and results."""
 import argparse
+import logging
 import signal
 from pathlib import Path
 import sys
@@ -19,6 +20,14 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/studio")
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    # Everything that goes wrong is kept in outputs/studio/studio.log (and printed).
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        handlers=[logging.FileHandler(args.output / "studio.log"), logging.StreamHandler()])
+    log = logging.getLogger("gripper_studio")
+    threading.excepthook = lambda a: log.error("Thread %s crashed", a.thread.name if a.thread else "?",
+                                               exc_info=(a.exc_type, a.exc_value, a.exc_traceback))
+    log.info("Studio starting on port %s", args.port)
     studio = Studio(args.config, args.output)
     server = create_server(studio, args.port)
     def stop(*_):
