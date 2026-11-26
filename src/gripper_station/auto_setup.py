@@ -54,6 +54,10 @@ def apply_camera_points(studio, points, max_error_mm, auto=None, from_operation=
         config['camera']['input_source'] = 'phone:' + str(studio.state['camera'].get('camera_id'))
     config.setdefault('positioning', {})['stop_line'] = None
     studio.update_config(config, from_operation=from_operation)
+    from .belt_calibration import append_history
+    camera = config['camera']
+    append_history(studio, 'camera', {k: camera.get(k) for k in ('calibration_id', 'check_max_error_mm', 'check_rms_error_mm',
+                                                                  'image_size_px', 'auto_calibration', 'input_source')})
     return config['camera']
 
 

@@ -86,6 +86,7 @@ def record_trial(studio, payload):
            'commanded_mm': commanded, 'actual_mm': actual,
            'travel_error_mm': None if actual is None else actual-commanded,
            'independent_stop_error_mm': stop_error, 'camera_positioning': position,
+           'timing': payload.get('timing'), 'detection': payload.get('detection'),
            'notes': str(payload.get('notes', ''))[:2000],
            'limitations': 'Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate.'}
     write_json(folder / (row['trial_id'] + '.json'), row)
@@ -130,12 +131,25 @@ def csv_bytes(rows):
     out = io.StringIO(newline='')
     keys = ['trial_id','session','specimen','mode','run_id','baseline_run_id','configuration_changed_during_trial','config_sha256','model_sha256','camera_input',
         'expected','predicted','tp','fp','fn','surface_review','condition','motion_outcome','commanded_mm','actual_mm',
-        'travel_error_mm','independent_stop_error_mm','camera_stop_error_mm','camera_positioning_status','notes']
+        'travel_error_mm','independent_stop_error_mm','camera_stop_error_mm','camera_positioning_status',
+        'created_at','detection_score','pad_length_mm','start_gap_mm','moves','corrections','approach_mm','approach_measured_mm',
+        'approach_progress_error_mm','final_gap_mm','travel_commanded_mm','travel_measured_mm','move_time_s',
+        'capture_s','detection_s','positioning_s','total_s','failure','notes']
     writer = csv.DictWriter(out, fieldnames=keys, extrasaction='ignore'); writer.writeheader()
     for row in rows:
         position = row.get('camera_positioning') or {}
+        steps, timing, detection = position.get('steps') or [], row.get('timing') or {}, row.get('detection') or {}
+        approach = steps[0] if steps else {}
+        scores = [v for v in detection.get('scores') or [] if v is not None]
         row = {**row, 'camera_stop_error_mm': position.get('camera_stop_error_mm'),
-               'camera_positioning_status': position.get('status')}
+               'camera_positioning_status': position.get('status'),
+               'detection_score': max(scores) if scores else None, 'pad_length_mm': detection.get('pad_length_along_belt_mm'),
+               'start_gap_mm': detection.get('start_gap_mm'), 'moves': len(steps) if position else None,
+               'corrections': max(0, len(steps) - 1) if steps else None,
+               'approach_mm': approach.get('commanded_mm'), 'approach_measured_mm': approach.get('measured_progress_mm'),
+               'approach_progress_error_mm': approach.get('progress_error_mm'), 'final_gap_mm': position.get('final_gap_mm'),
+               'travel_commanded_mm': position.get('travel_commanded_mm'), 'travel_measured_mm': position.get('travel_measured_mm'),
+               'move_time_s': position.get('move_time_s'), 'failure': position.get('error'), **timing}
         # Prevent operator text becoming a spreadsheet formula on CSV open.
         writer.writerow({k: ("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v) for k,v in row.items()})
     return out.getvalue().encode()

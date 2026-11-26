@@ -142,6 +142,16 @@ class CameraGuidedPositionTests(unittest.TestCase):
         plan = self.studio.positioned_plan
         self.assertLess(plan["geometry"]["s_max_mm"], plan["positioning"]["stop_line_s_mm"])
         self.assertEqual(plan["position_move"]["pulses"], 0)
+        # The trial keeps every move: approach first, then corrections, with timings.
+        log = self.studio.state["positioning"]
+        self.assertEqual(len(log["steps"]), len(belt.moves))
+        self.assertEqual(log["steps"][0]["kind"], "approach")
+        self.assertTrue(all(st["kind"] == "correction" for st in log["steps"][1:]))
+        self.assertEqual(log["corrections"], len(belt.moves) - 1)
+        self.assertAlmostEqual(log["travel_commanded_mm"], sum(m["distance_mm"] for m in belt.moves))
+        for key in ("gap_before_mm", "commanded_mm", "pulses", "speed_mm_s", "move_s", "measured_progress_mm", "gap_after_mm"):
+            self.assertIn(key, log["steps"][0])
+        self.assertGreaterEqual(log["total_s"], log["move_time_s"])
 
     def test_no_visual_movement_stops_without_blind_retry(self):
         belt = self.studio.conveyor = self.belt(multiplier=0)

@@ -54,9 +54,18 @@ def run_once(studio, specimen=None, notes=''):
     specimen = (specimen or q.get('specimen') or 'pad').strip()[:100] or 'pad'
     session = q.get('session') or session_id()
     _set(studio, phase='running', message=f'Detecting {specimen}', session=session, specimen=specimen)
+    started = time.monotonic()
+    with studio.lock:
+        studio.state['positioning'] = {}  # nothing from the previous trial
     image = studio._capture_for_position(time.monotonic())
+    captured = time.monotonic()
     studio.inspect(image, 'camera_capture')
+    inspected = time.monotonic()
     detected = len(studio.record['objects']) if studio.record else 0
+    first = (studio.plan or {}).get('geometry') or {}
+    detection = {'scores': [o.get('detection_score') for o in (studio.record or {}).get('objects', [])],
+                 'pad_length_along_belt_mm': first.get('length_along_belt_mm'),
+                 'start_gap_mm': ((studio.plan or {}).get('positioning') or {}).get('gap_to_target_mm')}
     begin_trial(studio)
     outcome, problem = 'not_attempted', ''
     if detected == 1 and not studio.plan:
@@ -72,7 +81,10 @@ def run_once(studio, specimen=None, notes=''):
             outcome, problem = 'failed', str(error)
     else:
         problem = 'no pad detected' if detected == 0 else f'{detected} detections; one pad expected'
-    row = record_trial(studio, {
+    finished = time.monotonic()
+    timing = {'capture_s': captured - started, 'detection_s': inspected - captured,
+              'positioning_s': finished - inspected, 'total_s': finished - started}
+    row = record_trial(studio, {'timing': timing, 'detection': detection,
         'session': session, 'specimen': specimen, 'expected': 1, 'true_positive': min(1, detected),
         'surface_review': 'not_reviewed', 'condition': 'unknown', 'motion_outcome': outcome,
         'notes': ('auto quick run; detection auto-matched (not reviewed)' + (f'; {problem}' if problem else '') +

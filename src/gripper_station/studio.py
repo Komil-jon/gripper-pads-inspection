@@ -609,6 +609,9 @@ class Studio:
         window = positive(options.get("verify_window_mm", 5), "verify window")
         fine_speed = min(positive(options.get("fine_speed_mm_s", 2), "fine speed"), self.config["conveyor"]["position_speed_mm_s"])
         travelled = 0
+        # Every move is logged (kept in the trial record): gap before it, commanded
+        # distance, pulses, speed, move time and the movement the camera then measured.
+        steps, started = [], time.monotonic()
         try:
             image = self._capture_for_position(time.monotonic())
             self.inspect(image, "camera_capture")
@@ -620,7 +623,10 @@ class Studio:
                     return
                 gap = plan["positioning"]["gap_to_target_mm"]
                 with self.lock:
-                    self.state["positioning"] = {"status": "verifying", "gap_mm": gap, "corrections": iteration, "simulated": False}
+                    self.state["positioning"] = {"status": "verifying", "gap_mm": gap, "corrections": max(0, iteration - 1),
+                                                 "moves": iteration, "steps": steps, "simulated": False,
+                                                 "initial_gap_mm": steps[0]["gap_before_mm"] if steps else gap,
+                                                 "elapsed_s": time.monotonic() - started}
                 if gap <= plan["positioning"]["tolerance_mm"]:
                     positioned = plan_scan(self.record, self.config, positioned=True)
                     with self.lock:
@@ -631,6 +637,11 @@ class Studio:
                         # Signed camera estimate (+ beyond target), unclamped; independent checks stay separate.
                         self.state["positioning"]["camera_stop_error_mm"] = (
                             positioned["positioning"]["leading_s_mm"] - positioned["positioning"]["target_leading_s_mm"])
+                        self.state["positioning"].update(
+                            final_gap_mm=gap, total_s=time.monotonic() - started,
+                            travel_commanded_mm=sum(st["commanded_mm"] for st in steps),
+                            travel_measured_mm=sum(st["measured_progress_mm"] for st in steps),
+                            move_time_s=sum(st["move_s"] for st in steps))
                     self.event("Pad positioned", "Camera checked the leading edge before the stop line.", "success")
                     return
                 if iteration == int(options.get("max_corrections", 8)):
@@ -646,7 +657,9 @@ class Studio:
                 if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
                     raise ValueError("Camera-guided approach exceeds the cycle travel limit")
                 before_s = plan["positioning"]["leading_s_mm"]
+                moved_at = time.monotonic()
                 self.move(spec)
+                move_s = time.monotonic() - moved_at
                 if self.cancel.is_set():
                     return
                 self.cancel.wait(options.get("settle_time_s", .15))
@@ -656,12 +669,19 @@ class Studio:
                 if not plan:
                     raise ValueError(self.state["plan_error"] or "Pad or stop line could not be verified")
                 actual_progress = plan["positioning"]["leading_s_mm"] - before_s
+                steps.append({"step": iteration + 1, "kind": "approach" if iteration == 0 else "correction",
+                              "gap_before_mm": gap, "commanded_mm": spec["distance_mm"], "pulses": spec["pulses"],
+                              "speed_mm_s": spec["speed_mm_s"], "move_s": move_s,
+                              "measured_progress_mm": actual_progress,
+                              "progress_error_mm": actual_progress - spec["distance_mm"],
+                              "gap_after_mm": plan["positioning"]["gap_to_target_mm"]})
                 if actual_progress < min(distance * .2, .2):
                     raise ValueError("Camera did not confirm forward pad movement; check slip, direction and detection")
             raise ValueError("Pad did not reach the stop tolerance within the correction limit")
-        except Exception:
+        except Exception as error:
             self.invalidate_plan()
-            self.state["positioning"]["status"] = "verification_failed"
+            self.state["positioning"].update(status="verification_failed", steps=steps, error=str(error),
+                                             elapsed_s=time.monotonic() - started)
             raise
 
     def cycle(self):

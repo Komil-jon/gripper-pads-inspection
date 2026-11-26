@@ -197,6 +197,7 @@ def measure(studio, options=None):
                               auto_calibration=summary, ruler_checks=[])
     summary['speed_limits_applied'] = fit_speed_limits(config['conveyor'], config.get('scan'))
     studio.update_config(config, from_operation=True)
+    append_history(studio, 'belt', {**summary, 'samples': deepcopy(samples)})
     _set(studio, status='done', pulses_per_mm=ppm, summary=summary,
          message=f'{ppm:.3f} pulses/mm from {len(samples)} camera-measured moves. Now do 2-3 ruler checks.')
     studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm; '
@@ -236,6 +237,14 @@ def align_to_travel(config, samples):
     return result
 
 
+def append_history(studio, kind, entry):
+    """Every calibration is kept (outputs/studio/calibration_history.jsonl) for repeatability."""
+    import json
+    line = {'kind': kind, 'recorded_at': datetime.now(timezone.utc).isoformat(), **entry}
+    with (studio.output / 'calibration_history.jsonl').open('a') as stream:
+        stream.write(json.dumps(line, default=str) + '\n')
+
+
 def ruler_move(studio, distance_mm):
     """Move a set distance with the fitted scale so the operator can measure it independently."""
     if studio.state['mode'] != 'hardware' or studio.conveyor is None:
@@ -266,6 +275,7 @@ def ruler_record(studio, measured_mm):
     config = deepcopy(studio.config)
     config['conveyor'].setdefault('ruler_checks', []).append(check)
     studio.update_config(config)
+    append_history(studio, 'ruler_check', check)
     with studio.lock:
         studio.state['belt_ruler_pending'] = None
     return ruler_summary(config['conveyor'])

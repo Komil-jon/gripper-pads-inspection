@@ -230,6 +230,12 @@ class StudioBeltCalibrationTest(StudioAutoCameraTest):
         self.assertAlmostEqual(summary['mean_error_mm'], 0.3, delta=0.05)
         with self.assertRaises(ValueError):
             belt_calibration.ruler_record(self.studio, 20.0)
+        # Every calibration and ruler check is kept for the repeatability analysis.
+        import json
+        history = [json.loads(line) for line in (self.studio.output / 'calibration_history.jsonl').read_text().splitlines()]
+        self.assertEqual([h['kind'] for h in history], ['camera', 'belt', 'ruler_check'])
+        self.assertAlmostEqual(history[1]['pulses_per_mm'], belt['pulses_per_mm'])
+        self.assertIn('travel_alignment', history[1])
 
     def test_one_click_setup_calibrates_camera_and_belt(self):
         from gripper_station import auto_setup, belt_calibration
