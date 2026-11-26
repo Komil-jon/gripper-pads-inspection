@@ -242,6 +242,8 @@ def make_handler(studio):
                     from .belt_calibration import fit_speed_limits
                     fit_speed_limits(config['conveyor'], config.get('scan'))
                     studio.update_config(config)
+                elif path == "/api/model/select":
+                    studio.select_model(str(payload.get("version", "")))
                 elif path == "/api/camera/disconnect":
                     studio.submit("disconnecting_camera", studio.disconnect_camera)
                 elif path == "/api/camera/capture":

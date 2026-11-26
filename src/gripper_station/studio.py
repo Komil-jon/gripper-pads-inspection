@@ -80,6 +80,7 @@ class Studio:
             token_file.chmod(0o600)
         self.state = {"mode": "simulation", "phase": "idle", "busy": False, "operation": None, "progress": 0,
                       "error": None, "model": {"status": "not_loaded", "name": "active model", "stages": []},
+                      "model_versions": [], "model_active": None,
                       "camera": {"connected": False, "index": 0, "live_detection": False, "source": "dataset_preview", "fps": 0},
                       "conveyor": {"connected": False, "port": None, "position_mm": 0, "position_known": True,
                                    "position_source": "simulation", "last_move": None},
@@ -87,7 +88,16 @@ class Studio:
                       "inspection": None, "plan": None, "plan_error": None, "analysis": None, "run_id": None,
                       "positioning": {"status": "not_positioned", "gap_mm": None, "corrections": 0},
                       "events": [], "started_at": now()}
+        self.refresh_model_versions()
         self.event("Station ready", "Choose a dataset frame or connect your camera.")
+
+    def refresh_model_versions(self):
+        try:
+            versions, active = self.model_versions(), self.active_version()
+        except OSError:
+            versions, active = [], None
+        with self.lock:
+            self.state["model_versions"], self.state["model_active"] = versions, active
 
     def event(self, title, detail="", kind="info"):
         with self.lock:
@@ -173,6 +183,46 @@ class Studio:
             self.state["plan"] = None
             self.state["plan_error"] = "Capture a stationary frame to calculate a new position."
 
+    @staticmethod
+    def model_versions(weights=None):
+        """Installed CV versions: folders in weights/ with a detector, U-Net and installed_models.json."""
+        weights = Path(weights) if weights else ROOT / "weights"
+        out = []
+        for folder in sorted(p for p in weights.iterdir() if p.is_dir()):
+            manifest = folder / "installed_models.json"
+            if not ((folder / "detector.pt").is_file() and (folder / "unet.pt").is_file() and manifest.is_file()):
+                continue
+            try:
+                info = json.loads(manifest.read_text())
+            except ValueError:
+                continue
+            threshold = (info.get("damage_operating_threshold") or {}).get("value")
+            out.append({"name": folder.name, "run_id": info.get("run_id"), "description": info.get("description", ""),
+                        "confidence": info.get("recommended_demo_confidence"),
+                        "damage": (folder / "damage.pt").is_file(), "damage_threshold": threshold})
+        return out
+
+    def active_version(self):
+        from gripper_cv.pipeline import active_model_dir
+        return active_model_dir(ROOT / "weights").name
+
+    def select_model(self, name):
+        """Switch the CV version used for every following inspection (weights/active.json)."""
+        names = [v["name"] for v in self.model_versions()]
+        if name not in names:
+            raise ValueError(f"Unknown model version {name!r}; installed: {', '.join(names)}")
+        with self.lock:
+            if self.state["busy"]:
+                raise StationBusy("Finish the current operation before changing the model")
+        with self.model_lock:  # never swap models in the middle of an inspection
+            write_json(ROOT / "weights/active.json", {"model_dir": name})
+            self.pipeline = None
+            with self.lock:
+                self.state["model"] = {"status": "not_loaded", "name": name, "version": name, "stages": []}
+                self.invalidate_plan()
+        self.refresh_model_versions()
+        self.event("Model version changed", f"{name}; loads on the next inspection. Capture the pad again.")
+
     def get_pipeline(self):
         if self.pipeline is None:
             with self.lock:
@@ -184,7 +234,8 @@ class Studio:
                 self.pipeline = InspectionPipeline.from_args(use_damage=True)
             c = self.pipeline.choice
             with self.lock:
-                self.state["model"] = {"status": "ready", "name": c.folder.name, "confidence": self.pipeline.conf,
+                self.state["model"] = {"status": "ready", "name": c.folder.name, "version": c.folder.name,
+                                       "run_id": getattr(c, "run_id", None), "confidence": self.pipeline.conf,
                                        "stages": ["Detection", "Contact surface"] + (["Surface anomaly"] if self.pipeline.damage else [])}
             self.event("Vision models ready", f"{c.folder.name} · existing trained detector and segmenter")
         return self.pipeline

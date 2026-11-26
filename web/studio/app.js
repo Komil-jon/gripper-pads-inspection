@@ -39,6 +39,13 @@ async function refresh(){
   state.station=await fetchState();state.online=true;state.failures=0;drawAll();
   if(state.station.run_id!==state.runId){state.runId=state.station.run_id;try{state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}catch(error){console.error(error);}}
 }
+function renderModelPicker(s){
+  const pick=$("model-version"),versions=s.model_versions||[];
+  const key=versions.map(v=>v.name).join("|");
+  if(pick.dataset.key!==key){pick.dataset.key=key;pick.replaceChildren(...versions.map(v=>{const o=element("option","",v.name.replaceAll("_"," ")+(v.damage_threshold?` (damage ${fmt(v.damage_threshold,2)})`:""));o.value=v.name;o.title=v.description||"";return o;}));}
+  if(document.activeElement!==pick&&s.model_active)pick.value=s.model_active;
+  pick.disabled=!!s.busy;
+}
 async function poll(){
   try{await refresh();}  // render() resets the notice from the server state
   catch(error){
@@ -82,6 +89,7 @@ function render(){
   $("phone-pairing").hidden=!camera.pairing;
   if(camera.pairing){text("phone-address",(camera.pairing.addresses?.length?camera.pairing.addresses:["<Mac Wi-Fi IP>"]).map(a=>`http://${a}:${camera.pairing.port}`).join("  or  "));$("phone-token").value=camera.pairing.token;text("phone-stream-size",camera.image_size_px?`Stream: ${camera.image_size_px.join(" × ")} pixels. Calibrate this stream, not phone still-photo resolution.`:"Waiting for phone preview…");}
   $("camera-dot").classList.toggle("on",camera.connected);text("camera-state",camera.connected?`${camera.input_kind==="phone"?"Phone Wi-Fi":"Camera "+camera.index}${camera.live_detection?" · live":" · held/preview"}`:"Camera disconnected");
+  renderModelPicker(s);
   text("model-state",s.model.status==="ready"?`${s.model.name} · ${s.model.stages.join(" + ")}`:s.model.status==="loading"?"Loading models…":"Models load on first inspection");
   $("connect-camera").querySelector("span").textContent=(camera.connected||camera.pairing)?"Disconnect camera":"Connect camera";
   $("connect-camera").disabled=busy;$("capture-camera").disabled=busy||!camera.connected;$("save-observation").disabled=busy||!inspection;
@@ -264,6 +272,7 @@ function renderQuick(){const q=state.station?.quick;if(!q)return;text('quick-mes
   const s=q.stats;if(!s){$('quick-stats').replaceChildren();return;}const f=v=>v==null?'—':(v>=0?'':'')+v.toFixed(2);
   const cells=[['Trials',s.trials],['Moved to line',`${s.motion_successes} / ${s.motion_attempts}`],['Stop error n',s.n],['Bias (mm)',f(s.bias_mm)],['MAE (mm)',f(s.mae_mm)],['RMSE (mm)',f(s.rmse_mm)],['SD (mm)',f(s.sd_mm)],['Max |error| (mm)',f(s.max_abs_mm)],['Missed / extra detections',`${s.detection_misses} / ${s.extra_detections}`]];
   $('quick-stats').replaceChildren(...cells.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('small'),b=document.createElement('strong');a.textContent=k;b.textContent=String(v);d.append(a,b);return d;}));}
+$("model-version").addEventListener("change",async e=>{if(await action("/api/model/select",{version:e.target.value}))notify(`CV version ${e.target.value} selected. It loads on the next inspection; capture the pad again.`);});
 $('quick-run').onclick=()=>action('/api/quick/run',{specimen:$('quick-specimen').value||'pad'});
 $('quick-auto').onchange=()=>action('/api/quick/auto',{enabled:$('quick-auto').checked,specimen:$('quick-specimen').value||'pad'});
 $('quick-specimen').addEventListener('change',()=>{if(state.station?.quick?.auto)action('/api/quick/auto',{enabled:true,specimen:$('quick-specimen').value||'pad'});});

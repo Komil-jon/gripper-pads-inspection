@@ -87,6 +87,7 @@ def record_trial(studio, payload):
            'travel_error_mm': None if actual is None else actual-commanded,
            'independent_stop_error_mm': stop_error, 'camera_positioning': position,
            'timing': payload.get('timing'), 'detection': payload.get('detection'),
+           'model_version': (record.get('model') or {}).get('model_folder'),
            'notes': str(payload.get('notes', ''))[:2000],
            'limitations': 'Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate.'}
     write_json(folder / (row['trial_id'] + '.json'), row)
@@ -132,7 +133,7 @@ def csv_bytes(rows):
     keys = ['trial_id','session','specimen','mode','run_id','baseline_run_id','configuration_changed_during_trial','config_sha256','model_sha256','camera_input',
         'expected','predicted','tp','fp','fn','surface_review','condition','motion_outcome','commanded_mm','actual_mm',
         'travel_error_mm','independent_stop_error_mm','camera_stop_error_mm','camera_positioning_status',
-        'created_at','detection_score','pad_length_mm','start_gap_mm','moves','corrections','approach_mm','approach_measured_mm',
+        'created_at','model_version','detection_score','pad_length_mm','start_gap_mm','moves','corrections','approach_mm','approach_measured_mm',
         'approach_progress_error_mm','final_gap_mm','travel_commanded_mm','travel_measured_mm','move_time_s',
         'capture_s','detection_s','positioning_s','total_s','failure','notes']
     writer = csv.DictWriter(out, fieldnames=keys, extrasaction='ignore'); writer.writeheader()
