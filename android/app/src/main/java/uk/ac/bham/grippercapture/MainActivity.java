@@ -164,6 +164,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 catch(Exception e){callback("nativeStation",error(e.getMessage()));}
             });
         }
+        @JavascriptInterface public String appVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "";}}
         @JavascriptInterface public String getConfig(){return new JSONObject(settings.getAll()).toString();}
         @JavascriptInterface public void setConfig(String server,String token){
             try {settings.edit().putString("server",ServerAddress.normalize(server)).putString("token",token.trim()).apply();}

@@ -5,6 +5,18 @@
 // loop retries, so the stream never sticks at "Connecting…".
 window.stationStreaming = false;
 let stationPending = false, stationTimeout = null, stationSent = 0, stationError = '';
+// Header shows the installed version (from the APK), never a hand-typed number.
+try { document.getElementById('appVersion').textContent = 'v' + window.AndroidCapture.appVersion(); } catch (error) { /* older shell */ }
+// Torch (flash) for the live stream, applied to the preview track.
+async function stationTorch(on) {
+  const video = document.getElementById('video');
+  const track = video.srcObject && video.srcObject.getVideoTracks()[0];
+  if (!track) return false;
+  const caps = track.getCapabilities ? track.getCapabilities() : {};
+  if (!caps.torch) { if (on) show('This camera does not offer a torch in the preview.'); return false; }
+  try { await track.applyConstraints({advanced: [{torch: on}]}); return true; }
+  catch (error) { show('Torch: ' + error.message); return false; }
+}
 const stationStatus = text => { document.getElementById('stationStreamStatus').textContent = text; };
 function stationReset(message) {
   clearTimeout(stationTimeout);
@@ -47,15 +59,17 @@ async function stationStart() {
   if (!video.srcObject) { window.stationStreaming = false; return stationStatus('Camera did not start. Allow camera permission, then press the button again.'); }
   if (!video.requestVideoFrameCallback) { window.stationStreaming = false; return stationStatus('Update Android System WebView (Play Store): it needs video-frame callbacks.'); }
   stationSent = 0; stationError = '';
+  if (document.getElementById('stationTorch').checked) await stationTorch(true);
   window.stationStreaming = true;
   stationReset();
   stationStatus('Connecting to Studio…');
 }
 document.getElementById('stationStreamToggle').onclick = () => {
   if (typeof window.AndroidCapture.stationRequest !== 'function') return show('Install the updated app for station streaming.');
-  if (window.stationStreaming) { window.stationStreaming = false; stationReset(); return stationStatus('Stream stopped.'); }
+  if (window.stationStreaming) { window.stationStreaming = false; stationReset(); stationTorch(false); return stationStatus('Stream stopped.'); }
   stationStart();
 };
+document.getElementById('stationTorch').onchange = event => { if (window.stationStreaming) stationTorch(event.target.checked); };
 setInterval(() => { if (window.stationStreaming && !stationPending) stationSend('next', {}); }, 250);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && window.stationStreaming) { window.stationStreaming = false; stationReset(); stationStatus('Stream stopped because the app was hidden. Press the button to restart.'); }
