@@ -406,6 +406,14 @@ class Studio:
         for key in ("speed_mm_s", "profile_rate_hz", "edge_margin_mm"):
             positive(scan[key], key)
         positioning = config.get("positioning", {})
+        pad_height = positioning.get("pad_height_mm", 0) or 0
+        mount_height = camera.get("mount_height_mm")
+        if not isinstance(pad_height, (int, float)) or not 0 <= pad_height <= 100:
+            raise ValueError("Pad thickness must be 0-100 mm (0 turns the height correction off)")
+        if mount_height is not None and (not isinstance(mount_height, (int, float)) or not 50 <= mount_height <= 2000):
+            raise ValueError("Camera height must be 50-2000 mm, measured from the lens to the belt")
+        if pad_height > 0 and mount_height is None:
+            raise ValueError("Enter the camera height (lens to belt) to use the pad thickness correction")
         for key, default in (("verify_window_mm", 5), ("fine_speed_mm_s", 2)):
             positive(positioning.get(key, default), key)
         if not 1 <= positioning.get("max_corrections", 8) <= 20 or not 0 <= positioning.get("settle_time_s", .15) <= 1:
@@ -599,7 +607,7 @@ class Studio:
                         self.state["positioning"]["status"] = "at_line"
                         # Signed camera estimate (+ beyond target), unclamped; independent checks stay separate.
                         self.state["positioning"]["camera_stop_error_mm"] = (
-                            positioned["geometry"]["s_max_mm"] - positioned["positioning"]["target_leading_s_mm"])
+                            positioned["positioning"]["leading_s_mm"] - positioned["positioning"]["target_leading_s_mm"])
                     self.event("Pad positioned", "Camera checked the leading edge before the stop line.", "success")
                     return
                 if iteration == int(options.get("max_corrections", 8)):
@@ -614,7 +622,7 @@ class Studio:
                 travelled += spec["distance_mm"]
                 if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
                     raise ValueError("Camera-guided approach exceeds the cycle travel limit")
-                before_s = plan["geometry"]["s_max_mm"]
+                before_s = plan["positioning"]["leading_s_mm"]
                 self.move(spec)
                 if self.cancel.is_set():
                     return
@@ -624,7 +632,7 @@ class Studio:
                 plan = self.plan
                 if not plan:
                     raise ValueError(self.state["plan_error"] or "Pad or stop line could not be verified")
-                actual_progress = plan["geometry"]["s_max_mm"] - before_s
+                actual_progress = plan["positioning"]["leading_s_mm"] - before_s
                 if actual_progress < min(distance * .2, .2):
                     raise ValueError("Camera did not confirm forward pad movement; check slip, direction and detection")
             raise ValueError("Pad did not reach the stop tolerance within the correction limit")

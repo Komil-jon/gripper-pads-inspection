@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from .calibration import project
+from .calibration import project, rotate_mapping, stop_line_from_marks
 from .checkerboard import board_s, detect_board
 
 DEFAULT = {'inner': (9, 7), 'square_mm': 18.0, 'probe_pulses': 400, 'fit_mm': (10, 20, 30), 'repeats': 3,
@@ -109,7 +109,9 @@ def board_position(studio, settle_s, inner):
     height = bgr.shape[0]
     edge = project(np.array([[centre_x, 0.0], [centre_x, height - 1.0]]), homography)[:, 0]
     view_end = float(edge.max())
-    return {'s_mm': board_s(grid, homography), 'board_lead_mm': float(s_corners.max()), 'view_end_mm': view_end}
+    st = project(grid.reshape(-1, 2), homography)
+    return {'s_mm': board_s(grid, homography), 't_mm': float(st[:, 1].mean()),
+            'board_lead_mm': float(s_corners.max()), 'view_end_mm': view_end}
 
 
 def measure(studio, options=None):
@@ -164,12 +166,15 @@ def measure(studio, options=None):
         after = where('after a move')
         with studio.lock:
             state = _state(studio)
-            state['samples'].append({'pulses': step['pulses'], 'camera_mm': after['s_mm'] - before['s_mm'],
-                                     'target_mm': step['target_mm']})
+            ds, dt = after['s_mm'] - before['s_mm'], after['t_mm'] - before['t_mm']
+            # Travel is the full displacement: the belt may run at an angle to the
+            # paper's s axis (paper or camera not square to the belt).
+            state['samples'].append({'pulses': step['pulses'], 'camera_mm': math.hypot(ds, dt), 'camera_ds_mm': ds,
+                                     'camera_dt_mm': dt, 'target_mm': step['target_mm']})
             state['queue'] = state['queue'][1:]
             state['message'] = f'{len(state["samples"])} moves measured'
     samples = _state(studio)['samples']
-    if any(s['camera_mm'] <= 0 for s in samples):
+    if any(s.get('camera_ds_mm', s['camera_mm']) <= 0 for s in samples):
         _set(studio, status='failed', message='A measured move was not forward; check that the board is fixed to the belt and nothing slipped')
         raise ValueError(_state(studio)['message'])
     ppm = sum(s['pulses'] for s in samples) / sum(s['camera_mm'] for s in samples)
@@ -184,6 +189,8 @@ def measure(studio, options=None):
                'method': 'camera-measured checkerboard travel; validate with ruler checks',
                'measured_at': datetime.now(timezone.utc).isoformat()}
     config = deepcopy(studio.config)
+    alignment = align_to_travel(config, samples)
+    summary['travel_alignment'] = alignment
     config['conveyor'].update(calibrated=True, pulses_per_mm=ppm,
                               calibration_samples=[{'pulses': s['pulses'], 'actual_mm': round(s['camera_mm'], 4),
                                                     'measured_by': 'camera_checkerboard'} for s in samples],
@@ -192,7 +199,41 @@ def measure(studio, options=None):
     studio.update_config(config, from_operation=True)
     _set(studio, status='done', pulses_per_mm=ppm, summary=summary,
          message=f'{ppm:.3f} pulses/mm from {len(samples)} camera-measured moves. Now do 2-3 ruler checks.')
-    studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm', 'success')
+    studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm; '
+                 f'belt travel was {alignment["measured_deg"]:+.2f} deg from the paper axis (corrected)', 'success')
+
+
+MAX_TRAVEL_ANGLE_DEG = 20
+
+
+def align_to_travel(config, samples):
+    """Rotate the camera mapping so +s is the belt's measured travel direction.
+
+    The paper defines the camera's s axis; if the paper (or the camera) is not square to
+    the belt, the board's measured motion has a sideways component. The direction of the
+    summed motion is the belt's true travel direction in the old coordinates; rotating the
+    mapping by it makes s exactly along travel, whatever the paper and camera angles. A
+    stop line already marked is recomputed from its saved image points.
+    """
+    ds = sum(s.get('camera_ds_mm', s['camera_mm']) for s in samples)
+    dt = sum(s.get('camera_dt_mm', 0.0) for s in samples)
+    angle = math.atan2(dt, ds)
+    if abs(math.degrees(angle)) > MAX_TRAVEL_ANGLE_DEG:
+        raise ValueError(f'The board moved {math.degrees(angle):.1f} deg sideways relative to the paper axis. '
+                         'Check that the board is fixed to the belt and roughly square to it, then measure again')
+    camera = config['camera']
+    previous = camera.get('travel_alignment', {})
+    camera['homography_px_to_st_mm'] = rotate_mapping(camera['homography_px_to_st_mm'], angle).tolist()
+    result = {'measured_deg': math.degrees(angle), 'total_rotation_deg': previous.get('total_rotation_deg', 0.0) + math.degrees(angle),
+              'sideways_mm_per_100mm': 100 * math.tan(angle), 'samples': len(samples),
+              'method': 'direction of the summed checkerboard displacement during belt calibration',
+              'measured_at': datetime.now(timezone.utc).isoformat()}
+    camera['travel_alignment'] = result
+    stop = (config.get('positioning') or {}).get('stop_line')
+    if stop:
+        config['positioning']['stop_line'] = {**stop_line_from_marks(stop['points_xy_px'], camera, stop['clearance_mm'],
+                                                                    stop['tolerance_mm']), 'calibrated': stop.get('calibrated', False)}
+    return result
 
 
 def ruler_move(studio, distance_mm):

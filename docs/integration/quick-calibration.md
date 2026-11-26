@@ -58,6 +58,16 @@ The Terminal script (`auto_calibrate.py belt`) does the same if you prefer it; t
 
 In Studio, hold a frame and click two marks across the belt where pads should stop. Use clearance = camera check max + 1 mm, and tolerance = 0.5 mm, or the larger belt ruler error if that is bigger.
 
+## Paper, camera and belt do not need to be square
+
+Three things can each sit at a small angle: the paper, the camera and the belt. The software takes out each one:
+
+- **Paper or camera turned on the belt:** during **Belt scale** the paper moves with the belt, so its motion gives the belt's true travel direction. Studio rotates the camera mapping so *s* is exactly along travel and reports the angle (Stop-line card: "belt direction corrected x°"). Pulses per mm use the full displacement. **Run the belt scale after every camera calibration**, otherwise the correction is missing.
+- **Stop line not square to travel:** every pad point is compared with the line itself, so the first point of the pad to reach the line decides the stop. A tilted line needs no extra clearance. Lines more than 15° from square are refused, because then the marks are not across the belt.
+- **Camera tilted, and the pad's height:** the mapping is exact for anything flat on the belt. The pad's top edge sits above the belt, so a camera that is not straight above it sees that edge shifted away from the lens. In **Settings** enter the **camera height** (lens to belt) and the **pad thickness**. Studio then estimates where the lens is from the calibration and moves the top edge back to its true position. With the pad thickness at 0 the correction is off. Mounting the lens roughly above the stop line keeps this correction small.
+
+The ruler check every 4th run remains the independent test of all three.
+
 ## 5. The 40 runs
 
 Follow [positioning_pilot_run_sheet.csv](positioning_pilot_run_sheet.csv). Each run: place the specimen → **Capture & hold** → **Start trial from held frame** → **Position at line** → **Record this trial**. Studio stores the camera's signed stop error automatically. On rows marked **ruler_check = YES** (10 runs), also measure the stop error with the square and rule (+ past the target, − short) and type it in. Failed runs are recorded too.

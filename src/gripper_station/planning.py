@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from .calibration import project, mapping_fingerprint
+from .calibration import camera_pose, correct_parallax, line_offset, mapping_fingerprint, project
 
 
 def zero_move(speed, acceleration, ppm):
@@ -41,7 +41,7 @@ def move_spec(distance_mm, speed_mm_s, acceleration_mm_s2, pulses_per_mm):
             "ideal_duration_s": duration, "peak_speed_mm_s": peak}
 
 
-def body_geometry(obj, image_size, calibration):
+def body_geometry(obj, image_size, calibration, stop=None, pad_height_mm=0):
     body = obj["body"]
     # The body, rather than the contact patch or detector box, determines travel.
     rings = [r["points_xy_px"] for r in body["contours"] if r["parent_index"] == -1]
@@ -60,10 +60,21 @@ def body_geometry(obj, image_size, calibration):
     if (corners < roi[:2]).any() or (corners > roi[2:]).any():
         raise ValueError("Pad is outside the validated camera ROI")
     st = project(corners, calibration["homography_px_to_st_mm"])
+    # Positioning point: the pad point that reaches the (possibly tilted) stop line
+    # first, after moving top-face points to their true position (camera parallax).
+    pose = calibration.get("pose")
+    true_st = correct_parallax(st, pose, pad_height_mm) if pose else st
+    relative = true_st[:, 0] - (line_offset(stop, true_st[:, 1]) if stop else 0)
+    lead = int(np.argmax(relative))
     left = xy[np.lexsort((xy[:, 1], xy[:, 0]))[0]]
     return {"leftmost_xy_px": left.tolist(), "leftmost_st_mm": project([left], calibration["homography_px_to_st_mm"])[0].tolist(),
             "s_min_mm": float(st[:, 0].min()), "s_max_mm": float(st[:, 0].max()),
-            "t_min_mm": float(st[:, 1].min()), "t_max_mm": float(st[:, 1].max())}
+            "t_min_mm": float(st[:, 1].min()), "t_max_mm": float(st[:, 1].max()),
+            # leading_s_mm: compared with the stop line's s_mm (its value at the middle of
+            # the marks); equals s_max_mm for a square line and no parallax correction.
+            "leading_s_mm": float(relative[lead]), "leading_point_st_mm": true_st[lead].tolist(),
+            "parallax_corrected_mm": float(st[:, 0].max() - true_st[:, 0].max()),
+            "pad_height_mm": float(pad_height_mm or 0) if pose else 0.0}
 
 
 def plan_scan(record, station, positioned=False):
@@ -80,7 +91,13 @@ def plan_scan(record, station, positioned=False):
     confidence = float(scan["min_detection_score"])
     if not 0 <= confidence <= 1 or not math.isfinite(score) or score < confidence:
         raise ValueError("Pad detection is below the station confidence threshold")
-    g = body_geometry(obj, image_size, camera)
+    positioning_config = config.get("positioning", {})
+    pad_height = float(positioning_config.get("pad_height_mm") or 0)
+    if pad_height > 0 and camera.get("mount_height_mm"):
+        # Pad-height parallax: needs the lens-to-belt height (measured) and the pad thickness.
+        camera["pose"] = camera_pose(camera, camera["mount_height_mm"])
+    g = body_geometry(obj, image_size, camera, positioning_config.get("stop_line"),
+                      positioning_config.get("pad_height_mm", 0))
     length = g["s_max_mm"] - g["s_min_mm"]
     transverse = np.asarray(scan["usable_t_range_mm"], float)
     if transverse.shape != (2,) or not np.isfinite(transverse).all() or transverse[0] >= transverse[1]:
@@ -119,7 +136,7 @@ def plan_scan(record, station, positioned=False):
     else:
         stop_s, stop_clearance, tolerance = line, clearance, .5
         target = line - clearance
-    gap = target - g["s_max_mm"]
+    gap = target - (g["leading_s_mm"] if stop else g["s_max_mm"])
     if (stop and gap < -tolerance) or (not stop and gap <= 0):
         raise ValueError("Pad is at or beyond the stop boundary; forward positioning is not permitted")
     if positioned and gap > tolerance:
@@ -157,7 +174,8 @@ def plan_scan(record, station, positioned=False):
                             "stop_line_s_mm": stop_s, "clearance_mm": stop_clearance,
                             "target_leading_s_mm": target, "gap_to_target_mm": max(0, gap),
                             "tolerance_mm": tolerance, "line_calibrated": bool(stop and stop.get("calibrated") is True),
-                            "leading_after_move_mm": g["s_max_mm"] + positioning["distance_mm"],
+                            "leading_s_mm": g["leading_s_mm"] if stop else g["s_max_mm"],
+                            "leading_after_move_mm": (g["leading_s_mm"] if stop else g["s_max_mm"]) + positioning["distance_mm"],
                             "steady_run_in_mm": window_start},
             "scan_window_distance_mm": None if scan_move is None else [window_start, window_end],
             "scan_error": scan_error,

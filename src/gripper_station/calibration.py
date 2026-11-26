@@ -5,6 +5,84 @@ import hashlib
 import json
 
 
+MAX_LINE_TILT_DEG = 15
+
+
+def line_offset(stop, t):
+    """Along-belt offset of the (possibly tilted) stop line at transverse position t,
+    relative to its value s_mm at the middle of the two marks."""
+    return float(stop.get("slope_s_per_t", 0.0)) * (np.asarray(t, float) - float(stop.get("t_mid_mm", 0.0)))
+
+
+def rotate_mapping(homography, angle_rad):
+    """Rotate belt coordinates by -angle so that a travel direction at `angle_rad`
+    (measured from +s towards +t) becomes +s. Distances and check errors are unchanged."""
+    c, s = np.cos(angle_rad), np.sin(angle_rad)
+    rotation = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+    return rotation @ np.asarray(homography, float)
+
+
+def camera_pose(camera, height_mm):
+    """Camera centre above the belt plane from the image-to-belt homography.
+
+    Pinhole camera with square pixels and the principal point at the image centre;
+    the focal length is chosen so the recovered height equals the measured
+    lens-to-belt height. Returns the foot point (s, t) under the lens, the height
+    and the tilt of the optical axis from vertical.
+    """
+    height_mm = float(height_mm)
+    if not np.isfinite(height_mm) or height_mm <= 0:
+        raise ValueError("Camera height must be positive")
+    w, h = camera["image_size_px"]
+    g = np.linalg.inv(np.asarray(camera["homography_px_to_st_mm"], float))  # belt -> pixel
+    cx, cy = (w - 1) / 2, (h - 1) / 2
+    centre = project([[cx, cy], [cx + 1, cy], [cx, cy + 1]], camera["homography_px_to_st_mm"])
+    mm_per_px = (np.linalg.norm(centre[1] - centre[0]) + np.linalg.norm(centre[2] - centre[0])) / 2
+
+    def decompose(f):
+        k_inv = np.array([[1 / f, 0, -cx / f], [0, 1 / f, -cy / f], [0, 0, 1]])
+        m = k_inv @ g
+        scale = 2 / (np.linalg.norm(m[:, 0]) + np.linalg.norm(m[:, 1]))
+        if (scale * m[:, 2])[2] < 0:
+            scale = -scale
+        r1, r2, translation = scale * m[:, 0], scale * m[:, 1], scale * m[:, 2]
+        u, _, vt = np.linalg.svd(np.c_[r1, r2, np.cross(r1, r2)])
+        rotation = u @ vt
+        centre_world = -rotation.T @ translation
+        return centre_world, rotation
+
+    f = height_mm / mm_per_px
+    for _ in range(20):  # fixed point: focal length that reproduces the measured height
+        centre_world, rotation = decompose(f)
+        f *= height_mm / abs(centre_world[2])
+    centre_world, rotation = decompose(f)
+    axis = rotation.T @ np.array([0, 0, 1.0])
+    tilt = float(np.degrees(np.arccos(min(1.0, abs(axis[2])))))
+    return {"foot_st_mm": [float(centre_world[0]), float(centre_world[1])], "height_mm": float(abs(centre_world[2])),
+            "focal_px": float(f), "axis_tilt_deg": tilt, "mm_per_px_centre": float(mm_per_px)}
+
+
+def correct_parallax(st, pose, pad_height_mm):
+    """Move points seen on the pad's top face (height h) back to their vertical position.
+
+    A top-face point that projects to belt point p lies above q = F + (p - F)(H - h)/H,
+    where F is the foot point under the lens and H the camera height. Only points
+    farther along travel than the foot point are on the far (top-edge) side of the
+    outline; points facing the camera are the bottom edge, already on the belt.
+    """
+    st = np.asarray(st, float)
+    h = float(pad_height_mm or 0)
+    if h <= 0 or not pose:
+        return st
+    foot, height = np.asarray(pose["foot_st_mm"], float), float(pose["height_mm"])
+    if h >= height:
+        raise ValueError("Pad height must be below the camera height")
+    out = st.copy()
+    far = st[:, 0] > foot[0]
+    out[far] = foot + (st[far] - foot) * (height - h) / height
+    return out
+
+
 def mapping_fingerprint(camera):
     values = {k: camera[k] for k in ("homography_px_to_st_mm", "image_size_px", "calibration_id")}
     return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
@@ -27,20 +105,22 @@ def stop_line_from_marks(image_xy, camera, clearance_mm=2, tolerance_mm=.5):
         raise ValueError("Invalid camera check error")
     if abs(st[0, 1] - st[1, 1]) < 10:
         raise ValueError("Select marks across the two belt sides, at least 10 mm apart")
-    # A hand-placed line is never perfectly square to travel. Accept a small tilt,
-    # put the line at the mean of the two marks and require the clearance to cover
-    # half the tilt as well as the camera error and positioning tolerance.
+    # A hand-placed line is never perfectly square to travel. The planner measures
+    # every pad point against the line itself (line_offset), so tilt costs no extra
+    # clearance; only an implausible tilt (marks not across the belt) is refused.
     tilt = abs(float(st[0, 0] - st[1, 0]))
     span = abs(float(st[0, 1] - st[1, 1]))
-    if tilt > 0.05 * span:
-        raise ValueError(f"The stop line must be transverse to forward belt travel: the marks differ by {tilt:.1f} mm "
-                         f"along the belt over {span:.0f} mm ({np.degrees(np.arctan2(tilt, span)):.1f} deg, limit about 3 deg). "
-                         "Click marks straight across the belt and check the plane mapping")
-    needed = error + tolerance + tilt / 2
+    if tilt > np.tan(np.radians(MAX_LINE_TILT_DEG)) * span:
+        raise ValueError(f"The stop-line marks are {np.degrees(np.arctan2(tilt, span)):.0f} deg from square to belt travel "
+                         f"(limit {MAX_LINE_TILT_DEG} deg). Click one mark on each side of the belt, straight across it")
+    needed = error + tolerance
     if clearance <= needed:
-        raise ValueError(f"Stop clearance must exceed camera check error + positioning tolerance + half the line tilt "
-                         f"({error:.2f} + {tolerance:.2f} + {tilt / 2:.2f} = {needed:.2f} mm); set at least {np.ceil(needed * 2) / 2 + 0.5:.1f} mm")
+        raise ValueError(f"Stop clearance must exceed camera check error + positioning tolerance "
+                         f"({error:.2f} + {tolerance:.2f} = {needed:.2f} mm); set at least {np.ceil(needed * 2) / 2 + 0.5:.1f} mm")
+    slope = float((st[1, 0] - st[0, 0]) / (st[1, 1] - st[0, 1]))
     return {"points_xy_px": xy.tolist(), "s_mm": float(st[:, 0].mean()), "tilt_mm": tilt,
+            "slope_s_per_t": slope, "t_mid_mm": float(st[:, 1].mean()),
+            "tilt_deg": float(np.degrees(np.arctan(slope))),
             "t_range_mm": [float(st[:, 1].min()), float(st[:, 1].max())],
             "clearance_mm": clearance, "tolerance_mm": tolerance,
             "camera_mapping_sha256": mapping_fingerprint(camera),
