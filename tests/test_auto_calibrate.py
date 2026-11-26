@@ -177,6 +177,24 @@ class FakeConveyor:
         pass
 
 
+class ReversingConveyor(FakeConveyor):
+    """Reverses, with 0.5 mm of belt slack lost at every change of direction."""
+    can_reverse, slack_mm = True, 0.5
+
+    def __init__(self, world, true_ppm):
+        super().__init__(world, true_ppm)
+        self.last, self.directions = 'forward', []
+
+    def move(self, spec, stop_event=None, on_progress=None):
+        direction = spec.get('direction', 'forward')
+        travel = max(0.0, spec['pulses'] / self.true_ppm - (self.slack_mm if direction != self.last else 0.0))
+        self.world['shift_mm'] += -travel if direction == 'reverse' else travel
+        self.last = direction
+        self.directions.append(direction)
+        self.moves.append(spec['pulses'])
+        return {'pulses_emitted': spec['pulses'], 'position_feedback': 'unavailable'}
+
+
 class StudioBeltCalibrationTest(StudioAutoCameraTest):
     def wait_idle(self):
         import time
@@ -236,6 +254,23 @@ class StudioBeltCalibrationTest(StudioAutoCameraTest):
         self.assertEqual([h['kind'] for h in history], ['camera', 'belt', 'ruler_check'])
         self.assertAlmostEqual(history[1]['pulses_per_mm'], belt['pulses_per_mm'])
         self.assertIn('travel_alignment', history[1])
+
+    def test_board_is_reversed_back_without_the_operator(self):
+        from gripper_station import belt_calibration
+        self.hold(render())
+        status, _ = self.post({'measured_bar_mm': 100, 'travel': 'down', 'max_error_mm': 1.0})
+        self.assertLess(status, 300)
+        world = self.setup_fake_hardware()
+        belt = self.studio.conveyor = ReversingConveyor(world, 40)
+        options = {'probe_pulses': 200, 'fit_mm': (10, 20, 30), 'repeats': 3, 'settle_s': 0}
+        self.studio.submit('belt_calibration', lambda: belt_calibration.measure(self.studio, options))
+        self.wait_idle()
+        state = self.studio.state['belt_calibration']
+        self.assertEqual(state['status'], 'done', state['message'])  # never asked to slide the board back
+        self.assertIn('reverse', belt.directions)
+        self.assertGreater(len(state.get('returns', [])), 0)
+        # The slack after each reverse is taken up before measuring, so the scale is unbiased.
+        self.assertAlmostEqual(self.studio.config['conveyor']['pulses_per_mm'], 40, delta=0.4)
 
     def test_one_click_setup_calibrates_camera_and_belt(self):
         from gripper_station import auto_setup, belt_calibration

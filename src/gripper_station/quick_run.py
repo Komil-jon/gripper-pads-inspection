@@ -62,6 +62,10 @@ def run_once(studio, specimen=None, notes=''):
     studio.inspect(image, 'camera_capture')
     inspected = time.monotonic()
     detected = len(studio.record['objects']) if studio.record else 0
+    bring_in = bring_into_view(studio, specimen) if detected == 1 and not studio.plan else []
+    if bring_in:
+        detected = len(studio.record['objects']) if studio.record else 0
+        inspected = time.monotonic()
     first = (studio.plan or {}).get('geometry') or {}
     detection = {'scores': [o.get('detection_score') for o in (studio.record or {}).get('objects', [])],
                  'pad_length_along_belt_mm': first.get('length_along_belt_mm'),
@@ -84,7 +88,7 @@ def run_once(studio, specimen=None, notes=''):
     finished = time.monotonic()
     timing = {'capture_s': captured - started, 'detection_s': inspected - captured,
               'positioning_s': finished - inspected, 'total_s': finished - started}
-    row = record_trial(studio, {'timing': timing, 'detection': detection,
+    row = record_trial(studio, {'timing': timing, 'detection': detection, 'bring_in': bring_in,
         'session': session, 'specimen': specimen, 'expected': 1, 'true_positive': min(1, detected),
         'surface_review': 'not_reviewed', 'condition': 'unknown', 'motion_outcome': outcome,
         'notes': ('auto quick run; detection auto-matched (not reviewed)' + (f'; {problem}' if problem else '') +
@@ -97,6 +101,37 @@ def run_once(studio, specimen=None, notes=''):
                else f'{specimen}: {outcome.replace("_", " ")}' + (f' - {problem}' if problem else ''))
     _set(studio, phase='done', last=last, message=message, stats=stats(studio, session))
     return last
+
+
+OUT_OF_VIEW = ('outside the validated camera ROI', 'touches image border')
+
+
+def bring_into_view(studio, specimen, step_mm=15.0, max_moves=4):
+    """A pad seen but partly outside the usable view is moved in before the run:
+    forward when it is before the stop line, in reverse when it is past it (if the
+    firmware can reverse). Each move is logged; gives up after max_moves."""
+    from .calibration import project
+    log = []
+    for attempt in range(max_moves):
+        error = str(studio.state.get('plan_error') or '')
+        if studio.plan or not studio.record or len(studio.record['objects']) != 1 or not any(k in error for k in OUT_OF_VIEW):
+            break
+        camera, stop = studio.config['camera'], studio.config['positioning']['stop_line']
+        box = studio.record['objects'][0]['detection_bbox_xyxy_px']
+        centre_s = project([[(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]], camera['homography_px_to_st_mm'])[0][0]
+        direction = 'forward' if centre_s < stop['s_mm'] else 'reverse'
+        if direction == 'reverse' and not getattr(studio.conveyor, 'can_reverse', False):
+            break
+        _set(studio, message=f'Bringing {specimen} into view ({direction}, move {attempt + 1})')
+        spec = studio.make_move(step_mm, studio.config['conveyor']['position_speed_mm_s'])
+        if direction == 'reverse':
+            spec = {**spec, 'direction': 'reverse'}
+        studio.move(spec)
+        studio.cancel.wait(studio.config.get('positioning', {}).get('settle_time_s', .15))
+        studio.inspect(studio._capture_for_position(time.monotonic()), 'camera_capture')
+        log.append({'move': attempt + 1, 'direction': direction, 'commanded_mm': spec['distance_mm'],
+                    'reason': error[:120], 'in_view_after': bool(studio.plan)})
+    return log
 
 
 def stats(studio, session):

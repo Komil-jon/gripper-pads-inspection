@@ -70,13 +70,15 @@ def _check_ready(studio):
         raise ValueError('Connect the camera and keep it streaming')
 
 
-def pulse_move(studio, pulses, rate=DEFAULT['rate'], accel=DEFAULT['accel']):
+def pulse_move(studio, pulses, rate=DEFAULT['rate'], accel=DEFAULT['accel'], direction='forward'):
     """Send an exact pulse count (no mm conversion), with Studio's stop and fault handling."""
     if type(pulses) is not int or not 1 <= pulses <= DEFAULT['max_pulses']:
         raise ValueError(f'Pulse count must be 1..{DEFAULT["max_pulses"]}')
     peak = min(rate, math.sqrt(pulses * accel))
     spec = {'pulses': pulses, 'rate_pulses_s': int(rate), 'acceleration_pulses_s2': int(accel),
             'ideal_duration_s': pulses / peak + peak / accel, 'purpose': 'belt_calibration'}
+    if direction == 'reverse':
+        spec['direction'] = 'reverse'
     studio.invalidate_plan()
     with studio.lock:
         studio.state['conveyor']['last_move'] = spec
@@ -141,6 +143,7 @@ def measure(studio, options=None):
     _set(studio, status='running', message='Measuring')
     if state['probe'] is None:
         start = where('before the first move')
+        _set(studio, start_s_mm=start['s_mm'])
         pulse_move(studio, o['probe_pulses'], o['rate'], o['accel'])
         end = where('after the first move')
         travel = end['s_mm'] - start['s_mm']
@@ -157,6 +160,9 @@ def measure(studio, options=None):
             return
         step = _state(studio)['queue'][0]
         before = where('before a move')
+        if not room(before, step['target_mm']) and getattr(studio.conveyor, 'can_reverse', False):
+            # Bring the board back by itself instead of asking for it to be moved.
+            before = return_board(studio, before, o, where)
         if not room(before, step['target_mm']):
             pause(f'The board is near the end of the view. Slide it back to the start of the view (keep it flat, '
                   f'fixed to the belt), then press Continue. {len(_state(studio)["samples"])} of '
@@ -197,7 +203,7 @@ def measure(studio, options=None):
                               auto_calibration=summary, ruler_checks=[])
     summary['speed_limits_applied'] = fit_speed_limits(config['conveyor'], config.get('scan'))
     studio.update_config(config, from_operation=True)
-    append_history(studio, 'belt', {**summary, 'samples': deepcopy(samples)})
+    append_history(studio, 'belt', {**summary, 'samples': deepcopy(samples), 'board_returns': deepcopy(_state(studio).get('returns', []))})
     _set(studio, status='done', pulses_per_mm=ppm, summary=summary,
          message=f'{ppm:.3f} pulses/mm from {len(samples)} camera-measured moves. Now do 2-3 ruler checks.')
     studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm; '
@@ -243,6 +249,30 @@ def append_history(studio, kind, entry):
     line = {'kind': kind, 'recorded_at': datetime.now(timezone.utc).isoformat(), **entry}
     with (studio.output / 'calibration_history.jsonl').open('a') as stream:
         stream.write(json.dumps(line, default=str) + '\n')
+
+
+def return_board(studio, position, o, where):
+    """Reverse the belt to carry the board back to where the run started, then take up
+    the belt slack with a short forward move that is not measured. Returns the board
+    position after the take-up (the next measured move starts from there)."""
+    rough = (_state(studio).get('probe') or {}).get('rough_pulses_per_mm') or studio.config['conveyor']['pulses_per_mm']
+    start = _state(studio).get('start_s_mm')
+    back_mm = position['s_mm'] - (start if start is not None else position['s_mm'] - 60)
+    takeup = max(1, round(3 * rough))  # 3 mm forward
+    pulses = round((back_mm + 3) * rough)
+    _set(studio, message=f'Board near the end of the view: reversing {back_mm:.0f} mm to the start')
+    while pulses > 0:
+        chunk = min(pulses, DEFAULT['max_pulses'])
+        pulse_move(studio, chunk, o['rate'], o['accel'], direction='reverse')
+        pulses -= chunk
+    pulse_move(studio, takeup, o['rate'], o['accel'])  # slack taken up in the forward direction
+    after = where('after reversing the board back')
+    with studio.lock:
+        _state(studio).setdefault('returns', []).append(
+            {'from_s_mm': position['s_mm'], 'to_s_mm': after['s_mm'], 'reversed_mm_estimate': back_mm + 3,
+             'takeup_pulses': takeup, 'at': datetime.now(timezone.utc).isoformat()})
+    studio.event('Board returned', f'Reversed about {back_mm + 3:.0f} mm and took up the slack; calibration continues')
+    return after
 
 
 def ruler_move(studio, distance_mm):

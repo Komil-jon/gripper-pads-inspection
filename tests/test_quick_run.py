@@ -65,6 +65,28 @@ class QuickRunTest(unittest.TestCase):
         self.assertAlmostEqual(stats['max_abs_mm'], 0.4)
         self.assertFalse((self.studio.output / 'trial-pending.json').exists())
 
+    def test_pad_partly_out_of_view_is_brought_in_and_logged(self):
+        s = self.studio
+        s.config['camera']['homography_px_to_st_mm'] = [[.1, 0, 0], [0, .1, 0], [0, 0, 1]]  # x px -> s mm
+        s.config['conveyor'].update(pulses_per_mm=40, position_speed_mm_s=10, acceleration_mm_s2=10, max_cycle_travel_mm=300)
+        inspect_calls = []
+        base_inspect = Studio.inspect.__get__(s)
+
+        def inspect(image, source='photo'):
+            base_inspect(image, source)
+            inspect_calls.append(1)
+            s.record['objects'][0]['detection_bbox_xyxy_px'] = [0, 100, 60, 200]  # at the upstream edge, s < 50
+            in_view = len(inspect_calls) >= 3  # in view after two moves
+            s.plan = {'fake_plan': True} if in_view else None
+            s.state['plan_error'] = None if in_view else 'Pad is outside the validated camera ROI'
+        s.inspect = inspect
+        last = quick_run.run_once(s, 'P07')
+        self.assertEqual(last['motion'], 'success')
+        row = next(r for r in __import__('gripper_station.evaluation', fromlist=['trials']).trials(s) if r['specimen'] == 'P07')
+        self.assertEqual([m['direction'] for m in row['bring_in']], ['forward', 'forward'])
+        self.assertTrue(row['bring_in'][-1]['in_view_after'])
+        self.assertEqual(len(s.conveyor.moves), 2)
+
     def test_failed_move_is_recorded_not_lost(self):
         def broken():
             raise ValueError('Pad is at or beyond the stop boundary')
