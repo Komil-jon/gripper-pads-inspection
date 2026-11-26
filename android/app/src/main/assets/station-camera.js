@@ -1,41 +1,62 @@
 'use strict';
 // Camera only: phone never receives conveyor control privileges.
+// One request at a time: ask Studio for a challenge, then answer it with a frame
+// presented after the challenge. Any failure clears the in-flight state and the
+// loop retries, so the stream never sticks at "Connecting…".
 window.stationStreaming = false;
-let stationPending = false, stationTimeout = null;
+let stationPending = false, stationTimeout = null, stationSent = 0, stationError = '';
+const stationStatus = text => { document.getElementById('stationStreamStatus').textContent = text; };
+function stationReset(message) {
+  clearTimeout(stationTimeout);
+  stationPending = false;
+  if (message) { stationError = message; stationStatus(message + ' Retrying…'); }
+}
 function stationSend(endpoint, body) {
   stationPending = true;
   clearTimeout(stationTimeout);
-  stationTimeout = setTimeout(() => { window.stationStreaming = false; stationPending = false; document.getElementById('stationStreamStatus').textContent = 'Connection timed out. Stop and reconnect in Studio before restarting.'; }, 7000);
+  stationTimeout = setTimeout(() => stationReset('Studio did not answer within 7 s. Check the Wi-Fi and the Studio address/token in Setup.'), 7000);
   window.AndroidCapture.stationRequest(endpoint, JSON.stringify(body));
 }
-window.nativeStation = async result => {
-  clearTimeout(stationTimeout); stationPending = false;
-  const status = document.getElementById('stationStreamStatus');
-  if (!window.stationStreaming) return;
-  if (result.error) { window.stationStreaming = false; status.textContent = result.error; return; }
-  if (result.challenge) {
-    stationPending = true;
-    const video = document.getElementById('video');
-    if (!video.srcObject || !video.requestVideoFrameCallback) { window.stationStreaming=false; status.textContent='Start camera preview first. This mode needs a WebView with fresh video-frame callbacks.'; return; }
-    const challenge = result.challenge;
-    // Wait for a newly presented camera frame AFTER the server challenge.
-    video.requestVideoFrameCallback(() => {
-      if (!window.stationStreaming) return;
-      try {
-        const image = frame(1280), settings = video.srcObject.getVideoTracks()[0].getSettings();
-        stationSend('frame', {challenge, image_base64:image.jpeg,
-          camera_id:[settings.deviceId||'rear',settings.width,settings.height,'portrait-1280'].join(':')});
-      } catch(error) { window.stationStreaming=false; status.textContent=error.message; }
-    });
-    stationTimeout=setTimeout(()=>{window.stationStreaming=false;status.textContent='No fresh camera frame. Restart preview and reconnect.';},3000);
-  } else {
-    status.textContent='Streaming to Studio. Keep this preview open and the phone fixed.';
+window.nativeStation = result => {
+  clearTimeout(stationTimeout);
+  if (!window.stationStreaming) { stationPending = false; return; }
+  if (result.error) return stationReset(result.error);
+  if (!result.challenge) {
+    stationPending = false; stationSent += 1; stationError = '';
+    stationStatus(`Streaming to Studio (${stationSent} frames). Keep this preview open and the phone fixed.`);
+    return;
   }
+  const video = document.getElementById('video');
+  if (!video.srcObject || !video.requestVideoFrameCallback) return stationReset('Camera preview is not running.');
+  const challenge = result.challenge;
+  // Wait for a newly presented camera frame AFTER the server challenge.
+  stationTimeout = setTimeout(() => stationReset('No fresh camera frame.'), 3000);
+  video.requestVideoFrameCallback(() => {
+    if (!window.stationStreaming) { stationPending = false; return; }
+    try {
+      const image = frame(1280), settings = video.srcObject.getVideoTracks()[0].getSettings();
+      stationSend('frame', {challenge, image_base64: image.jpeg,
+        camera_id: [settings.deviceId || 'rear', settings.width, settings.height, 'portrait-1280'].join(':')});
+    } catch (error) { stationReset(error.message); }
+  });
 };
+async function stationStart() {
+  const video = document.getElementById('video');
+  // Start the preview automatically: the stream needs live video frames.
+  if (!video.srcObject) { stationStatus('Starting camera preview…'); await startCamera(); }
+  if (!video.srcObject) { window.stationStreaming = false; return stationStatus('Camera did not start. Allow camera permission, then press the button again.'); }
+  if (!video.requestVideoFrameCallback) { window.stationStreaming = false; return stationStatus('Update Android System WebView (Play Store): it needs video-frame callbacks.'); }
+  stationSent = 0; stationError = '';
+  window.stationStreaming = true;
+  stationReset();
+  stationStatus('Connecting to Studio…');
+}
 document.getElementById('stationStreamToggle').onclick = () => {
   if (typeof window.AndroidCapture.stationRequest !== 'function') return show('Install the updated app for station streaming.');
-  window.stationStreaming=!window.stationStreaming;
-  document.getElementById('stationStreamStatus').textContent=window.stationStreaming?'Connecting…':'Stream stopped. Studio will reject stale frames.';
+  if (window.stationStreaming) { window.stationStreaming = false; stationReset(); return stationStatus('Stream stopped.'); }
+  stationStart();
 };
-setInterval(()=>{if(window.stationStreaming&&!stationPending)stationSend('next',{});},250);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){window.stationStreaming=false;clearTimeout(stationTimeout);}});
+setInterval(() => { if (window.stationStreaming && !stationPending) stationSend('next', {}); }, 250);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && window.stationStreaming) { window.stationStreaming = false; stationReset(); stationStatus('Stream stopped because the app was hidden. Press the button to restart.'); }
+});

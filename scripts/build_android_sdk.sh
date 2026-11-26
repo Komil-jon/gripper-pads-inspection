@@ -20,6 +20,8 @@ for tool in aapt2 d8 zipalign apksigner; do
   if [ ! -x "$build_tools/$tool" ]; then echo "Missing $build_tools/$tool; install build-tools;35.0.0"; exit 1; fi
 done
 if [ ! -f "$android_jar" ]; then echo 'Install platforms;android-35'; exit 1; fi
+version_code=$(sed -n "s/.*versionCode \([0-9]*\).*/\1/p" android/app/build.gradle | head -1)
+version_name=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" android/app/build.gradle | head -1)
 build_dir="$PWD/android/app/build/sdk-only-$variant"
 out_dir="$PWD/android/app/build/outputs/apk/$variant"
 mkdir -p "$build_dir/classes" "$build_dir/dex" "$out_dir"
@@ -34,7 +36,7 @@ PY
 javac -source 17 -target 17 -classpath "$android_jar" -d "$build_dir/classes" android/app/src/main/java/uk/ac/bham/grippercapture/*.java
 jar --create --file "$build_dir/classes.jar" -C "$build_dir/classes" .
 "$build_tools/d8" --lib "$android_jar" --min-api 26 --output "$build_dir/dex" "$build_dir/classes.jar"
-"$build_tools/aapt2" link -o "$build_dir/base.apk" --manifest "$build_dir/AndroidManifest.xml" -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code 8 --version-name 0.5.1 -A android/app/src/main/assets
+"$build_tools/aapt2" link -o "$build_dir/base.apk" --manifest "$build_dir/AndroidManifest.xml" -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code "$version_code" --version-name "$version_name" -A android/app/src/main/assets
 python3 - "$build_dir" <<'PY'
 import sys,zipfile
 from pathlib import Path
