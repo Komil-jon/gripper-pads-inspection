@@ -104,6 +104,8 @@ function render(){
   $("arduino-connect").hidden=!hw;$("connect-arduino").disabled=busy;$("serial-port").disabled=busy||s.conveyor.connected;
   text("connect-arduino",s.conveyor.connected?"Disconnect Arduino":"Connect Arduino");
   $("move").disabled=busy||(hw&&(!s.conveyor.connected||c.conveyor.calibrated!==true));
+  $("move-reverse").disabled=$("move").disabled||(hw&&!s.conveyor.can_reverse);
+  $("move-reverse").title=hw&&s.conveyor.connected&&!s.conveyor.can_reverse?"This Arduino firmware cannot reverse; upload firmware/conveyor/conveyor.ino":"Run the belt backwards by this distance";
   $("distance").max=c.conveyor.max_cycle_travel_mm;$("speed").max=c.conveyor.position_speed_mm_s;
   text("belt-travel",s.conveyor.position_known?`${fmt(s.conveyor.position_mm)} mm simulated travel`:"Belt position unmeasured");
   text("control-note",hw?"Bounded firmware required. Stop ends pulses; motor power stays on.":"Simulation does not send hardware commands.");
@@ -184,6 +186,7 @@ $("import-scan").addEventListener("click",()=>$("scan-file").click());$("scan-fi
 $("connect-arduino").addEventListener("click",()=>state.station?.conveyor.connected?action("/api/conveyor/disconnect"):action("/api/conveyor/connect",{port:$("serial-port").value}));
 $("devices").addEventListener("toggle",()=>{if($("devices").open)refreshPorts();});
 $("move").addEventListener("click",()=>action("/api/conveyor/move",{distance_mm:Number($("distance").value),speed_mm_s:Number($("speed").value)}));
+$("move-reverse").addEventListener("click",()=>action("/api/conveyor/move",{distance_mm:Number($("distance").value),speed_mm_s:Number($("speed").value),direction:"reverse"}));
 $("position-pad").addEventListener("click",()=>action("/api/position"));$("run-cycle").addEventListener("click",()=>action("/api/cycle"));
 $("export-run").addEventListener("click",()=>{if(state.station?.run_id)location.assign(`/api/runs/${state.station.run_id}/bundle.zip`);});
 document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{state.layer=b.dataset.layer;document.querySelectorAll("[data-layer]").forEach(n=>n.classList.toggle("selected",n===b));updateFrame();}));

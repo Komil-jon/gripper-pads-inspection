@@ -239,3 +239,6 @@ textarea { width: 100%; min-height: 300px; resize: vertical; margin-top: 10px; f
 #quick-stats strong { font-size: 19px; display: block; }
 .model-picker { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--faint); margin: 0; }
 .model-picker select { width: auto; min-width: 150px; padding: 5px 8px; font-size: 12px; }
+.move-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.move-row .button { width: 100%; justify-content: center; }
+.icon.flip { transform: scaleX(-1); }

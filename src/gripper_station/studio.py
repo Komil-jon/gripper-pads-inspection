@@ -560,7 +560,8 @@ class Studio:
         finally:
             _CONNECTING.release()
         with self.lock:
-            self.state["conveyor"].update(connected=True, port=port, position_known=False, position_mm=None)
+            self.state["conveyor"].update(connected=True, port=port, position_known=False, position_mm=None,
+                                          can_reverse=bool(getattr(self.conveyor, "can_reverse", False)))
         self.event("Arduino connected", "Bounded-move firmware handshake verified; absolute belt position is unknown.")
 
     @staticmethod
@@ -586,7 +587,8 @@ class Studio:
         with self.lock:
             self.state["conveyor"]["last_move"] = spec
             self.state["camera"]["live_detection"] = False
-        self.event("Conveyor move started", f"{spec['distance_mm']:.2f} mm at {spec['speed_mm_s']:.2f} mm/s" + (" · simulated" if not hardware else ""))
+        self.event("Conveyor move started", f"{spec['distance_mm']:.2f} mm" + (" in reverse" if spec.get("direction") == "reverse" else "") +
+                   f" at {spec['speed_mm_s']:.2f} mm/s" + (" · simulated" if not hardware else ""))
         if hardware:
             try:
                 receipt = self.conveyor.move(spec, stop_event=self.cancel, on_progress=self._progress)

@@ -281,6 +281,10 @@ def make_handler(studio):
                     return self.respond(200, belt_calibration.ruler_record(studio, payload.get('measured_mm')))
                 elif path == "/api/conveyor/move":
                     spec = studio.make_move(payload["distance_mm"], payload["speed_mm_s"])
+                    if payload.get("direction") == "reverse":
+                        if studio.state["mode"] == "hardware" and not getattr(studio.conveyor, "can_reverse", False):
+                            raise ValueError("This Arduino firmware cannot reverse; upload firmware/conveyor/conveyor.ino")
+                        spec = {**spec, "direction": "reverse"}
                     studio.submit("moving", lambda: studio.move(spec))
                 elif path == "/api/position":
                     studio.submit("positioning", studio.position)
