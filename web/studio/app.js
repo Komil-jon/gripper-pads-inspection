@@ -105,7 +105,10 @@ function render(){
   text("connect-arduino",s.conveyor.connected?"Disconnect Arduino":"Connect Arduino");
   $("move").disabled=busy||(hw&&(!s.conveyor.connected||c.conveyor.calibrated!==true));
   $("move-reverse").disabled=$("move").disabled||(hw&&!s.conveyor.can_reverse);
-  $("move-reverse").title=hw&&s.conveyor.connected&&!s.conveyor.can_reverse?"This Arduino firmware cannot reverse; upload firmware/conveyor/conveyor.ino":"Run the belt backwards by this distance";
+  // An older Studio server does not report can_reverse and would ignore the direction (moving forward): keep it off.
+  const oldServer=hw&&s.conveyor.connected&&s.conveyor.can_reverse===undefined;
+  $("move-reverse").title=oldServer?"Restart Studio to enable Reverse":hw&&s.conveyor.connected&&!s.conveyor.can_reverse?"This Arduino firmware cannot reverse; upload firmware/conveyor/conveyor.ino":"Run the belt backwards by this distance";
+  $("move-reverse").innerHTML=oldServer?'Restart Studio for Reverse':'<svg class="icon flip"><use href="/vendor/fontawesome/icons.svg#arrow-right"/></svg> Reverse';
   $("distance").max=c.conveyor.max_cycle_travel_mm;$("speed").max=c.conveyor.position_speed_mm_s;
   text("belt-travel",s.conveyor.position_known?`${fmt(s.conveyor.position_mm)} mm simulated travel`:"Belt position unmeasured");
   text("control-note",hw?"Bounded firmware required. Stop ends pulses; motor power stays on.":"Simulation does not send hardware commands.");
