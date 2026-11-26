@@ -1,0 +1,299 @@
+{
+ "session": "CV comparison, station belt, 26 Nov 2026",
+ "source": "phone camera app, 12 MP, ~16:52-16:58 local",
+ "note": "Order and content from the operator: photos 1-21 as the capture list; 24-26 non-pad objects; 22-23 withheld",
+ "photos": [
+  {
+   "photo": 1,
+   "content": "P02 (PLA), centre",
+   "pads": 1,
+   "pad_ids": [
+    "P02"
+   ],
+   "materials": [
+    "PLA"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 2,
+   "content": "P04 (PLA), rotated about 45 deg",
+   "pads": 1,
+   "pad_ids": [
+    "P04"
+   ],
+   "materials": [
+    "PLA"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 3,
+   "content": "P08 (PLA), near the side",
+   "pads": 1,
+   "pad_ids": [
+    "P08"
+   ],
+   "materials": [
+    "PLA"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 4,
+   "content": "G03 (Grey resin), centre",
+   "pads": 1,
+   "pad_ids": [
+    "G03"
+   ],
+   "materials": [
+    "Grey resin"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 5,
+   "content": "G05 (Grey resin), rotated about 45 deg",
+   "pads": 1,
+   "pad_ids": [
+    "G05"
+   ],
+   "materials": [
+    "Grey resin"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 6,
+   "content": "G07 (Grey resin), near the side",
+   "pads": 1,
+   "pad_ids": [
+    "G07"
+   ],
+   "materials": [
+    "Grey resin"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 7,
+   "content": "G09 (Grey resin), centre",
+   "pads": 1,
+   "pad_ids": [
+    "G09"
+   ],
+   "materials": [
+    "Grey resin"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 8,
+   "content": "A01 (Flexible 80A), scratched",
+   "pads": 1,
+   "pad_ids": [
+    "A01"
+   ],
+   "materials": [
+    "Flexible 80A"
+   ],
+   "condition": "damaged"
+  },
+  {
+   "photo": 9,
+   "content": "A02 (Flexible 80A), scratched",
+   "pads": 1,
+   "pad_ids": [
+    "A02"
+   ],
+   "materials": [
+    "Flexible 80A"
+   ],
+   "condition": "damaged"
+  },
+  {
+   "photo": 10,
+   "content": "A03 (Flexible 80A), scratched",
+   "pads": 1,
+   "pad_ids": [
+    "A03"
+   ],
+   "materials": [
+    "Flexible 80A"
+   ],
+   "condition": "damaged"
+  },
+  {
+   "photo": 11,
+   "content": "A04 (Flexible 80A), centre",
+   "pads": 1,
+   "pad_ids": [
+    "A04"
+   ],
+   "materials": [
+    "Flexible 80A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 12,
+   "content": "A07 (Flexible 80A), rotated about 45 deg",
+   "pads": 1,
+   "pad_ids": [
+    "A07"
+   ],
+   "materials": [
+    "Flexible 80A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 13,
+   "content": "B02 (Flexible 50A), centre",
+   "pads": 1,
+   "pad_ids": [
+    "B02"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 14,
+   "content": "B04 (Flexible 50A), rotated about 45 deg",
+   "pads": 1,
+   "pad_ids": [
+    "B04"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 15,
+   "content": "B06 (Flexible 50A), near the side",
+   "pads": 1,
+   "pad_ids": [
+    "B06"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 16,
+   "content": "B08 (Flexible 50A), centre",
+   "pads": 1,
+   "pad_ids": [
+    "B08"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 17,
+   "content": "B10 (Flexible 50A), near the side",
+   "pads": 1,
+   "pad_ids": [
+    "B10"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 18,
+   "content": "B01 (Flexible 50A), centre",
+   "pads": 1,
+   "pad_ids": [
+    "B01"
+   ],
+   "materials": [
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 19,
+   "content": "P01 (PLA) + G02 (Grey resin)",
+   "pads": 2,
+   "pad_ids": [
+    "P01",
+    "G02"
+   ],
+   "materials": [
+    "PLA",
+    "Grey resin"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 20,
+   "content": "A05 (Flexible 80A) + B03 (Flexible 50A)",
+   "pads": 2,
+   "pad_ids": [
+    "A05",
+    "B03"
+   ],
+   "materials": [
+    "Flexible 80A",
+    "Flexible 50A"
+   ],
+   "condition": "intact"
+  },
+  {
+   "photo": 21,
+   "content": "empty belt",
+   "pads": 0,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "none"
+  },
+  {
+   "photo": 22,
+   "content": "unknown (operator withheld: models decide)",
+   "pads": null,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "unknown"
+  },
+  {
+   "photo": 23,
+   "content": "unknown (operator withheld: models decide)",
+   "pads": null,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "unknown"
+  },
+  {
+   "photo": 24,
+   "content": "non-pad object",
+   "pads": 0,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "none"
+  },
+  {
+   "photo": 25,
+   "content": "non-pad object",
+   "pads": 0,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "none"
+  },
+  {
+   "photo": 26,
+   "content": "non-pad object",
+   "pads": 0,
+   "pad_ids": [],
+   "materials": [],
+   "condition": "none"
+  }
+ ]
+}

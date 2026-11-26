@@ -1,0 +1,105 @@
+photo,file,content,expected_pads,condition,version,detections,scores,body_area_px,contact_area_px,damage_status,damage_score,damage_threshold,seconds
+1,01_20261126_165256.jpg,"P02 (PLA), centre",1,intact,synthetic_baseline,1,0.970,143483,136101,within_normal,2.325,2.961,0.373
+2,02_20261126_165318.jpg,"P04 (PLA), rotated about 45 deg",1,intact,synthetic_baseline,1,0.964,69952,59628,within_normal,2.399,2.961,0.514
+3,03_20261126_165335.jpg,"P08 (PLA), near the side",1,intact,synthetic_baseline,2,0.964;0.639,66979;12290,64293;10889,within_normal;within_normal,2.489;2.827,2.961,0.694
+4,04_20261126_165349.jpg,"G03 (Grey resin), centre",1,intact,synthetic_baseline,2,0.969;0.505,133070;0,109080;0,within_normal;not_scored,2.629;,2.961,0.498
+5,05_20261126_165400.jpg,"G05 (Grey resin), rotated about 45 deg",1,intact,synthetic_baseline,2,0.966;0.623,70353;11256,59519;10110,within_normal;within_normal,2.471;2.726,2.961,0.745
+6,06_20261126_165413.jpg,"G07 (Grey resin), near the side",1,intact,synthetic_baseline,1,0.938,72245,52933,within_normal,2.898,2.961,0.375
+7,07_20261126_165443.jpg,"G09 (Grey resin), centre",1,intact,synthetic_baseline,1,0.936,84608,32917,within_normal,2.319,2.961,0.407
+8,08_20261126_165501.jpg,"A01 (Flexible 80A), scratched",1,damaged,synthetic_baseline,1,0.958,141947,134230,flagged,3.048,2.961,0.433
+9,09_20261126_165507.jpg,"A02 (Flexible 80A), scratched",1,damaged,synthetic_baseline,2,0.974;0.531,132738;10651,118366;10234,flagged;within_normal,3.122;2.817,2.961,0.759
+10,10_20261126_165513.jpg,"A03 (Flexible 80A), scratched",1,damaged,synthetic_baseline,2,0.967;0.549,127438;10730,114794;9979,within_normal;within_normal,2.851;2.757,2.961,0.73
+11,11_20261126_165531.jpg,"A04 (Flexible 80A), centre",1,intact,synthetic_baseline,1,0.953,66863,52049,within_normal,2.430,2.961,0.394
+12,12_20261126_165545.jpg,"A07 (Flexible 80A), rotated about 45 deg",1,intact,synthetic_baseline,1,0.967,71407,62891,within_normal,2.436,2.961,0.376
+13,13_20261126_165611.jpg,"B02 (Flexible 50A), centre",1,intact,synthetic_baseline,2,0.913;0.766,60816;13954,38124;12184,within_normal;within_normal,2.783;2.760,2.961,0.712
+14,14_20261126_165617.jpg,"B04 (Flexible 50A), rotated about 45 deg",1,intact,synthetic_baseline,2,0.954;0.785,61585;13683,25331;12573,within_normal;within_normal,2.839;2.922,2.961,0.711
+15,15_20261126_165625.jpg,"B06 (Flexible 50A), near the side",1,intact,synthetic_baseline,1,0.809,13537,12677,within_normal,2.921,2.961,0.389
+16,16_20261126_165652.jpg,"B08 (Flexible 50A), centre",1,intact,synthetic_baseline,2,0.715;0.697,14543;0,12737;0,within_normal;not_scored,2.701;,2.961,0.506
+17,17_20261126_165657.jpg,"B10 (Flexible 50A), near the side",1,intact,synthetic_baseline,2,0.803;0.693,13715;0,12482;0,within_normal;not_scored,2.819;,2.961,0.519
+18,18_20261126_165714.jpg,"B01 (Flexible 50A), centre",1,intact,synthetic_baseline,2,0.740;0.578,16332;22109,12171;11789,within_normal;within_normal,2.646;2.755,2.961,0.675
+19,19_20261126_165731.jpg,P01 (PLA) + G02 (Grey resin),2,intact,synthetic_baseline,3,0.972;0.972;0.627,140733;133006;13414,135333;126459;12276,within_normal;within_normal;within_normal,2.377;2.110;2.908,2.961,0.996
+20,20_20261126_165801.jpg,A05 (Flexible 80A) + B03 (Flexible 50A),2,intact,synthetic_baseline,2,0.950;0.707,69667;12893,66466;12343,within_normal;within_normal,2.189;2.788,2.961,0.685
+21,21_20261126_165808.jpg,empty belt,0,none,synthetic_baseline,0,,,,,,,0.062
+22,22_20261126_165827.jpg,unknown (operator withheld: models decide),,unknown,synthetic_baseline,1,0.521,12920,12023,within_normal,2.785,2.961,0.347
+23,23_20261126_165830.jpg,unknown (operator withheld: models decide),,unknown,synthetic_baseline,3,0.876;0.615;0.518,52423;1237;12859,47995;109;11891,flagged;within_normal;within_normal,3.080;2.940;2.715,2.961,1.145
+24,24_20261126_165847.jpg,non-pad object,0,none,synthetic_baseline,2,0.694;0.502,9998;12537,7263;11708,within_normal;within_normal,2.530;2.860,2.961,0.71
+25,25_20261126_165850.jpg,non-pad object,0,none,synthetic_baseline,1,0.577,17831,15433,within_normal,2.849,2.961,0.34
+26,26_20261126_165854.jpg,non-pad object,0,none,synthetic_baseline,1,0.670,14980,12220,within_normal,2.689,2.961,0.367
+1,01_20261126_165256.jpg,"P02 (PLA), centre",1,intact,reviewed_v2,1,0.963,142170,137674,within_normal,2.460,2.815,0.362
+2,02_20261126_165318.jpg,"P04 (PLA), rotated about 45 deg",1,intact,reviewed_v2,1,0.960,70489,59448,within_normal,2.696,2.815,0.326
+3,03_20261126_165335.jpg,"P08 (PLA), near the side",1,intact,reviewed_v2,1,0.935,66275,64936,within_normal,2.764,2.815,0.324
+4,04_20261126_165349.jpg,"G03 (Grey resin), centre",1,intact,reviewed_v2,1,0.973,132821,124926,within_normal,2.336,2.815,0.356
+5,05_20261126_165400.jpg,"G05 (Grey resin), rotated about 45 deg",1,intact,reviewed_v2,1,0.945,70382,60039,within_normal,2.411,2.815,0.307
+6,06_20261126_165413.jpg,"G07 (Grey resin), near the side",1,intact,reviewed_v2,1,0.939,71222,53035,within_normal,2.598,2.815,0.314
+7,07_20261126_165443.jpg,"G09 (Grey resin), centre",1,intact,reviewed_v2,1,0.942,78935,28370,within_normal,2.568,2.815,0.31
+8,08_20261126_165501.jpg,"A01 (Flexible 80A), scratched",1,damaged,reviewed_v2,1,0.936,137661,135570,flagged,3.162,2.815,0.406
+9,09_20261126_165507.jpg,"A02 (Flexible 80A), scratched",1,damaged,reviewed_v2,1,0.974,132424,119761,flagged,3.116,2.815,0.404
+10,10_20261126_165513.jpg,"A03 (Flexible 80A), scratched",1,damaged,reviewed_v2,1,0.949,127180,116179,flagged,3.039,2.815,0.362
+11,11_20261126_165531.jpg,"A04 (Flexible 80A), centre",1,intact,reviewed_v2,1,0.959,67114,52898,within_normal,2.723,2.815,0.352
+12,12_20261126_165545.jpg,"A07 (Flexible 80A), rotated about 45 deg",1,intact,reviewed_v2,1,0.964,70063,62985,within_normal,2.746,2.815,0.36
+13,13_20261126_165611.jpg,"B02 (Flexible 50A), centre",1,intact,reviewed_v2,0,,,,,,,0.068
+14,14_20261126_165617.jpg,"B04 (Flexible 50A), rotated about 45 deg",1,intact,reviewed_v2,1,0.788,6886,630,flagged,3.242,2.815,0.409
+15,15_20261126_165625.jpg,"B06 (Flexible 50A), near the side",1,intact,reviewed_v2,0,,,,,,,0.066
+16,16_20261126_165652.jpg,"B08 (Flexible 50A), centre",1,intact,reviewed_v2,1,0.635,14449,12806,within_normal,2.805,2.815,0.311
+17,17_20261126_165657.jpg,"B10 (Flexible 50A), near the side",1,intact,reviewed_v2,1,0.822,0,0,not_scored,,,0.189
+18,18_20261126_165714.jpg,"B01 (Flexible 50A), centre",1,intact,reviewed_v2,0,,,,,,,0.062
+19,19_20261126_165731.jpg,P01 (PLA) + G02 (Grey resin),2,intact,reviewed_v2,2,0.969;0.965,130888;139538,127602;136997,within_normal;within_normal,2.241;2.755,2.815,0.594
+20,20_20261126_165801.jpg,A05 (Flexible 80A) + B03 (Flexible 50A),2,intact,reviewed_v2,2,0.950;0.500,67977;13226,67136;12344,flagged;flagged,2.851;2.861,2.815,0.625
+21,21_20261126_165808.jpg,empty belt,0,none,reviewed_v2,0,,,,,,,0.068
+22,22_20261126_165827.jpg,unknown (operator withheld: models decide),,unknown,reviewed_v2,0,,,,,,,0.058
+23,23_20261126_165830.jpg,unknown (operator withheld: models decide),,unknown,reviewed_v2,1,0.771,52573,48787,flagged,3.323,2.815,0.402
+24,24_20261126_165847.jpg,non-pad object,0,none,reviewed_v2,0,,,,,,,0.057
+25,25_20261126_165850.jpg,non-pad object,0,none,reviewed_v2,0,,,,,,,0.052
+26,26_20261126_165854.jpg,non-pad object,0,none,reviewed_v2,0,,,,,,,0.056
+1,01_20261126_165256.jpg,"P02 (PLA), centre",1,intact,v3,1,0.950,142119,137446,within_normal,2.179,2.868,0.364
+2,02_20261126_165318.jpg,"P04 (PLA), rotated about 45 deg",1,intact,v3,1,0.948,70386,59384,within_normal,2.451,2.868,0.412
+3,03_20261126_165335.jpg,"P08 (PLA), near the side",1,intact,v3,1,0.934,66176,65228,within_normal,2.661,2.868,0.318
+4,04_20261126_165349.jpg,"G03 (Grey resin), centre",1,intact,v3,1,0.972,131360,123625,within_normal,2.426,2.868,0.35
+5,05_20261126_165400.jpg,"G05 (Grey resin), rotated about 45 deg",1,intact,v3,1,0.907,67535,59778,within_normal,2.355,2.868,0.371
+6,06_20261126_165413.jpg,"G07 (Grey resin), near the side",1,intact,v3,1,0.918,69097,52835,within_normal,2.422,2.868,0.323
+7,07_20261126_165443.jpg,"G09 (Grey resin), centre",1,intact,v3,1,0.948,74336,15944,within_normal,2.438,2.868,0.36
+8,08_20261126_165501.jpg,"A01 (Flexible 80A), scratched",1,damaged,v3,1,0.938,137444,135606,flagged,3.119,2.868,0.402
+9,09_20261126_165507.jpg,"A02 (Flexible 80A), scratched",1,damaged,v3,1,0.971,132471,120472,flagged,3.202,2.868,0.406
+10,10_20261126_165513.jpg,"A03 (Flexible 80A), scratched",1,damaged,v3,1,0.960,127035,116583,flagged,2.980,2.868,0.367
+11,11_20261126_165531.jpg,"A04 (Flexible 80A), centre",1,intact,v3,1,0.946,66303,51290,within_normal,2.625,2.868,0.353
+12,12_20261126_165545.jpg,"A07 (Flexible 80A), rotated about 45 deg",1,intact,v3,1,0.962,69606,62708,within_normal,2.474,2.868,0.354
+13,13_20261126_165611.jpg,"B02 (Flexible 50A), centre",1,intact,v3,1,0.973,137325,74670,within_normal,2.538,2.868,0.358
+14,14_20261126_165617.jpg,"B04 (Flexible 50A), rotated about 45 deg",1,intact,v3,1,0.916,66334,59034,within_normal,2.684,2.868,0.35
+15,15_20261126_165625.jpg,"B06 (Flexible 50A), near the side",1,intact,v3,0,,,,,,,0.058
+16,16_20261126_165652.jpg,"B08 (Flexible 50A), centre",1,intact,v3,1,0.800,65458,59978,flagged,3.053,2.868,0.396
+17,17_20261126_165657.jpg,"B10 (Flexible 50A), near the side",1,intact,v3,1,0.943,85594,58552,within_normal,2.837,2.868,0.358
+18,18_20261126_165714.jpg,"B01 (Flexible 50A), centre",1,intact,v3,0,,,,,,,0.057
+19,19_20261126_165731.jpg,P01 (PLA) + G02 (Grey resin),2,intact,v3,2,0.976;0.963,127912;139764,126146;137548,within_normal;within_normal,2.186;2.372,2.868,0.623
+20,20_20261126_165801.jpg,A05 (Flexible 80A) + B03 (Flexible 50A),2,intact,v3,2,0.929;0.808,67902;132393,67151;103221,within_normal;flagged,2.531;3.200,2.868,0.721
+21,21_20261126_165808.jpg,empty belt,0,none,v3,0,,,,,,,0.06
+22,22_20261126_165827.jpg,unknown (operator withheld: models decide),,unknown,v3,0,,,,,,,0.052
+23,23_20261126_165830.jpg,unknown (operator withheld: models decide),,unknown,v3,0,,,,,,,0.053
+24,24_20261126_165847.jpg,non-pad object,0,none,v3,0,,,,,,,0.051
+25,25_20261126_165850.jpg,non-pad object,0,none,v3,0,,,,,,,0.054
+26,26_20261126_165854.jpg,non-pad object,0,none,v3,0,,,,,,,0.06
+1,01_20261126_165256.jpg,"P02 (PLA), centre",1,intact,v4,1,0.962,141513,134415,within_normal,1.805,2.719,0.4
+2,02_20261126_165318.jpg,"P04 (PLA), rotated about 45 deg",1,intact,v4,1,0.948,70378,58927,within_normal,2.350,2.719,0.354
+3,03_20261126_165335.jpg,"P08 (PLA), near the side",1,intact,v4,1,0.947,66167,65126,within_normal,2.181,2.719,0.353
+4,04_20261126_165349.jpg,"G03 (Grey resin), centre",1,intact,v4,1,0.969,131041,125285,within_normal,2.299,2.719,0.369
+5,05_20261126_165400.jpg,"G05 (Grey resin), rotated about 45 deg",1,intact,v4,1,0.933,64160,59730,within_normal,2.134,2.719,0.364
+6,06_20261126_165413.jpg,"G07 (Grey resin), near the side",1,intact,v4,1,0.935,68514,52887,within_normal,2.486,2.719,0.321
+7,07_20261126_165443.jpg,"G09 (Grey resin), centre",1,intact,v4,1,0.947,73255,9699,within_normal,2.131,2.719,0.351
+8,08_20261126_165501.jpg,"A01 (Flexible 80A), scratched",1,damaged,v4,1,0.958,136950,135315,flagged,2.726,2.719,0.364
+9,09_20261126_165507.jpg,"A02 (Flexible 80A), scratched",1,damaged,v4,1,0.972,131447,117941,flagged,2.988,2.719,0.409
+10,10_20261126_165513.jpg,"A03 (Flexible 80A), scratched",1,damaged,v4,1,0.966,126886,116311,within_normal,2.678,2.719,0.338
+11,11_20261126_165531.jpg,"A04 (Flexible 80A), centre",1,intact,v4,1,0.952,66249,49634,within_normal,2.336,2.719,0.35
+12,12_20261126_165545.jpg,"A07 (Flexible 80A), rotated about 45 deg",1,intact,v4,1,0.965,68950,62068,within_normal,2.315,2.719,0.371
+13,13_20261126_165611.jpg,"B02 (Flexible 50A), centre",1,intact,v4,1,0.978,137345,131407,within_normal,2.352,2.719,0.368
+14,14_20261126_165617.jpg,"B04 (Flexible 50A), rotated about 45 deg",1,intact,v4,1,0.952,66185,59116,within_normal,2.477,2.719,0.365
+15,15_20261126_165625.jpg,"B06 (Flexible 50A), near the side",1,intact,v4,1,0.862,69597,67089,flagged,2.946,2.719,0.414
+16,16_20261126_165652.jpg,"B08 (Flexible 50A), centre",1,intact,v4,1,0.832,65587,63561,flagged,2.815,2.719,0.403
+17,17_20261126_165657.jpg,"B10 (Flexible 50A), near the side",1,intact,v4,1,0.955,84686,42262,within_normal,2.418,2.719,0.358
+18,18_20261126_165714.jpg,"B01 (Flexible 50A), centre",1,intact,v4,0,,,,,,,0.054
+19,19_20261126_165731.jpg,P01 (PLA) + G02 (Grey resin),2,intact,v4,2,0.970;0.962,127430;139316,126160;137041,within_normal;within_normal,2.070;2.188,2.719,0.625
+20,20_20261126_165801.jpg,A05 (Flexible 80A) + B03 (Flexible 50A),2,intact,v4,2,0.943;0.887,67911;131887,67140;109687,within_normal;flagged,1.953;3.036,2.719,0.659
+21,21_20261126_165808.jpg,empty belt,0,none,v4,0,,,,,,,0.062
+22,22_20261126_165827.jpg,unknown (operator withheld: models decide),,unknown,v4,0,,,,,,,0.056
+23,23_20261126_165830.jpg,unknown (operator withheld: models decide),,unknown,v4,0,,,,,,,0.053
+24,24_20261126_165847.jpg,non-pad object,0,none,v4,0,,,,,,,0.058
+25,25_20261126_165850.jpg,non-pad object,0,none,v4,0,,,,,,,0.051
+26,26_20261126_165854.jpg,non-pad object,0,none,v4,0,,,,,,,0.056
