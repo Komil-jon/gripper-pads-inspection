@@ -22,6 +22,13 @@ sys.path.insert(0, str(ROOT / "src"))
 from gripper_station.planning import plan_scan  # noqa: E402
 
 MATERIALS = {"P": "PLA", "G": "Grey resin", "A": "Flexible 80A", "B": "Flexible 50A"}
+# Operator corrections to the typed pad name (trial id -> pad), stated by the operator.
+RELABEL = {"745ba84107842527": ("B05", "typed as B01; operator: this was B05"),
+           "43806bf6c7ce4b50": ("B05", "typed as B01; operator: this was B05")}
+# Studio versions in use (UTC start times of the Studio process / commits).
+PHASES = [("13:38", "approach margin 4% + learnt gain, reverse back-off"),
+          ("13:29", "approach margin 4% + learnt gain, forward only"),
+          ("00:00", "original: fixed 5 mm approach margin, forward only")]
 
 
 def final_position(run_folder, config):
@@ -69,7 +76,11 @@ def main():
             result = "past target, before the line" if final < clearance else "past the stop line"
         else:
             result = "short of target"
-        out.append({"time_utc": r["created_at"][11:19], "pad": r["specimen"], "material": MATERIALS.get(r["specimen"][:1], ""),
+        pad, relabel_note = RELABEL.get(r["trial_id"], (r["specimen"], ""))
+        phase = next(label for start, label in PHASES if r["created_at"][11:16] >= start)
+        reverses = sum(st.get("kind") == "reverse" for st in position.get("steps") or [])
+        out.append({"time_utc": r["created_at"][11:19], "pad": pad, "label_note": relabel_note, "software": phase,
+                    "moves": len(position.get("steps") or []), "reverses": reverses, "material": MATERIALS.get(pad[:1], ""),
                     "studio_outcome": r["motion_outcome"], "final_position_mm": None if final is None else round(final, 3),
                     "past_stop_line_mm": None if final is None else round(final - clearance, 3),
                     "live_camera_error_mm": None if live is None else round(live, 3), "result": result,
@@ -79,9 +90,43 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(out[0]))
         writer.writeheader()
         writer.writerows(out)
+    write_summary(out, args.output, clearance, tolerance, max(differences) if differences else None)
     print(f"{len(out)} runs; re-measured vs live on {len(differences)} completed runs: max difference "
           f"{max(differences):.4f} mm" if differences else "no completed runs to validate against")
     return out
+
+
+def write_summary(out, folder, clearance, tolerance, max_difference):
+    import statistics
+    per, runs = {}, {}
+    for row in out:
+        runs[row["pad"]] = runs.get(row["pad"], 0) + 1
+        if row["final_position_mm"] is not None and row["final_position_mm"] > -50:
+            per[row["pad"]] = row  # last run in which the belt moved and the pad was measured
+    pads = sorted(per, key=lambda p: ("PGAB".index(p[0]) if p[0] in "PGAB" else 9, p))
+    final = [per[p]["final_position_mm"] for p in pads]
+    lines = ["# Camera-guided positioning, station session 26 November 2026", "",
+             f"Final position of each pad, re-measured from the camera frame after its last move "
+             f"(`scripts/station/recover_final_positions.py`; equal to Studio's live value on every completed run, "
+             f"largest difference {max_difference:.3f} mm). Position is relative to the stop target, {clearance:.1f} mm "
+             f"before the marked stop line: + past the target, - short of it; tolerance ±{tolerance:.1f} mm. "
+             "One row per pad: its last run in which the belt moved. Every run (refused, unmoved, repeated) is in "
+             "`all_runs.csv`.", "",
+             "| Pad | Material | Final vs target (mm) | Before the stop line by (mm) | Result | Moves logged (reverse) | Runs | Software | Ruler (mm) |",
+             "| --- | --- | ---: | ---: | --- | --- | ---: | --- | --- |"]
+    for p in pads:
+        r = per[p]
+        lines.append(f"| {p} | {r['material']} | {r['final_position_mm']:+.2f} | {clearance - r['final_position_mm']:.2f} | "
+                     f"{r['result']} | {r['moves']} ({r['reverses']}) | {runs[p]} | {r['software']} | |")
+    within = sum(abs(v) <= tolerance for v in final)
+    before = sum(v < clearance for v in final)
+    lines += ["", f"{len(pads)} pads: {within} within ±{tolerance:.1f} mm of the target, {before} stopped before the stop line. "
+              f"Final position mean {statistics.mean(final):+.2f} mm, SD {statistics.stdev(final):.2f} mm, "
+              f"range {min(final):+.2f} to {max(final):+.2f} mm.", ""]
+    notes = sorted({(r["pad"], r["label_note"]) for r in out if r["label_note"]})
+    if notes:
+        lines += ["Label corrections: " + "; ".join(f"{pad}: {note}" for pad, note in notes) + "."]
+    (folder / "SUMMARY.md").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

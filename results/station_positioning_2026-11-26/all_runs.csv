@@ -1,34 +1,38 @@
-time_utc,pad,material,studio_outcome,final_position_mm,past_stop_line_mm,live_camera_error_mm,result,studio_reason,trial_id,run_id
-12:50:26,P01,PLA,failed,-257.108,-259.108,,belt did not move (Conveyor did not acknowledge move within one second),Conveyor did not acknowledge move within one second,010125075a75594b,238b6545d3e60705
-12:51:39,P01,PLA,failed,0.719,-1.281,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,ae34e451d148e50c,3da2634246711f4a
-12:54:46,P02,PLA,failed,0.588,-1.412,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,b24f56d001676f91,bab33a45ba77f7bd
-12:56:10,P03,PLA,success,0.314,-1.686,0.314,at target (within tolerance),,e394bab265bdd711,7786a0348289e166
-12:58:09,P05,PLA,success,0.122,-1.878,0.122,at target (within tolerance),,581549b57393e392,b0fe48e75edf23f7
-12:59:27,P07,PLA,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,109cae7ce87a0065,a764ce964e699730
-13:00:06,P07,PLA,failed,1.265,-0.735,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,5ee5057c2f1f3084,dc8850237a6d42e7
-13:01:11,P09,PLA,success,0.267,-1.733,0.267,at target (within tolerance),,e369f0f6409d4f80,1fd9e28a934712c3
-13:02:15,G02,Grey resin,success,-0.159,-2.159,-0.159,at target (within tolerance),,e9028ba81a8992b1,b4f986532bc5766f
-13:03:35,G04,Grey resin,success,-0.171,-2.171,-0.171,at target (within tolerance),,b42d90c432f9f444,c336972320b17812
-13:04:32,G06,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,9838ac749ad75439,073196f12e1b7dff
-13:04:40,G06,Grey resin,failed,-255.225,-257.225,,belt did not move (Conveyor did not acknowledge move within one second),Conveyor did not acknowledge move within one second,981b150574d292e6,7a23fe405ceaf0ef
-13:05:44,G06,Grey resin,failed,0.962,-1.038,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,85fa631dc4f54f41,0c92d390738b5f79
-13:06:33,G08,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,ca91c36f26fc7e94,6bf63d522b34e661
-13:07:15,G08,Grey resin,success,0.168,-1.832,0.168,at target (within tolerance),,bce550b99c1bb377,e2ef37f0bb9add9a
-13:09:13,A01,Flexible 80A,failed,0.934,-1.066,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,69b9e3c58327b3a1,f2269055521ff6aa
-13:17:10,B01,Flexible 50A,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,bbb5c55fb135b01c,6d4ba5f0f8615c87
-13:17:16,B01,Flexible 50A,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,1107fbddf6c7f609,c622d87a3b82af17
-13:17:42,B01,Flexible 50A,failed,0.598,-1.402,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,563c503c15f98276,f5b136521a2bd51a
-13:18:16,A03,Flexible 80A,failed,0.83,-1.17,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,ebc83a397eefe26c,e0bea92ec6baf0f8
-13:18:46,P01,PLA,success,0.037,-1.963,0.037,at target (within tolerance),,191d4f1a574a668a,085836c77317303b
-13:19:49,G06,Grey resin,failed,-252.983,-254.983,,belt did not move (Conveyor completion timed out; command will not be retried),Conveyor completion timed out; command will not be retried,bf82a876f7a4a8f9,fee511971cc7e12f
-13:20:31,G06,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,7b67734ad033de15,fbd9920bdaf3b7e6
-13:20:36,G06,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,db3b9c816f540d3b,1cf4b0809f983f8c
-13:21:09,G06,Grey resin,failed,,,,no final measurement (First integration supports exactly one fully visible pad),First integration supports exactly one fully visible pad,33d2f820ed44d3a2,9379f23df27d3b2d
-13:21:59,G06,Grey resin,failed,1.217,-0.783,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,487bd96f6ab9507c,3d9a2f63e9817339
-13:22:37,B03,Flexible 50A,success,0.168,-1.832,0.168,at target (within tolerance),,af3a7c781fe2eda7,7ee47e22f1085cae
-13:23:12,A05,Flexible 80A,success,0.062,-1.938,0.062,at target (within tolerance),,7e865349b709995f,cff243c1a567907f
-13:23:45,P06,PLA,success,-0.148,-2.148,-0.148,at target (within tolerance),,5e80729b6f15fd54,fda345b47da5f2fc
-13:24:23,G01,Grey resin,failed,5.457,3.457,,past the stop line,Pad is at or beyond the stop boundary; forward positioning is not permitted,ae8335ff00b6a267,206cf2ecbfd70ae3
-13:24:54,G01,Grey resin,failed,0.919,-1.081,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,cec937ddb86786f8,11eb5eabe2e5c3c4
-13:40:31,B01,Flexible 50A,failed,-244.651,-246.651,,belt did not move (Conveyor aborted: STOPPED 9573a073 12365),Conveyor aborted: STOPPED 9573a073 12365,a253b1b5d183e0eb,087178472d022484
-13:41:29,B01,Flexible 50A,failed,-5.585,-7.585,,short of target,"Camera did not confirm forward pad movement; check slip, direction and detection",8e17753c2e59682f,f4b81a3ea11d2353
+time_utc,pad,label_note,software,moves,reverses,material,studio_outcome,final_position_mm,past_stop_line_mm,live_camera_error_mm,result,studio_reason,trial_id,run_id
+12:50:26,P01,,"original: fixed 5 mm approach margin, forward only",0,0,PLA,failed,-257.108,-259.108,,belt did not move (Conveyor did not acknowledge move within one second),Conveyor did not acknowledge move within one second,010125075a75594b,238b6545d3e60705
+12:51:39,P01,,"original: fixed 5 mm approach margin, forward only",0,0,PLA,failed,0.719,-1.281,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,ae34e451d148e50c,3da2634246711f4a
+12:54:46,P02,,"original: fixed 5 mm approach margin, forward only",1,0,PLA,failed,0.588,-1.412,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,b24f56d001676f91,bab33a45ba77f7bd
+12:56:10,P03,,"original: fixed 5 mm approach margin, forward only",1,0,PLA,success,0.314,-1.686,0.314,at target (within tolerance),,e394bab265bdd711,7786a0348289e166
+12:58:09,P05,,"original: fixed 5 mm approach margin, forward only",1,0,PLA,success,0.122,-1.878,0.122,at target (within tolerance),,581549b57393e392,b0fe48e75edf23f7
+12:59:27,P07,,"original: fixed 5 mm approach margin, forward only",0,0,PLA,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,109cae7ce87a0065,a764ce964e699730
+13:00:06,P07,,"original: fixed 5 mm approach margin, forward only",0,0,PLA,failed,1.265,-0.735,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,5ee5057c2f1f3084,dc8850237a6d42e7
+13:01:11,P09,,"original: fixed 5 mm approach margin, forward only",3,0,PLA,success,0.267,-1.733,0.267,at target (within tolerance),,e369f0f6409d4f80,1fd9e28a934712c3
+13:02:15,G02,,"original: fixed 5 mm approach margin, forward only",2,0,Grey resin,success,-0.159,-2.159,-0.159,at target (within tolerance),,e9028ba81a8992b1,b4f986532bc5766f
+13:03:35,G04,,"original: fixed 5 mm approach margin, forward only",2,0,Grey resin,success,-0.171,-2.171,-0.171,at target (within tolerance),,b42d90c432f9f444,c336972320b17812
+13:04:32,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,9838ac749ad75439,073196f12e1b7dff
+13:04:40,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,failed,-255.225,-257.225,,belt did not move (Conveyor did not acknowledge move within one second),Conveyor did not acknowledge move within one second,981b150574d292e6,7a23fe405ceaf0ef
+13:05:44,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,failed,0.962,-1.038,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,85fa631dc4f54f41,0c92d390738b5f79
+13:06:33,G08,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,ca91c36f26fc7e94,6bf63d522b34e661
+13:07:15,G08,,"original: fixed 5 mm approach margin, forward only",1,0,Grey resin,success,0.168,-1.832,0.168,at target (within tolerance),,bce550b99c1bb377,e2ef37f0bb9add9a
+13:09:13,A01,,"original: fixed 5 mm approach margin, forward only",1,0,Flexible 80A,failed,0.934,-1.066,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,69b9e3c58327b3a1,f2269055521ff6aa
+13:17:10,B01,,"original: fixed 5 mm approach margin, forward only",0,0,Flexible 50A,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,bbb5c55fb135b01c,6d4ba5f0f8615c87
+13:17:16,B01,,"original: fixed 5 mm approach margin, forward only",0,0,Flexible 50A,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,1107fbddf6c7f609,c622d87a3b82af17
+13:17:42,B01,,"original: fixed 5 mm approach margin, forward only",0,0,Flexible 50A,failed,0.598,-1.402,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,563c503c15f98276,f5b136521a2bd51a
+13:18:16,A03,,"original: fixed 5 mm approach margin, forward only",1,0,Flexible 80A,failed,0.83,-1.17,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,ebc83a397eefe26c,e0bea92ec6baf0f8
+13:18:46,P01,,"original: fixed 5 mm approach margin, forward only",1,0,PLA,success,0.037,-1.963,0.037,at target (within tolerance),,191d4f1a574a668a,085836c77317303b
+13:19:49,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,failed,-252.983,-254.983,,belt did not move (Conveyor completion timed out; command will not be retried),Conveyor completion timed out; command will not be retried,bf82a876f7a4a8f9,fee511971cc7e12f
+13:20:31,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,7b67734ad033de15,fbd9920bdaf3b7e6
+13:20:36,G06,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,db3b9c816f540d3b,1cf4b0809f983f8c
+13:21:09,G06,,"original: fixed 5 mm approach margin, forward only",1,0,Grey resin,failed,,,,no final measurement (First integration supports exactly one fully visible pad),First integration supports exactly one fully visible pad,33d2f820ed44d3a2,9379f23df27d3b2d
+13:21:59,G06,,"original: fixed 5 mm approach margin, forward only",1,0,Grey resin,failed,1.217,-0.783,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,487bd96f6ab9507c,3d9a2f63e9817339
+13:22:37,B03,,"original: fixed 5 mm approach margin, forward only",2,0,Flexible 50A,success,0.168,-1.832,0.168,at target (within tolerance),,af3a7c781fe2eda7,7ee47e22f1085cae
+13:23:12,A05,,"original: fixed 5 mm approach margin, forward only",1,0,Flexible 80A,success,0.062,-1.938,0.062,at target (within tolerance),,7e865349b709995f,cff243c1a567907f
+13:23:45,P06,,"original: fixed 5 mm approach margin, forward only",2,0,PLA,success,-0.148,-2.148,-0.148,at target (within tolerance),,5e80729b6f15fd54,fda345b47da5f2fc
+13:24:23,G01,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,failed,5.457,3.457,,past the stop line,Pad is at or beyond the stop boundary; forward positioning is not permitted,ae8335ff00b6a267,206cf2ecbfd70ae3
+13:24:54,G01,,"original: fixed 5 mm approach margin, forward only",0,0,Grey resin,failed,0.919,-1.081,,"past target, before the line",Pad is at or beyond the stop boundary; forward positioning is not permitted,cec937ddb86786f8,11eb5eabe2e5c3c4
+13:40:31,B01,,"approach margin 4% + learnt gain, reverse back-off",0,0,Flexible 50A,failed,-244.651,-246.651,,belt did not move (Conveyor aborted: STOPPED 9573a073 12365),Conveyor aborted: STOPPED 9573a073 12365,a253b1b5d183e0eb,087178472d022484
+13:41:29,B01,,"approach margin 4% + learnt gain, reverse back-off",2,0,Flexible 50A,failed,-5.585,-7.585,,short of target,"Camera did not confirm forward pad movement; check slip, direction and detection",8e17753c2e59682f,f4b81a3ea11d2353
+13:47:33,B05,typed as B01; operator: this was B05,"approach margin 4% + learnt gain, reverse back-off",0,0,Flexible 50A,not_attempted,,,,not started (move refused before starting: Pad is outside the validated camera ROI),,745ba84107842527,8dcf8f0b1dfa18e3
+13:48:20,B05,typed as B01; operator: this was B05,"approach margin 4% + learnt gain, reverse back-off",8,1,Flexible 50A,failed,0.615,-1.385,,"past target, before the line",Pad did not reach the stop tolerance within the correction limit,43806bf6c7ce4b50,c0b9c7ec6dafb7de
+13:49:14,B07,,"approach margin 4% + learnt gain, reverse back-off",5,0,Flexible 50A,success,0.088,-1.912,0.088,at target (within tolerance),,b0dead6449abc980,bc65a3d6a137a122
+13:50:06,A06,,"approach margin 4% + learnt gain, reverse back-off",7,1,Flexible 80A,success,0.054,-1.946,0.054,at target (within tolerance),,e56ca9c4ef7c6fc8,cb109e48aaf648d1
