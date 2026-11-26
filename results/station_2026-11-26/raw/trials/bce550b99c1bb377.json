@@ -1,0 +1,103 @@
+{
+  "trial_id": "bce550b99c1bb377",
+  "created_at": "2026-11-26T13:07:15.100930+00:00",
+  "session": "quick-20261126",
+  "specimen": "G08",
+  "inspection_id": "4548b221a0f34931a0488958e14a8212",
+  "run_id": "e2ef37f0bb9add9a",
+  "mode": "hardware",
+  "baseline_run_id": "522b684f18015418",
+  "configuration_changed_during_trial": false,
+  "config_sha256": "08b0b3a78894ea0c2a3276efe6b37226ad0072a039cb3282c6320efe6e7c1990",
+  "model_sha256": "61e3ae1bbef7d2c4caf61ed30706025ccbdbd7d5158d1e27660bdbc67f07a7b8",
+  "models": {
+    "model": {
+      "model_folder": "v4",
+      "run_id": "v4_20261125_211111_521623",
+      "detector_file": "detector.pt",
+      "detector_sha256": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536",
+      "segmenter_file": "unet.pt",
+      "segmenter_sha256": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6",
+      "device": "mps",
+      "damage_model_file": "damage.pt",
+      "damage_model_sha256": "51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2",
+      "damage_threshold": 2.718941164016724,
+      "damage_threshold_source": "operating point: 90th percentile of the 55 held-out undamaged scores (stored provisional threshold 2.858 = their maximum)"
+    },
+    "settings": {
+      "detector_confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "detector_image_size": 768
+    }
+  },
+  "camera_input": "phone",
+  "expected": 1,
+  "predicted": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "surface_review": "not_reviewed",
+  "motion_outcome": "success",
+  "condition": "unknown",
+  "anomaly_summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 1,
+    "surfaces_not_scored": 0,
+    "verdict": "surfaces_ok"
+  },
+  "commanded_mm": null,
+  "actual_mm": null,
+  "travel_error_mm": null,
+  "independent_stop_error_mm": null,
+  "camera_positioning": {
+    "status": "at_line",
+    "gap_mm": 0,
+    "corrections": 0,
+    "moves": 1,
+    "steps": [
+      {
+        "step": 1,
+        "kind": "approach",
+        "gap_before_mm": 268.85022690431066,
+        "commanded_mm": 263.8472636791896,
+        "pulses": 39172,
+        "speed_mm_s": 10.77697390704338,
+        "move_s": 25.727958790957928,
+        "measured_progress_mm": 269.0186001626357,
+        "progress_error_mm": 5.171336483446112,
+        "gap_after_mm": 0
+      }
+    ],
+    "simulated": false,
+    "initial_gap_mm": 268.85022690431066,
+    "elapsed_s": 27.19138708303217,
+    "camera_stop_error_mm": 0.1683732583250901,
+    "final_gap_mm": 0,
+    "total_s": 27.191586875007488,
+    "travel_commanded_mm": 263.8472636791896,
+    "travel_measured_mm": 269.0186001626357,
+    "move_time_s": 25.727958790957928
+  },
+  "timing": {
+    "capture_s": 0.4347248339909129,
+    "detection_s": 0.1634790829848498,
+    "positioning_s": 27.25135129201226,
+    "total_s": 27.849555208988022
+  },
+  "detection": {
+    "scores": [
+      0.9441935420036316
+    ],
+    "pad_length_along_belt_mm": 30.504384352161345,
+    "start_gap_mm": 268.56259622488176
+  },
+  "model_version": "v4",
+  "notes": "auto quick run; detection auto-matched (not reviewed)",
+  "limitations": "Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate."
+}

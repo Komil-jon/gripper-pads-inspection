@@ -1,0 +1,205 @@
+{
+  "run_id": "31d400b02ae812ec",
+  "created_at": "2026-11-26T13:17:20.632604+00:00",
+  "source": "vision",
+  "inspection_summary": {
+    "id": "84de6f66cc4749368db314aedaa9c90e",
+    "created_at": "2026-11-26T13:17:20.573081+00:00",
+    "source": "camera_capture",
+    "image_size_px": [
+      960,
+      1280
+    ],
+    "objects": [
+      {
+        "instance_id": 1,
+        "detection_score": 0.9650115370750427,
+        "detection_bbox_xyxy_px": [
+          504.0777893066406,
+          35.402984619140625,
+          636.2410888671875,
+          290.3603210449219
+        ],
+        "surface_damage": {
+          "status": "flagged",
+          "score": 2.789904832839966,
+          "threshold": 2.718941164016724,
+          "normalised_score": 1.0260997441807114,
+          "scored_patch_cells": 144,
+          "peak_xy_px": [
+            554,
+            88
+          ],
+          "region_above_threshold": {
+            "area_px": 95,
+            "bbox_xyxy_px": [
+              549,
+              82,
+              563,
+              94
+            ],
+            "centroid_xy_px": [
+              555.0105263157894,
+              86.34736842105264
+            ],
+            "contours": [
+              {
+                "index": 0,
+                "parent_index": -1,
+                "points_xy_px": [
+                  [
+                    553,
+                    82
+                  ],
+                  [
+                    550,
+                    85
+                  ],
+                  [
+                    550,
+                    87
+                  ],
+                  [
+                    549,
+                    88
+                  ],
+                  [
+                    549,
+                    92
+                  ],
+                  [
+                    550,
+                    93
+                  ],
+                  [
+                    550,
+                    92
+                  ],
+                  [
+                    551,
+                    91
+                  ],
+                  [
+                    553,
+                    91
+                  ],
+                  [
+                    553,
+                    89
+                  ],
+                  [
+                    555,
+                    87
+                  ],
+                  [
+                    558,
+                    87
+                  ],
+                  [
+                    559,
+                    88
+                  ],
+                  [
+                    561,
+                    88
+                  ],
+                  [
+                    562,
+                    89
+                  ],
+                  [
+                    562,
+                    90
+                  ],
+                  [
+                    562,
+                    85
+                  ],
+                  [
+                    560,
+                    83
+                  ],
+                  [
+                    559,
+                    83
+                  ],
+                  [
+                    558,
+                    82
+                  ]
+                ]
+              }
+            ],
+            "mask_rle": {
+              "size": [
+                1280,
+                960
+              ],
+              "order": "F",
+              "counts": [
+                702808,
+                5,
+                1272,
+                9,
+                1270,
+                8,
+                1271,
+                9,
+                1270,
+                10,
+                1270,
+                7,
+                1273,
+                6,
+                1274,
+                6,
+                1274,
+                6,
+                1274,
+                6,
+                1275,
+                6,
+                1274,
+                6,
+                1275,
+                5,
+                1276,
+                6,
+                509349
+              ]
+            }
+          },
+          "review_required": true
+        }
+      }
+    ],
+    "summary": {
+      "pads": 1,
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "surfaces_flagged": 1,
+      "surfaces_within_normal": 0,
+      "surfaces_not_scored": 0,
+      "verdict": "check_surface"
+    },
+    "inference_seconds": 0.09620854101376608,
+    "demo_geometry": false
+  },
+  "simulated": false,
+  "hardware_commands_sent": false,
+  "summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 1,
+    "surfaces_within_normal": 0,
+    "surfaces_not_scored": 0,
+    "verdict": "check_surface"
+  }
+}

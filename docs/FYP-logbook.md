@@ -334,3 +334,34 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Trained v4 on Colab (T4, run `v4_20261125_211111_521623`) with v3's recipe; only the data changed (batch 3 station photos added). Fingerprints match the run record, and the bundle hash matches the one I uploaded. Validation selected confidence 0.75 again (precision 1.00, recall 0.86 on 23 validation photos).
 - On the two hand-held test sets, which no version trained on, v4 matches v3 (batch 2: precision and recall 1.00 at 0.75; batch 1 recall 0.62 versus 0.59). Adding station photos did not cost hand-held accuracy. I did not score v4 on the earlier station photos because they are in its training data.
 - Installed v4 as the live Studio model and ran the full pipeline on the 35 cm photos as a smoke test (runs end to end, heat maps drawn; in-sample, so not a result). Added `--model-dir` to the field-test analyser so one set of photos can be run through each version, and wrote the plan for tomorrow's station session (`docs/station-session-2026-11-26.md`).
+
+## 26 November 2026
+
+### Station software made tolerant of real setup errors
+
+- The paper, the camera and the belt were never exactly square to each other. Instead of asking for perfect alignment, the belt calibration now measures the belt's true travel direction from the board's own motion and rotates the camera mapping onto it; the stop distance is computed against the tilted stop line itself (no extra clearance for tilt); and, given the camera height and pad thickness, the camera position is estimated from the mapping to correct the parallax of the pad's top edge. Pad thickness varies between designs, so the practical rule is to mount the lens roughly above the stop line, where that parallax vanishes.
+- Found and fixed a bug that silently restored old calibration: marking the stop line (and Save settings) wrote back the whole settings copy taken when the frame was held, replacing a belt scale measured in between. Both now save into the live settings.
+- The page reported "server disconnected" for display errors and single slow refreshes; the server could also fail to send its status when a value was not finite. Fixed both, and every Studio error now goes to a log file.
+- The phone app's station stream could stick at "Connecting" after any failed exchange (in-flight flag never cleared). Fixed; the stream button now starts the preview itself, and the flash falls back to Android's own torch.
+- Arduino: macOS intermittently refuses the CH340 port on first open (errno 22); the connection now retries. The move acknowledgement window was 1 s and could be missed because of stale replies; it now clears the input and allows 3 s.
+
+### Camera-guided positioning: 20 pads
+
+- First runs showed that over the ~240 mm approach the belt travels 1.4-5.3 mm further than commanded (mean +1.5 %), so a fixed 5 mm stop-short margin let pads pass the target. The approach now stops short by max(5 mm, 4 % of the distance) and learns the travel ratio from earlier pads.
+- Added reverse to the firmware (new command, same limits and watchdog) and to Studio: a pad past the target is backed off 3 mm beyond it and re-approached forward, so every stop still ends on a forward move and belt slack is taken up in one direction. The first live reverse (A06) finished at +0.05 mm.
+- Runs Studio marked as failed still had a camera frame after their last move; re-measuring every run from those frames reproduced Studio's live values exactly on all completed runs, so the final position of every pad is known. Result over 20 pads (5 per material): all 20 stopped before the stop line; 12 within ±0.5 mm of the target; the overshoots past the target (0.6-1.3 mm, still 0.7-1.4 mm before the line) all came from the original software. B01 (translucent Flexible 50A) gave a camera value 5.6 mm short that the operator saw was a detection error; B05 hunted for the same reason. Two runs typed as B01 were B05 (operator correction, recorded in the table).
+- The per-pad ruler readings were not recorded, so there is no independent check of the camera's stop values for this session (operator's estimate of the real gaps: about 0.5-2.5 mm before the line). A list offered as ruler values was identical to the camera values and was not used.
+
+### Calibration repeatability: 10 runs
+
+- Ten full calibrations (camera from the checkerboard, then the belt scale) back to back: belt 148.18 ± 0.32 pulses/mm (SD 0.22 %, about 0.5 mm over a 240 mm approach); camera check error 0.19-0.30 mm; measured belt direction within ±0.05° of the corrected axis. The calibration now carries the board back by reversing instead of asking for it to be moved. No ruler checks in this series.
+
+### All four CV versions on a new session (26 photos)
+
+- 26 new 12 MP photos at the station: 18 single pads (three scratched Flexible 80A), two photos with two pads, an empty belt, three non-pad objects and two objects not named by the operator. All four versions, all three stages, confidence 0.75: v4 found 21 of 22 pads with no false boxes; v3 20; the synthetic baseline 19 with two boxes on station hardware; reviewed-v2 17. B01 was missed by every version. Damage: v3 flagged all three scratched pads, v4 two (A03's faint scratch scores just under its threshold); every false alarm was on translucent Flexible 50A. The two unnamed objects: no version calls photo 22 a pad; photo 23 is called a pad by the two earlier models and rejected by v3 and v4. v4 has seen these physical pads in training (different photos); the others never saw the station.
+- Prepared the 26 photos for the label editor with v4's outlines as drafts, so body and contact accuracy can be scored for every version after review.
+
+### Record keeping
+
+- Copied the day's raw station data out of the git-ignored `outputs/` into `results/station_2026-11-26/` (trials, frames they refer to, calibration history, settings, log).
+- Trials stored only a fingerprint of the station settings, so after the evening recalibrations the positioning re-measurement can no longer be repeated from raw files (the published table was computed before them). Every trial now stores its full settings and every calibration entry stores the camera mapping.

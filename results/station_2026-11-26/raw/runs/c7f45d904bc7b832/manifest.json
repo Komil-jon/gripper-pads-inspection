@@ -1,0 +1,67 @@
+{
+  "run_id": "c7f45d904bc7b832",
+  "created_at": "2026-11-26T13:40:22.902037+00:00",
+  "source": "vision",
+  "inspection_summary": {
+    "id": "874d6f62e42e48d5b22e7589a537f892",
+    "created_at": "2026-11-26T13:40:22.837683+00:00",
+    "source": "camera_capture",
+    "image_size_px": [
+      960,
+      1280
+    ],
+    "objects": [
+      {
+        "instance_id": 1,
+        "detection_score": 0.9593283534049988,
+        "detection_bbox_xyxy_px": [
+          322.3138427734375,
+          20.91835594177246,
+          565.4873657226562,
+          200.39556884765625
+        ],
+        "surface_damage": {
+          "status": "flagged",
+          "score": 2.7562012672424316,
+          "threshold": 2.718941164016724,
+          "normalised_score": 1.0137039019890608,
+          "scored_patch_cells": 249,
+          "peak_xy_px": [
+            472,
+            162
+          ],
+          "region_above_threshold": null,
+          "review_required": true
+        }
+      }
+    ],
+    "summary": {
+      "pads": 1,
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "surfaces_flagged": 1,
+      "surfaces_within_normal": 0,
+      "surfaces_not_scored": 0,
+      "verdict": "check_surface"
+    },
+    "inference_seconds": 0.09279324999079108,
+    "demo_geometry": false
+  },
+  "simulated": false,
+  "hardware_commands_sent": false,
+  "summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 1,
+    "surfaces_within_normal": 0,
+    "surfaces_not_scored": 0,
+    "verdict": "check_surface"
+  }
+}

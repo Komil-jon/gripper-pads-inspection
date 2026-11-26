@@ -44,14 +44,21 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "results/station_positioning_2026-11-26")
     args = parser.parse_args()
     config = json.loads((args.studio / "station.local.json").read_text())
-    measure = copy.deepcopy(config)
-    measure["positioning"].update(allow_reverse=True, max_reverse_mm=1e6)  # measure only, never move
-    clearance = config["positioning"]["stop_line"]["clearance_mm"]
-    tolerance = config["positioning"]["stop_line"]["tolerance_mm"]
+    import hashlib
     rows = sorted((json.loads(p.read_text()) for p in (args.studio / "trials").glob("*.json")), key=lambda r: r["created_at"])
     rows = [r for r in rows if r["created_at"] >= args.since]
     if len({r["config_sha256"] for r in rows}) != 1:
         raise SystemExit("Trials span several station configurations; split them with --since first")
+    if "station_config" in rows[0]:
+        config = rows[0]["station_config"]  # the settings the trials ran with (stored since 26 Nov evening)
+    elif hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest() != rows[0]["config_sha256"]:
+        raise SystemExit("station.local.json is not the configuration these trials ran with (the station was "
+                         "recalibrated since) and the trials do not store their settings; the results in "
+                         "results/station_positioning_2026-11-26 were computed while it still was")
+    measure = copy.deepcopy(config)
+    measure["positioning"].update(allow_reverse=True, max_reverse_mm=1e6)  # measure only, never move
+    clearance = config["positioning"]["stop_line"]["clearance_mm"]
+    tolerance = config["positioning"]["stop_line"]["tolerance_mm"]
     out, differences = [], []
     for r in rows:
         position = r.get("camera_positioning") or {}

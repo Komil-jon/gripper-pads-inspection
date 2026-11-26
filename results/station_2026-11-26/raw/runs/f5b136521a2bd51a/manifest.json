@@ -1,0 +1,249 @@
+{
+  "run_id": "f5b136521a2bd51a",
+  "created_at": "2026-11-26T13:17:42.902553+00:00",
+  "source": "vision",
+  "inspection_summary": {
+    "id": "e25fbcf70bbb4a238b48de16ad8e698d",
+    "created_at": "2026-11-26T13:17:42.842434+00:00",
+    "source": "camera_capture",
+    "image_size_px": [
+      960,
+      1280
+    ],
+    "objects": [
+      {
+        "instance_id": 1,
+        "detection_score": 0.8956680297851562,
+        "detection_bbox_xyxy_px": [
+          492.7261047363281,
+          780.5822143554688,
+          625.2869262695312,
+          1019.948486328125
+        ],
+        "surface_damage": {
+          "status": "flagged",
+          "score": 2.979631185531616,
+          "threshold": 2.718941164016724,
+          "normalised_score": 1.0958792433484554,
+          "scored_patch_cells": 122,
+          "peak_xy_px": [
+            562,
+            981
+          ],
+          "region_above_threshold": {
+            "area_px": 266,
+            "bbox_xyxy_px": [
+              552,
+              976,
+              576,
+              991
+            ],
+            "centroid_xy_px": [
+              563.296992481203,
+              982.5112781954887
+            ],
+            "contours": [
+              {
+                "index": 0,
+                "parent_index": -1,
+                "points_xy_px": [
+                  [
+                    567,
+                    976
+                  ],
+                  [
+                    565,
+                    978
+                  ],
+                  [
+                    564,
+                    978
+                  ],
+                  [
+                    563,
+                    977
+                  ],
+                  [
+                    556,
+                    977
+                  ],
+                  [
+                    555,
+                    978
+                  ],
+                  [
+                    553,
+                    978
+                  ],
+                  [
+                    552,
+                    979
+                  ],
+                  [
+                    552,
+                    984
+                  ],
+                  [
+                    555,
+                    987
+                  ],
+                  [
+                    556,
+                    987
+                  ],
+                  [
+                    557,
+                    988
+                  ],
+                  [
+                    558,
+                    988
+                  ],
+                  [
+                    559,
+                    989
+                  ],
+                  [
+                    560,
+                    989
+                  ],
+                  [
+                    561,
+                    990
+                  ],
+                  [
+                    566,
+                    990
+                  ],
+                  [
+                    567,
+                    989
+                  ],
+                  [
+                    568,
+                    989
+                  ],
+                  [
+                    574,
+                    983
+                  ],
+                  [
+                    574,
+                    982
+                  ],
+                  [
+                    575,
+                    981
+                  ],
+                  [
+                    575,
+                    978
+                  ],
+                  [
+                    574,
+                    977
+                  ],
+                  [
+                    570,
+                    977
+                  ],
+                  [
+                    569,
+                    976
+                  ]
+                ]
+              }
+            ],
+            "mask_rle": {
+              "size": [
+                1280,
+                960
+              ],
+              "order": "F",
+              "counts": [
+                707539,
+                6,
+                1273,
+                8,
+                1272,
+                9,
+                1271,
+                10,
+                1269,
+                11,
+                1269,
+                12,
+                1268,
+                12,
+                1268,
+                13,
+                1267,
+                13,
+                1267,
+                14,
+                1266,
+                14,
+                1266,
+                14,
+                1267,
+                13,
+                1267,
+                13,
+                1266,
+                14,
+                1265,
+                14,
+                1266,
+                14,
+                1266,
+                13,
+                1268,
+                11,
+                1269,
+                10,
+                1270,
+                9,
+                1271,
+                8,
+                1272,
+                7,
+                1274,
+                4,
+                491818
+              ]
+            }
+          },
+          "review_required": true
+        }
+      }
+    ],
+    "summary": {
+      "pads": 1,
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "surfaces_flagged": 1,
+      "surfaces_within_normal": 0,
+      "surfaces_not_scored": 0,
+      "verdict": "check_surface"
+    },
+    "inference_seconds": 0.10997387499082834,
+    "demo_geometry": false
+  },
+  "simulated": false,
+  "hardware_commands_sent": false,
+  "summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 1,
+    "surfaces_within_normal": 0,
+    "surfaces_not_scored": 0,
+    "verdict": "check_surface"
+  }
+}

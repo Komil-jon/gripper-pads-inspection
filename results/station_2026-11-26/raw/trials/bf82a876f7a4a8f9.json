@@ -1,0 +1,82 @@
+{
+  "trial_id": "bf82a876f7a4a8f9",
+  "created_at": "2026-11-26T13:19:49.628750+00:00",
+  "session": "quick-20261126",
+  "specimen": "G06",
+  "inspection_id": "4f40016740fc448cb2bebf6ed83b2134",
+  "run_id": "fee511971cc7e12f",
+  "mode": "hardware",
+  "baseline_run_id": "8ee12e5abf751fa5",
+  "configuration_changed_during_trial": false,
+  "config_sha256": "08b0b3a78894ea0c2a3276efe6b37226ad0072a039cb3282c6320efe6e7c1990",
+  "model_sha256": "61e3ae1bbef7d2c4caf61ed30706025ccbdbd7d5158d1e27660bdbc67f07a7b8",
+  "models": {
+    "model": {
+      "model_folder": "v4",
+      "run_id": "v4_20261125_211111_521623",
+      "detector_file": "detector.pt",
+      "detector_sha256": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536",
+      "segmenter_file": "unet.pt",
+      "segmenter_sha256": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6",
+      "device": "mps",
+      "damage_model_file": "damage.pt",
+      "damage_model_sha256": "51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2",
+      "damage_threshold": 2.718941164016724,
+      "damage_threshold_source": "operating point: 90th percentile of the 55 held-out undamaged scores (stored provisional threshold 2.858 = their maximum)"
+    },
+    "settings": {
+      "detector_confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "detector_image_size": 768
+    }
+  },
+  "camera_input": "phone",
+  "expected": 1,
+  "predicted": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "surface_review": "not_reviewed",
+  "motion_outcome": "failed",
+  "condition": "unknown",
+  "anomaly_summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 1,
+    "surfaces_not_scored": 0,
+    "verdict": "surfaces_ok"
+  },
+  "commanded_mm": null,
+  "actual_mm": null,
+  "travel_error_mm": null,
+  "independent_stop_error_mm": null,
+  "camera_positioning": {
+    "status": "verification_failed",
+    "gap_mm": null,
+    "corrections": 0,
+    "steps": [],
+    "error": "Conveyor completion timed out; command will not be retried",
+    "elapsed_s": 53.65427566698054
+  },
+  "timing": {
+    "capture_s": 0.6538517079898156,
+    "detection_s": 0.14610179205192253,
+    "positioning_s": 53.715456790989265,
+    "total_s": 54.515410291031
+  },
+  "detection": {
+    "scores": [
+      0.9513277411460876
+    ],
+    "pad_length_along_belt_mm": 46.0362455325494,
+    "start_gap_mm": 252.97655702308745
+  },
+  "model_version": "v4",
+  "notes": "auto quick run; detection auto-matched (not reviewed); Conveyor completion timed out; command will not be retried",
+  "limitations": "Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate."
+}

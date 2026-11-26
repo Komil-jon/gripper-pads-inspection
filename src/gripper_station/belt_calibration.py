@@ -203,7 +203,8 @@ def measure(studio, options=None):
                               auto_calibration=summary, ruler_checks=[])
     summary['speed_limits_applied'] = fit_speed_limits(config['conveyor'], config.get('scan'))
     studio.update_config(config, from_operation=True)
-    append_history(studio, 'belt', {**summary, 'samples': deepcopy(samples), 'board_returns': deepcopy(_state(studio).get('returns', []))})
+    append_history(studio, 'belt', {**summary, 'samples': deepcopy(samples), 'board_returns': deepcopy(_state(studio).get('returns', [])),
+                                    'homography_px_to_st_mm_after': config['camera']['homography_px_to_st_mm']})
     _set(studio, status='done', pulses_per_mm=ppm, summary=summary,
          message=f'{ppm:.3f} pulses/mm from {len(samples)} camera-measured moves. Now do 2-3 ruler checks.')
     studio.event('Belt calibrated', f'{ppm:.3f} pulses/mm; fit residual max {summary["residual_max_mm"]:.3f} mm; '

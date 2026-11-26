@@ -1,0 +1,127 @@
+{
+  "trial_id": "e369f0f6409d4f80",
+  "created_at": "2026-11-26T13:01:11.202771+00:00",
+  "session": "quick-20261126",
+  "specimen": "P09",
+  "inspection_id": "2872ca24a5b54ad4a1cc8f4c81b87026",
+  "run_id": "1fd9e28a934712c3",
+  "mode": "hardware",
+  "baseline_run_id": "187673082603ec36",
+  "configuration_changed_during_trial": false,
+  "config_sha256": "08b0b3a78894ea0c2a3276efe6b37226ad0072a039cb3282c6320efe6e7c1990",
+  "model_sha256": "61e3ae1bbef7d2c4caf61ed30706025ccbdbd7d5158d1e27660bdbc67f07a7b8",
+  "models": {
+    "model": {
+      "model_folder": "v4",
+      "run_id": "v4_20261125_211111_521623",
+      "detector_file": "detector.pt",
+      "detector_sha256": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536",
+      "segmenter_file": "unet.pt",
+      "segmenter_sha256": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6",
+      "device": "mps",
+      "damage_model_file": "damage.pt",
+      "damage_model_sha256": "51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2",
+      "damage_threshold": 2.718941164016724,
+      "damage_threshold_source": "operating point: 90th percentile of the 55 held-out undamaged scores (stored provisional threshold 2.858 = their maximum)"
+    },
+    "settings": {
+      "detector_confidence": 0.75,
+      "segmentation_threshold": 0.5,
+      "detector_image_size": 768
+    }
+  },
+  "camera_input": "phone",
+  "expected": 1,
+  "predicted": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "surface_review": "not_reviewed",
+  "motion_outcome": "success",
+  "condition": "unknown",
+  "anomaly_summary": {
+    "pads": 1,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 1,
+    "surfaces_not_scored": 0,
+    "verdict": "surfaces_ok"
+  },
+  "commanded_mm": null,
+  "actual_mm": null,
+  "travel_error_mm": null,
+  "independent_stop_error_mm": null,
+  "camera_positioning": {
+    "status": "at_line",
+    "gap_mm": 0,
+    "corrections": 2,
+    "moves": 3,
+    "steps": [
+      {
+        "step": 1,
+        "kind": "approach",
+        "gap_before_mm": 242.613761126652,
+        "commanded_mm": 237.61206782423085,
+        "pulses": 35277,
+        "speed_mm_s": 10.77697390704338,
+        "move_s": 23.274348041974008,
+        "measured_progress_mm": 239.0142977032877,
+        "progress_error_mm": 1.402229879056847,
+        "gap_after_mm": 3.5994634233643126
+      },
+      {
+        "step": 2,
+        "kind": "correction",
+        "gap_before_mm": 3.5994634233643126,
+        "commanded_mm": 1.9937401728030255,
+        "pulses": 296,
+        "speed_mm_s": 2.0004757814949277,
+        "move_s": 1.1551379999727942,
+        "measured_progress_mm": 2.066003541005898,
+        "progress_error_mm": 0.0722633682028726,
+        "gap_after_mm": 1.5334598823584145
+      },
+      {
+        "step": 3,
+        "kind": "correction",
+        "gap_before_mm": 1.5334598823584145,
+        "commanded_mm": 1.1450534776233592,
+        "pulses": 170,
+        "speed_mm_s": 2.0004757814949277,
+        "move_s": 0.7302982499822974,
+        "measured_progress_mm": 1.8006365126543074,
+        "progress_error_mm": 0.6555830350309482,
+        "gap_after_mm": 0
+      }
+    ],
+    "simulated": false,
+    "initial_gap_mm": 242.613761126652,
+    "elapsed_s": 28.053078832977917,
+    "camera_stop_error_mm": 0.2671766302958929,
+    "final_gap_mm": 0,
+    "total_s": 28.053357457974926,
+    "travel_commanded_mm": 240.75086147465723,
+    "travel_measured_mm": 242.8809377569479,
+    "move_time_s": 25.1597842919291
+  },
+  "timing": {
+    "capture_s": 0.4625745830126107,
+    "detection_s": 0.13395641697570682,
+    "positioning_s": 28.113121833011974,
+    "total_s": 28.70965283300029
+  },
+  "detection": {
+    "scores": [
+      0.9717990159988403
+    ],
+    "pad_length_along_belt_mm": 48.385060986132174,
+    "start_gap_mm": 242.613761126652
+  },
+  "model_version": "v4",
+  "notes": "auto quick run; detection auto-matched (not reviewed)",
+  "limitations": "Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate."
+}

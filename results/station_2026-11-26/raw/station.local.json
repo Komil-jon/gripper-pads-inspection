@@ -1,0 +1,160 @@
+{
+  "description": "ILLUSTRATIVE ONLY: provisional laser line 100 mm to camera reference right; replace scales with measurements",
+  "camera": {
+    "homography_px_to_st_mm": [
+      [
+        -1.4124527426172248e-05,
+        0.0014628484820991246,
+        -0.32779327034190964
+      ],
+      [
+        -0.0014648028013576763,
+        -1.0827118310642731e-05,
+        0.9447343221776816
+      ],
+      [
+        -1.5155652005937382e-08,
+        2.055885213123785e-08,
+        0.004934220138451743
+      ]
+    ],
+    "calibrated": true,
+    "check_max_error_mm": 0.19828289125719367,
+    "check_rms_error_mm": 0.08010147461590725,
+    "calibration_id": "auto-20261126-164435",
+    "image_size_px": [
+      960,
+      1280
+    ],
+    "valid_roi_xyxy_px": [
+      10,
+      10,
+      949,
+      1269
+    ],
+    "verified_region_xyxy_px": [
+      275.2423400878906,
+      227.00392150878906,
+      643.4041748046875,
+      716.6487426757812
+    ],
+    "plane_description": "checkerboard on the belt; checkerboard 18.0000 mm squares (printed 18 mm, bar 100 mm); fit/check = alternate corners",
+    "auto_calibration": {
+      "method": "checkerboard",
+      "corners": 63,
+      "inner": [
+        9,
+        7
+      ],
+      "square_mm_used": 18.0,
+      "measured_bar_mm": 100.0,
+      "travel_in_image": "down",
+      "board_region_xyxy_px": [
+        275.2423400878906,
+        227.00392150878906,
+        643.4041748046875,
+        716.6487426757812
+      ],
+      "note": "Accuracy is verified only inside board_region; place pads there or recalibrate elsewhere."
+    },
+    "input_source": "phone:6e3d641af45919b598647b80f8d70f5355b61b8de5f8370052d971ab6e901bfc:1920:1440:portrait-1280",
+    "travel_alignment": {
+      "measured_deg": 0.0004498685235965811,
+      "total_rotation_deg": 0.0004498685235965811,
+      "sideways_mm_per_100mm": 0.0007851686938007492,
+      "samples": 9,
+      "method": "direction of the summed checkerboard displacement during belt calibration",
+      "measured_at": "2026-11-26T16:48:59.119023+00:00"
+    }
+  },
+  "conveyor": {
+    "calibrated": true,
+    "pulses_per_mm": 148.18255595055942,
+    "position_speed_mm_s": 10.75,
+    "acceleration_mm_s2": 10,
+    "max_cycle_travel_mm": 300,
+    "calibration_samples": [
+      {
+        "pulses": 1531,
+        "actual_mm": 10.3517,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 1531,
+        "actual_mm": 10.2333,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 1531,
+        "actual_mm": 10.3271,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 3063,
+        "actual_mm": 20.7719,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 3063,
+        "actual_mm": 20.484,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 3063,
+        "actual_mm": 20.8,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 4594,
+        "actual_mm": 30.9002,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 4594,
+        "actual_mm": 31.0354,
+        "measured_by": "camera_checkerboard"
+      },
+      {
+        "pulses": 4594,
+        "actual_mm": 31.11,
+        "measured_by": "camera_checkerboard"
+      }
+    ],
+    "ruler_checks": [],
+    "auto_calibration": {
+      "pulses_per_mm": 148.18255595055942,
+      "runs": 9,
+      "residual_max_mm": 0.1864534293118929,
+      "residual_rms_mm": 0.10278311916608779,
+      "run_scale_sd_percent": 0.5714185242264063,
+      "travel_mm_total": 186.01379779949693,
+      "square_mm_used": 18.0,
+      "method": "camera-measured checkerboard travel; validate with ruler checks",
+      "measured_at": "2026-11-26T16:48:59.118942+00:00",
+      "travel_alignment": {
+        "measured_deg": 0.0004498685235965811,
+        "total_rotation_deg": 0.0004498685235965811,
+        "sideways_mm_per_100mm": 0.0007851686938007492,
+        "samples": 9,
+        "method": "direction of the summed checkerboard displacement during belt calibration",
+        "measured_at": "2026-11-26T16:48:59.119023+00:00"
+      },
+      "speed_limits_applied": {}
+    }
+  },
+  "scan": {
+    "laser_line_s_mm": 100,
+    "usable_t_range_mm": [
+      -33.348058013187654,
+      166.35600291282083
+    ],
+    "speed_mm_s": 5,
+    "profile_rate_hz": 100,
+    "edge_margin_mm": 2,
+    "min_detection_score": 0.75,
+    "usable_t_range_source": "belt width between the stop-line marks; laser line width not yet measured"
+  },
+  "positioning": {
+    "stop_line": null
+  }
+}

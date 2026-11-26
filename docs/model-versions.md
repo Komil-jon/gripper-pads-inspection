@@ -106,3 +106,7 @@ The 37 trusted contact faces of the 35 cm session (34 intact, 3 scratched Flexib
 | Reviewed-v2 | 2.81 | 11/34 | 2/3 (3.14, 3.03, 2.80) |
 | v3 | 2.87 | 3/34 | 2/3 (2.89, 2.96, 2.69) |
 | v4 | 2.72 | 0/2 | 2/3 (2.74, 2.78, 2.36) |
+
+## All four versions on a new station session (26 November 2026)
+
+26 new photos at the station (22 pads, an empty belt, three non-pad objects, two unnamed), confidence 0.75: v4 found 21/22 pads with no false boxes, v3 20, the synthetic baseline 19 (two boxes on station hardware), reviewed-v2 17. Scratched pads flagged: v3 3/3, v4 2/3; all false alarms were on translucent Flexible 50A. Detection is matched by count until the photos are labelled. Full table: `results/cv_versions_2026-11-26/SUMMARY.md`.

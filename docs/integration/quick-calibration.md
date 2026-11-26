@@ -68,6 +68,17 @@ Three things can each sit at a small angle: the paper, the camera and the belt. 
 
 The ruler check every 4th run remains the independent test of all three.
 
+## Reverse, and things the station now does by itself
+
+The conveyor firmware can run the belt backwards (upload `firmware/conveyor/conveyor.ino`; Studio checks for it on connecting). With it:
+
+- **Belt calibration** carries the board back to the start of the view when it reaches the end, takes up the belt slack with a short unmeasured forward move, and continues. Start each run with the board at the start of the view, or the run returns it several times.
+- **Positioning**: a pad that passes the target (by up to 30 mm) is backed off 3 mm beyond it and re-approached forward, so every stop ends on a forward move.
+- **Quick runs**: a pad detected but partly outside the usable view is moved in (15 mm steps, at most 4) before positioning.
+- **Manual control** has a Reverse button.
+
+Every calibration (camera, belt, ruler check) is appended to `outputs/studio/calibration_history.jsonl`, and every trial stores the full station settings it ran with. Recalibrating the camera clears the stop line: mark it again before positioning.
+
 ## 5. The 40 runs
 
 Follow [positioning_pilot_run_sheet.csv](positioning_pilot_run_sheet.csv). Each run: place the specimen → **Capture & hold** → **Start trial from held frame** → **Position at line** → **Record this trial**. Studio stores the camera's signed stop error automatically. On rows marked **ruler_check = YES** (10 runs), also measure the stop error with the square and rule (+ past the target, − short) and type it in. Failed runs are recorded too.

@@ -31,3 +31,11 @@ done
 ```
 
 Labels are drafted for the label editor and reviewed by you before any number is reported; draft-label numbers stay marked provisional.
+
+## What happened (results)
+
+- Positioning, 20 pads (5 per material): `results/station_positioning_2026-11-26/SUMMARY.md`. All 20 stopped before the stop line; 12 within ±0.5 mm of the target. Per-pad ruler readings were not recorded.
+- Calibration repeatability, 10 runs: `results/calibration_repeatability_2026-11-26/SUMMARY.md` (belt 148.18 ± 0.32 pulses/mm).
+- CV, all four versions on 26 new photos: `results/cv_versions_2026-11-26/SUMMARY.md`; photos in `data/field_tests/2026-11-26_cv_raw`, label review in `data/field_tests/2026-11-26_cv_label_review` (drafts from v4, to be reviewed).
+- Raw station data (trials, frames, calibration history, settings, log): `results/station_2026-11-26/`.
+- The CV photos were taken with the phone's own camera app rather than through the analysis commands above; `scripts/compare_versions_on_session.py` ran every version on them instead.

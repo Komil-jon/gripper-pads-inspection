@@ -1,0 +1,52 @@
+2026-11-26 11:58:21,690 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 12:06:52,419 WARNING gripper_studio: Operation quick_run ended: Connect the camera (Setup step 1)
+2026-11-26 12:17:51,807 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 12:17:54,949 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 12:39:20,656 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 12:39:23,174 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 12:50:55,553 WARNING gripper_studio: Operation connecting_arduino ended: Could not open /dev/cu.usbserial-110 after 4 tries ((22, 'Invalid argument')). Unplug the Arduino USB cable, wait 3 s, plug it back in, and make sure the Arduino IDE serial monitor is closed.
+2026-11-26 12:50:58,590 WARNING gripper_studio: Operation connecting_arduino ended: [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+Traceback (most recent call last):
+  File "/Users/komiljon/gripper-pads-inspection/.venv/lib/python3.13/site-packages/serial/serialposix.py", line 322, in open
+    self.fd = os.open(self.portstr, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/komiljon/gripper-pads-inspection/src/gripper_station/studio.py", line 138, in work
+    function()
+    ~~~~~~~~^^
+  File "/Users/komiljon/gripper-pads-inspection/src/gripper_station/httpd.py", line 256, in <lambda>
+    studio.submit("connecting_arduino", lambda: studio.connect_conveyor(payload["port"]))
+                                                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/komiljon/gripper-pads-inspection/src/gripper_station/studio.py", line 558, in connect_conveyor
+    self.conveyor = (self.conveyor_factory or SerialConveyor)(port)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/komiljon/gripper-pads-inspection/src/gripper_station/conveyor.py", line 16, in __init__
+    self.link = self._open(serial_factory, port)
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/komiljon/gripper-pads-inspection/src/gripper_station/conveyor.py", line 48, in _open
+    return serial_factory(port, baudrate=115200, timeout=.05, write_timeout=1)
+  File "/Users/komiljon/gripper-pads-inspection/.venv/lib/python3.13/site-packages/serial/serialutil.py", line 244, in __init__
+    self.open()
+    ~~~~~~~~~^^
+  File "/Users/komiljon/gripper-pads-inspection/.venv/lib/python3.13/site-packages/serial/serialposix.py", line 325, in open
+    raise SerialException(msg.errno, "could not open port {}: {}".format(self._port, msg))
+serial.serialutil.SerialException: [Errno 2] could not open port /dev/cu.usbserial-110: [Errno 2] No such file or directory: '/dev/cu.usbserial-110'
+2026-11-26 12:51:03,704 WARNING gripper_studio: Operation connecting_arduino ended: Select an available serial port
+2026-11-26 13:04:46,808 WARNING gripper_studio: Operation quick_run ended: Connect the Arduino (Setup step 2)
+2026-11-26 13:04:58,260 WARNING gripper_studio: Operation connecting_arduino ended: Could not open /dev/cu.usbserial-10 after 4 tries ((22, 'Invalid argument')). Unplug the Arduino USB cable, wait 3 s, plug it back in, and make sure the Arduino IDE serial monitor is closed.
+2026-11-26 13:20:00,278 WARNING gripper_studio: Operation connecting_arduino ended: Could not open /dev/cu.usbserial-10 after 4 tries ((22, 'Invalid argument')). Unplug the Arduino USB cable, wait 3 s, plug it back in, and make sure the Arduino IDE serial monitor is closed.
+2026-11-26 13:20:23,888 WARNING gripper_studio: Operation connecting_arduino ended: Could not open /dev/cu.usbserial-10 after 4 tries ((22, 'Invalid argument')). Unplug the Arduino USB cable, wait 3 s, plug it back in, and make sure the Arduino IDE serial monitor is closed.
+2026-11-26 13:29:39,001 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 13:29:58,946 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 13:30:21,531 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 13:38:34,099 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 15:50:37,656 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 15:50:41,042 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 15:50:45,284 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 16:08:34,990 INFO gripper_studio: Studio starting on port 8771
+2026-11-26 16:08:59,359 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode
+2026-11-26 16:09:03,698 WARNING gripper_studio: Operation connecting_arduino ended: Stop the current operation before changing mode

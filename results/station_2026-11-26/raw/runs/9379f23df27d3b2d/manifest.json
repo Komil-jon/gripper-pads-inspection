@@ -1,0 +1,43 @@
+{
+  "run_id": "9379f23df27d3b2d",
+  "created_at": "2026-11-26T13:21:09.866133+00:00",
+  "source": "vision",
+  "inspection_summary": {
+    "id": "195714ec1c4a48a7adf74d3dfb83fd7a",
+    "created_at": "2026-11-26T13:21:09.796260+00:00",
+    "source": "camera_capture",
+    "image_size_px": [
+      960,
+      1280
+    ],
+    "objects": [],
+    "summary": {
+      "pads": 0,
+      "stages": [
+        "detection",
+        "contact_segmentation",
+        "surface_damage"
+      ],
+      "surfaces_flagged": 0,
+      "surfaces_within_normal": 0,
+      "surfaces_not_scored": 0,
+      "verdict": "no_pads"
+    },
+    "inference_seconds": 0.07011887500993907,
+    "demo_geometry": false
+  },
+  "simulated": false,
+  "hardware_commands_sent": false,
+  "summary": {
+    "pads": 0,
+    "stages": [
+      "detection",
+      "contact_segmentation",
+      "surface_damage"
+    ],
+    "surfaces_flagged": 0,
+    "surfaces_within_normal": 0,
+    "surfaces_not_scored": 0,
+    "verdict": "no_pads"
+  }
+}

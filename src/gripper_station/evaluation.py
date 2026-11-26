@@ -79,6 +79,9 @@ def record_trial(studio, payload):
            'baseline_run_id': baseline['run_id'] if baseline else studio.state['run_id'],
            'configuration_changed_during_trial': bool(baseline and baseline['config'] != studio.config),
            'config_sha256': config_hash, 'model_sha256': model_hash, 'models': models,
+           # The settings themselves (camera mapping, stop line, belt scale), so the trial can be
+           # re-measured later even after the station is recalibrated.
+           'station_config': deepcopy(baseline['config'] if baseline else studio.config),
            'camera_input': studio.state['camera'].get('input_kind', 'usb'),
            'expected': expected, 'predicted': predicted, 'tp': tp, 'fp': predicted-tp, 'fn': expected-tp,
            'surface_review': review, 'motion_outcome': outcome,
