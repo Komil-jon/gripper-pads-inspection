@@ -40,7 +40,12 @@ async function refresh(){
   if(state.station.run_id!==state.runId){state.runId=state.station.run_id;try{state.analysis=await(await fetch("/api/analysis")).json();$("profile-index").value=0;drawSurface();}catch(error){console.error(error);}}
 }
 function renderModelPicker(s){
-  const pick=$("model-version"),versions=s.model_versions||[];
+  const pick=$("model-version");
+  if(!Array.isArray(s.model_versions)){  // an older Studio server is still running
+    if(pick.dataset.key!=="old"){pick.dataset.key="old";const o=element("option","","Restart Studio to list versions");o.value="";pick.replaceChildren(o);}
+    pick.disabled=true;return;
+  }
+  const versions=s.model_versions;
   const key=versions.map(v=>v.name).join("|");
   if(pick.dataset.key!==key){pick.dataset.key=key;pick.replaceChildren(...versions.map(v=>{const o=element("option","",v.name.replaceAll("_"," ")+(v.damage_threshold?` (damage ${fmt(v.damage_threshold,2)})`:""));o.value=v.name;o.title=v.description||"";return o;}));}
   if(document.activeElement!==pick&&s.model_active)pick.value=s.model_active;
