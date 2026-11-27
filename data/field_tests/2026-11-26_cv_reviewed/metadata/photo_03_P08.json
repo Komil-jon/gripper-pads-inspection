@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_03_P08",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 66476,
+      "contact_pixels": 65779,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Checked body and complete grooved contact face; retained draft. Print texture/groove is not a mask hole. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

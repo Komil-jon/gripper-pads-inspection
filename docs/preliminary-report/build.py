@@ -238,13 +238,13 @@ para("where $τ$_{allow} is the allowable shear stress, $A$_{0} the undamaged co
 heading_from_tpl(23)
 r_start = WORDS["main"]
 para("Ten repeated calibrations gave a belt scale of 148.2 ± 0.3 pulses/mm and camera check errors of 0.19–0.30 mm (Figure 5a, b). Early positioning runs showed the belt travelling about 1.5 % further than commanded, so pads overshot; the approach now stops 4 % short and corrects any overshoot by reversing and re-approaching. All 20 pads stopped before the line, 12 within ±0.5 mm of the target (Figure 5c), as measured by the camera; ruler checks are still needed.")
-para("Real photographs helped only once they covered the conditions tested (Table 2): batch 1 alone lowered recall on batch 2, while batch 2 raised it to 1.00. Given labelled boxes, every version found the contact face equally well, so detection limited accuracy.")
-table([["Version", "Training photos", "Hand-held test: precision / recall", "Station test: precision / recall", "Contact IoU, labelled boxes", "New session: pads found of 22 (extra boxes)"],
-       ["Synthetic only", "480 renders", "0.90 / 0.38", "0.44 / 0.94", "0.89", "19 (2)"],
-       ["+ batch 1", "+56", "0.67 / 0.08", "0.88 / 0.82", "0.89", "17 (0)"],
-       ["+ batch 2", "+77", "1.00 / 1.00", "1.00 / 0.88", "0.87", "20 (0)"],
-       ["+ station", "+78", "1.00 / 1.00", "in training", "–", "21 (0)"]],
-      "Table 2. Four model versions on held-out photos, confidence 0.75.", widths=[2.6, 2.1, 2.6, 2.6, 2.2, 2.7])
+para("Real photographs helped only once they covered the conditions tested (Table 2): batch 1 alone lowered recall on batch 2, while batch 2 raised it to 1.00. In the new session every missed pad was translucent Flexible 50A, whose contact face only the station-trained version segmented well (IoU 0.90, against 0.77 or less).")
+table([["Version", "Training photos", "Hand-held test: precision / recall", "Station test: precision / recall", "New session: precision / recall", "New session: contact IoU, labelled boxes"],
+       ["Synthetic only", "480 renders", "0.90 / 0.38", "0.44 / 0.94", "0.77 / 0.77", "0.73"],
+       ["+ batch 1", "+56", "0.67 / 0.08", "0.88 / 0.82", "0.94 / 0.77", "0.71"],
+       ["+ batch 2", "+77", "1.00 / 1.00", "1.00 / 0.88", "1.00 / 0.91", "0.90"],
+       ["+ station", "+78", "1.00 / 1.00", "in training", "1.00 / 0.95", "0.94"]],
+      "Table 2. Four model versions on held-out photos, confidence 0.75. New-session labels were drafted from the latest version’s outlines, which may favour its IoU.", widths=[2.6, 2.1, 2.6, 2.6, 2.2, 2.7])
 figure("fig5_calibration.png", 16, "Figure 5. Station calibration and positioning: (a) camera mapping check; (b) belt scale over ten calibrations; (c) final position of 20 pads.")
 para("PatchCore flagged two of the three scratched Flexible 80A pads at 35 cm (Figure 6) and all three in the new session, with false alarms only on translucent Flexible 50A. Lowering the threshold to 2.69 would catch all three at 35 cm for eight false alarms. Since a missed defect costs far more than a false alarm, the final threshold will favour recall, probably set per material.")
 figure("fig6_conveyor.png", 16, "Figure 6. Conveyor test at 35 cm: (a) scratched and (b) undamaged Flexible 80A pads; (c) scores against both thresholds.")
@@ -252,7 +252,7 @@ figure("fig6_conveyor.png", 16, "Figure 6. Conveyor test at 35 cm: (a) scratched
 heading_from_tpl(24)
 para("Semester 1 produced a working, calibrated station that stops every pad before its line, most within half a millimetre of the target, and a vision pipeline that finds nearly every pad on the belt. Three lessons carry into semester 2: training photographs must cover the conditions the station meets, translucent pads need their own damage threshold, and the camera’s stop measurements need independent ruler checks. The remaining work, in Gantt order (S1.1), is to:")
 numbered([
- "review the new session’s labels, add ruler checks and scratch pads of every material;",
+ "add ruler checks to positioning and scratch pads of every material;",
  "commission the laser and quantify vibration;",
  "register scans to CAD and measure crack density, depth and orientation;",
  "predict load capacity from damage and CAD using finite-element analysis;",
@@ -321,12 +321,15 @@ prompts = [
  ("Generative AI prompt 7 (Claude Opus 5.5, 21 November 2026)",
   "“it needs to show the effort of mine … we are not doing the slip test anymore, but like once we condition assess the pads … see how much maximum shear stress or normal stess or whatever metric it can hold … and we test our this predictions buy the actual test in robotic arms …” (abridged)",
   "A revision following my comments: the validation plan changed from slip tests to capacity prediction checked on a robotic arm, a more critical set of engineering challenges, a checked novelty statement with added references, a new station figure showing the instrument holders, new label and scan-sequence figures, and a description of my synthetic data design."),
- ("Generative AI prompt 11 (Claude Opus 5.5, 26 November 2026)",
-  "“as you know we have made so much progress and results from the other chat so like what we can do is like we can update and prelimiray report accordingly … make sure to represent the results in the best way possible and easy to understand”",
-  "An update of the methods, results and conclusions from my repository records of 25–26 November: the four-version model comparison, the third photo batch, ten repeated calibrations and the 20-pad positioning trial, with a new calibration and positioning figure and a model-version table."),
  ("Generative AI prompts 8–10 (Claude Opus 5.5, 23–24 November 2026)",
   "“can you like make them with more care and aehttetics and professionalism” / “in some places you look very robotic and predictable” / “we got different software cv results on real conveyor belt right so why now we represent that instead … including that whole callibration methodology”",
   "Redrawn figures in one consistent style, a plainer and less repetitive rewrite of the text, and new results sections built from my station calibration records and conveyor field-test files."),
+ ("Generative AI prompt 11 (Claude Opus 5.5, 26 November 2026)",
+  "“as you know we have made so much progress and results from the other chat so like what we can do is like we can update and prelimiray report accordingly … make sure to represent the results in the best way possible and easy to understand”",
+  "An update of the methods, results and conclusions from my repository records of 25–26 November: the four-version model comparison, the third photo batch, ten repeated calibrations and the 20-pad positioning trial, with a new calibration and positioning figure and a model-version table."),
+ ("Generative AI prompt 12 (Claude Opus 5.5, 27 November 2026)",
+  "“i finished labelling so you can update the results maybe”",
+  "Scoring of all four model versions against my reviewed labels of the 26 November session, an updated model-version table and a revised results paragraph."),
 ]
 for head, prompt, output in prompts:
     h2(head)

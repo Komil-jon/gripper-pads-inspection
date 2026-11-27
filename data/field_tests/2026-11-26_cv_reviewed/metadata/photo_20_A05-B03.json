@@ -1,0 +1,26 @@
+{
+  "scene_id": "photo_20_A05-B03",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 67911,
+      "contact_pixels": 67310,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 132666,
+      "contact_pixels": 126632,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Retained separate A05/B03 instances. Replaced the fragmented transparent B03 contact region with its complete grooved main face, preserving the groove and reflection as surface pixels. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

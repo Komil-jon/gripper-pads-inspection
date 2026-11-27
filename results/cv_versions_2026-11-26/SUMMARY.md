@@ -69,3 +69,17 @@ The operator did not say what these show; the versions' verdicts at the operatin
 | v4 | 0.36 | 0.66 |
 
 Caveats: one session, 22 pads; detection matched by count; v4 was trained on station photos of these same physical pads (new photos, not seen images), the other versions never saw the station. Body/contact accuracy needs these photos labelled in the label editor.
+
+## Scored against the reviewed labels (27 November 2026)
+
+The 26 photos were reviewed in the label editor (22 pads; photos 22 and 23 are station hardware). Full results, protocol and notes: [scored/SCORED.md](scored/SCORED.md) (`scripts/score_session_versions.py`). Confidence 0.75:
+
+| Version | Precision | Recall | TP / FP / FN | Body IoU | Contact IoU | Contact IoU, reference boxes | Flexible 50A contact IoU, reference boxes |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| Synthetic baseline | 0.773 | 0.773 | 17 / 5 / 5 | 0.690 | 0.667 | 0.726 | 0.146 |
+| Reviewed-v2 | 0.944 | 0.773 | 17 / 1 / 5 | 0.661 | 0.663 | 0.709 | 0.012 |
+| v3 | 1.000 | 0.909 | 20 / 0 / 2 | 0.892 | 0.817 | 0.899 | 0.770 |
+| v4 | 1.000 | 0.955 | 21 / 0 / 1 | 0.925 | 0.883 | 0.942 | 0.895 |
+
+Every missed pad is translucent Flexible 50A. On PLA, grey resin and Flexible 80A every version segments the contact face well (IoU 0.89–1.00 with reference boxes); the versions differ on Flexible 50A, which only the station-trained v4 segments well. The labels were drafted from v4's outlines, so v4's IoU may be favoured (final labels agree with the drafts at contact IoU 0.883).
+

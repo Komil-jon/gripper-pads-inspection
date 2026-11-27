@@ -1,0 +1,26 @@
+{
+  "scene_id": "photo_19_P01-G02",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 131469,
+      "contact_pixels": 127225,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    },
+    {
+      "instance_id": 2,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 141836,
+      "contact_pixels": 136371,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Checked both separate pads and complete scene; retained two accurate instance masks, contact faces and separation. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

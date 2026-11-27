@@ -5,7 +5,7 @@ import sys, argparse, json, collections
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from gripper_cv.inference import PadInspector
 from gripper_cv.metrics import box_iou, counts, scores
 
@@ -44,7 +44,7 @@ def main():
     for index, im in enumerate(images, 1):
         before_body = body_counts.copy()
         before_contact = contact_counts.copy()
-        image = Image.open(a.dataset / im["file_name"]).convert("RGB")
+        image = ImageOps.exif_transpose(Image.open(a.dataset / im["file_name"])).convert("RGB")  # phone originals carry a rotation tag
         stem = Path(im["file_name"]).stem
         gt = anns[im["id"]]
         gtboxes = [

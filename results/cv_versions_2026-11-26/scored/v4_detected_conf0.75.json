@@ -1,0 +1,460 @@
+{
+  "split": "test_station_2026_11_26",
+  "annotation_provenance": {
+    "description": "Station CV session 26 Nov 2026 - label review",
+    "label_quality": "Mixed review states; consult review_manifest.json and per-image annotation_status. Original splits preserved.",
+    "note": "Owner-reviewed export of the 26 November 2026 station session (label editor). split = test_station_2026_11_26 for every photo; the operator condition (intact/damaged/none/unknown) is kept in \"condition\". Images are the tracked originals in ../2026-11-26_cv_label_review/images (byte-identical)."
+  },
+  "mode": "detected_boxes",
+  "image_count": 26,
+  "detection_at_confidence": 0.75,
+  "matching_box_iou": 0.5,
+  "detections": {
+    "tp": 21,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9545454545454546
+  },
+  "component": {
+    "tp": 2029503,
+    "fp": 5951,
+    "fn": 158757,
+    "iou": 0.9249352044994761,
+    "dice": 0.9610039884329289,
+    "precision": 0.9970763279347016,
+    "recall": 0.927450577170903
+  },
+  "contact": {
+    "tp": 1748967,
+    "fp": 41834,
+    "fn": 189348,
+    "iou": 0.8832501998586975,
+    "dice": 0.9380062191682962,
+    "precision": 0.9766395037751263,
+    "recall": 0.9023130915253713
+  },
+  "matched_hidden_contact_instances": 0,
+  "matched_hidden_contact_instances_with_false_contact": 0,
+  "negative_images": 6,
+  "negative_images_with_detections": 0,
+  "images": [
+    {
+      "image": "images/photo_01_P02.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        141513,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        134264,
+        151,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_02_P04.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        70378,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        58821,
+        106,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_03_P08.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        66167,
+        0,
+        309
+      ],
+      "contact_counts_tp_fp_fn": [
+        65126,
+        0,
+        653
+      ]
+    },
+    {
+      "image": "images/photo_04_G03.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        130994,
+        47,
+        5844
+      ],
+      "contact_counts_tp_fp_fn": [
+        124850,
+        435,
+        5680
+      ]
+    },
+    {
+      "image": "images/photo_05_G05.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        63943,
+        217,
+        2233
+      ],
+      "contact_counts_tp_fp_fn": [
+        58916,
+        814,
+        782
+      ]
+    },
+    {
+      "image": "images/photo_06_G07.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        67821,
+        693,
+        1129
+      ],
+      "contact_counts_tp_fp_fn": [
+        52652,
+        235,
+        602
+      ]
+    },
+    {
+      "image": "images/photo_07_G09.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        72862,
+        393,
+        3972
+      ],
+      "contact_counts_tp_fp_fn": [
+        9699,
+        0,
+        20538
+      ]
+    },
+    {
+      "image": "images/photo_08_A01.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        136507,
+        443,
+        1626
+      ],
+      "contact_counts_tp_fp_fn": [
+        135280,
+        35,
+        47
+      ]
+    },
+    {
+      "image": "images/photo_09_A02.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        131409,
+        38,
+        1404
+      ],
+      "contact_counts_tp_fp_fn": [
+        115504,
+        2437,
+        1176
+      ]
+    },
+    {
+      "image": "images/photo_10_A03.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        126886,
+        0,
+        101
+      ],
+      "contact_counts_tp_fp_fn": [
+        116311,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_11_A04.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        66249,
+        0,
+        65
+      ],
+      "contact_counts_tp_fp_fn": [
+        49427,
+        207,
+        703
+      ]
+    },
+    {
+      "image": "images/photo_12_A07.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        68950,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        62068,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_13_B02.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        136681,
+        664,
+        3698
+      ],
+      "contact_counts_tp_fp_fn": [
+        129406,
+        2001,
+        4844
+      ]
+    },
+    {
+      "image": "images/photo_14_B04.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        65785,
+        400,
+        1831
+      ],
+      "contact_counts_tp_fp_fn": [
+        57510,
+        1606,
+        3508
+      ]
+    },
+    {
+      "image": "images/photo_15_B06.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        69121,
+        476,
+        665
+      ],
+      "contact_counts_tp_fp_fn": [
+        59119,
+        7970,
+        817
+      ]
+    },
+    {
+      "image": "images/photo_16_B08.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        65168,
+        419,
+        840
+      ],
+      "contact_counts_tp_fp_fn": [
+        50928,
+        12633,
+        1893
+      ]
+    },
+    {
+      "image": "images/photo_17_B10.jpg",
+      "gt_count": 1,
+      "pred_count": 1,
+      "matched": 1,
+      "component_counts_tp_fp_fn": [
+        83579,
+        1107,
+        829
+      ],
+      "contact_counts_tp_fp_fn": [
+        35269,
+        6993,
+        674
+      ]
+    },
+    {
+      "image": "images/photo_18_B01.jpg",
+      "gt_count": 1,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        125819
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        123710
+      ]
+    },
+    {
+      "image": "images/photo_19_P01-G02.jpg",
+      "gt_count": 2,
+      "pred_count": 2,
+      "matched": 2,
+      "component_counts_tp_fp_fn": [
+        266285,
+        461,
+        7020
+      ],
+      "contact_counts_tp_fp_fn": [
+        261338,
+        1863,
+        2258
+      ]
+    },
+    {
+      "image": "images/photo_20_A05-B03.jpg",
+      "gt_count": 2,
+      "pred_count": 2,
+      "matched": 2,
+      "component_counts_tp_fp_fn": [
+        199205,
+        593,
+        1372
+      ],
+      "contact_counts_tp_fp_fn": [
+        172479,
+        4348,
+        21463
+      ]
+    },
+    {
+      "image": "images/photo_21_nonpad.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_22_unknown.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_23_unknown.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_24_nonpad.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_25_nonpad.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "image": "images/photo_26_nonpad.jpg",
+      "gt_count": 0,
+      "pred_count": 0,
+      "matched": 0,
+      "component_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ],
+      "contact_counts_tp_fp_fn": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "note": "Per-instance pixel totals include missed-GT FN and unmatched-prediction FP. Synthetic split is diagnostic, not a real-world accuracy result. This thresholded detection score is not AP."
+}

@@ -1,0 +1,188 @@
+{
+  "dataset_sha256": "8f9c435f977704ac06d47c6d01c5c710e54293ba9e935ae1d63919269942377f",
+  "exported_at": "2026-11-27T12:36:17.589269+00:00",
+  "images": [
+    {
+      "stem": "photo_01_P02",
+      "status": "approved",
+      "revision": 17,
+      "note": "AI visual review \u2014 26 November 2026. Checked full scene, body and contact boundaries; retained accurate draft. Rounded left/bottom side wall remains outside the contact face. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_02_P04",
+      "status": "approved",
+      "revision": 19,
+      "note": "AI visual review \u2014 26 November 2026. Checked rotated pad and mounting holes; retained accurate body and main face. Mounting end excluded from contact. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_03_P08",
+      "status": "approved",
+      "revision": 34,
+      "note": "AI visual review \u2014 26 November 2026. Checked body and complete grooved contact face; retained draft. Print texture/groove is not a mask hole. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_04_G03",
+      "status": "approved",
+      "revision": 13,
+      "note": "AI visual review \u2014 26 November 2026. Replaced fragmented contact mask: the complete visible grooved face is contact, including its channel; removed spurious internal holes. Side wall excluded. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_05_G05",
+      "status": "approved",
+      "revision": 5,
+      "note": "AI visual review \u2014 26 November 2026. Retraced body to remove belt/shadow spill along the left and lower edges. Retained the visibly correct contact-face boundary. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_06_G07",
+      "status": "approved",
+      "revision": 6,
+      "note": "AI visual review \u2014 26 November 2026. Retraced the broad top contact face, excluding the drilled mounting end and the narrow left side wall. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_07_G09",
+      "status": "approved",
+      "revision": 25,
+      "note": "AI visual review \u2014 26 November 2026. Mounting/back face is exposed. Removed false contact patches; no visible gripping face labelled. Retraced flange/body including the notch, excluding the belt. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_08_A01",
+      "status": "approved",
+      "revision": 6,
+      "note": "AI visual review \u2014 26 November 2026. Checked damaged A01: retained the entire face and outline. Scratches are part of the surface, not holes. Reviewed individually by assistant; not independently human-verified.",
+      "split": "damaged"
+    },
+    {
+      "stem": "photo_09_A02",
+      "status": "approved",
+      "revision": 26,
+      "note": "AI visual review \u2014 26 November 2026. Checked damaged A02: retained surface including scratches; mounting flange excluded. Reviewed individually by assistant; not independently human-verified.",
+      "split": "damaged"
+    },
+    {
+      "stem": "photo_10_A03",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Checked damaged A03: retained surface including scratches and nonstraight top edge; mounting flange excluded. Reviewed individually by assistant; not independently human-verified.",
+      "split": "damaged"
+    },
+    {
+      "stem": "photo_11_A04",
+      "status": "approved",
+      "revision": 13,
+      "note": "AI visual review \u2014 26 November 2026. Checked A04: retained top face and mounting flange separation; no unobserved defect labels added. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_12_A07",
+      "status": "approved",
+      "revision": 2,
+      "note": "AI visual review \u2014 26 November 2026. Checked A07: retained surface and body; visible side wall/mounting tab excluded from contact. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_13_B02",
+      "status": "approved",
+      "revision": 2,
+      "note": "AI visual review \u2014 26 November 2026. Replaced contact fragmentation across the transparent plate. Transmitted mounting features are not holes in its front face. Retraced the visible body and small end protrusion; transparency limits exact subpixel face/side separation. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_14_B04",
+      "status": "approved",
+      "revision": 6,
+      "note": "AI visual review \u2014 26 November 2026. Retraced transparent pad and mounting-end protrusions. Replaced fragmented contact region with the continuous visible main face; excluded projecting end burrs. Internal/transmitted support features and highlights are not contact-mask holes. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_15_B06",
+      "status": "approved",
+      "revision": 24,
+      "note": "AI visual review \u2014 26 November 2026. Retraced transparent grooved face as one continuous contact region, including the specular highlight and groove; removed spurious holes. Mounting-end protrusions remain body only. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_16_B08",
+      "status": "approved",
+      "revision": 4,
+      "note": "AI visual review \u2014 26 November 2026. Filled spurious contact holes in the clear curved face; body retraced around visible mounting/burr outline. Underlying bubbles/supports visible through the resin are not open holes. Transparent face boundary has limited optical certainty. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_17_B10",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Separated broad distal contact face from proximal mounting arm/back features; replaced disconnected false patches. Body retraced around actual flange and end protrusions. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_18_B01",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Added missed B01 transparent pad and its continuous visible face. Bright/transmitted mounting features are retained within the face rather than treated as belt or holes; clear material limits precise side-wall separation. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_19_P01-G02",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Checked both separate pads and complete scene; retained two accurate instance masks, contact faces and separation. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_20_A05-B03",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Retained separate A05/B03 instances. Replaced the fragmented transparent B03 contact region with its complete grooved main face, preserving the groove and reflection as surface pixels. Reviewed individually by assistant; not independently human-verified.",
+      "split": "intact"
+    },
+    {
+      "stem": "photo_21_nonpad",
+      "status": "approved",
+      "revision": 2,
+      "note": "AI visual review \u2014 26 November 2026. Checked complete image: empty belt, no target pad. Reviewed individually by assistant; not independently human-verified.",
+      "split": "none"
+    },
+    {
+      "stem": "photo_22_unknown",
+      "status": "approved",
+      "revision": 8,
+      "note": "AI visual review \u2014 26 November 2026. Added missing triangular pinch-type gripper fingertip, consistent with project GS_Pincher geometry; preserved the open triangular hole. Contact face cannot be established accurately from this view: left unlabelled and flagged, NOT asserted absent. No new specimen ID assigned. Reviewed individually by assistant; not independently human-verified.",
+      "split": "unknown"
+    },
+    {
+      "stem": "photo_23_unknown",
+      "status": "approved",
+      "revision": 31,
+      "note": "AI visual review \u2014 26 November 2026. Added missing textured mechanical fingertip, consistent with project GS_Rough silhouette. Saturated white pixels conceal face/side and texture boundaries; contact left unlabelled and flagged, NOT asserted absent. No speculative damage or specimen identity added. Reviewed individually by assistant; not independently human-verified.",
+      "split": "unknown"
+    },
+    {
+      "stem": "photo_24_nonpad",
+      "status": "approved",
+      "revision": 5,
+      "note": "AI visual review \u2014 26 November 2026. Checked complete image: designated non-pad bracket, kept as negative example. Reviewed individually by assistant; not independently human-verified.",
+      "split": "none"
+    },
+    {
+      "stem": "photo_25_nonpad",
+      "status": "approved",
+      "revision": 5,
+      "note": "AI visual review \u2014 26 November 2026. Checked complete image: designated non-pad mounting part, kept as negative example. Reviewed individually by assistant; not independently human-verified.",
+      "split": "none"
+    },
+    {
+      "stem": "photo_26_nonpad",
+      "status": "approved",
+      "revision": 5,
+      "note": "AI visual review \u2014 26 November 2026. Checked complete image: designated non-pad angled bracket, kept as negative example. Reviewed individually by assistant; not independently human-verified.",
+      "split": "none"
+    }
+  ]
+}

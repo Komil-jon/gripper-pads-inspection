@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_08_A01",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 138133,
+      "contact_pixels": 135327,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Checked damaged A01: retained the entire face and outline. Scratches are part of the surface, not holes. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "damaged"
+}

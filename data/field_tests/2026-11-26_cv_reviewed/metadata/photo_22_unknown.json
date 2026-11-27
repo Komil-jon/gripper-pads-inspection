@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_22_unknown",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 56064,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Added missing triangular pinch-type gripper fingertip, consistent with project GS_Pincher geometry; preserved the open triangular hole. Contact face cannot be established accurately from this view: left unlabelled and flagged, NOT asserted absent. No new specimen ID assigned. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "unknown"
+}

@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_01_P02",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 141513,
+      "contact_pixels": 134264,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Checked full scene, body and contact boundaries; retained accurate draft. Rounded left/bottom side wall remains outside the contact face. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

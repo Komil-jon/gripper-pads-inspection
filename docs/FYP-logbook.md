@@ -467,3 +467,18 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Replaced the 20-run timing calibration (36.4 pulses/mm, most likely from an earlier driver microstep setting) with the camera calibration confirmed by ruler (147.3 pulses/mm) and the ten-run repeatability result (148.18 ± 0.32 pulses/mm).
 - Results now cover the four-version model comparison, the 20-pad positioning trial (camera-measured; ruler checks still needed) and the scratched-pad tests. The 26 November session is reported as counts only until its labels are reviewed.
 - Current report: `outputs/preliminary-report-2026-11-21/`; earlier versions in `previous/`. Still to do before 7 December: review the 26 November labels so all four versions can be scored for IoU, write the GenAI "changes by me" paragraph, and update the Gantt paragraph if the chart changed.
+
+## 27 November 2026
+
+### New session scored against my reviewed labels
+
+- Finished reviewing all 26 photos of the 26 November session in the label editor: 22 pads, with photos 22 and 23 marked as station hardware rather than pads. Stored as `data/field_tests/2026-11-26_cv_reviewed`.
+- Scored all four versions with the same protocol as the earlier test sets (box match IoU ≥ 0.5, full-image instance IoU). At confidence 0.75 the precision / recall / contact IoU were:
+  - synthetic baseline: 0.77 / 0.77 / 0.67;
+  - reviewed-v2: 0.94 / 0.77 / 0.66;
+  - v3: 1.00 / 0.91 / 0.82;
+  - v4: 1.00 / 0.95 / 0.88, with no box on any of the six non-pad photos.
+- Every missed pad was translucent Flexible 50A, B01 by all four. With the labelled boxes given, all versions segment the contact face of PLA, grey resin and Flexible 80A at IoU 0.89 or more. On Flexible 50A they differ sharply: 0.15, 0.01, 0.77 and 0.90. So the station photos mainly taught v4 the translucent pads.
+- Scored on the original phone photos, not the label editor's copies: the copies are re-saved JPEGs, which lowered one borderline detection from 0.79 to 0.74. The evaluator now applies the phone's rotation tag; none of the earlier datasets has one, so earlier results are unchanged.
+- The labels started from v4's outlines, and my final labels agree with those drafts at contact IoU 0.88, about v4's own score. v4's IoU may therefore be favoured, which the report states. Precision and recall are not affected.
+- Updated Table 2 and the results paragraph of the preliminary report (results 248 of 250 words). The previous version is kept in `previous/`.

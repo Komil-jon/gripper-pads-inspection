@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_10_A03",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 126987,
+      "contact_pixels": 116311,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Checked damaged A03: retained surface including scratches and nonstraight top edge; mounting flange excluded. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "damaged"
+}

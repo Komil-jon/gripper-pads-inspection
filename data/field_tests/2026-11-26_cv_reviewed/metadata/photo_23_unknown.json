@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_23_unknown",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "hardware",
+      "reviewed": true,
+      "body_pixels": 50512,
+      "contact_pixels": 0,
+      "contact_visibility": "not_visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Added missing textured mechanical fingertip, consistent with project GS_Rough silhouette. Saturated white pixels conceal face/side and texture boundaries; contact left unlabelled and flagged, NOT asserted absent. No speculative damage or specimen identity added. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "unknown"
+}

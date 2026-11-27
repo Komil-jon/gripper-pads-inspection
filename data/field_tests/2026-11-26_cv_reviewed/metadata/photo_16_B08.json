@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_16_B08",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 66008,
+      "contact_pixels": 52821,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Filled spurious contact holes in the clear curved face; body retraced around visible mounting/burr outline. Underlying bubbles/supports visible through the resin are not open holes. Transparent face boundary has limited optical certainty. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

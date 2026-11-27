@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_07_G09",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 76834,
+      "contact_pixels": 30237,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Mounting/back face is exposed. Removed false contact patches; no visible gripping face labelled. Retraced flange/body including the notch, excluding the belt. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

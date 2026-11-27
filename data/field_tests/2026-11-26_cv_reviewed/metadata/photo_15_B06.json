@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_15_B06",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 69786,
+      "contact_pixels": 59936,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Retraced transparent grooved face as one continuous contact region, including the specular highlight and groove; removed spurious holes. Mounting-end protrusions remain body only. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

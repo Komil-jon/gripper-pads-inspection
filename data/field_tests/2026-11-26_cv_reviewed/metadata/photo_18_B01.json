@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_18_B01",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 125819,
+      "contact_pixels": 123710,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Added missed B01 transparent pad and its continuous visible face. Bright/transmitted mounting features are retained within the face rather than treated as belt or holes; clear material limits precise side-wall separation. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

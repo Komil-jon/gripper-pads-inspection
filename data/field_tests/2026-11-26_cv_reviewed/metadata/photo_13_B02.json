@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_13_B02",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 140379,
+      "contact_pixels": 134250,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Replaced contact fragmentation across the transparent plate. Transmitted mounting features are not holes in its front face. Retraced the visible body and small end protrusion; transparency limits exact subpixel face/side separation. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

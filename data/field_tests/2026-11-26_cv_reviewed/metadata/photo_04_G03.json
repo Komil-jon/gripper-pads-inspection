@@ -1,0 +1,17 @@
+{
+  "scene_id": "photo_04_G03",
+  "objects": [
+    {
+      "instance_id": 1,
+      "kind": "target_fingertip",
+      "reviewed": true,
+      "body_pixels": 136838,
+      "contact_pixels": 130530,
+      "contact_visibility": "visible",
+      "contact_polygon": []
+    }
+  ],
+  "annotation_status": "approved",
+  "note": "AI visual review \u2014 26 November 2026. Replaced fragmented contact mask: the complete visible grooved face is contact, including its channel; removed spurious internal holes. Side wall excluded. Reviewed individually by assistant; not independently human-verified.",
+  "original_split_preserved": "intact"
+}

@@ -109,4 +109,15 @@ The 37 trusted contact faces of the 35 cm session (34 intact, 3 scratched Flexib
 
 ## All four versions on a new station session (26 November 2026)
 
-26 new photos at the station (22 pads, an empty belt, three non-pad objects, two unnamed), confidence 0.75: v4 found 21/22 pads with no false boxes, v3 20, the synthetic baseline 19 (two boxes on station hardware), reviewed-v2 17. Scratched pads flagged: v3 3/3, v4 2/3; all false alarms were on translucent Flexible 50A. Detection is matched by count until the photos are labelled. Full table: `results/cv_versions_2026-11-26/SUMMARY.md`.
+26 new photos at the station (22 pads, an empty belt, three non-pad objects, two unnamed), confidence 0.75: v4 found 21/22 pads with no false boxes, v3 20, the synthetic baseline 19 (two boxes on station hardware), reviewed-v2 17. Scratched pads flagged: v3 3/3, v4 2/3; all false alarms were on translucent Flexible 50A. Full table: `results/cv_versions_2026-11-26/SUMMARY.md`.
+
+Scored against the owner-reviewed labels (27 November; `results/cv_versions_2026-11-26/scored/SCORED.md`), confidence 0.75:
+
+| Version | Precision | Recall | Body IoU | Contact IoU | Contact IoU, reference boxes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Synthetic baseline | 0.773 | 0.773 | 0.690 | 0.667 | 0.726 |
+| Reviewed-v2 | 0.944 | 0.773 | 0.661 | 0.663 | 0.709 |
+| v3 | 1.000 | 0.909 | 0.892 | 0.817 | 0.899 |
+| v4 | 1.000 | 0.955 | 0.925 | 0.883 | 0.942 |
+
+Every missed pad is translucent Flexible 50A; with reference boxes its contact IoU is 0.15, 0.01, 0.77 and 0.90 for versions 1–4, while the other materials are 0.89 or more for every version. The labels were drafted from v4's outlines, so v4's IoU may be favoured.
