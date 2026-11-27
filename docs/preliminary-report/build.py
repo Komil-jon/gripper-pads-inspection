@@ -55,7 +55,9 @@ def cite(text):
     return re.sub(r"(?<![_^])\{([a-z0-9_, ]+)\}", sub, text)
 
 # ---------------------------------------------------------------- helpers
-WORDS = {"main": 0}
+WORDS = {"main": 0, "captions": 0}
+CAPTION_MARKS = []
+SECTION_MARKS = []
 def count(text):
     WORDS["main"] += len(re.findall(r"[A-Za-z0-9][A-Za-z0-9’'\-–./%]*", text))
 
@@ -87,6 +89,7 @@ def para(text, style="Normal", align=None, counted=True, size=None, space_after=
     return p
 
 def heading_from_tpl(idx, new_text=None):
+    SECTION_MARKS.append((idx, WORDS["main"], WORDS["captions"]))
     el = copy.deepcopy(tpl[idx])
     if new_text is not None:
         runs = el.findall(qn("w:r"))
@@ -112,7 +115,7 @@ def figure(path, width_cm, caption):
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
     p.add_run().add_picture(str(FIGS / path), width=Cm(width_cm))
-    para(caption, space_after=10)
+    n0 = WORDS["main"]; para(caption, space_after=10); WORDS["captions"] += WORDS["main"] - n0
 
 def numbered(items, counted=True):
     for i, t in enumerate(items, 1):
@@ -133,7 +136,7 @@ def table(rows, caption, widths=None, counted_text=False):
             if widths: c.width = Cm(widths[j])
     for row in t.rows:
         row.cells[0]._tc.get_or_add_tcPr()
-    p = para(caption, space_after=10)
+    n0 = WORDS["main"]; p = para(caption, space_after=10); WORDS["captions"] += WORDS["main"] - n0
     p.paragraph_format.space_before = Pt(4)
     return t
 
@@ -213,8 +216,7 @@ para("The printed frame (Figure 2) straddles the conveyor. The camera holder cla
 figure("fig2_station.png", 16, "Figure 2. Station CAD: (a) complete station, scanner envelope dashed; (b) section through the camera holder clamped around the top profile.")
 
 heading_from_tpl(21)
-para("**Synthetic data.** Hand-labelling thousands of photographs was unrealistic, so 600 labelled scenes were rendered in Blender from Robotiq’s CAD files. Ten fingertip designs were targets, with five other Robotiq parts as distractors. Contact faces marked once per CAD model gave exact masks in every render. Camera angle, lighting, background, colour and print-line texture were randomised, with added blur and noise, so a real photo looks like one more variation {tobin} (Figure 3a).")
-para("**Real data.** Real photographs were collected in three stages: PLA and grey resin pads on lab benches; Flexible 50A pads and new backgrounds, captured with a guided phone app; and the conveyor station itself (Table 1). Splits keep each physical pad in one set only, and all labels were checked and corrected by hand (Figure 3b).")
+para("**Training data.** The image sets grew in stages (Table 1). As hand-labelling was slow, 600 scenes were rendered in Blender from Robotiq’s CAD files, with exact masks and randomised camera, lighting, background and print texture, so that a real photo looks like one more variation {tobin} (Figure 3a). Real photographs were then taken on varied benches and fabrics before the conveyor existed; the variety was deliberate, so that the model learns the pad rather than one setting and stays useful beyond this station. The second added translucent Flexible 50A; once the station worked, a third, on the belt, adapted the model to the scene it inspects. Each pad stays in one split; every label was hand-checked (Figure 3b).")
 table([["Image set", "Images", "Train", "Validation", "Test", "Review only"],
        ["Synthetic", 600, 480, 60, 60, 0],
        ["Real batch 1", 100, 56, 14, 17, 13],
@@ -222,35 +224,37 @@ table([["Image set", "Images", "Train", "Validation", "Test", "Review only"],
        ["Station batch 3", 87, 59, 9, 19, 0]],
       "Table 1. Labelled image sets.")
 figure("fig3_labels.png", 16, "Figure 3. Training labels: (a) synthetic render; (b) real photograph.")
-para("**Vision pipeline.** YOLO11n {yolo} detects each pad, a U-Net {unet} segments its body and contact face, and PatchCore {patchcore} compares the contact face with a memory bank $M$ of undamaged faces. The smallest YOLO model was chosen to run live on a laptop CPU, and PatchCore because it needs only undamaged pads. Four versions were trained identically, each adding one real batch. Detection is scored by precision, recall and contact-face intersection over union (IoU); each patch $p$ by:")
+para("**Vision pipeline.** YOLO11n {yolo} detects each pad, a U-Net {unet} segments its body and contact face, and PatchCore {patchcore} compares the contact face with a memory bank $M$ of undamaged faces. The smallest YOLO model was chosen to run live on a CPU, and PatchCore because it needs only undamaged pads. Four versions were trained identically, one per data stage. Detection is scored by precision, recall and contact-face intersection over union (IoU); each patch $p$ by:")
 equation(EQ2, 1)
 para("where $f$($p$) is the patch feature and $m$ a stored feature in $M$. The provisional threshold is the highest held-out undamaged score.")
 para("**Calibration and motion.** A planar homography $H$, with scale $λ$, fitted from a printed checkerboard on the belt, maps image point ($u$, $v$) to belt coordinates ($x$, $y$) {zhang}:")
 equation(EQ3, 2)
-para("$H$ is fitted on 32 of the board’s 63 corners and checked on the other 31 against a 1.0 mm limit set in advance. With no encoder, travel comes from pulse count; the camera tracks the board over nine moves of $n$_{i} pulses, measures each travel $d$_{i} and gives $k$ in pulses per millimetre:")
+para("$H$ is fitted on 32 of the board’s 63 corners and checked on the other 31 against a 1.0 mm limit set in advance. With no encoder, the camera tracks the board over nine moves of $n$_{i} pulses and measures each travel $d$_{i}, giving $k$ in pulses per millimetre:")
 equation(EQK, 3)
-para("Averaging 63 corners beats a single ruler reading about fourfold, but a ruler still checks $k$. Pads stop at a line set from two belt marks; each run records the signed stop error. A run-in of $v$^{2}/2$a$ at acceleration $a$ lets the belt reach a steady $v$ before profiling (Figure 4).")
+para("Averaging 63 corners beats one ruler reading about fourfold; a ruler still checks $k$. Pads stop at a line set from two belt marks (Figure 4).")
+para("**Controlling error.** Box and mask edges, camera pixels, the mapping and belt slip all add error, which later stages inherit. The station therefore measures its error rather than assuming it: calibration measures the belt’s travel direction and aligns the mapping to it, the camera sits above the stop line, where pad-height parallax vanishes, and after each approach a second photograph measures the gap left for a final correction. Every run records its signed stop error, failures included.")
 figure("fig4_scan.png", 16, "Figure 4. Inspection sequence: (a) geometry to scale; (b) commanded belt speed.")
-para("**Damage measurement and capacity.** Laser profiles {manual} will be aligned to the pad’s CAD with ICP {icp} to measure crack density, depth, width and orientation. A first estimate of load capacity is then:")
+para("**Planned damage measurement.** Height maps {manual} will be aligned to the pad’s CAD with ICP {icp} to measure crack density, depth and orientation, giving a first load-capacity estimate:")
 equation(EQ5, 4)
-para("where $τ$_{allow} is the allowable shear stress, $A$_{0} the undamaged contact area, $ρ$_{A} its damaged fraction and $K$_{t} the stress-concentration factor of the worst crack; finite-element analysis and fracture criteria {khosravani} will refine it. Comparing it with the load a task needs gives a rating such as keep, monitor or replace. Robotic-arm tests in an industry-like setup, loading worn pads in different directions, will give the prediction error in newtons.")
+para("where $τ$_{allow} is the allowable shear stress, $A$_{0} the undamaged contact area, $ρ$_{A} its damaged fraction and $K$_{t} the stress-concentration factor of the worst crack. Finite-element analysis {khosravani} will refine it; robotic-arm tests will measure its error.")
 
 heading_from_tpl(23)
 r_start = WORDS["main"]
-para("Ten repeated calibrations gave a belt scale of 148.2 ± 0.3 pulses/mm and camera check errors of 0.19–0.30 mm (Figure 5a, b). Early positioning runs showed the belt travelling about 1.5 % further than commanded, so pads overshot; the approach now stops 4 % short and corrects any overshoot by reversing and re-approaching. All 20 pads stopped before the line, 12 within ±0.5 mm of the target (Figure 5c), as measured by the camera; ruler checks are still needed.")
-para("Real photographs helped only once they covered the conditions tested (Table 2): batch 1 alone lowered recall on batch 2, while batch 2 raised it to 1.00. In the new session every missed pad was translucent Flexible 50A, whose contact face only the station-trained version segmented well (IoU 0.90, against 0.77 or less).")
+para("Ten repeated calibrations gave a belt scale of 148.2 ± 0.3 pulses/mm and camera check errors of 0.19–0.30 mm (Figure 5a, b). The belt travelled about 1.5 % further than commanded, so the approach now stops 4 % short and reverses any overshoot before re-approaching. All 20 pads stopped before the line, 12 within ±0.5 mm of the target (Figure 5c), as measured by the camera. The largest error, −5.6 mm on translucent B01, came from detection rather than motion: the box missed part of the pad, and every later step inherited it.")
+para("Real photographs helped only once they covered the conditions tested (Table 2): batch 1 alone lowered recall on batch 2, while batch 2 raised it to 1.00. In the new session every missed pad was translucent Flexible 50A, whose contact face only the station-trained version segmented well (IoU 0.90 against at most 0.77).")
 table([["Version", "Training photos", "Hand-held test: precision / recall", "Station test: precision / recall", "New session: precision / recall", "New session: contact IoU, labelled boxes"],
        ["Synthetic only", "480 renders", "0.90 / 0.38", "0.44 / 0.94", "0.77 / 0.77", "0.73"],
        ["+ batch 1", "+56", "0.67 / 0.08", "0.88 / 0.82", "0.94 / 0.77", "0.71"],
        ["+ batch 2", "+77", "1.00 / 1.00", "1.00 / 0.88", "1.00 / 0.91", "0.90"],
        ["+ station", "+78", "1.00 / 1.00", "in training", "1.00 / 0.95", "0.94"]],
-      "Table 2. Four model versions on held-out photos, confidence 0.75. New-session labels were drafted from the latest version’s outlines, which may favour its IoU.", widths=[2.6, 2.1, 2.6, 2.6, 2.2, 2.7])
+      "Table 2. Four model versions on held-out photos, confidence 0.75; new-session labels began as the latest version’s outlines.", widths=[2.6, 2.1, 2.6, 2.6, 2.2, 2.7])
 figure("fig5_calibration.png", 16, "Figure 5. Station calibration and positioning: (a) camera mapping check; (b) belt scale over ten calibrations; (c) final position of 20 pads.")
-para("PatchCore flagged two of the three scratched Flexible 80A pads at 35 cm (Figure 6) and all three in the new session, with false alarms only on translucent Flexible 50A. Lowering the threshold to 2.69 would catch all three at 35 cm for eight false alarms. Since a missed defect costs far more than a false alarm, the final threshold will favour recall, probably set per material.")
+para("PatchCore flagged two of three scratched Flexible 80A pads at 35 cm (Figure 6), with false alarms only on translucent Flexible 50A. A missed defect costs far more than a false alarm, so the threshold will favour recall: 2.69 would catch all three for eight false alarms.")
+para("The misses reflect the method, not only the threshold: PatchCore judges appearance, a scratch shows only where light catches its edge, and scoring at 256 × 256 pixels shrinks a hairline scratch to about one pixel. Doubling the resolution raised the faint scratch’s score but raised intact scores as much. Measuring depth needs the laser.")
 figure("fig6_conveyor.png", 16, "Figure 6. Conveyor test at 35 cm: (a) scratched and (b) undamaged Flexible 80A pads; (c) scores against both thresholds.")
 
 heading_from_tpl(24)
-para("Semester 1 produced a working, calibrated station that stops every pad before its line, most within half a millimetre of the target, and a vision pipeline that finds nearly every pad on the belt. Three lessons carry into semester 2: training photographs must cover the conditions the station meets, translucent pads need their own damage threshold, and the camera’s stop measurements need independent ruler checks. The remaining work, in Gantt order (S1.1), is to:")
+para("Semester 1 produced a calibrated station that stops every pad before its line, most within half a millimetre, and a vision pipeline that finds nearly every pad on the belt. Three lessons carry into semester 2: training photographs must match the conditions the station meets; errors pass between stages, so each must measure its own, with rulers confirming the camera; and hairline scratches and translucent pads exceed a camera’s limits. The remaining work, in Gantt order (S1.1), is to:")
 numbered([
  "add ruler checks to positioning and scratch pads of every material;",
  "commission the laser and quantify vibration;",
@@ -330,6 +334,9 @@ prompts = [
  ("Generative AI prompt 12 (Claude Opus 5.5, 27 November 2026)",
   "“i finished labelling so you can update the results maybe”",
   "Scoring of all four model versions against my reviewed labels of the 26 November session, an updated model-version table and a revised results paragraph."),
+ ("Generative AI prompt 13 (Claude Opus 5.5, 27 November 2026)",
+  "“he said since I have quite a lot to say I might be better off showing what has been done in those sections … why 4 datasets and why not all on the conveyor and why not all on random backgrounds … the cv detection is never 100 percent … the error follows in the 3 stage cv pipeline and the scratch detection is limited … thus laser is needed … also the methodology we did for mitigating these limitations” (abridged)",
+  "A revision after my supervisor meeting: the methods now explain why the image sets were built in stages and how the station measures and limits its own error, the planned laser work is shortened, and the results discuss how detection errors carry through the pipeline and why a camera alone cannot judge fine scratches."),
 ]
 for head, prompt, output in prompts:
     h2(head)
@@ -353,4 +360,7 @@ if st.find(qn("w:doNotAutoCompressPictures")) is None:
 doc.core_properties.title = TITLE; doc.core_properties.author = "Komiljon Kosimov"
 doc.save(OUT)
 print("main words", main_words, "results+conclusions", results_words, "gantt", gantt_words)
+_names = {14: "abstract", 16: "1.1 background", 17: "1.2 challenges", 18: "1.3 aims", 19: "literature", 20: "design", 21: "methods", 23: "results", 24: "conclusions"}
+_marks = [m for m in SECTION_MARKS if m[0] in _names or m[0] in (15, 22, 25)] + [(99, main_words, WORDS["captions"])]
+print("sections (text + captions):", ", ".join(f"{_names[i]} {(n2 - n1) - (c2 - c1)} + {c2 - c1}" for (i, n1, c1), (_, n2, c2) in zip(_marks, _marks[1:]) if i in _names))
 print("refs", order)

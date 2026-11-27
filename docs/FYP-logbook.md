@@ -481,4 +481,24 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Every missed pad was translucent Flexible 50A, B01 by all four. With the labelled boxes given, all versions segment the contact face of PLA, grey resin and Flexible 80A at IoU 0.89 or more. On Flexible 50A they differ sharply: 0.15, 0.01, 0.77 and 0.90. So the station photos mainly taught v4 the translucent pads.
 - Scored on the original phone photos, not the label editor's copies: the copies are re-saved JPEGs, which lowered one borderline detection from 0.79 to 0.74. The evaluator now applies the phone's rotation tag; none of the earlier datasets has one, so earlier results are unchanged.
 - The labels started from v4's outlines, and my final labels agree with those drafts at contact IoU 0.88, about v4's own score. v4's IoU may therefore be favoured, which the report states. Precision and recall are not affected.
-- Updated Table 2 and the results paragraph of the preliminary report (results 248 of 250 words). The previous version is kept in `previous/`.
+- Updated Table 2 and the results paragraph of the preliminary report. The previous version is kept in `previous/`.
+
+### Supervisor meeting and report revision — 27 November 2026
+
+- Asked Edd whether the methods and results should cover the laser. His view: there is already plenty to report, so those sections should show what has been done; the laser belongs in the plan.
+- Edd asked why there are four image sets, and why they were not all taken on the conveyor or all on random backgrounds. The reasons:
+  - The conveyor station was not assembled when the first real photographs were taken.
+  - The varied benches and fabrics were deliberate, so that the model learns the pad rather than one setting and stays useful beyond this station.
+  - Once the station worked, photographs on the belt adapted the model to the scene it actually inspects.
+- Revised the preliminary report accordingly:
+  - **Methods:**
+    - The image sets are explained as stages, each with its reason.
+    - New paragraph on controlling error: every stage adds error, which later stages inherit. The station measures its error rather than assuming it away (belt direction measured and the mapping aligned to it, camera above the stop line, a second photograph before the final correction, a signed stop error on every run).
+    - The planned laser and load-capacity work is shortened to one paragraph with its equation.
+  - **Results:**
+    - The B01 stop error is traced to detection, not motion, as an example of error passing through the pipeline.
+    - A paragraph on why a camera limits scratch detection: PatchCore judges appearance, a scratch shows only in the right light, and a hairline scratch shrinks to about one pixel at the scoring resolution. Depth needs the laser.
+  - **Conclusions:** lessons updated to match.
+- Word counts: methods 489 of 500; results 244 of 250; results and conclusions with captions 438 of 450. Word's own count, which also counts symbols such as × and ±, gives methods 493 and results with conclusions 442.
+- Correction to the 26 November figure above: the results section was then 196 words of text. Captions count only toward the 450-word total for results and conclusions. Previous version kept as `previous/FYP-preliminary-report-before-edd-27nov`.
+
