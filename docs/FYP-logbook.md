@@ -3,6 +3,8 @@ Komiljon Kosimov | Supervisor: Prof Edward Stewart
 
 Dates follow the saved notes; exact work times were not recorded. Earlier meeting dates still need confirmation.
 
+This is the single combined logbook. It merges the repository logbook with the copy kept on Eternal (which alone held the 9, 12 and 13 November entries) and fills 14–24 November from the dated notes and commit history.
+
 ## Earlier supervisor discussion (date unconfirmed)
 - Compared two ideas: robot slip/grip adjustment, and condition assessment using a camera plus another sensor.
 - Edd preferred condition assessment as the more feasible FYP; robotic handling could follow once inspection works.
@@ -52,7 +54,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Kept the supplied risk and ethics form layouts. Edd still needs to confirm the final ethics question and review/sign the risk assessment.
 - Next: review the pack with Edd on 22 October; confirm the Canvas submission cutoff and scanner access.
 
-
 ## 23 October 2026
 - Edd suggested a short management reflection comparing the original plan with what changed, why, and what I learned from mistakes. Keep a record as the project develops.
 - Edd usually skims appendices; refer to important supporting material from the main report.
@@ -86,7 +87,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Prepared a Colab notebook with three-epoch timing benchmarks, optional Drive backups and full-run cells. Notebook syntax checked; no Colab session run yet.
 - Training-time ranges for my M4 and Colab are estimates. Next: run the benchmark on the actual hardware, then train and inspect real-image failures.
 
-
 ### Colab baseline and real photos — 28–29 October 2026
 - Ran the synthetic-only training in Colab. Saved run: 20261028_184429_507931; checkpoints and evaluation files are in Drive.
 - Synthetic diagnostic test (60 images): detector precision 91.0%, recall 97.8%; end-to-end body IoU 81.2%, contact IoU 69.8%. These are not real-photo accuracy or mAP.
@@ -101,7 +101,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Eleven tests passed. A tiny one-epoch mixed-data check verified initial-checkpoint loading, the real validation split and backups; its scores are not project results.
 - Next: review/correct the real masks, run mixed adaptation, compare the frozen real test scores, and try the local camera demo. Damage detection, laser calibration and functional grip tests are still pending.
 
-
 ### Camera demo and stationary inspection — 29 October 2026
 
 - I see many false positives in pad detection. Contact-surface prediction looks reasonable when the correct pad is detected; improving detection is the priority.
@@ -111,7 +110,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - JSON uses image pixels. Camera-to-scanner calibration is still needed before locating a physical scan region; no machine commands are generated.
 - Try a more selective confidence for the demo, then choose it on validation data. Collect actual camera false positives/empty scenes as hard negatives and review the drafted real labels.
 - Development verification: 13 unit tests passed; saved-photo inference and JSON/preview readback checked. Mac camera capture and scanner mapping remain untested.
-
 
 ### Real-label review interface — 29 October 2026
 
@@ -123,7 +121,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Four backend tests passed. Checked a full 100-photo export: all 355 COCO masks round-trip exactly. Browser interaction checked through a preview fixture; actual Mac launcher remains to be tried.
 - Next: review the contact faces, export the corrected version, then compare both models again against the same corrected labels.
 
-
 ### Corrected dataset and next training run — 29 October 2026
 
 - Finished manually reviewing/correcting all 100 real photos and exported Gripper_real_v1_reviewed.zip. All images and objects are marked approved.
@@ -133,7 +130,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Select U-Net checkpoints by contact Dice; select detector confidence on validation images before evaluating the held-out test. Re-evaluate the synthetic baseline, old mixed model and new candidate against the same corrected labels.
 - Dataset building and detection export checked locally; three new preparation/threshold-counting tests passed. Full GPU training is not running in the assistant environment; the new Colab notebook is prepared for execution.
 - Next: run the reviewed-label notebook, inspect the three-model comparison and then test the chosen checkpoint pair with the laptop camera.
-
 
 ### Training results and demo setup — 29 October 2026
 
@@ -154,7 +150,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Next: test the camera demo, capture flexible specimens and difficult non-target scenes, and investigate remaining false detections.
 - Next: agree a repeatable damage/load test and try camera/laser inspection on a small damaged-specimen pilot. Calibration and condition-severity thresholds are still pending.
 
-
 ### Guided Android collection — 1 November 2026
 
 - Have ten new Flexible 50A prints, alongside PLA and grey-resin specimens. Flexible prints look cloudy/translucent; include them and record difficult cases.
@@ -163,6 +158,14 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Six Python tests, task-progression tests and a browser/fake-camera flow passed. Android APK built and signature/assets checked; actual A55 camera, Wi-Fi pairing and phone export remain untested.
 - Next: check five trial captures and their exported files, then collect/label the new development photos. Keep a separate ordinary capture session for final testing; do not require every failure-search shot to fail.
 
+### App trials and visual capture guides — 1 November 2026
+
+- Tried the Android app: a photo returned zero detections across the available thresholds. Detection improved greatly with added flashlight illumination; the particular missed image still needs examining.
+- Clarified portrait framing: width three, height four. Native captures are 3000 × 4000; changed the live preview and its inference crop to the same ratio.
+- Found the native camera forced the light off. Added a continuous-torch switch for native preview/stills, recorded the setting, and clarified server filtering versus the display threshold. Default display threshold remains 0.25.
+- Requested a visual reference for each of the 200 tasks. Prepared CAD-based layout/view illustrations and optional positioning outlines; I will position the pads and tilt the camera myself. These guides are not measured poses or annotations.
+- Eight Python tests, preview/diagnostic tests and the browser capture flow passed; APK builds and update signature verified. Native guide/torch operation on the A55 still needs checking.
+- Next: try the updated app, compare the same placements with/without added light, then collect the planned photos plus useful failures. Send the originals for initial pad/contact-surface labels and review them manually before training.
 
 ### Surface damage stage — 1 November 2026
 
@@ -182,16 +185,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Labels are AI drafts and need my review in the label editor before training. Dataset: data/real_v2 (not in Git).
 - Next: review in the editor (`bash Start_label_editor.command --dataset data/real_v2`), export Gripper_real_v2_reviewed.zip, run notebooks/train_v3_colab.ipynb and compare against reviewed-v2 on test_real and test_real_v2.
 
-### App trials and visual capture guides — 1 November 2026
-
-- Tried the Android app: a photo returned zero detections across the available thresholds. Detection improved greatly with added flashlight illumination; the particular missed image still needs examining.
-- Clarified portrait framing: width three, height four. Native captures are 3000 × 4000; changed the live preview and its inference crop to the same ratio.
-- Found the native camera forced the light off. Added a continuous-torch switch for native preview/stills, recorded the setting, and clarified server filtering versus the display threshold. Default display threshold remains 0.25.
-- Requested a visual reference for each of the 200 tasks. Prepared CAD-based layout/view illustrations and optional positioning outlines; I will position the pads and tilt the camera myself. These guides are not measured poses or annotations.
-- Eight Python tests, preview/diagnostic tests and the browser capture flow passed; APK builds and update signature verified. Native guide/torch operation on the A55 still needs checking.
-- Next: try the updated app, compare the same placements with/without added light, then collect the planned photos plus useful failures. Send the originals for initial pad/contact-surface labels and review them manually before training.
-
-
 ### v3 training on both real batches — 3 November 2026
 
 - Reviewed and approved all 98 real_v2 photos in the label editor and exported Gripper_real_v2_reviewed.zip.
@@ -202,7 +195,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Limit: test_real_v2 shares a session and specimens with training. The final inspection background is untested.
 - Next: install v3 as weights/v3 alongside reviewed-v2, try the webcam demo, choose a matte, high-contrast uniform inspection background and capture a fresh session for an independent test.
 
-
 ### Stage 3 surface damage brought onto main — 4 November 2026
 
 - The PatchCore damage stage from 1 November was on a separate branch with no common history with main. Ported it onto main; all tests pass with stages 1–2 unchanged.
@@ -211,7 +203,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - The pretrained backbone cannot be downloaded in the assistant environment, so only code paths were checked there (random backbone). Real scores come from the Colab run.
 - Next: run the notebook. Then scratch/crack spare prints of each material, photograph them with matching undamaged pads, set the threshold with `evaluate_damage.py`, and confirm on a separate session.
 
-
 ### First PatchCore damage model — 4 November 2026
 
 - Run damage_20261104_005919 (Colab T4): Wide-ResNet-50 memory bank from 129 undamaged contact surfaces in 82 real_v1 + real_v2 train/val photos, at four rotations (9,740 patches after a 10% coreset). The provisional threshold of 2.87 is the highest score among 34 held-out undamaged surfaces.
@@ -219,7 +210,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - The one false alarm is a Flexible 50A pad whose internal infill shows through the translucent contact face. Flexible 50A surfaces score highest on average (2.71, vs about 2.4–2.5 for PLA and grey resin).
 - Undamaged scores sit in a narrow band (2.15–2.97), so real damage has to score clearly above about 3 to be separable. Catch rate is still unmeasured: no damaged prints photographed yet.
 - Next: scratch/crack spare prints of each material, photograph them with matching undamaged pads, run evaluate_damage.py --set-threshold, then confirm on a separate session. If Flexible 50A keeps causing false alarms, build a separate Flexible 50A model.
-
 
 ### Three-stage pipeline in the demo, JSON and an HTTP API — 4 November 2026
 
@@ -230,6 +220,49 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Checked end to end with the v3 models on a real triple-pad photo: 3/3 pads, all stages ran. The damage stage in that check used a random-backbone stand-in, because the pretrained backbone cannot be downloaded in the assistant environment, so those damage scores mean nothing. 44 tests pass.
 - Next: try it on the Mac with the real damage.pt, then photograph damaged prints to set the threshold.
 
+### Retrospective checkpoint — 9 November 2026 (recorded 12 November)
+- The preliminary report dated 9 November records a working image-processing pipeline: detection, contact-surface segmentation and a PatchCore-based anomaly-scoring component. This is a summary of the report, not a claim of additional experimental work on 12 November.
+- Detector V3 detected 24/24 target pads in the second development batch at confidence 0.25, with two false detections and contact IoU 0.895. It performed less well on an earlier image batch; the second batch is not a fully independent generalisation test.
+- Anomaly-model checks so far involve undamaged surfaces only. Damage detection sensitivity, laser reconstruction, strength prediction and independently validated replacement thresholds remain untested.
+- Evidence: `FYP_Preliminary_Report_Komiljon_Kosimov_2026-11-09.docx` (snapshot as of 9 November; retained unchanged).
+
+Source: https://chatgpt.com/library?file_id=libfile_4c56b50088e08191987da62752f9e54b&account_id=personal
+
+### Scanning station fabrication and design — 12 November 2026
+**Objective.** Create a repeatable bench fixture positioning a camera and Micro-Epsilon scanCONTROL laser profiler above a compact conveyor for gripper-pad surface inspection.
+
+**Work/status.** Developed iterations of a compact gantry and base design during 11–12 November. The laser-cut two-piece 6 mm plywood base is now prepared. I have started printing the station's structural parts, with completion expected by the end of this week (estimate, not a verified completion date). Assembly, dimensional checks and loading tests have not yet been completed. Current design uses a two-column support and combined camera/laser bridge with height locking; the exact scanCONTROL model and mounting adapter have not yet been validated.
+
+**Design changes and engineering lessons.** Iterations corrected gusset/base misalignment, internal socket obstructions, print-bed limitations, and the base's fit within the Glowforge work area. The base was changed from printed sections to interlocking plywood panels with underside reinforcement and wooden keys; the gantry remains 3D printed on the UltiMaker S5. Laser-cut and printed geometry is still subject to real fit, stiffness, and load tests. CAD and slicing files were AI-assisted: they must be checked and their physical performance measured.
+
+**Evidence/design references.** V0.5 corrected gantry STL pack; V0.9 two-sheet Glowforge square-key base SVG; `FYP_ScanControl_Platform_CLEAN_3_FOLDERS.zip` as the consolidated design snapshot. Status of physical plywood base and printing is based on my report, not an independently inspected photo.
+
+**Immediate checks on completion.** Inspect print defects and dimensional tolerances, bolt fit, planar stiffness and deflection, camera line of sight, scanner working distance, dummy-load behaviour, vibration and laser-safe mounting. Do not place the laboratory scanner on an unverified printed support.
+
+Source: https://chatgpt.com/library?file_id=libfile_4c56b50088e08191987da62752f9e54b&account_id=personal
+
+### Conveyor requirements, integration and validation plan — 12 November 2026
+**Design objective.** Find a ready-made or custom 20–30 cm conveyor (about 200–300 g specimen payload) that moves smoothly and consistently beneath the fixed laser line. A rigid flat platen and a low-stretch smooth belt are preferred to limit out-of-plane sag, surface waviness, belt seam steps and motion-induced measurement error. The desired speed is adjustable; ~5 mm/s is only a trial value, not a locked specification.
+
+**Alternatives under consideration.** (a) Buy a miniature conveyor with documented low-speed capability and, ideally, encoder/servo/stepper feedback; (b) fabricate a prototype using a yellow TT gearmotor, printed rollers/tensioners and rigid belt deck. The TT motor is an initial low-cost option, but PWM alone does not prove true constant speed; stiction, gearbox backlash, ripple and load response could introduce speed variations. One motor is preferred over dual drive unless testing shows otherwise. Neither option has been selected or validated.
+
+**Acquisition and synchronisation.** The camera will locate/centre a specimen relative to the scan line; the conveyor will position and transport it. The scanner acquires sequential X–Z profiles while the object's movement supplies Y. For a nominally constant speed, profile spacing is approximately `delta_y = belt_speed / profile_rate`. Measured encoder displacement or scanner-supported position triggering is preferred if speed varies. Verify the actual scanCONTROL model, scan rate, triggering interface, SDK/data format, cable route and workstation compatibility. Calibrate actual travel, velocity ripple, motion settling, camera-to-belt geometry, and camera-to-scanner registration; never treat PWM command as measured mm/s.
+
+**Proposed ordered work packages (not completed results):**
+1. Finish and assemble gantry; verify alignment, structural stiffness and scanner-safe mounting with a dummy load.
+2. Choose/buy or build a belt. Check supported payload, flatness under the laser line, belt runout, seam effects, vibration, acceleration/jerk and speed repeatability with multiple runs.
+3. Validate scanCONTROL standalone with calibration/reference samples, known scan spacing and repeated scans; record uncertainty and distinguish print texture from damage.
+4. Integrate laptop + CV camera + motor controller + scanner: object localisation, move/stop/scan command sequencing, timestamps or encoder positions, data logging and failure handling.
+5. Process RGB imagery and X–Y–Z geometry; register regions; quantify surface scratches/cracks and uncertainty; relate features to material type, specimen ID and CAD model. A surface profile cannot establish hidden crack depth by itself.
+6. Build an experimentally calibrated condition or holding-strength estimation method, including a review/uncertain class where evidence is weak. Freeze any thresholds before independent validation.
+7. Design and run controlled mechanical/grip-strength benchmarks with a repeatable clamp/gripper fixture, measured normal force and slip/pull-out load. Compare estimates against measured outcomes across held-out specimens, repeats, materials and damage severities; report errors and limitations.
+
+**Key unknowns/challenges.** Unknown scanCONTROL model and laser safety controls; unverified scanner weight/mounting; conveyor purchase/drive decision; actual belt flatness and velocity ripple; physical print and joinery stiffness; how material properties, original grooves and scratches affect actual grip force; test fixture and force measurement method. No laser surface scans, synchronised conveyor runs or load-strength validation have yet been reported as completed here.
+
+**Next checkpoint.** End of the week of 12 November: inspect completed station prints and assemble only after dimensional checks; schedule a scanner access/safety review; decide a conveyor procurement/prototype route. Later milestones are dependency-driven, not agreed deadlines.
+
+Source: https://chatgpt.com/library?file_id=libfile_4c56b50088e08191987da62752f9e54b&account_id=personal
+
 ### Camera/conveyor scan-planning foundation — 13 November 2026
 
 - Added `gripper_station` beside the existing vision package, with planar calibration and independent check points, full-body physical extents, image-leftmost coordinate, forward positioning and slow scan travel with acceleration/deceleration clearance.
@@ -239,6 +272,16 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Checks: 56 Python tests passed with a canonical temporary directory and localhost permission for the pre-existing HTTP tests. C++ host checks passed for the actual firmware sketch; Arduino Uno compilation passed (6,786 bytes flash, 493 bytes global RAM). Existing v3 weights detected one pad in a sample image and its silhouette produced a simulation-only physical plan using an illustrative mapping. No camera hardware, serial motion or scanner acquisition was exercised.
 - Manufacturer documentation confirms software control/profile access for the 2700 through a sensor-specific SDK/DLL. The physical unit's FireWire/Ethernet option and compatible host/SDK still need identifying; native macOS/modern SDK compatibility is unverified.
 - Next: measure pulses/mm and loaded repeatability, validate the camera mapping at the actual pad plane, identify the scanner interface and obtain a working matching SDK example before implementing live synchronised acquisition.
+
+### Conveyor progress and V7 gantry design — 13 November 2026
+Consolidated from the dated Eternal records on 15 November 2026; these are recorded progress reports, not a new physical validation.
+
+- Got Roger Dixon's borrowed conveyor moving after restoring its original TB6600 switch configuration. TEST, RUN 200 and RUN 400 worked. This supersedes the open buy/build decision in the historical 12 November entry.
+- For a target of 5 mm/s, calibration trials produced recommended rates of 184.1, 178.8 and 183.5 pulses/s. A delay between sending the serial command and belt motion still needs accounting for. These reported trials do not establish loaded speed repeatability or scanner synchronisation.
+- Consolidated the base-free station into the V7 CAD package: existing printed columns, V6 plinths/crossbars, V3 top bridge, a light camera clamp, and scanCONTROL 2700/100 fit-check plate and metal template. The later print jobs use UltiMaker 3; the S5/plywood arrangements above remain historical snapshots.
+- The roughly 850 g scanner requires rigid bench-anchored metal support; the printed frame and fit-check plate are not evidence that it can safely carry the scanner. Mechanical fit, loaded alignment, laser acquisition and integrated repeatability remain unverified.
+
+Sources: [conveyor operation](https://plans.eternal.uz/#library&record=6af7198ee3b5d73302734f06); [reported calibration trials](https://plans.eternal.uz/#library&record=6af72482e3b5d73302735511); [V7 design record](https://plans.eternal.uz/#library&record=6af73e19e3b5d73302736125).
 
 ### Complete datasets collected into the repository — 15 November 2026
 
@@ -257,7 +300,6 @@ Dates follow the saved notes; exact work times were not recorded. Earlier meetin
 - Direct scanCONTROL acquisition remains pending the unit's sensor-matched SDK. The UI explicitly marks it unconnected, disables automatic hardware scanning and never substitutes simulated profiles for a physical scan.
 - Validation: all 79 Python tests passed, including local HTTP/security checks, simulated camera hold, serial cancellation/faults, stale-capture rejection, exact export contents and interrupted-run handling. JavaScript syntax and diff checks passed. Browser checks exercised actual installed v3/PatchCore inference, a complete simulated cycle, all scan views, setup, mode gating, Stop and a small test CSV import. The layout was observed at both 1280 px and 441 px wide; the narrow layout had no horizontal overflow. Physical camera/Arduino movement and scanner acquisition were not exercised.
 
-
 ### Studio simplification and stop-line positioning — 16 November 2026
 
 - Replaced the decorative dashboard with solid Plans charcoal/gold surfaces, locally bundled Font Awesome icons, and Control / Scan & results / Saved runs / Calibration tabs. Manual movement, devices and detailed measurement/configuration notes are collapsed by default.
@@ -275,6 +317,55 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Found a directly relevant printed-polymer study using the Equivalent Material Concept with a J-integral failure criterion on notched PC/nylon, plus soft-finger friction-limit models, RGB–3D anomaly fusion and uncertainty methods. These are methodological precedents, not force calibrations for our specimens.
 - Audited the existing code: PatchCore and descriptive scan analysis are present; CAD registration, scratch metrology and validated force prediction are not. No force predictor, solver, dependency or simulated force labels were added. Research links and local document references were checked; runtime code was unchanged.
 - Next: obtain repeatable physical reference scans and paired force tests for one geometry/material/load case; retain complete scan data around the analysis region, specimen provenance, force traces and independent held-out specimens.
+
+### Gantry V11: taller risers and camera/laser layout — 14–16 November 2026
+
+- Committed the V7 station CAD package (14 November): printed columns, plinths, crossbars, top bridge, camera clamp and a scanCONTROL 2700/100 fit-check plate.
+- Redesigned the frame as V11 (16 November). The camera sits above the belt's transverse centreline and the scanner is offset towards the right support. Two 120 mm riser modules per side add 240 mm, putting the upper mounting holes about 495 mm above the worktop. This is needed because the scanner measures at a 350–450 mm standoff and a pad top sits about 95 mm above the worktop.
+- Committed the full V11 CAD archive (STL/STEP) with an importer that checks the archive hash and skips unchanged V7 parts. The printed dowels only align the risers. The roughly 850 g scanner still needs its own anchored metal load path.
+
+### Gantry V12: one-piece lower stands — 17 November 2026
+
+- Replaced the stacked 50 + 120 + 120 mm lower sections with one 290 mm part per column. It keeps the original 94 × 92 mm foot, the same elevation (bridge top 528 mm) and a flush joint to the original column. Fewer joints leave fewer places for misalignment and play.
+- The crossbar sockets are built into the new part, with the rods moved in to 60 mm spacing, Ø4.4 mm pin bores and M5 through-bolts on the original bolt centres. Both lowers print upright together on the S5 (208 × 92 × 290 mm). Fit coupons are supplied for checking the rod ends and pins before the full print.
+
+### Preliminary report revised — 17 November 2026
+
+- Revised the preliminary report to the conveyor-based camera and laser station: scanCONTROL 2700/100, the V12 lower stands and the station software. The result was nine pages and 1,661 main-text words. Validation was still planned as controlled first-slip tests; this was replaced later (see 26 November). Earlier versions kept.
+
+### Station printed and assembled — 19 November 2026
+
+- Printed the station parts (about three to four days of printing) and assembled the frame over the conveyor. Tuned and ran the belt for this setup and completed the height and setup checks. Next step: test the station with the laser profiler.
+
+### Supervisor meeting, risk assessment and assembly pins — 20 November 2026
+
+- Supervisor meeting with Edd (09:00). Asked for access to the laser profiler: the other prerequisites (station, conveyor, camera pipeline) are in place, and the laser is now the bottleneck.
+- Revised the risk assessment after the discussion with Edd, for a fixed scanCONTROL 2700/100 over the conveyor. It covers laser exposure, optical aids, unexpected activation, the conveyor, the mounting, electrical hazards and access. Laser class 2M is provisional until the label on the physical unit is checked.
+- Designed a 20-piece pin set for the V12 frame, sized from the hole sections of the actual STL files with 0.20 mm nominal radial clearance. It has eight stepped column-mount pins, four lower-bar pins, four bridge-splice pins and four platform-to-column pins, plus two optional seam dowels. A one-of-each test print comes first. The pins locate parts; clamping stays with metal bolts.
+
+### New specimens and a field-test mode in the phone app — 23 November 2026
+
+- Started printing another batch of gripper pads from the same models.
+- Sourced five additional fingertips with established contact geometries:
+  - two GS_Rough textured tips and two GS_Pincher triangular tips (E. Lieker, CC BY-NC-ND 4.0);
+  - one MAGPIE finger (Correll Robotics Lab).
+
+  They are placed rigidly with no change to any contact surface, and the textured pair is extracted as its own print file. No model has seen these designs, so they are kept back as a future independent test.
+- Added a fixed-mount field-test mode to the Android app:
+  - Specimen ID and known condition are recorded before inference, and the original 12 MP photo is saved before analysis.
+  - Full three-stage inspection runs on the Mac. Model hashes and thresholds are locked for each session.
+  - Every attempt is exported, including misses and exclusions.
+- Built it as a standalone APK so it cannot disturb the original capture app or its data.
+
+### First conveyor field test at about 43 cm — 24 November 2026
+
+- Field Test 0.4.2 added connection checks and a saved specimen picker. 0.5.0 added the phone as a camera source for the station software, calibration tools and a trial log.
+- Results on 37 photos (50 planned) of intact pads, v3 at confidence 0.75:
+  - Pads were detected in 22 photos (59.5 %); the other 15 had no detection.
+  - PatchCore raised 2 false alarms among the 22 scored surfaces. One came from a contact mask far smaller than the pad, the other was a Flexible 50A face.
+  - A separate CPU rerun reproduced every detection.
+- Diagnostic against draft boxes: input 1280 at 0.75 matched 34 photos with no extra boxes, against 22 at 768. Draft boxes are not reviewed labels, so this only motivated the next test.
+- Added review tools for field-test ZIPs, so phone sessions can be checked against reference labels.
 
 ### Conveyor field test at 35 cm — 24 November 2026
 
@@ -365,3 +456,14 @@ Continuation: import measured camera/belt calibration, register the marks on the
 
 - Copied the day's raw station data out of the git-ignored `outputs/` into `results/station_2026-11-26/` (trials, frames they refer to, calibration history, settings, log).
 - Trials stored only a fingerprint of the station settings, so after the evening recalibrations the positioning re-measurement can no longer be repeated from raw files (the published table was computed before them). Every trial now stores its full settings and every calibration entry stores the camera mapping.
+- Merged the repository logbook and the Eternal copy into this one chronological logbook, and filled the 14–24 November gap (gantry V11/V12, station assembly, the 20 November meeting and risk assessment, new specimens, the field-test app and the 43 cm test) from the dated notes and commit history.
+
+### Preliminary report revised — 21–26 November 2026
+
+- Rebuilt the preliminary report in the Canvas template, keeping every section within its limit: 1,982 main-text words (abstract 149, introduction 494, literature 242, design 236, methods 499, results 237, conclusions 132; results and conclusions with captions 369 of 450).
+- Redrew every figure in one style at its printed size (Arial, at least 10 pt; every graph and photo panel at least 6 × 6 cm): orthogonal system diagram, station CAD with a section through the camera holder, synthetic and real training labels, a to-scale inspection sequence with the firmware's speed ramps, calibration and positioning, and the conveyor damage test.
+- Changed the validation plan in the report from slip tests to load-capacity prediction from measured damage and CAD, checked on a robotic arm. Added the recall-first argument for the PatchCore threshold: a missed defect costs more than a false alarm, which only prompts a second look.
+- Checked the novelty statement against the literature (closest prior work: Ocado's indicator-layer wear patent, which needs specially made pads) and verified every reference DOI on Crossref.
+- Replaced the 20-run timing calibration (36.4 pulses/mm, most likely from an earlier driver microstep setting) with the camera calibration confirmed by ruler (147.3 pulses/mm) and the ten-run repeatability result (148.18 ± 0.32 pulses/mm).
+- Results now cover the four-version model comparison, the 20-pad positioning trial (camera-measured; ruler checks still needed) and the scratched-pad tests. The 26 November session is reported as counts only until its labels are reviewed.
+- Current report: `outputs/preliminary-report-2026-11-21/`; earlier versions in `previous/`. Still to do before 7 December: review the 26 November labels so all four versions can be scored for IoU, write the GenAI "changes by me" paragraph, and update the Gantt paragraph if the chart changed.

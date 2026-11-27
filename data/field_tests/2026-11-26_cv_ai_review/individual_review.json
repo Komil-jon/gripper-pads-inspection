@@ -1,0 +1,2403 @@
+{
+  "reviewer": "AI assistant",
+  "date": "2026-11-26",
+  "images": [
+    {
+      "photo": 1,
+      "stem": "photo_01_P02",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked full scene, body and contact boundaries; retained accurate draft. Rounded left/bottom side wall remains outside the contact face.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 2,
+      "stem": "photo_02_P04",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked rotated pad and mounting holes; retained accurate body and main face. Mounting end excluded from contact.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 3,
+      "stem": "photo_03_P08",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked body and complete grooved contact face; retained draft. Print texture/groove is not a mask hole.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 4,
+      "stem": "photo_04_G03",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 8114,
+      "note": "Replaced fragmented contact mask: the complete visible grooved face is contact, including its channel; removed spurious internal holes. Side wall excluded.",
+      "traced_polygons_original_pixels": {
+        "contact": [
+          [
+            1330,
+            790
+          ],
+          [
+            1340,
+            789
+          ],
+          [
+            1352,
+            795
+          ],
+          [
+            1739,
+            1075
+          ],
+          [
+            1755,
+            1094
+          ],
+          [
+            1765,
+            1112
+          ],
+          [
+            1767,
+            1130
+          ],
+          [
+            1759,
+            1151
+          ],
+          [
+            1666,
+            1281
+          ],
+          [
+            1653,
+            1290
+          ],
+          [
+            1638,
+            1285
+          ],
+          [
+            1220,
+            991
+          ],
+          [
+            1208,
+            979
+          ],
+          [
+            1206,
+            968
+          ],
+          [
+            1213,
+            951
+          ],
+          [
+            1314,
+            801
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 5,
+      "stem": "photo_05_G05",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 2650,
+      "contact_pixels_changed": 0,
+      "note": "Retraced body to remove belt/shadow spill along the left and lower edges. Retained the visibly correct contact-face boundary.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1217,
+            881
+          ],
+          [
+            1226,
+            881
+          ],
+          [
+            1236,
+            886
+          ],
+          [
+            1454,
+            1060
+          ],
+          [
+            1464,
+            1071
+          ],
+          [
+            1469,
+            1085
+          ],
+          [
+            1466,
+            1100
+          ],
+          [
+            1398,
+            1212
+          ],
+          [
+            1389,
+            1224
+          ],
+          [
+            1377,
+            1227
+          ],
+          [
+            1364,
+            1223
+          ],
+          [
+            1122,
+            1047
+          ],
+          [
+            1113,
+            1038
+          ],
+          [
+            1109,
+            1026
+          ],
+          [
+            1113,
+            1012
+          ],
+          [
+            1166,
+            928
+          ],
+          [
+            1178,
+            918
+          ],
+          [
+            1205,
+            887
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 6,
+      "stem": "photo_06_G07",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 1203,
+      "note": "Retraced the broad top contact face, excluding the drilled mounting end and the narrow left side wall.",
+      "traced_polygons_original_pixels": {
+        "contact": [
+          [
+            1551,
+            717
+          ],
+          [
+            1553,
+            708
+          ],
+          [
+            1561,
+            701
+          ],
+          [
+            1686,
+            661
+          ],
+          [
+            1698,
+            660
+          ],
+          [
+            1710,
+            661
+          ],
+          [
+            1718,
+            668
+          ],
+          [
+            1723,
+            679
+          ],
+          [
+            1807,
+            935
+          ],
+          [
+            1636,
+            985
+          ],
+          [
+            1629,
+            962
+          ],
+          [
+            1570,
+            777
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 7,
+      "stem": "photo_07_G09",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 4304,
+      "contact_pixels_changed": 9699,
+      "note": "Mounting/back face is exposed. Removed false contact patches; no visible gripping face labelled. Retraced flange/body including the notch, excluding the belt.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1228,
+            830
+          ],
+          [
+            1238,
+            832
+          ],
+          [
+            1571,
+            960
+          ],
+          [
+            1581,
+            968
+          ],
+          [
+            1586,
+            979
+          ],
+          [
+            1586,
+            991
+          ],
+          [
+            1539,
+            1119
+          ],
+          [
+            1532,
+            1130
+          ],
+          [
+            1521,
+            1132
+          ],
+          [
+            1228,
+            1029
+          ],
+          [
+            1217,
+            1020
+          ],
+          [
+            1208,
+            1012
+          ],
+          [
+            1203,
+            1019
+          ],
+          [
+            1186,
+            1061
+          ],
+          [
+            1178,
+            1071
+          ],
+          [
+            1148,
+            1060
+          ],
+          [
+            1143,
+            1051
+          ],
+          [
+            1147,
+            1022
+          ],
+          [
+            1156,
+            1023
+          ],
+          [
+            1161,
+            1000
+          ],
+          [
+            1171,
+            976
+          ],
+          [
+            1174,
+            977
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 8,
+      "stem": "photo_08_A01",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked damaged A01: retained the entire face and outline. Scratches are part of the surface, not holes.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 9,
+      "stem": "photo_09_A02",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked damaged A02: retained surface including scratches; mounting flange excluded.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 10,
+      "stem": "photo_10_A03",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked damaged A03: retained surface including scratches and nonstraight top edge; mounting flange excluded.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 11,
+      "stem": "photo_11_A04",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked A04: retained top face and mounting flange separation; no unobserved defect labels added.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 12,
+      "stem": "photo_12_A07",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked A07: retained surface and body; visible side wall/mounting tab excluded from contact.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 13,
+      "stem": "photo_13_B02",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 4362,
+      "contact_pixels_changed": 6845,
+      "note": "Replaced contact fragmentation across the transparent plate. Transmitted mounting features are not holes in its front face. Retraced the visible body and small end protrusion; transparency limits exact subpixel face/side separation.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1439,
+            585
+          ],
+          [
+            1447,
+            584
+          ],
+          [
+            1450,
+            595
+          ],
+          [
+            1463,
+            602
+          ],
+          [
+            1479,
+            623
+          ],
+          [
+            1793,
+            993
+          ],
+          [
+            1803,
+            1009
+          ],
+          [
+            1809,
+            1024
+          ],
+          [
+            1806,
+            1041
+          ],
+          [
+            1798,
+            1055
+          ],
+          [
+            1683,
+            1165
+          ],
+          [
+            1670,
+            1173
+          ],
+          [
+            1655,
+            1174
+          ],
+          [
+            1641,
+            1169
+          ],
+          [
+            1629,
+            1160
+          ],
+          [
+            1290,
+            785
+          ],
+          [
+            1282,
+            769
+          ],
+          [
+            1279,
+            761
+          ],
+          [
+            1284,
+            746
+          ],
+          [
+            1293,
+            738
+          ],
+          [
+            1303,
+            722
+          ],
+          [
+            1320,
+            708
+          ],
+          [
+            1335,
+            691
+          ],
+          [
+            1349,
+            677
+          ],
+          [
+            1363,
+            662
+          ],
+          [
+            1380,
+            646
+          ],
+          [
+            1394,
+            632
+          ],
+          [
+            1413,
+            612
+          ],
+          [
+            1433,
+            596
+          ]
+        ],
+        "contact": [
+          [
+            1442,
+            594
+          ],
+          [
+            1456,
+            601
+          ],
+          [
+            1469,
+            615
+          ],
+          [
+            1792,
+            994
+          ],
+          [
+            1801,
+            1010
+          ],
+          [
+            1806,
+            1024
+          ],
+          [
+            1803,
+            1040
+          ],
+          [
+            1794,
+            1054
+          ],
+          [
+            1680,
+            1164
+          ],
+          [
+            1668,
+            1170
+          ],
+          [
+            1655,
+            1170
+          ],
+          [
+            1643,
+            1165
+          ],
+          [
+            1631,
+            1155
+          ],
+          [
+            1295,
+            781
+          ],
+          [
+            1286,
+            765
+          ],
+          [
+            1288,
+            750
+          ],
+          [
+            1304,
+            730
+          ],
+          [
+            1333,
+            700
+          ],
+          [
+            1376,
+            657
+          ],
+          [
+            1412,
+            618
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 14,
+      "stem": "photo_14_B04",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 2231,
+      "contact_pixels_changed": 4697,
+      "note": "Retraced transparent pad and mounting-end protrusions. Replaced fragmented contact region with the continuous visible main face; excluded projecting end burrs. Internal/transmitted support features and highlights are not contact-mask holes.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1606,
+            937
+          ],
+          [
+            1615,
+            938
+          ],
+          [
+            1615,
+            945
+          ],
+          [
+            1622,
+            947
+          ],
+          [
+            1626,
+            942
+          ],
+          [
+            1633,
+            945
+          ],
+          [
+            1635,
+            952
+          ],
+          [
+            1639,
+            954
+          ],
+          [
+            1644,
+            952
+          ],
+          [
+            1652,
+            959
+          ],
+          [
+            1658,
+            963
+          ],
+          [
+            1666,
+            968
+          ],
+          [
+            1675,
+            976
+          ],
+          [
+            1682,
+            972
+          ],
+          [
+            1687,
+            979
+          ],
+          [
+            1685,
+            987
+          ],
+          [
+            1690,
+            991
+          ],
+          [
+            1693,
+            989
+          ],
+          [
+            1697,
+            995
+          ],
+          [
+            1696,
+            1004
+          ],
+          [
+            1701,
+            1006
+          ],
+          [
+            1704,
+            1012
+          ],
+          [
+            1710,
+            1018
+          ],
+          [
+            1713,
+            1025
+          ],
+          [
+            1718,
+            1031
+          ],
+          [
+            1725,
+            1037
+          ],
+          [
+            1733,
+            1031
+          ],
+          [
+            1738,
+            1039
+          ],
+          [
+            1736,
+            1044
+          ],
+          [
+            1744,
+            1052
+          ],
+          [
+            1752,
+            1061
+          ],
+          [
+            1748,
+            1068
+          ],
+          [
+            1752,
+            1078
+          ],
+          [
+            1744,
+            1086
+          ],
+          [
+            1741,
+            1095
+          ],
+          [
+            1729,
+            1099
+          ],
+          [
+            1722,
+            1109
+          ],
+          [
+            1553,
+            1292
+          ],
+          [
+            1542,
+            1300
+          ],
+          [
+            1526,
+            1305
+          ],
+          [
+            1511,
+            1305
+          ],
+          [
+            1501,
+            1301
+          ],
+          [
+            1489,
+            1290
+          ],
+          [
+            1417,
+            1209
+          ],
+          [
+            1409,
+            1198
+          ],
+          [
+            1406,
+            1186
+          ],
+          [
+            1407,
+            1173
+          ],
+          [
+            1414,
+            1160
+          ]
+        ],
+        "contact": [
+          [
+            1606,
+            943
+          ],
+          [
+            1616,
+            947
+          ],
+          [
+            1745,
+            1063
+          ],
+          [
+            1744,
+            1077
+          ],
+          [
+            1731,
+            1095
+          ],
+          [
+            1551,
+            1290
+          ],
+          [
+            1541,
+            1297
+          ],
+          [
+            1526,
+            1301
+          ],
+          [
+            1512,
+            1301
+          ],
+          [
+            1501,
+            1297
+          ],
+          [
+            1418,
+            1207
+          ],
+          [
+            1410,
+            1196
+          ],
+          [
+            1408,
+            1184
+          ],
+          [
+            1411,
+            1172
+          ],
+          [
+            1418,
+            1159
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 15,
+      "stem": "photo_15_B06",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 2673,
+      "contact_pixels_changed": 4344,
+      "note": "Retraced transparent grooved face as one continuous contact region, including the specular highlight and groove; removed spurious holes. Mounting-end protrusions remain body only.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1560,
+            657
+          ],
+          [
+            1567,
+            655
+          ],
+          [
+            1570,
+            651
+          ],
+          [
+            1575,
+            656
+          ],
+          [
+            1575,
+            663
+          ],
+          [
+            1582,
+            666
+          ],
+          [
+            1586,
+            662
+          ],
+          [
+            1593,
+            669
+          ],
+          [
+            1593,
+            678
+          ],
+          [
+            1601,
+            683
+          ],
+          [
+            1605,
+            685
+          ],
+          [
+            1612,
+            691
+          ],
+          [
+            1619,
+            685
+          ],
+          [
+            1627,
+            693
+          ],
+          [
+            1624,
+            700
+          ],
+          [
+            1633,
+            710
+          ],
+          [
+            1641,
+            716
+          ],
+          [
+            1646,
+            721
+          ],
+          [
+            1653,
+            727
+          ],
+          [
+            1657,
+            735
+          ],
+          [
+            1663,
+            739
+          ],
+          [
+            1667,
+            747
+          ],
+          [
+            1674,
+            753
+          ],
+          [
+            1680,
+            761
+          ],
+          [
+            1688,
+            767
+          ],
+          [
+            1692,
+            775
+          ],
+          [
+            1702,
+            784
+          ],
+          [
+            1711,
+            795
+          ],
+          [
+            1712,
+            803
+          ],
+          [
+            1706,
+            808
+          ],
+          [
+            1697,
+            809
+          ],
+          [
+            1502,
+            1011
+          ],
+          [
+            1490,
+            1021
+          ],
+          [
+            1479,
+            1025
+          ],
+          [
+            1464,
+            1025
+          ],
+          [
+            1451,
+            1022
+          ],
+          [
+            1440,
+            1014
+          ],
+          [
+            1362,
+            925
+          ],
+          [
+            1356,
+            914
+          ],
+          [
+            1353,
+            903
+          ],
+          [
+            1354,
+            890
+          ],
+          [
+            1358,
+            877
+          ],
+          [
+            1368,
+            865
+          ]
+        ],
+        "contact": [
+          [
+            1562,
+            658
+          ],
+          [
+            1572,
+            660
+          ],
+          [
+            1703,
+            791
+          ],
+          [
+            1706,
+            801
+          ],
+          [
+            1696,
+            810
+          ],
+          [
+            1501,
+            1011
+          ],
+          [
+            1490,
+            1019
+          ],
+          [
+            1477,
+            1023
+          ],
+          [
+            1465,
+            1023
+          ],
+          [
+            1451,
+            1019
+          ],
+          [
+            1440,
+            1010
+          ],
+          [
+            1363,
+            923
+          ],
+          [
+            1357,
+            912
+          ],
+          [
+            1354,
+            901
+          ],
+          [
+            1356,
+            888
+          ],
+          [
+            1362,
+            874
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 16,
+      "stem": "photo_16_B08",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 1259,
+      "contact_pixels_changed": 2533,
+      "note": "Filled spurious contact holes in the clear curved face; body retraced around visible mounting/burr outline. Underlying bubbles/supports visible through the resin are not open holes. Transparent face boundary has limited optical certainty.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1372,
+            684
+          ],
+          [
+            1378,
+            684
+          ],
+          [
+            1437,
+            694
+          ],
+          [
+            1500,
+            684
+          ],
+          [
+            1506,
+            685
+          ],
+          [
+            1512,
+            687
+          ],
+          [
+            1518,
+            692
+          ],
+          [
+            1523,
+            698
+          ],
+          [
+            1526,
+            706
+          ],
+          [
+            1526,
+            941
+          ],
+          [
+            1528,
+            950
+          ],
+          [
+            1525,
+            955
+          ],
+          [
+            1528,
+            965
+          ],
+          [
+            1534,
+            971
+          ],
+          [
+            1533,
+            975
+          ],
+          [
+            1528,
+            977
+          ],
+          [
+            1528,
+            983
+          ],
+          [
+            1532,
+            992
+          ],
+          [
+            1529,
+            998
+          ],
+          [
+            1533,
+            1004
+          ],
+          [
+            1530,
+            1009
+          ],
+          [
+            1534,
+            1016
+          ],
+          [
+            1532,
+            1026
+          ],
+          [
+            1528,
+            1033
+          ],
+          [
+            1530,
+            1039
+          ],
+          [
+            1525,
+            1047
+          ],
+          [
+            1517,
+            1053
+          ],
+          [
+            1507,
+            1056
+          ],
+          [
+            1364,
+            1055
+          ],
+          [
+            1357,
+            1051
+          ],
+          [
+            1354,
+            1053
+          ],
+          [
+            1350,
+            1049
+          ],
+          [
+            1346,
+            1043
+          ],
+          [
+            1349,
+            1037
+          ],
+          [
+            1345,
+            1030
+          ],
+          [
+            1347,
+            1025
+          ],
+          [
+            1345,
+            1017
+          ],
+          [
+            1347,
+            1011
+          ],
+          [
+            1341,
+            1003
+          ],
+          [
+            1344,
+            996
+          ],
+          [
+            1342,
+            990
+          ],
+          [
+            1347,
+            985
+          ],
+          [
+            1343,
+            978
+          ],
+          [
+            1346,
+            969
+          ],
+          [
+            1343,
+            961
+          ],
+          [
+            1346,
+            940
+          ],
+          [
+            1351,
+            707
+          ],
+          [
+            1353,
+            698
+          ],
+          [
+            1359,
+            690
+          ],
+          [
+            1365,
+            686
+          ]
+        ],
+        "contact": [
+          [
+            1373,
+            685
+          ],
+          [
+            1379,
+            685
+          ],
+          [
+            1437,
+            696
+          ],
+          [
+            1500,
+            686
+          ],
+          [
+            1506,
+            686
+          ],
+          [
+            1513,
+            689
+          ],
+          [
+            1519,
+            694
+          ],
+          [
+            1524,
+            702
+          ],
+          [
+            1525,
+            712
+          ],
+          [
+            1524,
+            1038
+          ],
+          [
+            1520,
+            1047
+          ],
+          [
+            1514,
+            1051
+          ],
+          [
+            1506,
+            1053
+          ],
+          [
+            1364,
+            1053
+          ],
+          [
+            1356,
+            1050
+          ],
+          [
+            1352,
+            1043
+          ],
+          [
+            1350,
+            1035
+          ],
+          [
+            1346,
+            975
+          ],
+          [
+            1347,
+            943
+          ],
+          [
+            1352,
+            707
+          ],
+          [
+            1354,
+            699
+          ],
+          [
+            1359,
+            692
+          ],
+          [
+            1366,
+            687
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 17,
+      "stem": "photo_17_B10",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 4964,
+      "contact_pixels_changed": 12185,
+      "note": "Separated broad distal contact face from proximal mounting arm/back features; replaced disconnected false patches. Body retraced around actual flange and end protrusions.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1288,
+            881
+          ],
+          [
+            1296,
+            884
+          ],
+          [
+            1372,
+            964
+          ],
+          [
+            1382,
+            962
+          ],
+          [
+            1392,
+            965
+          ],
+          [
+            1565,
+            1125
+          ],
+          [
+            1571,
+            1141
+          ],
+          [
+            1571,
+            1157
+          ],
+          [
+            1566,
+            1172
+          ],
+          [
+            1474,
+            1272
+          ],
+          [
+            1468,
+            1283
+          ],
+          [
+            1460,
+            1284
+          ],
+          [
+            1448,
+            1294
+          ],
+          [
+            1435,
+            1298
+          ],
+          [
+            1429,
+            1289
+          ],
+          [
+            1418,
+            1293
+          ],
+          [
+            1409,
+            1282
+          ],
+          [
+            1401,
+            1280
+          ],
+          [
+            1392,
+            1268
+          ],
+          [
+            1382,
+            1261
+          ],
+          [
+            1369,
+            1249
+          ],
+          [
+            1359,
+            1242
+          ],
+          [
+            1350,
+            1231
+          ],
+          [
+            1339,
+            1224
+          ],
+          [
+            1330,
+            1211
+          ],
+          [
+            1319,
+            1201
+          ],
+          [
+            1309,
+            1189
+          ],
+          [
+            1300,
+            1182
+          ],
+          [
+            1289,
+            1168
+          ],
+          [
+            1280,
+            1161
+          ],
+          [
+            1275,
+            1149
+          ],
+          [
+            1265,
+            1144
+          ],
+          [
+            1260,
+            1135
+          ],
+          [
+            1250,
+            1131
+          ],
+          [
+            1246,
+            1120
+          ],
+          [
+            1250,
+            1106
+          ],
+          [
+            1202,
+            1057
+          ],
+          [
+            1194,
+            1054
+          ],
+          [
+            1187,
+            1063
+          ],
+          [
+            1176,
+            1062
+          ],
+          [
+            1176,
+            1070
+          ],
+          [
+            1167,
+            1078
+          ],
+          [
+            1158,
+            1089
+          ],
+          [
+            1147,
+            1083
+          ],
+          [
+            1141,
+            1076
+          ],
+          [
+            1135,
+            1079
+          ],
+          [
+            1132,
+            1069
+          ],
+          [
+            1125,
+            1067
+          ],
+          [
+            1123,
+            1053
+          ],
+          [
+            1125,
+            1038
+          ],
+          [
+            1132,
+            1033
+          ],
+          [
+            1138,
+            1038
+          ],
+          [
+            1165,
+            1016
+          ],
+          [
+            1169,
+            999
+          ],
+          [
+            1175,
+            987
+          ]
+        ],
+        "contact": [
+          [
+            1383,
+            967
+          ],
+          [
+            1393,
+            970
+          ],
+          [
+            1561,
+            1127
+          ],
+          [
+            1567,
+            1141
+          ],
+          [
+            1568,
+            1155
+          ],
+          [
+            1564,
+            1169
+          ],
+          [
+            1469,
+            1273
+          ],
+          [
+            1456,
+            1283
+          ],
+          [
+            1443,
+            1284
+          ],
+          [
+            1432,
+            1278
+          ],
+          [
+            1261,
+            1115
+          ],
+          [
+            1258,
+            1104
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 18,
+      "stem": "photo_18_B01",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 131009,
+      "contact_pixels_changed": 125227,
+      "note": "Added missed B01 transparent pad and its continuous visible face. Bright/transmitted mounting features are retained within the face rather than treated as belt or holes; clear material limits precise side-wall separation.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1334,
+            1183
+          ],
+          [
+            1352,
+            1177
+          ],
+          [
+            1530,
+            1165
+          ],
+          [
+            1545,
+            1168
+          ],
+          [
+            1554,
+            1180
+          ],
+          [
+            1558,
+            1194
+          ],
+          [
+            1566,
+            1380
+          ],
+          [
+            1572,
+            1386
+          ],
+          [
+            1568,
+            1394
+          ],
+          [
+            1574,
+            1524
+          ],
+          [
+            1580,
+            1532
+          ],
+          [
+            1576,
+            1540
+          ],
+          [
+            1591,
+            1706
+          ],
+          [
+            1588,
+            1718
+          ],
+          [
+            1582,
+            1728
+          ],
+          [
+            1570,
+            1735
+          ],
+          [
+            1552,
+            1738
+          ],
+          [
+            1388,
+            1744
+          ],
+          [
+            1376,
+            1741
+          ],
+          [
+            1368,
+            1734
+          ],
+          [
+            1366,
+            1725
+          ],
+          [
+            1320,
+            1206
+          ],
+          [
+            1320,
+            1196
+          ],
+          [
+            1325,
+            1188
+          ]
+        ],
+        "contact": [
+          [
+            1338,
+            1186
+          ],
+          [
+            1352,
+            1182
+          ],
+          [
+            1530,
+            1170
+          ],
+          [
+            1542,
+            1172
+          ],
+          [
+            1551,
+            1181
+          ],
+          [
+            1554,
+            1194
+          ],
+          [
+            1586,
+            1705
+          ],
+          [
+            1584,
+            1716
+          ],
+          [
+            1578,
+            1725
+          ],
+          [
+            1569,
+            1731
+          ],
+          [
+            1552,
+            1734
+          ],
+          [
+            1388,
+            1740
+          ],
+          [
+            1378,
+            1736
+          ],
+          [
+            1372,
+            1728
+          ],
+          [
+            1324,
+            1207
+          ],
+          [
+            1324,
+            1198
+          ],
+          [
+            1329,
+            1190
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 19,
+      "stem": "photo_19_P01-G02",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked both separate pads and complete scene; retained two accurate instance masks, contact faces and separation.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 20,
+      "stem": "photo_20_A05-B03",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 21083,
+      "note": "Retained separate A05/B03 instances. Replaced the fragmented transparent B03 contact region with its complete grooved main face, preserving the groove and reflection as surface pixels.",
+      "traced_polygons_original_pixels": {
+        "contact": [
+          [
+            1066,
+            1103
+          ],
+          [
+            1088,
+            1107
+          ],
+          [
+            1566,
+            1260
+          ],
+          [
+            1587,
+            1274
+          ],
+          [
+            1595,
+            1294
+          ],
+          [
+            1597,
+            1317
+          ],
+          [
+            1558,
+            1459
+          ],
+          [
+            1543,
+            1477
+          ],
+          [
+            1525,
+            1488
+          ],
+          [
+            1502,
+            1489
+          ],
+          [
+            1023,
+            1338
+          ],
+          [
+            1016,
+            1328
+          ],
+          [
+            1020,
+            1303
+          ],
+          [
+            1057,
+            1128
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 21,
+      "stem": "photo_21_nonpad",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked complete image: empty belt, no target pad.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 22,
+      "stem": "photo_22_unknown",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": true,
+      "body_pixels_changed": 45977,
+      "contact_pixels_changed": 0,
+      "note": "Added missing triangular pinch-type gripper fingertip, consistent with project GS_Pincher geometry; preserved the open triangular hole. Contact face cannot be established accurately from this view: left unlabelled and flagged, NOT asserted absent. No new specimen ID assigned.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1625,
+            628
+          ],
+          [
+            1757,
+            710
+          ],
+          [
+            1760,
+            717
+          ],
+          [
+            1756,
+            726
+          ],
+          [
+            1751,
+            736
+          ],
+          [
+            1757,
+            746
+          ],
+          [
+            1761,
+            761
+          ],
+          [
+            1761,
+            778
+          ],
+          [
+            1753,
+            803
+          ],
+          [
+            1746,
+            823
+          ],
+          [
+            1739,
+            834
+          ],
+          [
+            1727,
+            843
+          ],
+          [
+            1699,
+            850
+          ],
+          [
+            1684,
+            858
+          ],
+          [
+            1535,
+            1013
+          ],
+          [
+            1528,
+            1019
+          ],
+          [
+            1521,
+            1018
+          ],
+          [
+            1500,
+            1005
+          ],
+          [
+            1497,
+            997
+          ],
+          [
+            1565,
+            667
+          ],
+          [
+            1570,
+            655
+          ],
+          [
+            1579,
+            647
+          ],
+          [
+            1590,
+            642
+          ],
+          [
+            1602,
+            641
+          ],
+          [
+            1613,
+            645
+          ]
+        ],
+        "holes": [
+          [
+            [
+              1603,
+              713
+            ],
+            [
+              1691,
+              770
+            ],
+            [
+              1678,
+              778
+            ],
+            [
+              1557,
+              917
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 23,
+      "stem": "photo_23_unknown",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": true,
+      "body_pixels_changed": 51057,
+      "contact_pixels_changed": 0,
+      "note": "Added missing textured mechanical fingertip, consistent with project GS_Rough silhouette. Saturated white pixels conceal face/side and texture boundaries; contact left unlabelled and flagged, NOT asserted absent. No speculative damage or specimen identity added.",
+      "traced_polygons_original_pixels": {
+        "body": [
+          [
+            1409,
+            1021
+          ],
+          [
+            1605,
+            978
+          ],
+          [
+            1607,
+            980
+          ],
+          [
+            1606,
+            988
+          ],
+          [
+            1602,
+            996
+          ],
+          [
+            1596,
+            1004
+          ],
+          [
+            1588,
+            1010
+          ],
+          [
+            1602,
+            1055
+          ],
+          [
+            1609,
+            1092
+          ],
+          [
+            1617,
+            1119
+          ],
+          [
+            1622,
+            1163
+          ],
+          [
+            1620,
+            1169
+          ],
+          [
+            1625,
+            1179
+          ],
+          [
+            1623,
+            1189
+          ],
+          [
+            1626,
+            1203
+          ],
+          [
+            1625,
+            1214
+          ],
+          [
+            1622,
+            1223
+          ],
+          [
+            1626,
+            1238
+          ],
+          [
+            1623,
+            1248
+          ],
+          [
+            1624,
+            1257
+          ],
+          [
+            1619,
+            1265
+          ],
+          [
+            1619,
+            1272
+          ],
+          [
+            1614,
+            1275
+          ],
+          [
+            1616,
+            1281
+          ],
+          [
+            1612,
+            1285
+          ],
+          [
+            1612,
+            1293
+          ],
+          [
+            1606,
+            1299
+          ],
+          [
+            1603,
+            1307
+          ],
+          [
+            1597,
+            1310
+          ],
+          [
+            1540,
+            1319
+          ],
+          [
+            1530,
+            1321
+          ],
+          [
+            1523,
+            1319
+          ],
+          [
+            1517,
+            1313
+          ],
+          [
+            1515,
+            1307
+          ],
+          [
+            1510,
+            1307
+          ],
+          [
+            1509,
+            1298
+          ],
+          [
+            1503,
+            1299
+          ],
+          [
+            1503,
+            1289
+          ],
+          [
+            1497,
+            1286
+          ],
+          [
+            1495,
+            1279
+          ],
+          [
+            1490,
+            1275
+          ],
+          [
+            1482,
+            1250
+          ],
+          [
+            1471,
+            1221
+          ],
+          [
+            1459,
+            1193
+          ],
+          [
+            1454,
+            1169
+          ],
+          [
+            1442,
+            1137
+          ],
+          [
+            1432,
+            1104
+          ],
+          [
+            1424,
+            1074
+          ],
+          [
+            1423,
+            1046
+          ],
+          [
+            1415,
+            1041
+          ],
+          [
+            1409,
+            1033
+          ]
+        ]
+      }
+    },
+    {
+      "photo": 24,
+      "stem": "photo_24_nonpad",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked complete image: designated non-pad bracket, kept as negative example.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 25,
+      "stem": "photo_25_nonpad",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked complete image: designated non-pad mounting part, kept as negative example.",
+      "traced_polygons_original_pixels": {}
+    },
+    {
+      "photo": 26,
+      "stem": "photo_26_nonpad",
+      "review_method": "individual_ai_visual_review",
+      "human_verified": false,
+      "contact_uncertain": false,
+      "body_pixels_changed": 0,
+      "contact_pixels_changed": 0,
+      "note": "Checked complete image: designated non-pad angled bracket, kept as negative example.",
+      "traced_polygons_original_pixels": {}
+    }
+  ]
+}

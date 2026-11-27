@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-26",
+  "images_individually_inspected": 26,
+  "images_with_mask_corrections": 13,
+  "added_target_instances": 3,
+  "contact_boundary_flags": [
+    22,
+    23
+  ],
+  "original_files_unchanged": true,
+  "all_saved_masks_read_back_and_validated": true,
+  "independently_human_verified": false,
+  "live_editor_edits_folder": "/Users/komiljon/gripper-pads-inspection/data/field_tests/2026-11-26_cv_label_review_edits",
+  "images": [
+    {
+      "stem": "photo_01_P02",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 141513,
+      "contact_pixels": 134415
+    },
+    {
+      "stem": "photo_02_P04",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 70378,
+      "contact_pixels": 58927
+    },
+    {
+      "stem": "photo_03_P08",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 66167,
+      "contact_pixels": 65126
+    },
+    {
+      "stem": "photo_04_G03",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 131041,
+      "contact_pixels": 126727
+    },
+    {
+      "stem": "photo_05_G05",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 65534,
+      "contact_pixels": 59730
+    },
+    {
+      "stem": "photo_06_G07",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 68514,
+      "contact_pixels": 51994
+    },
+    {
+      "stem": "photo_07_G09",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 74595,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_08_A01",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 136950,
+      "contact_pixels": 135315
+    },
+    {
+      "stem": "photo_09_A02",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 131447,
+      "contact_pixels": 117941
+    },
+    {
+      "stem": "photo_10_A03",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 126886,
+      "contact_pixels": 116311
+    },
+    {
+      "stem": "photo_11_A04",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 66249,
+      "contact_pixels": 49634
+    },
+    {
+      "stem": "photo_12_A07",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 68950,
+      "contact_pixels": 62068
+    },
+    {
+      "stem": "photo_13_B02",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 140379,
+      "contact_pixels": 134250
+    },
+    {
+      "stem": "photo_14_B04",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 67616,
+      "contact_pixels": 62651
+    },
+    {
+      "stem": "photo_15_B06",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 69138,
+      "contact_pixels": 66491
+    },
+    {
+      "stem": "photo_16_B08",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 66008,
+      "contact_pixels": 63864
+    },
+    {
+      "stem": "photo_17_B10",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 88456,
+      "contact_pixels": 53057
+    },
+    {
+      "stem": "photo_18_B01",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 1,
+      "body_pixels": 131009,
+      "contact_pixels": 125227
+    },
+    {
+      "stem": "photo_19_P01-G02",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 2,
+      "body_pixels": 266746,
+      "contact_pixels": 263201
+    },
+    {
+      "stem": "photo_20_A05-B03",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 2,
+      "body_pixels": 199798,
+      "contact_pixels": 197710
+    },
+    {
+      "stem": "photo_21_nonpad",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 0,
+      "body_pixels": 0,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_22_unknown",
+      "saved_revision": 1,
+      "status": "needs_review",
+      "objects": 1,
+      "body_pixels": 45977,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_23_unknown",
+      "saved_revision": 1,
+      "status": "needs_review",
+      "objects": 1,
+      "body_pixels": 51057,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_24_nonpad",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 0,
+      "body_pixels": 0,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_25_nonpad",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 0,
+      "body_pixels": 0,
+      "contact_pixels": 0
+    },
+    {
+      "stem": "photo_26_nonpad",
+      "saved_revision": 1,
+      "status": "unreviewed",
+      "objects": 0,
+      "body_pixels": 0,
+      "contact_pixels": 0
+    }
+  ]
+}

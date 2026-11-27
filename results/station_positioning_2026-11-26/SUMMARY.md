@@ -28,3 +28,5 @@ Final position of each pad, re-measured from the camera frame after its last mov
 20 pads: 12 within ±0.5 mm of the target, 20 stopped before the stop line. Final position mean +0.08 mm, SD 1.41 mm, range -5.58 to +1.26 mm.
 
 Label corrections: B05: typed as B01; operator: this was B05.
+
+Operator observation reported on 26 November 2026: real-life distances/differences were in the range 1.2–3.1 mm. It has not yet been established whether this describes the physical gap before the stop line or the difference from the camera estimate. Individual ruler readings were not supplied, so `ruler_gap_before_line_mm` remains blank. This reported range is not a per-pad measurement dataset and is not used to calculate accuracy statistics.
