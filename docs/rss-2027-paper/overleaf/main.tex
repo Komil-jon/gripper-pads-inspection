@@ -12,14 +12,14 @@
 \usepackage{url}
 
 % Anonymous PDF metadata, as the double-blind rules require.
-\hypersetup{hidelinks, pdfauthor={}, pdftitle={From Appearance to Load Capacity: Camera-Guided Laser Inspection of Gripper Pads},
+\hypersetup{hidelinks, pdfauthor={}, pdftitle={Toward Load-Capacity Assessment of Robotic Gripper Pads via Camera-Guided Laser Profiling},
   pdfsubject={Robotics}, pdfkeywords={gripper pads; condition assessment; inspection; anomaly detection; laser profiling}}
 
 \newcommand{\hyp}[1]{\textbf{H#1}}
 
 \begin{document}
 
-\title{From Appearance to Load Capacity:\\Camera-Guided Laser Inspection of Gripper Pads}
+\title{Toward Load-Capacity Assessment of Robotic\\Gripper Pads via Camera-Guided Laser Profiling}
 
 \author{Author Names Omitted for Anonymous Review}
 
@@ -47,7 +47,7 @@ A cell that maintains itself has to answer a sharper question: \emph{can this pa
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_overview.png}
-\caption{The cell and the questions it answers. (a) CAD of the cell with the shared printed head added for Stage~2: the camera looks down on the belt and the laser profiler projects its line 184\,mm downstream. The pad is drawn under the camera. (b) The camera branch (solid) finds the pad, segments its contact face, scores its appearance $s_a$ and brings the pad to the laser line in a closed loop. The Stage-2 branch (dashed) turns laser height maps into damage geometry $g$ and predicts load capacity $\hat F$. Robot-arm tests measure the capacity $F$ against which \hyp{1} and \hyp{2} are judged; \hyp{3} concerns the hand-over from camera to laser.}
+\caption{Overview of the inspection cell and the hypotheses it tests. (a) CAD of the cell with the shared printed head added for Stage~2: the camera looks down on the belt and the laser profiler projects its line 184\,mm downstream. The pad is drawn under the camera. (b) The camera branch (solid) finds the pad, segments its contact face, scores its appearance $s_a$ and brings the pad to the laser line in a closed loop. The Stage-2 branch (dashed) turns laser height maps into damage geometry $g$ and predicts load capacity $\hat F$. Robot-arm tests measure the capacity $F$ against which \hyp{1} and \hyp{2} are judged; \hyp{3} concerns the hand-over from camera to laser.}
 \label{fig:overview}
 \end{figure*}
 
@@ -56,14 +56,14 @@ This Stage-1 paper fixes the hypotheses, the cell and the test protocol, and rep
 % ---------------------------------------------------------------------------
 \section{Related Work}
 
-\emph{Gripper pads and contact.} Research on pads mostly designs and tests new ones: material and design affect grasp stability~\cite{bialek2024pads}, texture trades friction against stick--slip stability~\cite{kargar2025textured}, and the limits of a soft contact depend on its area and pressure distribution~\cite{xydas1999softfinger}. Condition monitoring of ordinary pads, without an embedded indicator~\cite{hallock2023wear}, was not found in the literature reviewed.
+\emph{Gripper pad design and contact mechanics.} Research on pads mostly designs and tests new ones: material and design affect grasp stability~\cite{bialek2024pads}, texture trades friction against stick--slip stability~\cite{kargar2025textured}, and the limits of a soft contact depend on its area and pressure distribution~\cite{xydas1999softfinger}. Condition monitoring of ordinary pads, without an embedded indicator~\cite{hallock2023wear}, was not found in the literature reviewed.
 
-\emph{Anomaly detection in 2D and 3D.} Learning from defect-free examples is now standard in industrial vision~\cite{bergmann2021mvtec}. PatchCore~\cite{roth2022patchcore} stores features of intact image patches and scores each new patch by its distance to the nearest stored one, and adding 3D data improves detection on benchmark scans~\cite{bergmann2022mvtec3d,wang2023m3dm}. These methods output a novelty score, and none relates that score to the mechanical function of the part, which is the link \hyp{1} and \hyp{2} examine. Translucent objects are a known failure case for camera-based perception in manipulation~\cite{sajjan2020cleargrasp}, and the results below show the same for translucent pads.
+\emph{Visual and 3D anomaly detection.} Learning from defect-free examples is now standard in industrial vision~\cite{bergmann2021mvtec}. PatchCore~\cite{roth2022patchcore} stores features of intact image patches and scores each new patch by its distance to the nearest stored one, and adding 3D data improves detection on benchmark scans~\cite{bergmann2022mvtec3d,wang2023m3dm}. These methods output a novelty score, and none relates that score to the mechanical function of the part, which is the link \hyp{1} and \hyp{2} examine. Translucent objects are a known failure case for camera-based perception in manipulation~\cite{sajjan2020cleargrasp}, and the results below show the same for translucent pads.
 
-\emph{Measuring moving parts and predicting capacity.} Laser line profilers measure surface defects on moving rails~\cite{xiong2017rail}, and vibration of the moving part is a known, compensable source of profile error~\cite{lim2018vibration}. Crack geometry has been linked to the load capacity of 3D-printed parts through fracture mechanics~\cite{khosravani2020fracture}. This work connects the two: camera-guided presentation, laser metrology registered to CAD~\cite{besl1992icp}, and capacity prediction checked against physical tests.
+\emph{Inline laser metrology and capacity prediction.} Laser line profilers measure surface defects on moving rails~\cite{xiong2017rail}, and vibration of the moving part is a known, compensable source of profile error~\cite{lim2018vibration}. Crack geometry has been linked to the load capacity of 3D-printed parts through fracture mechanics~\cite{khosravani2020fracture}. This work connects the two: camera-guided presentation, laser metrology registered to CAD~\cite{besl1992icp}, and capacity prediction checked against physical tests.
 
 % ---------------------------------------------------------------------------
-\section{Problem Formulation}
+\section{Problem Formulation and Hypotheses}
 
 A pad $i$ has design $c_i$ (its CAD model) and material $m_i$. A load case $\ell=(N,\mathbf{d})$ fixes the grip preload $N$ and the direction $\mathbf{d}$ of the applied load (normal, or shear along or across the pad) against a fixed counterpart block. The \emph{load capacity} $F_i(\ell)$ is the peak load the pad sustains before the block is released or the pad itself fails by fracture, tearing or permanent deformation. Before any test, two kinds of evidence are available: the appearance score $s_{a,i}$ of the contact face, and the damage geometry $g_i$ from the laser height map (maximum depth, damaged fraction of the contact face, length-weighted orientation relative to $\mathbf{d}$, removed volume and minimum remaining thickness). Three predictors are compared:
 \begin{align}
@@ -75,7 +75,7 @@ Here $\bar F$ is the mean capacity of intact pads of the same design and materia
 
 \begin{table}[t]
 \centering
-\caption{Hypotheses, tests and decision rules, fixed before Stage~2}
+\caption{Hypotheses, Tests and Decision Rules, Fixed Before Stage~2}
 \label{tab:hyp}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -91,14 +91,14 @@ Here $\bar F$ is the mean capacity of intact pads of the same design and materia
 \end{table}
 
 % ---------------------------------------------------------------------------
-\section{Inspection Cell}
+\section{System Design}
 
-\subsection{Hardware and specimens}
+\subsection{Inspection Cell and Specimens}
 A printed two-column gantry straddles a belt conveyor (Fig.~\ref{fig:overview}a). A stepper motor drives the belt through a TB6600 driver, commanded by a microcontroller that accepts bounded moves, acknowledges each one and stops on a heartbeat watchdog. The belt has no encoder. For the results in this paper, a 12\,MP smartphone camera clamped to the gantry looked straight down from 35\,cm, the working distance of the scanCONTROL 2700-100 laser profiler~\cite{microepsilon2700}. Positioning used its $960\times1280$ video stream and inspection used full-resolution stills. For Stage~2, a fixed webcam (Logitech C920) and the profiler share one printed head, so that camera and laser are registered to a common datum with the laser line 184\,mm downstream of the camera axis. Instruments and head weigh over 2\,kg, so the printed head is tested with a dummy load for deflection and creep before the profiler is fitted, and a metal backbone remains the fallback. A laptop runs vision, calibration and motion planning.
 
 The specimens are 3D-printed copies of ten commercial fingertip designs~\cite{robotiq2026cad}, printed so that geometry and damage can be controlled. Four materials span real pads from rigid to elastomeric and from matt to translucent: PLA, a rigid grey resin, a Shore 80A flexible resin and a translucent Shore 50A flexible resin. The damage so far was scratched by hand into Flexible 80A pads; Stage~2 replaces it with a controlled procedure.
 
-\subsection{Vision pipeline and training rounds}
+\subsection{Vision Pipeline and Staged Training Data}
 Each image passes through three steps, each narrowing the next one's task. A YOLO11n detector~\cite{jocher2024yolo11} boxes each pad; a U-Net~\cite{ronneberger2015unet} with a ResNet-18 encoder~\cite{he2016resnet} segments the pad's body and contact face inside the box; and PatchCore~\cite{roth2022patchcore} scores the contact face against a memory bank $\mathcal{M}$ of intact faces,
 \begin{equation}
 s_a=\max_{p\in\mathcal{P}}\,\min_{\mathbf{m}\in\mathcal{M}}\bigl\lVert \phi(p)-\mathbf{m}\bigr\rVert_2 ,
@@ -108,7 +108,7 @@ where $\mathcal{P}$ are the patches inside the contact mask of a $256\times256$ 
 
 The training data were built in four rounds, each added for a reason. Hand-labelling contact faces is slow and inconsistent, so the first round is 600 renders of the ten CAD models with exact masks, randomised in camera pose, lighting, background and surface texture so that a real photograph looks like one more variation~\cite{tobin2017domain,tremblay2018synthetic}. Renders cannot reproduce print texture or translucency, so two rounds of hand-held phone photographs followed (100 and 98 images on varied benches and fabrics, the second adding translucent Flexible 50A). The varied backgrounds were chosen to teach the models the pad and not one setting. Once the cell was assembled, a final round of 87 photographs taken on the belt adapted the models to the scene they inspect. Every round fine-tunes the synthetic model with the same recipe (real images repeated four times, early stopping), so the rounds differ in data alone. Real test splits are grouped by physical pad, and the detector confidence (0.75) is chosen on validation images by maximum $F_{0.5}$.
 
-\subsection{Calibration and closed-loop positioning}
+\subsection{Camera Calibration and Closed-Loop Positioning}
 Every move depends on the camera's measurement, so each calibration is checked on data it was not fitted to. A planar homography maps image point $(u,v)$ to belt coordinates $(x,y)$~\cite{zhang2000calibration},
 \begin{equation}
 \lambda\,[x\;\;y\;\;1]^{\top}=H\,[u\;\;v\;\;1]^{\top},
@@ -124,12 +124,12 @@ where $\gamma$ is the travel ratio learnt from earlier pads. A second image meas
 % ---------------------------------------------------------------------------
 \section{Preliminary Results}
 
-\subsection{Vision on a fresh station session}
+\subsection{Detection and Segmentation on an Unseen Session}
 The four training rounds were compared on 26 new photographs taken at the cell: 22 pads (18 single-pad and 2 two-pad photographs) and 6 photographs without a pad (empty belt, station hardware and unrelated objects). The labels were corrected by hand from the final round's outlines. Because the corrected labels agree with those drafts at contact IoU 0.88, the final round's IoU may be slightly favoured; precision and recall, which need box IoU $\geq 0.5$, are not affected.
 
 \begin{table}[t]
 \centering
-\caption{Training rounds at detector confidence 0.75. Hand-held: 21 held-out photographs with 24 pads. Station: the fresh session with 22 pads. IoU$_{\mathrm{ref}}$ gives the segmenter the labelled boxes, so it measures segmentation alone.}
+\caption{Detection and Segmentation Accuracy by Training Round (Detector Confidence 0.75). Hand-held: 21 held-out photographs with 24 pads. Station: the fresh session with 22 pads. IoU$_{\mathrm{ref}}$ gives the segmenter the labelled boxes, so it measures segmentation alone.}
 \label{tab:vision}
 \footnotesize
 \setlength{\tabcolsep}{2.6pt}
@@ -150,29 +150,29 @@ Renders & 0.90 / 0.38 & 0.77 / 0.77 & 0.67 & 0.73 & 0.15 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig2_vision.png}
-\caption{Vision at the cell, final training round. Numbers are anomaly scores; the threshold is 2.72. (a)~A scratched Flexible 80A pad is found and flagged. (b)~A translucent Flexible 50A pad is missed by every round; the dashed outline is its label. (c)~An intact translucent pad (lower) is flagged, and the opaque pad beside it passes. (d)~With the labelled boxes given, all rounds segment opaque pads at IoU $\geq 0.89$; they differ on the translucent material.}
+\caption{Detection, segmentation and anomaly scoring at the cell (final training round). Numbers are anomaly scores; the threshold is 2.72. (a)~A scratched Flexible 80A pad is found and flagged. (b)~A translucent Flexible 50A pad is missed by every round; the dashed outline is its label. (c)~An intact translucent pad (lower) is flagged, and the opaque pad beside it passes. (d)~With the labelled boxes given, all rounds segment opaque pads at IoU $\geq 0.89$; they differ on the translucent material.}
 \label{fig:vision}
 \end{figure}
 
 Real photographs helped once they matched the conditions met at test time (Table~\ref{tab:vision}). Adding the first hand-held round \emph{lowered} recall on the second hand-held test set from 0.38 to 0.08, because that set introduced new backgrounds and the translucent material, which the first round did not contain. Adding the second round raised it to 1.00, and adding station photographs raised station recall to 0.95 (21 of 22 pads; 95\% Wilson interval 0.78--0.99), with no detection on any of the six photographs without a pad. Every pad missed by any round was translucent Flexible 50A. Fig.~\ref{fig:vision}d shows why the rounds differ: on PLA, resin and Flexible 80A all four segment the contact face at IoU 0.89 or higher, whereas on Flexible 50A their contact IoU is 0.15, 0.01, 0.77 and 0.90. The three steps together take a median of 0.36\,s per 12\,MP photograph on the laptop.
 
-\subsection{Calibration and positioning}
+\subsection{Calibration Repeatability and Positioning Accuracy}
 Ten consecutive calibrations gave a belt scale of $148.18\pm0.32$ pulses/mm (0.22\%, about 0.5\,mm over a 240\,mm approach), checkerboard check errors of 0.19--0.30\,mm (RMS about 0.08\,mm) and a belt direction stable within $\pm0.05^\circ$. A 30.0\,mm commanded move measured 30.0\,mm with a ruler (0.5\,mm resolution).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig3_positioning.png}
-\caption{What the closed loop removes. Left: travel error of each long approach move (camera-measured minus commanded travel); commanded straight to the target, 16 of 19 pads would have crossed the stop line. Right: final position of 20 pads after camera feedback. Bars mark medians. The red point is a translucent pad whose box missed its leading edge, so the error began in perception.}
+\caption{Open-loop and closed-loop positioning error. Left: travel error of each long approach move (camera-measured minus commanded travel); commanded straight to the target, 16 of 19 pads would have crossed the stop line. Right: final position of 20 pads after camera feedback. Bars mark medians. The red point is a translucent pad whose box missed its leading edge, so the error began in perception.}
 \label{fig:positioning}
 \end{figure}
 
 Twenty pads, five per material, were positioned from about 240\,mm away (Fig.~\ref{fig:positioning}). On long fast moves the belt travelled 1.4--7.8\,mm further than commanded (mean $+1.5\pm0.7$\%), although the scale had been calibrated on short moves, so dead reckoning alone would have carried most pads past the line. With camera feedback all 20 stopped before the stop line and 12 within $\pm0.5$\,mm of the target. Excluding one pad, final positions ranged from $-0.17$ to $+1.26$\,mm (mean $+0.38$, SD 0.46\,mm). The overshoots past the target (0.6--1.3\,mm, still 0.7--1.4\,mm before the line) all came from runs made before the percentage approach margin and the reverse step were added. The exception, $-5.6$\,mm, was a translucent pad whose detection box missed its leading edge, and positioning inherited that perception error unchanged. A completed positioning cycle took a median of 27\,s. These stop errors were measured by the camera itself; an independent ruler check of each run is part of the Stage-2 test of \hyp{3}.
 
-\subsection{What appearance misses}
+\subsection{Limits of Appearance-Based Damage Detection}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_appearance.png}
-\caption{Limits of appearance. (a)~Contact face of a faintly scratched Flexible 80A pad. (b)~A window at the photograph's resolution shows the scratches. (c)~The same window at the $256\times256$ resolution at which PatchCore scores the face, where the hairline scratches shrink to about one pixel. (d)~Anomaly scores by material in two sessions at the cell, from a memory bank that contains none of these faces. Intact translucent (50A) pads score as high as scratched pads, so one threshold cannot separate them.}
+\caption{Limits of appearance-based damage detection. (a)~Contact face of a faintly scratched Flexible 80A pad. (b)~A window at the photograph's resolution shows the scratches. (c)~The same window at the $256\times256$ resolution at which PatchCore scores the face, where the hairline scratches shrink to about one pixel. (d)~Anomaly scores by material in two sessions at the cell, from a memory bank that contains none of these faces. Intact translucent (50A) pads score as high as scratched pads, so one threshold cannot separate them.}
 \label{fig:appearance}
 \end{figure}
 
@@ -183,24 +183,24 @@ In both sessions the most faintly scratched pad scored closest to the threshold:
 These results do not yet test \hyp{1}, because no load has been measured. They do show that the anomaly score responds to material appearance and image resolution, neither of which governs capacity, and that it carries no information about depth or orientation, which do. That is the case for measuring geometry with the laser.
 
 % ---------------------------------------------------------------------------
-\section{Stage-2 Protocol}
+\section{Stage-2 Experimental Protocol}
 
 \emph{Laser commissioning.} Once the head passes its dummy-load test, the profiler is fitted, and each profile becomes one row of a height map with spacing $\Delta y=v/f$ for belt speed $v$ and profile rate $f$. Speed ripple and belt vibration are measured on a flat reference plate and a stepped gauge block scanned 20 times, and depth accuracy is checked against grooves of known depth machined into a test block.
 
-\emph{Specimens and damage.} One flat-pad design is printed in all four materials. Each material receives four damage levels (intact, hairline scratches, a single cut of controlled depth, and abrasion) from a fixture that sets tool load, path and depth, with three replicates of each: 48 pads in total. Every pad is photographed and scanned before and after damage, so each damaged pad has its own intact reference.
+\emph{Specimen preparation and controlled damage.} One flat-pad design is printed in all four materials. Each material receives four damage levels (intact, hairline scratches, a single cut of controlled depth, and abrasion) from a fixture that sets tool load, path and depth, with three replicates of each: 48 pads in total. Every pad is photographed and scanned before and after damage, so each damaged pad has its own intact reference.
 
-\emph{Metrology.} Scans are aligned to the pad's CAD model by ICP~\cite{besl1992icp}, initialised from the camera's pose estimate and refined on intact regions. The residual along the surface normal inside the camera's contact mask gives the damage geometry $g$. Regions the laser cannot see, such as specular or translucent spots, are recorded as unknown, so that missing data cannot pass as intact surface.
+\emph{Scan-to-CAD metrology.} Scans are aligned to the pad's CAD model by ICP~\cite{besl1992icp}, initialised from the camera's pose estimate and refined on intact regions. The residual along the surface normal inside the camera's contact mask gives the damage geometry $g$. Regions the laser cannot see, such as specular or translucent spots, are recorded as unknown, so that missing data cannot pass as intact surface.
 
-\emph{Load tests.} Each pad is fitted to a parallel-jaw gripper on a robot arm, grips a counterpart block at a fixed preload, and is loaded until release or failure in two directions (normal, and shear across the dominant damage orientation) while a load cell records the force. Pads are tested in random order with intact controls interleaved, and each pad is photographed again after testing.
+\emph{Load-capacity testing.} Each pad is fitted to a parallel-jaw gripper on a robot arm, grips a counterpart block at a fixed preload, and is loaded until release or failure in two directions (normal, and shear across the dominant damage orientation) while a load cell records the force. Pads are tested in random order with intact controls interleaved, and each pad is photographed again after testing.
 
-\emph{Analysis.} The models of Eq.~\eqref{eq:models} are fitted and compared with the decision rules of Table~\ref{tab:hyp}. The pooled comparison decides each hypothesis; with 12 pads per material, results for individual materials are exploratory. The positioning test for \hyp{3} repeats 40 runs over all designs with a ruler reading of every stop gap.
+\emph{Statistical analysis.} The models of Eq.~\eqref{eq:models} are fitted and compared with the decision rules of Table~\ref{tab:hyp}. The pooled comparison decides each hypothesis; with 12 pads per material, results for individual materials are exploratory. The positioning test for \hyp{3} repeats 40 runs over all designs with a ruler reading of every stop gap.
 
-\emph{Feasibility.} The cell, specimens, vision pipeline and positioning software exist and have been tested; Stage~2 adds the profiler, a damage fixture and robot-arm time. Laser commissioning and specimen preparation are planned for February 2027, metrology and load tests for March, and analysis for early April. Images, labels, station logs and code will be released with the final paper.
+\emph{Schedule and feasibility.} The cell, specimens, vision pipeline and positioning software exist and have been tested; Stage~2 adds the profiler, a damage fixture and robot-arm time. Laser commissioning and specimen preparation are planned for February 2027, metrology and load tests for March, and analysis for early April. Images, labels, station logs and code will be released with the final paper.
 
-\emph{What either outcome teaches.} If \hyp{2} fails, damage at these levels does not change capacity beyond the spread between intact pads, which would justify longer replacement intervals and simple visual triage. If \hyp{1} fails, appearance does carry capacity information, and the per-material results would show for which materials a camera is enough. If \hyp{3} fails, the pattern of misses will show whether perception or belt motion limits encoder-free positioning.
+\emph{Expected insights.} If \hyp{2} fails, damage at these levels does not change capacity beyond the spread between intact pads, which would justify longer replacement intervals and simple visual triage. If \hyp{1} fails, appearance does carry capacity information, and the per-material results would show for which materials a camera is enough. If \hyp{3} fails, the pattern of misses will show whether perception or belt motion limits encoder-free positioning.
 
 % ---------------------------------------------------------------------------
-\section{Limitations and Conclusion}
+\section{Limitations and Conclusions}
 The specimens are printed copies of commercial designs, and moulded production pads may wear differently. The vision results come from one fresh session of 22 pads, so the rates carry wide intervals; the scratches so far were made by hand on one material; and the stop errors were measured by the camera that drove the belt. Within those limits, the evidence already separates what a camera does well from what it cannot do. It finds a pad, outlines its contact face and brings it to a scan line within about a millimetre, but it cannot judge damage on translucent material, resolve hairline scratches or measure depth. Whether measured geometry predicts load capacity is the question Stage~2 answers, with decision rules fixed in advance so that either answer is informative.
 
 %% Use plainnat to work nicely with natbib.

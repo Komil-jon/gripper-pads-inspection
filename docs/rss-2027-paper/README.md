@@ -1,6 +1,6 @@
 # RSS 2027 submission: Stage 1 extended abstract
 
-**Title:** From Appearance to Load Capacity: Camera-Guided Laser Inspection of Gripper Pads
+**Title:** Toward Load-Capacity Assessment of Robotic Gripper Pads via Camera-Guided Laser Profiling
 
 **Deadline:** 4 December 2026, 11:59 pm AoE (Stage 1 extended abstract), through OpenReview:
 https://openreview.net/group?id=roboticsfoundation.org/RSS/2027/Conference
