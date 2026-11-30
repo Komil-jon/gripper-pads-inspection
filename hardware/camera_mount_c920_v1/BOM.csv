@@ -1,0 +1,25 @@
+item,quantity,specification,purpose
+Printed part 01,1,UPPER_CLAMP_AND_ARM,Fixed bridge clamp and slotted arm
+Printed part 02,1,UNDERSIDE_KEEPER,Fixed bridge clamp underside
+Printed part 03,1,CENTRAL_12MM_SHIM,Fills central beam gap
+Printed part 04,1,FORE_AFT_DROP_HANGER,Fore-aft and height adjustment
+Printed part 05,1,HEIGHT_AND_DOWEL_RECEIVER,Fixed docking receiver
+Printed part 06,1,C920_REAR_BODY_CRADLE,Contoured rigid housing support
+Printed part 07,1,C920_QUICK_RELEASE_PLATE,Removable cassette plate
+Printed part 08,1,C920_FRONT_BODY_KEEPER,Retains rigid housing
+M5 hex-head screw,4,M5 x 55 mm,Bridge clamp
+M5 hex-head screw,4,M5 x 25 mm,Two fore-aft and two height joints
+M5 nut,8,8 mm AF approximately 4 mm high,M5 joints
+M5 flat washer,16,OD10 ID5.4 thickness1 mm,Both ends of each M5 joint
+M3 socket-head screw,2,M3 x 30 mm head OD at most5.5 mm,Camera keeper
+M3 socket-head screw,2,M3 x 10 mm head OD at most5.5 height at most3 mm,Quick plate to cradle no washer
+M3 nut,4,5.5 mm AF approximately2.4 mm high,Captive cradle pockets
+M3 flat washer,2,OD7 ID3.3 thickness0.5 mm,Front keeper
+M4 hand screw,1,M4 x 20 mm head OD14 preferred at most16 mm,Quick release
+M4 nut,1,7 mm AF approximately3.2 mm high,Captive receiver nut
+M4 flat washer,1,OD9 ID4.3 thickness1 mm,Hand screw
+Steel dowel pin,2,Diameter4 x length12 mm,7 mm inserted and5 mm exposed
+Dense silicone or rubber tape,1 small strip,Approximately0.5 mm thick,Four camera end contact bands trim to fit
+Soft strap,1,6-8 mm wide,Retain folded original clip without hinge preload
+Cable ties,as needed,Small ties,Cable strain relief
+Safety tether,1 optional,Light cord with modest slack,Cassette to fixed bridge eye

@@ -1,0 +1,6 @@
+# Preserve downloaded camera files byte-for-byte and keep CAD diffs manageable.
+*.step -text -diff
+*.FCStd binary
+*.stl binary
+*.glb binary
+05_CAMERA_REFERENCE/README.markdown -text

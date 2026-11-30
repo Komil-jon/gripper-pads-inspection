@@ -1,0 +1,128 @@
+{
+  "units": "mm; GLB uses metres",
+  "parts": [
+    {
+      "name": "01_UPPER_CLAMP_AND_ARM",
+      "path": "04_SOURCE/01_UPPER_CLAMP_AND_ARM.step",
+      "rgba": [
+        45,
+        91,
+        112,
+        255
+      ]
+    },
+    {
+      "name": "02_UNDERSIDE_KEEPER",
+      "path": "04_SOURCE/02_UNDERSIDE_KEEPER.step",
+      "rgba": [
+        45,
+        91,
+        112,
+        255
+      ]
+    },
+    {
+      "name": "03_CENTRAL_12MM_SHIM",
+      "path": "04_SOURCE/03_CENTRAL_12MM_SHIM.step",
+      "rgba": [
+        173,
+        178,
+        178,
+        255
+      ]
+    },
+    {
+      "name": "04_FORE_AFT_DROP_HANGER",
+      "path": "04_SOURCE/04_FORE_AFT_DROP_HANGER.step",
+      "rgba": [
+        63,
+        114,
+        135,
+        255
+      ]
+    },
+    {
+      "name": "05_HEIGHT_AND_DOWEL_RECEIVER",
+      "path": "04_SOURCE/05_HEIGHT_AND_DOWEL_RECEIVER.step",
+      "rgba": [
+        173,
+        178,
+        178,
+        255
+      ]
+    },
+    {
+      "name": "06_C920_REAR_BODY_CRADLE",
+      "path": "04_SOURCE/06_C920_REAR_BODY_CRADLE.step",
+      "rgba": [
+        221,
+        147,
+        56,
+        255
+      ]
+    },
+    {
+      "name": "07_C920_QUICK_RELEASE_PLATE",
+      "path": "04_SOURCE/07_C920_QUICK_RELEASE_PLATE.step",
+      "rgba": [
+        221,
+        147,
+        56,
+        255
+      ]
+    },
+    {
+      "name": "08_C920_FRONT_BODY_KEEPER",
+      "path": "04_SOURCE/08_C920_FRONT_BODY_KEEPER.step",
+      "rgba": [
+        221,
+        147,
+        56,
+        255
+      ]
+    }
+  ],
+  "station_context": [
+    {
+      "part": "existing_bridge_LEFT",
+      "rgba": [
+        164,
+        170,
+        172,
+        255
+      ]
+    },
+    {
+      "part": "existing_bridge_RIGHT",
+      "rgba": [
+        164,
+        170,
+        172,
+        255
+      ]
+    },
+    {
+      "part": "existing_splice_FRONT",
+      "rgba": [
+        122,
+        130,
+        134,
+        255
+      ]
+    },
+    {
+      "part": "existing_splice_BACK",
+      "rgba": [
+        122,
+        130,
+        134,
+        255
+      ]
+    }
+  ],
+  "camera_front_glass_position_mm": [
+    0,
+    -129,
+    430
+  ]
+}

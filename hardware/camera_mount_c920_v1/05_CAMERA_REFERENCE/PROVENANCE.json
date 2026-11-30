@@ -1,0 +1,37 @@
+{
+  "retrieved": "2026-11-30",
+  "source": "https://github.com/sci-bots/logitech-c920",
+  "original_model_credit": "Ahmet Taskiran on GrabCAD, as credited by sci-bots",
+  "licence_as_published": "MIT, sci-bots 2017",
+  "oem_model": false,
+  "files": [
+    {
+      "file": "logitech-c920.step",
+      "url": "https://raw.githubusercontent.com/sci-bots/logitech-c920/master/logitech-c920.step",
+      "git_blob": "3eb2473e462c5c5ce86dabc524955b702220ff8d",
+      "sha256": "3c77102981878c47cb632e5515f37cff7fade0218ecfcea1ac3d11a61c2e1da6",
+      "bytes": 2363711
+    },
+    {
+      "file": "logitech-c920.FCStd",
+      "url": "https://raw.githubusercontent.com/sci-bots/logitech-c920/master/logitech-c920.FCStd",
+      "git_blob": "6f555a353ed70751712ecfaf6799be4ca4d5fcdb",
+      "sha256": "646d899ea2d26551221605fc2f46e6c30367242ad6ee46f1c83c1d9332572397",
+      "bytes": 529398
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/sci-bots/logitech-c920/master/LICENSE",
+      "git_blob": "0ddca8a726b00f13e68945f719a29cde215b4435",
+      "sha256": "a2ed4e7865d7009c07c37a2610410ffa2d6deb08acdc8ad01a270300fba73c47",
+      "bytes": 1065
+    },
+    {
+      "file": "README.markdown",
+      "url": "https://raw.githubusercontent.com/sci-bots/logitech-c920/master/README.markdown",
+      "git_blob": "71a0a9f3b5c5eb43eb9ce8c35ebcd0b5b082f2e6",
+      "sha256": "d1de7e8ea622d7f9693b351281ee54096733617f23bcf71aa468adef18a2f1fa",
+      "bytes": 523
+    }
+  ]
+}

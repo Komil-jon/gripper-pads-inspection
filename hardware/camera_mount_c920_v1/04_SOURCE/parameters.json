@@ -1,0 +1,22 @@
+{
+  "camera": "Logitech HD Pro Webcam C920",
+  "model_number": "V-U0028",
+  "part_number": "860-000334",
+  "units": "mm",
+  "camera_model_front_glass_datum_source_mm": [49.969747354884, 1.803774696119, 11.206540045443],
+  "nominal_front_glass_position_world_mm": [0, -129, 430],
+  "belt_top_world_mm": 80,
+  "approximate_pad_top_world_mm": 95,
+  "housing_clearance_per_surface_mm": 0.4,
+  "receiver_dowel_bore_mm": 4.0,
+  "quickplate_round_hole_mm": 4.15,
+  "quickplate_second_locator": "4.15 mm wide x 5.0 mm horizontal slot",
+  "dowel": "two 4 x 12 mm steel pins, 7 mm inserted and 5 mm projecting",
+  "fore_aft_adjustment_mm": [-22, 22],
+  "height_adjustment_mm": [-20, 20],
+  "camera_orientation": "front glass down, optical direction -Z, wide image axis across belt X",
+  "diagonal_field_of_view_degrees": 78,
+  "bridge_body_world_z_mm": [485, 503],
+  "bridge_central_splice_stack_world_z_mm": [485, 515],
+  "physical_fit": "prototype; print the fit coupons first"
+}

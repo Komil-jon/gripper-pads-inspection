@@ -1,5 +1,7 @@
 # Hardware
 
+- [C920 removable camera mount](camera_mount_c920_v1/) — 30 November 2026: model-specific housing cradle for V-U0028 / 860-000334, bridge clamp, height and fore–aft adjustment, and a one-screw locating-pin cassette. Includes fit coupons, print plates, editable STEP, GLB and original camera CAD. Digitally checked prototype; print the fit coupons first.
+
 - [Additional gripper fingertips](gripper_specimens/additional_fingertips_v1/) — five sourced study pieces (23 November 2026): textured pair, precision pinch pair and MAGPIE finger; includes verified extraction for the five-piece and textured-pair-only print STLs, source credits and licences.
 
 - [V12 gantry lower stands](gantry_station_v12/) — current lower-stand revision (17 November 2026): one 290 mm bottom per original column, exact 94 × 92 mm flush footprint, integrated rod sockets and 60 mm rod spacing. Replaces the old plinth plus both V11 riser segments. Full-size upright prints require the S5.

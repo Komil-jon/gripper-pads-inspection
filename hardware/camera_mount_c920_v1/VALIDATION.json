@@ -1,0 +1,899 @@
+{
+  "status": "digital geometry checks passed; physical first fit not performed",
+  "date": "2026-11-30",
+  "parameters": {
+    "camera": "Logitech HD Pro Webcam C920",
+    "model_number": "V-U0028",
+    "part_number": "860-000334",
+    "units": "mm",
+    "camera_model_front_glass_datum_source_mm": [
+      49.969747354884,
+      1.803774696119,
+      11.206540045443
+    ],
+    "nominal_front_glass_position_world_mm": [
+      0,
+      -129,
+      430
+    ],
+    "belt_top_world_mm": 80,
+    "approximate_pad_top_world_mm": 95,
+    "housing_clearance_per_surface_mm": 0.4,
+    "receiver_dowel_bore_mm": 4.0,
+    "quickplate_round_hole_mm": 4.15,
+    "quickplate_second_locator": "4.15 mm wide x 5.0 mm horizontal slot",
+    "dowel": "two 4 x 12 mm steel pins, 7 mm inserted and 5 mm projecting",
+    "fore_aft_adjustment_mm": [
+      -22,
+      22
+    ],
+    "height_adjustment_mm": [
+      -20,
+      20
+    ],
+    "camera_orientation": "front glass down, optical direction -Z, wide image axis across belt X",
+    "diagonal_field_of_view_degrees": 78,
+    "bridge_body_world_z_mm": [
+      485,
+      503
+    ],
+    "bridge_central_splice_stack_world_z_mm": [
+      485,
+      515
+    ],
+    "physical_fit": "prototype; print the fit coupons first"
+  },
+  "parts": {
+    "UPPER_CLAMP_AND_ARM": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 104995.24,
+      "assembly_bounds_mm": [
+        -52.001,
+        -103.001,
+        514.999,
+        52.001,
+        42.001,
+        523.001
+      ],
+      "print_dimensions_mm": [
+        104.002,
+        145.002,
+        8.002
+      ],
+      "triangles": 5400
+    },
+    "UNDERSIDE_KEEPER": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 69038.268,
+      "assembly_bounds_mm": [
+        -52.001,
+        -42.001,
+        476.999,
+        52.001,
+        42.001,
+        485.001
+      ],
+      "print_dimensions_mm": [
+        104.002,
+        84.002,
+        8.002
+      ],
+      "triangles": 2556
+    },
+    "CENTRAL_12MM_SHIM": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 16240.564,
+      "assembly_bounds_mm": [
+        -18.4,
+        -18.4,
+        503.0,
+        18.4,
+        18.4,
+        515.0
+      ],
+      "print_dimensions_mm": [
+        36.801,
+        36.801,
+        12.001
+      ],
+      "triangles": 524
+    },
+    "FORE_AFT_DROP_HANGER": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 64285.23,
+      "assembly_bounds_mm": [
+        -40.0,
+        -91.002,
+        439.998,
+        40.0,
+        -55.0,
+        515.001
+      ],
+      "print_dimensions_mm": [
+        80.0,
+        36.002,
+        75.003
+      ],
+      "triangles": 2368
+    },
+    "HEIGHT_AND_DOWEL_RECEIVER": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 27163.16,
+      "assembly_bounds_mm": [
+        -38.0,
+        -99.001,
+        442.0,
+        38.0,
+        -90.999,
+        488.0
+      ],
+      "print_dimensions_mm": [
+        76.0,
+        46.0,
+        8.002
+      ],
+      "triangles": 2568
+    },
+    "C920_REAR_BODY_CRADLE": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 53657.184,
+      "assembly_bounds_mm": [
+        -62.001,
+        -149.001,
+        441.999,
+        62.001,
+        -106.999,
+        460.001
+      ],
+      "print_dimensions_mm": [
+        124.002,
+        42.002,
+        18.002
+      ],
+      "triangles": 4140
+    },
+    "C920_QUICK_RELEASE_PLATE": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 14720.377,
+      "assembly_bounds_mm": [
+        -23.0,
+        -109.0,
+        444.0,
+        23.0,
+        -98.999,
+        486.0
+      ],
+      "print_dimensions_mm": [
+        46.001,
+        42.001,
+        10.001
+      ],
+      "triangles": 4604
+    },
+    "C920_FRONT_BODY_KEEPER": {
+      "brep_valid": true,
+      "closed_mesh": true,
+      "consistent_winding": true,
+      "connected_components": 1,
+      "volume_mm3": 13903.346,
+      "assembly_bounds_mm": [
+        -62.001,
+        -149.001,
+        435.999,
+        62.001,
+        -106.999,
+        442.001
+      ],
+      "print_dimensions_mm": [
+        124.002,
+        42.002,
+        6.002
+      ],
+      "triangles": 1724
+    }
+  },
+  "part_intersections": [
+    {
+      "parts": [
+        1,
+        2
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        3
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        3
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        5,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        5,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        5,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        6,
+        7
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        6,
+        8
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        7,
+        8
+      ],
+      "intersection_mm3": 0.0
+    }
+  ],
+  "camera_intersections": [
+    {
+      "part": 1,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 2,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 3,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 4,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 5,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 6,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 7,
+      "camera_intersection_mm3": 0.0
+    },
+    {
+      "part": 8,
+      "camera_intersection_mm3": 0.0
+    }
+  ],
+  "existing_bridge_intersections": [
+    {
+      "mount": "UPPER_CLAMP_AND_ARM",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UPPER_CLAMP_AND_ARM",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UPPER_CLAMP_AND_ARM",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UPPER_CLAMP_AND_ARM",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UNDERSIDE_KEEPER",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UNDERSIDE_KEEPER",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UNDERSIDE_KEEPER",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "UNDERSIDE_KEEPER",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "CENTRAL_12MM_SHIM",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "CENTRAL_12MM_SHIM",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "CENTRAL_12MM_SHIM",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "CENTRAL_12MM_SHIM",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "FORE_AFT_DROP_HANGER",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "FORE_AFT_DROP_HANGER",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "FORE_AFT_DROP_HANGER",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "FORE_AFT_DROP_HANGER",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "HEIGHT_AND_DOWEL_RECEIVER",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "HEIGHT_AND_DOWEL_RECEIVER",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "HEIGHT_AND_DOWEL_RECEIVER",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "HEIGHT_AND_DOWEL_RECEIVER",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_REAR_BODY_CRADLE",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_REAR_BODY_CRADLE",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_REAR_BODY_CRADLE",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_REAR_BODY_CRADLE",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_QUICK_RELEASE_PLATE",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_QUICK_RELEASE_PLATE",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_QUICK_RELEASE_PLATE",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_QUICK_RELEASE_PLATE",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_FRONT_BODY_KEEPER",
+      "station": "existing_bridge_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_FRONT_BODY_KEEPER",
+      "station": "existing_bridge_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_FRONT_BODY_KEEPER",
+      "station": "existing_splice_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "mount": "C920_FRONT_BODY_KEEPER",
+      "station": "existing_splice_BACK",
+      "intersection_mm3": 0.0
+    }
+  ],
+  "hardware_clearance_checks": [
+    {
+      "hardware": "M5x55_bridge_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_top_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_bottom_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_nut_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x55_bridge_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_top_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_bottom_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_nut_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x55_bridge_2",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_top_washer_2",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_bottom_washer_2",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_nut_2",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x55_bridge_3",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_top_washer_3",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_bottom_washer_3",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_bridge_nut_3",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x25_fore_aft_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_top_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_bottom_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_nut_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x25_fore_aft_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_top_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_bottom_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_fore_aft_nut_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x25_height_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_front_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_rear_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_nut_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5x25_height_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_front_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_rear_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M5_height_nut_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3x30_front_keeper_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_front_keeper_washer_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_front_keeper_nut_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3x30_front_keeper_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_front_keeper_washer_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_front_keeper_nut_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3x10_cradle_to_quickplate_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_cradle_side_loaded_nut_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3x10_cradle_to_quickplate_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M3_cradle_side_loaded_nut_1",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M4x20_release_thumb_screw_OD14",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M4_release_washer",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "M4_release_captive_nut",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "STEEL_DOWEL_4x12_0",
+      "no_unintended_plastic_or_camera_interference": true
+    },
+    {
+      "hardware": "STEEL_DOWEL_4x12_1",
+      "no_unintended_plastic_or_camera_interference": true
+    }
+  ],
+  "independent_adjustment_extremes": [
+    {
+      "fore_aft_mm": -22,
+      "height_mm": -20,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": 0,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": 20,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": -20,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": 0,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": 20,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": -20,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": 0,
+      "passed": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": 20,
+      "passed": true
+    }
+  ],
+  "print_plates": [
+    {
+      "plate": "A",
+      "dimensions_mm": [
+        194.002,
+        145.002,
+        8.002
+      ],
+      "with_5mm_brim_mm": [
+        204.002,
+        155.002,
+        8.002
+      ],
+      "printer": "UltiMaker 3 nominal 215x215x200; check enabled profile"
+    },
+    {
+      "plate": "B",
+      "dimensions_mm": [
+        166.0,
+        86.801,
+        75.003
+      ],
+      "with_5mm_brim_mm": [
+        176.0,
+        96.801,
+        75.003
+      ],
+      "printer": "UltiMaker 3 nominal 215x215x200; check enabled profile"
+    },
+    {
+      "plate": "C",
+      "dimensions_mm": [
+        181.001,
+        102.003,
+        18.002
+      ],
+      "with_5mm_brim_mm": [
+        191.001,
+        112.003,
+        18.002
+      ],
+      "printer": "UltiMaker 3 nominal 215x215x200; check enabled profile"
+    }
+  ],
+  "source_camera_body_width_mm": 93.98810565714047,
+  "nominal_camera_to_belt_mm": 350,
+  "physical_tests": {
+    "camera_fit": "not performed",
+    "bridge_fit": "not performed",
+    "clamping_and_remount_repeatability": "not performed",
+    "Cura_slicing": "not performed"
+  }
+}
