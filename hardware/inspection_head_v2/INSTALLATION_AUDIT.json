@@ -1,0 +1,23 @@
+{
+  "status": "additional digital installation checks passed; no physical test",
+  "splice_pin_source": "gantry_station_v12/04_ASSEMBLY_PINS/build_pins.py; cylinders D5 x52 at X[-62,-35,35,62], Z495, Y[-26,26]",
+  "splice_pin_part_and_hardware_checks": 276,
+  "hardware_existing_bridge_mesh_checks": 252,
+  "moving_camera_hardware_checks": 930,
+  "connector_keepout_mm": {
+    "x": [
+      -30,
+      30
+    ],
+    "y": [
+      150,
+      205
+    ],
+    "z": [
+      568,
+      648
+    ]
+  },
+  "all_nine_individual_or_plate_STLs_closed": true,
+  "limitations": "Does not include every installed screw, cable, physical tolerance, or deformation."
+}

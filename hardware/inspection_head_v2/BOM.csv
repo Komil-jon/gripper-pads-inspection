@@ -1,0 +1,28 @@
+item,quantity,specification,purpose
+Printed part01,1,SHARED_BRIDGE_BASE_AND_SHIM,Common camera and scanner base
+Printed part02,1,BRIDGE_UNDERSIDE_KEEPER,Spreads clamp load under bridge
+Printed part03,1,INDEXED_CAMERA_HANGER,Fore-aft slide and five indexed heights
+Printed part04,1,C920_ONE_PIECE_CASSETTE,Camera body cradle and release plate
+Printed part05,1,C920_FRONT_KEEPER,Removable housing retainer
+Printed part06,1,SCANNER_BROAD_SIDE_PANEL,Flat OEM mounting interface
+M5 hex-head screw,4,M5 x60 mm,Bridge clamp
+M5 hex-head screw,2,M5 x30 mm,Camera fore-aft slide
+M5 socket-head screw,6,M5 x55 mm head OD8.5 height5 mm,Scanner panel to base
+M5 nut,12,8 mm AF approximately4 mm high,Through-bolted joints
+M5 washer OD10,12,ID5.4 thickness1 mm,Bridge clamp and camera slide both ends
+M5 washer OD12,6,ID5.4 thickness1 mm,Outer scanner panel attachment nuts
+M4 socket-head screw,3,M4 x16 mm head OD7 height4 mm,Three designated scanner holes
+M4 washer,6,OD9 ID4.3 thickness1 mm,Two washers per scanner screw nominal4 mm engagement
+M4 hand screw,1,M4 x30 mm head OD14 preferred max16 mm,Camera quick release
+M4 washer,1,OD9 ID4.3 thickness1 mm,Camera hand screw
+M4 nut,5,7 mm AF approximately3.2 mm high,Five indexed height pockets
+M3 socket-head screw,2,M3 x30 mm head OD5.5 height3 mm,Camera front keeper
+M3 nut,2,5.5 mm AF approximately2.4 mm high,Camera keeper captive pockets
+M3 washer,2,OD7 ID3.3 thickness0.5 mm,Camera front keeper
+Steel dowel pin,2,Diameter4 x12 mm,Fixed in cassette7 mm inserted5 mm exposed
+Dense silicone or rubber tape,small amount,Approximately0.5 mm trim and fit,Camera end contact bands
+Soft strap,1,6-8 mm wide,Parks original folding clip
+Cable ties,as needed,Small ties,Camera cable strain relief
+Retaining tape,small strip,For rear nut recesses,Holds unused M4 nuts
+Independent safety tethers,2,Attach to suitable fixed frame or bench points,Camera and scanner or dummy
+Bench restraints,as required,Appropriate to actual bench,Prevent whole-frame tipping and sliding

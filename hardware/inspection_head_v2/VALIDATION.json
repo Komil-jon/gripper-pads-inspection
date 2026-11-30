@@ -1,0 +1,623 @@
+{
+  "date": "2026-11-30",
+  "status": "digital geometry passed; PLA structural prototype, no physical load rating",
+  "required_printed_objects": 6,
+  "camera_only_v1_printed_objects": 8,
+  "parts": {
+    "SHARED_BRIDGE_BASE_AND_SHIM": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        317.501,
+        156.005,
+        51.001
+      ],
+      "volume_mm3": 453140.3,
+      "estimated_solid_PLA_mass_g_at_1p24": 561.9
+    },
+    "BRIDGE_UNDERSIDE_KEEPER": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        144.002,
+        84.002,
+        10.002
+      ],
+      "volume_mm3": 118147.83,
+      "estimated_solid_PLA_mass_g_at_1p24": 146.5
+    },
+    "INDEXED_CAMERA_HANGER": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        80.0,
+        44.001,
+        93.001
+      ],
+      "volume_mm3": 136295.91,
+      "estimated_solid_PLA_mass_g_at_1p24": 169.0
+    },
+    "C920_ONE_PIECE_CASSETTE": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        124.002,
+        44.001,
+        50.002
+      ],
+      "volume_mm3": 81203.61,
+      "estimated_solid_PLA_mass_g_at_1p24": 100.7
+    },
+    "C920_FRONT_KEEPER": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        124.002,
+        42.002,
+        6.002
+      ],
+      "volume_mm3": 13903.35,
+      "estimated_solid_PLA_mass_g_at_1p24": 17.2
+    },
+    "SCANNER_BROAD_SIDE_PANEL": {
+      "valid_BRep": true,
+      "watertight": true,
+      "one_connected_solid": true,
+      "print_dimensions_mm": [
+        184.502,
+        106.002,
+        10.002
+      ],
+      "volume_mm3": 191914.74,
+      "estimated_solid_PLA_mass_g_at_1p24": 238.0
+    }
+  },
+  "printed_part_intersections": [
+    {
+      "parts": [
+        1,
+        2
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        3
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        1,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        3
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        2,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        4
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        3,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        5
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        4,
+        6
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "parts": [
+        5,
+        6
+      ],
+      "intersection_mm3": 0.0
+    }
+  ],
+  "instrument_checks": [
+    {
+      "part": 1,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 1,
+      "instrument": "scanner",
+      "clear": true
+    },
+    {
+      "part": 2,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 2,
+      "instrument": "scanner",
+      "clear": true
+    },
+    {
+      "part": 3,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 3,
+      "instrument": "scanner",
+      "clear": true
+    },
+    {
+      "part": 4,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 4,
+      "instrument": "scanner",
+      "clear": true
+    },
+    {
+      "part": 5,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 5,
+      "instrument": "scanner",
+      "clear": true
+    },
+    {
+      "part": 6,
+      "instrument": "camera",
+      "clear": true
+    },
+    {
+      "part": 6,
+      "instrument": "scanner",
+      "clear": true
+    }
+  ],
+  "nominal_hardware_checked": [
+    "M5x60_bridge_0",
+    "M5_bridge_washer_top_0",
+    "M5_bridge_washer_lower_0",
+    "M5_bridge_nut_0",
+    "M5x60_bridge_1",
+    "M5_bridge_washer_top_1",
+    "M5_bridge_washer_lower_1",
+    "M5_bridge_nut_1",
+    "M5x60_bridge_2",
+    "M5_bridge_washer_top_2",
+    "M5_bridge_washer_lower_2",
+    "M5_bridge_nut_2",
+    "M5x60_bridge_3",
+    "M5_bridge_washer_top_3",
+    "M5_bridge_washer_lower_3",
+    "M5_bridge_nut_3",
+    "M5x30_camera_slide_0",
+    "M5_slide_washer_top_0",
+    "M5_slide_washer_lower_0",
+    "M5_slide_nut_0",
+    "M5x30_camera_slide_1",
+    "M5_slide_washer_top_1",
+    "M5_slide_washer_lower_1",
+    "M5_slide_nut_1",
+    "M5x55_scanner_panel_0",
+    "M5_panel_washer_0",
+    "M5_panel_nut_0",
+    "M5x55_scanner_panel_1",
+    "M5_panel_washer_1",
+    "M5_panel_nut_1",
+    "M5x55_scanner_panel_2",
+    "M5_panel_washer_2",
+    "M5_panel_nut_2",
+    "M5x55_scanner_panel_3",
+    "M5_panel_washer_3",
+    "M5_panel_nut_3",
+    "M5x55_scanner_panel_4",
+    "M5_panel_washer_4",
+    "M5_panel_nut_4",
+    "M5x55_scanner_panel_5",
+    "M5_panel_washer_5",
+    "M5_panel_nut_5",
+    "M4x16_scanner_OEM_0",
+    "M4_scanner_washer_pair_0",
+    "M4x16_scanner_OEM_1",
+    "M4_scanner_washer_pair_1",
+    "M4x16_scanner_OEM_2",
+    "M4_scanner_washer_pair_2",
+    "M3x30_camera_keeper_0",
+    "M3_keeper_washer_0",
+    "M3_keeper_nut_0",
+    "M3x30_camera_keeper_1",
+    "M3_keeper_washer_1",
+    "M3_keeper_nut_1",
+    "M4_height_nut_0",
+    "M4_height_nut_10",
+    "M4_height_nut_20",
+    "M4_height_nut_30",
+    "M4_height_nut_40",
+    "M4x30_release_OD14",
+    "M4_release_washer",
+    "DOWEL_4x12_in_cassette_0",
+    "DOWEL_4x12_in_cassette_1"
+  ],
+  "bridge_mesh_checks": [
+    {
+      "part": "SHARED_BRIDGE_BASE_AND_SHIM",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SHARED_BRIDGE_BASE_AND_SHIM",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SHARED_BRIDGE_BASE_AND_SHIM",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SHARED_BRIDGE_BASE_AND_SHIM",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "BRIDGE_UNDERSIDE_KEEPER",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "BRIDGE_UNDERSIDE_KEEPER",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "BRIDGE_UNDERSIDE_KEEPER",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "BRIDGE_UNDERSIDE_KEEPER",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "INDEXED_CAMERA_HANGER",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "INDEXED_CAMERA_HANGER",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "INDEXED_CAMERA_HANGER",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "INDEXED_CAMERA_HANGER",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_ONE_PIECE_CASSETTE",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_ONE_PIECE_CASSETTE",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_ONE_PIECE_CASSETTE",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_ONE_PIECE_CASSETTE",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_FRONT_KEEPER",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_FRONT_KEEPER",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_FRONT_KEEPER",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "C920_FRONT_KEEPER",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SCANNER_BROAD_SIDE_PANEL",
+      "station": "EXISTING_BRIDGE_LEFT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SCANNER_BROAD_SIDE_PANEL",
+      "station": "EXISTING_BRIDGE_RIGHT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SCANNER_BROAD_SIDE_PANEL",
+      "station": "EXISTING_SPLICE_FRONT",
+      "intersection_mm3": 0.0
+    },
+    {
+      "part": "SCANNER_BROAD_SIDE_PANEL",
+      "station": "EXISTING_SPLICE_BACK",
+      "intersection_mm3": 0.0
+    }
+  ],
+  "camera_adjustment_checks": [
+    {
+      "fore_aft_mm": -22,
+      "height_mm": -20,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": -10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": 0,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": 10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": -22,
+      "height_mm": 20,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": -20,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": -10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": 0,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": 10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 0,
+      "height_mm": 20,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": -20,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": -10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": 0,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": 10,
+      "clear": true
+    },
+    {
+      "fore_aft_mm": 22,
+      "height_mm": 20,
+      "clear": true
+    }
+  ],
+  "print_plates": [
+    {
+      "name": "A_SHARED_BASE_S5",
+      "occupied_dimensions_mm": [
+        317.501,
+        156.005,
+        51.001
+      ],
+      "with_5mm_brim_mm": [
+        327.501,
+        166.005,
+        51.001
+      ],
+      "nominal_bed_mm": [
+        330,
+        240,
+        300
+      ]
+    },
+    {
+      "name": "B_SCANNER_AND_KEEPER_UM3",
+      "occupied_dimensions_mm": [
+        184.502,
+        200.002,
+        10.002
+      ],
+      "with_5mm_brim_mm": [
+        194.502,
+        210.002,
+        10.002
+      ],
+      "nominal_bed_mm": [
+        215,
+        215,
+        200
+      ]
+    },
+    {
+      "name": "C_CAMERA_UM3",
+      "occupied_dimensions_mm": [
+        124.001,
+        150.001,
+        93.001
+      ],
+      "with_5mm_brim_mm": [
+        134.001,
+        160.001,
+        93.001
+      ],
+      "nominal_bed_mm": [
+        215,
+        215,
+        200
+      ]
+    }
+  ],
+  "camera_front_glass_world_mm": [
+    0.0,
+    -129.0,
+    430.0
+  ],
+  "scanner_measurement_zero_world_z_mm": 495.0,
+  "scanner_laser_line_world_y_mm": 55.0,
+  "scanner_to_15mm_pad_mm": 400.0,
+  "camera_to_laser_line_y_mm": 184.0,
+  "scanner_OEM_broad_side_holes_sh_mm": [
+    [
+      5.5,
+      18.0
+    ],
+    [
+      77.0,
+      63.0
+    ],
+    [
+      160.0,
+      5.0
+    ]
+  ],
+  "scanner_thread_engagement_nominal_mm": 4.0,
+  "scanner_blind_hole_depth_mm": 5.0,
+  "optical_keepout_prism_mm": {
+    "x": [
+      -15,
+      15
+    ],
+    "y": [
+      50,
+      210
+    ],
+    "z": [
+      470,
+      495
+    ]
+  },
+  "removal_clearance_camera_forward_mm": 15.0,
+  "assumptions": {
+    "scanner_envelope": "69 across X x 170 along Y x 73 high Z, conservative box, not detailed OEM CAD",
+    "scanner_mass_kg": 0.85,
+    "material_density_kg_per_mm3": 1.24e-06
+  },
+  "not_performed": [
+    "slicing",
+    "physical fit",
+    "static dummy-load test",
+    "creep test",
+    "vibration measurement",
+    "whole-frame FEA",
+    "real scanner mounting"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "idealised beam screening calculation only; NOT FEA or a load rating",
+  "assumed_effective_E_MPa": 1500.0,
+  "E_is_assumption_not_measured_filament_property": true,
+  "assumed_vertical_point_load_N": 15.0,
+  "assumed_length_mm": 85.5,
+  "green_backbone_section_area_mm2": 1494.75,
+  "green_backbone_Ix_mm4": 391013.4,
+  "section_centroid_Z_mm": 497.935,
+  "ideal_solid_beam_tip_deflection_mm": 0.0053,
+  "ideal_solid_beam_root_stress_MPa": 0.089,
+  "exclusions": [
+    "printed porosity and layer defects",
+    "joint slip and bolt preload",
+    "torsion",
+    "centre-bridge splice",
+    "columns and bench restraint",
+    "temperature and creep",
+    "dynamic belt vibration"
+  ],
+  "interpretation": "The deep section makes a PLA prototype plausible; physical frame stiffness and creep determine suitability."
+}
