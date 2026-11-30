@@ -62,7 +62,7 @@ node(3, 0, "Appearance score", "PatchCore $s_a$")
 for c in range(3): arr((xs[c] + w, rows[0] + h / 2), (xs[c + 1], rows[0] + h / 2))
 # row 1: positioning -> laser
 node(1, 1, "Locate on belt", "homography $H$,\nbelt scale $k$")
-node(2, 1, "Closed-loop stop", "approach, re-image,\ncorrect, reverse")
+node(2, 1, "Look-then-move stop", "move short, photograph\nagain, correct")
 node(3, 1, "Laser height map", "one profile per\n$\\Delta y = v/f$", done=False)
 arr((xs[1] + w / 2, rows[0]), (xs[1] + w / 2, rows[1] + h))
 arr((xs[1] + w, rows[1] + h / 2), (xs[2], rows[1] + h / 2))
