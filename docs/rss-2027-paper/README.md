@@ -10,7 +10,7 @@ https://openreview.net/group?id=roboticsfoundation.org/RSS/2027/Conference
 - `rss2027-paper-overleaf.zip`: upload this to Overleaf (New Project → Upload Project). Compiler: **pdfLaTeX** (the Overleaf default), so the `times` package gives Times with Type 1 fonts.
 - `overleaf/`: the same project unzipped (`main.tex`, `references.bib`, the official RSS `IEEEtran.cls`, `figures/`).
 - `rss2027-paper-preview.pdf`: a local preview built with a Times clone. It is 6 pages: content ends on page 5 and references finish on page 6.
-- `figure-src/`: scripts that redraw every figure from the repository's results. Run them from this folder:
+- `figure-src/`: scripts that redraw every figure from the repository's results (`pstyle.py` holds the shared style; `render_cell.py` and `render3d.py` render the cell CAD). Run them from this folder:
 
 ```bash
 python3 figure-src/fig1_overview.py overleaf/figures/fig1_overview.png

@@ -30,4 +30,13 @@ The draft was read the way an RSS reviewer reads a Stage 1 abstract: is the hypo
 4. **Data release.** The paper promises to release images, labels, logs and code with the final paper. Delete that sentence if it cannot happen.
 5. **Wording of H3.** The bar is ≥ 38 of 40 runs within ±1 mm of target. The 20-pad trial gives 17 of 20 within ±1 mm. On the final software, 3 of 4 runs met it; the fourth was the detection failure. Loosen it if that looks too tight.
 6. **Author list.** It is fixed at Stage 1. Decide now whether the supervisor is a co-author.
-7. **Paper ID.** Replace `[add your ID here]` with the OpenReview ID. Allow time for the OpenReview profile: accounts without an institutional email can take up to two weeks.
+7. **OpenReview.** The author line reads "Author Names Omitted for Anonymous Review" (no placeholder ID). Set up the profile early: accounts without an institutional email can take up to two weeks.
+
+## Second pass (30 November): read as a reviewer would
+
+- "Stage" meant three things (RSS Stage 2, the pipeline's stages, the training stages). The training data are now **rounds**, the pipeline has three **steps**, and "Stage" refers to RSS only.
+- The abstract was cut from about 280 to about 210 words and now leads with the question.
+- The hardware now matches the 30 Nov CAD. The preliminary data used a phone camera. Stage 2 uses a C920 and the profiler on one shared printed head (laser line 184 mm downstream), which is dummy-load tested before the scanner is fitted, with a metal backbone as fallback.
+- The flagging threshold is explained: the maximum held-out intact score at first, then the 90th percentile in the final round, because a missed defect costs more than a second look.
+- M1 is now additive, which is simpler to read. Captions say what each colour and number means.
+- Figures are one set: Times at 7–8 pt, the same panel labels, and one meaning per colour (navy = system, grey = intact/baseline, red = damage/failure, green = target/pass, amber = hypothesis). Fig. 1 renders the cell from the shared-head CAD. Fig. 2's overlays are redrawn from the saved inspection records instead of the app's screenshots.
