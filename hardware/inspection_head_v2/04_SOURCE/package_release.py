@@ -15,6 +15,7 @@ files += sorted((v1/'02_FIT_CHECK').glob('*.stl'))
 v7=REPO/'hardware/gantry_station_v7/02_ALL_INDIVIDUAL_PRINTABLE_STLS'
 files += [v7/n for n in ['TOP_BRIDGE_LEFT_HALF.stl','TOP_BRIDGE_RIGHT_HALF.stl','CENTRE_SPLICE_PLATE_FRONT.stl','CENTRE_SPLICE_PLATE_BACK.stl']]
 files += [REPO/'hardware/gantry_station_v12/03_REFERENCE/ASSEMBLY_NOT_FOR_PRINT.stl',
+          REPO/'hardware/gantry_station_v12/04_ASSEMBLY_PINS/REFERENCE_FRAME_WITH_PINS_NOT_FOR_PRINT.stl',
           REPO/'hardware/gantry_station_v12/04_ASSEMBLY_PINS/build_pins.py',
           REPO/'hardware/gantry_station_v12/04_ASSEMBLY_PINS/PIN_INVENTORY.csv']
 assert all(p.is_file() for p in files)

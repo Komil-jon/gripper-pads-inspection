@@ -1,0 +1,45 @@
+{
+  "nominal_S5_bed_mm": [
+    330,
+    240,
+    300
+  ],
+  "plates": [
+    {
+      "file": "S5_PLATE_01_SHARED_BASE.stl",
+      "printed_objects": 1,
+      "dimensions_mm": [
+        317.5,
+        156.0,
+        51.0
+      ],
+      "with_5mm_brim_mm": [
+        327.5,
+        166.0,
+        51.0
+      ],
+      "slicer_run": false
+    },
+    {
+      "file": "S5_PLATE_02_OTHER_FIVE_PARTS.stl",
+      "printed_objects": 5,
+      "dimensions_mm": [
+        318.0,
+        200.0,
+        93.0
+      ],
+      "with_5mm_brim_mm": [
+        328.0,
+        210.0,
+        93.0
+      ],
+      "slicer_run": false
+    }
+  ],
+  "assembly_preview_dimensions_mm": [
+    426.0,
+    374.593,
+    580.0
+  ],
+  "assembly_is_multibody_reference_only": true
+}

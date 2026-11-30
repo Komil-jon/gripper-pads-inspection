@@ -37,6 +37,8 @@ The earlier V7/V11/V12 metal-support warnings arose because scanner support on t
 
 ## Files and printing
 
+**S5-only download:** [05_S5_PRINT_SET](05_S5_PRINT_SET/) arranges the same six new parts onto **two S5 plates**. Print each plate once. [Full station STL](03_REFERENCE/FULL_STATION_WITH_CAMERA_SCANNER_NOT_FOR_PRINT.stl) shows the existing frame and pins together with the complete head, camera, scanner envelope and hardware; it is a multi-body viewing reference, not a print plate.
+
 - `01_PRINT`: six individual parts in their intended bed orientation, plus three alternative combined plates. Print the individual route **or** the plates, once each.
 - `02_FIT_CHECK`: camera seats, fastener gauge and a **2 mm scanner hole-pattern coupon**. The scanner coupon is not a support.
 - `03_REFERENCE`: assembled STEP, rotatable GLB, views, scanner envelope and the screening estimate. Assemblies/envelopes are not printable mount parts.
