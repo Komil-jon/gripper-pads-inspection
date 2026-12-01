@@ -731,7 +731,7 @@ class Studio:
             # 1) Leading edge under the lens - but never closer than the stop-short margin to
             #    the target, in case the target lies before the camera point.
             lead1 = first["geometry"]["s_max_mm"]
-            centre = min(camera_s - lead1, gap1 - max(5.0, .04 * gap1)) / (self.approach_gain if gap1 > 50 else 1.0)
+            centre = min(camera_s - lead1, gap1 - max(5.0, .04 * gap1))
             if centre >= 2:
                 step = run(self.make_move(centre, speed, budget, gentle), "centre", gap1)
                 if self.cancel.is_set():
@@ -760,8 +760,13 @@ class Studio:
                 run({**self.make_move(back, speed, budget, gentle), "direction": "reverse"}, "reverse", gap2)
                 run(self.make_move(back + gap2, speed, budget, gentle), "final", back + gap2)
             elif gap2 > tolerance:
-                final = gap2 / (self.approach_gain if gap2 > 50 else 1.0)
-                run(self.make_move(final, speed, budget, gentle), "final", gap2)
+                # The final move covers exactly what photo 2 measured. The travel ratio learnt
+                # on the centring move compares photo 1 (image edge: distortion, parallax) with
+                # photo 2, so it measures the camera's edge error rather than the belt; on
+                # 1 Dec applying it shortened every final move by 2.2 mm on average (ruler gaps
+                # 4.6 mm instead of 2 mm, r = 0.82). Opt back in with use_learned_ratio.
+                ratio = self.approach_gain if options.get("use_learned_ratio") and gap2 > 50 else 1.0
+                run(self.make_move(gap2 / ratio, speed, budget, gentle), "final", gap2)
             if self.cancel.is_set():
                 return
             # 3) Check photo: recorded, never used to move.

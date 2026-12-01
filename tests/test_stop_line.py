@@ -279,9 +279,11 @@ class LookThenMoveTests(unittest.TestCase):
         self.assertEqual([ph["photo"] for ph in log["photos"]], ["photo_1", "photo_2", "check_after_final"])
         self.assertLessEqual(abs(log["camera_stop_error_mm"]), 0.5)
 
-    def test_long_belt_is_learnt_on_the_centring_move_and_applied_to_the_final_move(self):
-        log = self.run_with_camera_at(60.0, self.belt(multiplier=1.015))
-        self.assertGreater(self.studio.approach_gain, 1.0)
+    def test_final_move_covers_exactly_the_gap_measured_under_the_lens(self):
+        self.studio.approach_gain = 1.013  # a ratio learnt earlier must not shorten the final move
+        log = self.run_with_camera_at(60.0, self.belt())
+        final = [st for st in log["steps"] if st["kind"] == "final"][0]
+        self.assertAlmostEqual(final["commanded_mm"], log["measured_gap_mm"], delta=1 / 40)  # one pulse
         self.assertEqual(len(log["steps"]), 2)  # no correction after the final move
         self.assertLessEqual(abs(log["camera_stop_error_mm"]), 0.5)
 

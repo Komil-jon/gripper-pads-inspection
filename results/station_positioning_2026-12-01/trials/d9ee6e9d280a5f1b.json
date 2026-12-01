@@ -1,0 +1,325 @@
+{
+ "trial_id": "d9ee6e9d280a5f1b",
+ "created_at": "2026-12-01T16:11:35.177578+00:00",
+ "session": "quick-20261201",
+ "specimen": "7",
+ "inspection_id": "79efd40fa15c4079aa7babc9f4cf08ed",
+ "run_id": "8e39e2ffe34bc2f3",
+ "mode": "hardware",
+ "baseline_run_id": "cc3cbfbeaea1682d",
+ "configuration_changed_during_trial": false,
+ "config_sha256": "9d5825cfdc7d8c0b9fa295eaba8be3db3bc57fdacd446dda48a82584fbd9d2f7",
+ "model_sha256": "61e3ae1bbef7d2c4caf61ed30706025ccbdbd7d5158d1e27660bdbc67f07a7b8",
+ "models": {
+  "model": {
+   "model_folder": "v4",
+   "run_id": "v4_20261125_211111_521623",
+   "detector_file": "detector.pt",
+   "detector_sha256": "84563316682b63df3e90c93f44ff5694aaa0e2ce477e42f05e4e406a7a1b5536",
+   "segmenter_file": "unet.pt",
+   "segmenter_sha256": "cdbb648edeec08ca553f305675dd9349a19408f05d516506ff60dfbbcd5327c6",
+   "device": "mps",
+   "damage_model_file": "damage.pt",
+   "damage_model_sha256": "51bd964661a10503040b49fce45a4e612cb2c8d04ee0632dbe90f531914908c2",
+   "damage_threshold": 2.718941164016724,
+   "damage_threshold_source": "operating point: 90th percentile of the 55 held-out undamaged scores (stored provisional threshold 2.858 = their maximum)"
+  },
+  "settings": {
+   "detector_confidence": 0.75,
+   "segmentation_threshold": 0.5,
+   "detector_image_size": 768
+  }
+ },
+ "station_config": {
+  "description": "ILLUSTRATIVE ONLY: provisional laser line 100 mm to camera reference right; replace scales with measurements",
+  "camera": {
+   "homography_px_to_st_mm": [
+    [
+     -1.5587631802347827e-05,
+     -0.0012978101511532509,
+     0.28885488565015566
+    ],
+    [
+     0.0012905613925880944,
+     -1.0016881981109488e-05,
+     -0.957361456754576
+    ],
+    [
+     -6.758409835362678e-08,
+     -1.9603412377676178e-08,
+     -0.004306501315208168
+    ]
+   ],
+   "calibrated": true,
+   "check_max_error_mm": 0.3075077594425823,
+   "check_rms_error_mm": 0.13899253706012843,
+   "calibration_id": "auto-20261201-155225",
+   "image_size_px": [
+    960,
+    1280
+   ],
+   "valid_roi_xyxy_px": [
+    10,
+    10,
+    949,
+    1269
+   ],
+   "verified_region_xyxy_px": [
+    380.5617980957031,
+    212.81997680664062,
+    746.0792846679688,
+    699.7815551757812
+   ],
+   "plane_description": "checkerboard on the belt; checkerboard 18.0000 mm squares (printed 18 mm, bar 100 mm); fit/check = alternate corners",
+   "auto_calibration": {
+    "method": "checkerboard",
+    "corners": 63,
+    "inner": [
+     9,
+     7
+    ],
+    "square_mm_used": 18.0,
+    "measured_bar_mm": 100.0,
+    "travel_in_image": "down",
+    "board_region_xyxy_px": [
+     380.5617980957031,
+     212.81997680664062,
+     746.0792846679688,
+     699.7815551757812
+    ],
+    "note": "Accuracy is verified only inside board_region; place pads there or recalibrate elsewhere."
+   },
+   "input_source": "phone:f3a01693e8537852b8bbf6fc6d824a3332a850e09987039a22eb65ba3e3551cc:1920:1440:portrait-1280",
+   "travel_alignment": {
+    "measured_deg": -0.1468434290892016,
+    "total_rotation_deg": -0.1468434290892016,
+    "sideways_mm_per_100mm": -0.2562906933981127,
+    "samples": 9,
+    "method": "direction of the summed checkerboard displacement during belt calibration",
+    "measured_at": "2026-12-01T15:58:17.248110+00:00"
+   }
+  },
+  "conveyor": {
+   "calibrated": true,
+   "pulses_per_mm": 147.5167570818363,
+   "position_speed_mm_s": 10.0,
+   "acceleration_mm_s2": 10,
+   "max_cycle_travel_mm": 300,
+   "calibration_samples": [
+    {
+     "pulses": 1495,
+     "actual_mm": 10.1225,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 1495,
+     "actual_mm": 10.2438,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 1495,
+     "actual_mm": 10.2917,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 2990,
+     "actual_mm": 20.2871,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 2990,
+     "actual_mm": 20.1022,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 2990,
+     "actual_mm": 20.1573,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 4485,
+     "actual_mm": 30.4101,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 4485,
+     "actual_mm": 30.5381,
+     "measured_by": "camera_checkerboard"
+    },
+    {
+     "pulses": 4485,
+     "actual_mm": 30.2672,
+     "measured_by": "camera_checkerboard"
+    }
+   ],
+   "ruler_checks": [],
+   "auto_calibration": {
+    "pulses_per_mm": 147.5167570818363,
+    "runs": 9,
+    "residual_max_mm": 0.16666619171202512,
+    "residual_rms_mm": 0.11261220994201389,
+    "run_scale_sd_percent": 0.7744315180184282,
+    "travel_mm_total": 182.41995372140283,
+    "square_mm_used": 18.0,
+    "method": "camera-measured checkerboard travel; validate with ruler checks",
+    "measured_at": "2026-12-01T15:58:17.247889+00:00",
+    "travel_alignment": {
+     "measured_deg": -0.1468434290892016,
+     "total_rotation_deg": -0.1468434290892016,
+     "sideways_mm_per_100mm": -0.2562906933981127,
+     "samples": 9,
+     "method": "direction of the summed checkerboard displacement during belt calibration",
+     "measured_at": "2026-12-01T15:58:17.248110+00:00"
+    },
+    "speed_limits_applied": {}
+   }
+  },
+  "scan": {
+   "laser_line_s_mm": 100,
+   "usable_t_range_mm": [
+    -30.406249292766148,
+    148.0354171998527
+   ],
+   "speed_mm_s": 5,
+   "profile_rate_hz": 100,
+   "edge_margin_mm": 2,
+   "min_detection_score": 0.75,
+   "usable_t_range_source": "belt width between the stop-line marks; laser line width not yet measured"
+  },
+  "positioning": {
+   "stop_line": {
+    "points_xy_px": [
+     [
+      854.91,
+      1248.57
+     ],
+     [
+      252.78,
+      1252.36
+     ]
+    ],
+    "s_mm": 307.3548610180986,
+    "tilt_mm": 1.8353689742499455,
+    "slope_s_per_t": 0.010285540425200326,
+    "t_mid_mm": 58.81458395354328,
+    "tilt_deg": 0.5892972759151145,
+    "t_range_mm": [
+     -30.406249292766148,
+     148.0354171998527
+    ],
+    "clearance_mm": 2.0,
+    "tolerance_mm": 0.5,
+    "camera_mapping_sha256": "801babd8c43c4b0080d2788a97f29b8723112b5145159a2255f5b417d9954fb7",
+    "calibrated": true
+   }
+  }
+ },
+ "camera_input": "phone",
+ "expected": 1,
+ "predicted": 1,
+ "tp": 1,
+ "fp": 0,
+ "fn": 0,
+ "surface_review": "not_reviewed",
+ "motion_outcome": "success",
+ "condition": "unknown",
+ "anomaly_summary": {
+  "pads": 1,
+  "stages": [
+   "detection",
+   "contact_segmentation",
+   "surface_damage"
+  ],
+  "surfaces_flagged": 0,
+  "surfaces_within_normal": 1,
+  "surfaces_not_scored": 0,
+  "verdict": "surfaces_ok"
+ },
+ "commanded_mm": null,
+ "actual_mm": null,
+ "travel_error_mm": null,
+ "independent_stop_error_mm": null,
+ "camera_positioning": {
+  "status": "at_line",
+  "method": "look_then_move",
+  "steps": [
+   {
+    "step": 1,
+    "kind": "centre",
+    "gap_before_mm": 299.9273116102015,
+    "commanded_mm": 118.94919836304183,
+    "pulses": 17547,
+    "speed_mm_s": 9.99886405570677,
+    "acceleration_mm_s2": 3.999545622282708,
+    "move_s": 14.40342208405491,
+    "measured_progress_mm": 120.75843473342236,
+    "progress_error_mm": 1.8092363703805319,
+    "gap_after_mm": 179.16887687677917
+   },
+   {
+    "step": 2,
+    "kind": "final",
+    "gap_before_mm": 179.16887687677917,
+    "commanded_mm": 176.70534870515823,
+    "pulses": 26067,
+    "speed_mm_s": 9.99886405570677,
+    "acceleration_mm_s2": 3.999545622282708,
+    "move_s": 20.219019749900326
+   }
+  ],
+  "photos": [
+   {
+    "photo": "photo_1",
+    "plan_error": null,
+    "leading_s_mm": 5.427549407897047,
+    "gap_to_target_mm": 299.9273116102015,
+    "parallax_corrected_mm": 0.0
+   },
+   {
+    "photo": "photo_2",
+    "plan_error": null,
+    "leading_s_mm": 126.18598414131941,
+    "gap_to_target_mm": 179.16887687677917,
+    "parallax_corrected_mm": 0.0
+   },
+   {
+    "photo": "check_after_final",
+    "plan_error": null,
+    "leading_s_mm": 303.9932089036247,
+    "gap_to_target_mm": 1.361652114473884,
+    "parallax_corrected_mm": 0.0
+   }
+  ],
+  "simulated": false,
+  "elapsed_s": 36.8182858339278,
+  "moves": 2,
+  "corrections": 0,
+  "initial_gap_mm": 299.9273116102015,
+  "measured_gap_mm": 179.16887687677917,
+  "camera_point_s_mm": 126.06595445051798,
+  "camera_point_source": "image centre",
+  "camera_stop_error_mm": -1.361652114473884,
+  "check_photo_note": "camera check after the final move, not used for control",
+  "final_gap_mm": 179.16887687677917,
+  "total_s": 36.818280459032394,
+  "travel_commanded_mm": 295.65454706820003,
+  "move_time_s": 34.622441833955236
+ },
+ "timing": {
+  "capture_s": 0.3720130829606205,
+  "detection_s": 0.2153369589941576,
+  "positioning_s": 36.95728675008286,
+  "total_s": 37.544636792037636
+ },
+ "detection": {
+  "scores": [
+   0.8750328421592712
+  ],
+  "pad_length_along_belt_mm": 61.685925753177045,
+  "start_gap_mm": 299.9273116102015
+ },
+ "model_version": "v4",
+ "bring_in": [],
+ "notes": "auto quick run; detection auto-matched (not reviewed)",
+ "limitations": "Counts and surface review are operator-reviewed. IoU needs independent masks. Travel and stop errors are entered independent measurements; camera residual is separate."
+}
