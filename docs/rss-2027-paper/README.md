@@ -10,13 +10,17 @@ https://openreview.net/group?id=roboticsfoundation.org/RSS/2027/Conference
 - `rss2027-paper-overleaf.zip`: upload this to Overleaf (New Project → Upload Project). Compiler: **pdfLaTeX** (the Overleaf default), so the `times` package gives Times with Type 1 fonts.
 - `overleaf/`: the same project unzipped (`main.tex`, `references.bib`, the official RSS `IEEEtran.cls`, `figures/`).
 - `rss2027-paper-preview.pdf`: a local preview built with a Times clone. It is 6 pages: content ends on page 5 and references finish on page 6.
-- `figure-src/`: scripts that redraw every figure from the repository's results (`pstyle.py` holds the shared style; `render_cell.py` and `render3d.py` render the cell CAD). Run them from this folder:
+- `figure-src/`: scripts that redraw every figure from the repository's data and results (`pstyle.py` holds the shared style; `render_cell.py` and `render3d.py` render the cell CAD). Figures 3 and 4 are schematics. Run them from `figure-src/`:
 
 ```bash
-python3 figure-src/fig1_overview.py overleaf/figures/fig1_overview.png
-python3 figure-src/fig2_vision.py overleaf/figures/fig2_vision.png
-python3 figure-src/fig3_positioning.py overleaf/figures/fig3_positioning.png
-python3 figure-src/fig4_appearance.py overleaf/figures/fig4_appearance.png
+cd figure-src
+python3 fig1_specimens.py ../overleaf/figures/fig1_specimens.png
+python3 fig2_overview.py ../overleaf/figures/fig2_overview.png
+python3 fig3_loadcase.py ../overleaf/figures/fig3_loadcase.png
+python3 fig4_sequence.py ../overleaf/figures/fig4_sequence.png
+python3 fig5_vision.py ../overleaf/figures/fig5_vision.png
+python3 fig6_positioning.py ../overleaf/figures/fig6_positioning.png
+python3 fig7_appearance.py ../overleaf/figures/fig7_appearance.png
 ```
 
 ## RSS 2027 rules that shape this paper
@@ -26,5 +30,5 @@ python3 figure-src/fig4_appearance.py overleaf/figures/fig4_appearance.png
 - Double-blind review: no names, affiliations, acknowledgements or links (GitHub, YouTube) in the PDF. Write self-citations in the third person. PDF metadata must be anonymous.
 - Use the official template unchanged, with no page numbers or "draft" marks. PDF only, Type 1 fonts.
 - No supplementary material at Stage 1.
-- LLM use is allowed. Disclosure is encouraged but not required. Hallucinated references lead to desk rejection: every DOI in `references.bib` was checked against Crossref on 27 Nov 2026.
+- LLM use is allowed. Disclosure is encouraged but not required. Hallucinated references lead to desk rejection: every DOI in `references.bib` (linked from each title) was checked against Crossref on 27 Nov 2026. References are numbered in order of first citation (`unsrtnat`).
 - Dual submission is forbidden. The author list is fixed at Stage 1.

@@ -3,17 +3,18 @@
 Type: Times at 8 pt (IEEEtran body is 10 pt; captions 8 pt), ticks 7 pt.
 Colour carries one meaning throughout:
   NAVY   the built system and measurements      GREY  intact pads / baselines
-  RED    damage, flagged faces, failures        GREEN the target / pass band
-  AMBER  hypotheses (Fig. 1 only)               ROUNDS training rounds, light to dark
+  RED    damage, the "damaged" band, failures   GREEN the target / the "pass" band
+  AMBER  the "check" band                        PLUM  hypotheses (Fig. 1 only)
+  ROUNDS training batches, light to dark
 """
 import matplotlib.pyplot as plt
 COL, FULL = 3.45, 7.0
 INK = "#1E2A35"; MUTED = "#5C6873"; LEADER = "#8A949D"; GRID = "#E4E7EA"
 NAVY = "#1B3A5C"; BLUE = "#3D6E9E"; PALE = "#EAF0F6"
 RED = "#B3261E"; RED_T = "#F7E4E2"; GREEN = "#2E7D4F"; GREEN_T = "#E3EFE7"
-GREY = "#9AA3AB"; AMBER = "#B7791F"
+GREY = "#9AA3AB"; AMBER = "#C98A1A"; AMBER_T = "#FBF0DC"; PLUM = "#6A4C93"
 ROUNDS = ["#C9D3DD", "#94AAC0", "#5A7FA6", "#1B3A5C"]
-ROUND_NAMES = ["renders", "+ hand-held 1", "+ hand-held 2", "+ station"]
+ROUND_NAMES = ["renders", "+ batch 1", "+ batch 2", "+ batch 3"]
 
 def apply():
     plt.rcParams.update({

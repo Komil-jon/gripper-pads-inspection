@@ -40,3 +40,18 @@ The draft was read the way an RSS reviewer reads a Stage 1 abstract: is the hypo
 - The flagging threshold is explained: the maximum held-out intact score at first, then the 90th percentile in the final round, because a missed defect costs more than a second look.
 - M1 is now additive, which is simpler to read. Captions say what each colour and number means.
 - Figures are one set: Times at 7–8 pt, the same panel labels, and one meaning per colour (navy = system, grey = intact/baseline, red = damage/failure, green = target/pass, amber = hypothesis). Fig. 1 renders the cell from the shared-head CAD. Fig. 2's overlays are redrawn from the saved inspection records instead of the app's screenshots.
+
+## Third pass (1 December): supervisor feedback and the preliminary report
+
+| Feedback or change | What changed in the paper |
+| --- | --- |
+| References should follow the order of appearance. | `unsrtnat` numbers them by first citation. DOIs stay as links on each title, so the list is shorter. |
+| Show the worn pads; strengthen background and motivation. | New Fig. 1: one intact pad per material and the three hand-scratched Flexible 80A pads with a close-up, all from the cell's own camera. Cited in the opening paragraph. |
+| Explain the load case of Section III with a figure. | New Fig. 3: (a) jaws, preload $N$, counterpart block and the three load directions; (b) what $g$ records, orientation $\theta$ to the load on the contact face and depth and $t_{\min}$ against CAD in section. |
+| Include the conveyor and camera setup. | Fig. 2 now pairs the CAD with a photograph of the built conveyor and frame taken by the overhead camera. A wide photograph of the whole cell would be better still if one is taken before submission. |
+| More figures for Sections I-IV. | Sections I-IV now have four figures (specimens, cell, load case, positioning sequence) instead of one. |
+| Positioning method changed in the preliminary report. | Section IV-C and new Fig. 4 describe the report's sequence on the shared head: photo 1, centre the pad under the camera, photo 2 free of parallax, a gently ramped hand-over to the target 2 mm before the laser line, one constant-speed scan. The 20-pad trial is still reported as run (phone camera watching the stop line, stop short by max(5 mm, 4 %), correction moves), and the text says so. The open-loop hand-over is named as part of the H3 test. |
+| Anomaly grading changed in the preliminary report. | Pass / check / damaged bands from the bank's held-out intact faces (75th percentile 2.62, maximum 2.86), final memory bank (batches 1-3), 26 Nov session: scratched 1 damaged + 2 check; intact 15 pass, 4 translucent damaged. Fig. 7e adds the 12-model input-size study (AUROC 0.75-0.86 with all faces, 0.94-1.00 without Flexible 50A; lower at 384 and 512 px than at 256 for every bank). The earlier 24 Nov session and the single 512-px test are no longer used. |
+| Training data named as in the preliminary report. | "Rounds" became batches 1-3 (Table II, text). Fig. 5 no longer shows anomaly scores, so one anomaly model appears in the paper. Its old IoU bar panel duplicated Table II and was removed to make room. |
+
+Still open: the caliper sheet `results/station_positioning_2026-11-26/stop_line_caliper_measurements.xlsx` has no caliper readings yet. If they are filled in before 4 December, Section V-B can report an independent check of the stop gaps; until then the paper says the stop errors were measured by the camera.
