@@ -572,7 +572,7 @@ class Studio:
         except ImportError:
             return []
 
-    def make_move(self, distance, speed, max_distance=None):
+    def make_move(self, distance, speed, max_distance=None, acceleration=None):
         belt = self.config["conveyor"]
         ppm = belt["pulses_per_mm"]
         limit = float(belt["position_speed_mm_s"])
@@ -581,7 +581,7 @@ class Studio:
         # pulses/s = 10.7502 mm/s). Requests at or above the limit use the fastest whole rate within it.
         if speed >= limit:
             speed = math.floor(limit * ppm) / ppm
-        spec = move_spec(distance, speed, belt["acceleration_mm_s2"], ppm)
+        spec = move_spec(distance, speed, acceleration or belt["acceleration_mm_s2"], ppm)
         max_distance = float(max_distance if max_distance is not None else belt["max_cycle_travel_mm"])
         if spec["distance_mm"] > max_distance:
             raise ValueError(f"Move of {spec['distance_mm']:.1f} mm exceeds the travel limit of {max_distance:.0f} mm")
@@ -668,8 +668,129 @@ class Studio:
             self.cancel.wait(.03)
         raise ValueError("No fresh camera frame after movement; positioning stopped")
 
+    def _camera_point_s(self):
+        """Belt position (s, mm) directly under the lens: the foot point from the camera
+        pose when the camera height is known, otherwise the image centre on the belt."""
+        from .calibration import camera_pose, project
+        camera = self.config["camera"]
+        if camera.get("mount_height_mm"):
+            return float(camera_pose(camera, camera["mount_height_mm"])["foot_st_mm"][0]), "lens foot point (camera pose)"
+        w, h = camera["image_size_px"]
+        return float(project([[(w - 1) / 2, (h - 1) / 2]], camera["homography_px_to_st_mm"])[0][0]), "image centre"
+
+    def _look_then_move(self, plan):
+        """Report method: photo 1 finds the pad; the belt brings its leading edge directly
+        under the lens; photo 2 there measures the gap to the target (least parallax and
+        lens distortion, pad nearest the camera); one final move with gentle ramps takes it
+        to the target. A photo after the final move is recorded as a check only: it is
+        taken further from the lens, so it never drives a move."""
+        options = self.config.get("positioning", {})
+        belt = self.config["conveyor"]
+        speed = belt["position_speed_mm_s"]
+        gentle = positive(options.get("final_acceleration_mm_s2", 4), "final acceleration")
+        steps, photos, started = [], [], time.monotonic()
+
+        def photo(label):
+            self.cancel.wait(options.get("settle_time_s", .15))
+            self.inspect(self._capture_for_position(time.monotonic()), "camera_capture")
+            current = self.plan
+            entry = {"photo": label, "plan_error": None if current else self.state["plan_error"]}
+            if current:
+                entry.update(leading_s_mm=current["positioning"]["leading_s_mm"],
+                             gap_to_target_mm=current["positioning"]["gap_to_target_mm"],
+                             parallax_corrected_mm=current["geometry"].get("parallax_corrected_mm"))
+            photos.append(entry)
+            return current
+
+        def publish(status, **extra):
+            with self.lock:
+                self.state["positioning"] = {"status": status, "method": "look_then_move", "steps": steps, "photos": photos,
+                                             "simulated": False, "elapsed_s": time.monotonic() - started,
+                                             "moves": len(steps), "corrections": 0, **extra}
+
+        def run(spec, kind, gap_before):
+            moved_at = time.monotonic()
+            self.move(spec)
+            entry = {"step": len(steps) + 1, "kind": kind, "gap_before_mm": gap_before,
+                     "commanded_mm": -spec["distance_mm"] if spec.get("direction") == "reverse" else spec["distance_mm"],
+                     "pulses": spec["pulses"], "speed_mm_s": spec["speed_mm_s"],
+                     "acceleration_mm_s2": spec["acceleration_mm_s2"], "move_s": time.monotonic() - moved_at}
+            steps.append(entry)
+            return entry
+
+        try:
+            first = photo("photo_1")
+            if not first:
+                raise ValueError(self.state["plan_error"] or "Pad could not be measured in the first photo")
+            gap1 = first["positioning"]["gap_to_target_mm"]
+            budget = max(float(belt["max_cycle_travel_mm"]), abs(gap1) * 1.1 + 30)
+            camera_s, camera_source = self._camera_point_s()
+            publish("centring", initial_gap_mm=gap1, camera_point_s_mm=camera_s, camera_point_source=camera_source)
+            # 1) Leading edge under the lens - but never closer than the stop-short margin to
+            #    the target, in case the target lies before the camera point.
+            lead1 = first["geometry"]["s_max_mm"]
+            centre = min(camera_s - lead1, gap1 - max(5.0, .04 * gap1)) / (self.approach_gain if gap1 > 50 else 1.0)
+            if centre >= 2:
+                step = run(self.make_move(centre, speed, budget), "centre", gap1)
+                if self.cancel.is_set():
+                    return
+            second = photo("photo_2")
+            if not second:
+                raise ValueError(self.state["plan_error"] or "Pad could not be measured under the camera")
+            gap2 = second["positioning"]["gap_to_target_mm"]
+            if steps:
+                progress = second["positioning"]["leading_s_mm"] - first["positioning"]["leading_s_mm"]
+                steps[-1].update(measured_progress_mm=progress, progress_error_mm=progress - steps[-1]["commanded_mm"],
+                                 gap_after_mm=gap2)
+                if steps[-1]["commanded_mm"] > 50 and progress > 0:
+                    ratio = min(1.05, max(.95, progress / steps[-1]["commanded_mm"]))
+                    self.approach_gain = .5 * self.approach_gain + .5 * ratio
+                if progress < min(steps[-1]["commanded_mm"] * .2, .2):
+                    raise ValueError("Camera did not confirm the centring move; check slip, direction and detection")
+            tolerance = second["positioning"]["tolerance_mm"]
+            publish("final_move", initial_gap_mm=gap1, measured_gap_mm=gap2, camera_point_s_mm=camera_s,
+                    camera_point_source=camera_source)
+            # 2) One final move from the photo-2 measurement (gentle ramps, learnt travel ratio).
+            if gap2 < -tolerance:
+                if not getattr(self.conveyor, "can_reverse", self.state["mode"] != "hardware"):
+                    raise ValueError(f"Pad is {-gap2:.1f} mm past the target and this firmware cannot reverse")
+                back = -gap2 + float(options.get("reverse_extra_mm", 3))
+                run({**self.make_move(back, speed, budget, gentle), "direction": "reverse"}, "reverse", gap2)
+                run(self.make_move(back + gap2, speed, budget, gentle), "final", back + gap2)
+            elif gap2 > tolerance:
+                final = gap2 / (self.approach_gain if gap2 > 50 else 1.0)
+                run(self.make_move(final, speed, budget, gentle), "final", gap2)
+            if self.cancel.is_set():
+                return
+            # 3) Check photo: recorded, never used to move.
+            check = photo("check_after_final")
+            error = (check["positioning"]["leading_s_mm"] - check["positioning"]["target_leading_s_mm"]) if check else None
+            positioned = None
+            try:
+                positioned = plan_scan(self.record, self.config, positioned=True) if check else None
+            except ValueError:
+                positioned = None
+            with self.lock:
+                self.positioned_plan = positioned
+                self.plan = None
+                self.state.update(plan=None, phase="at_line")
+            publish("at_line", initial_gap_mm=gap1, measured_gap_mm=gap2, camera_point_s_mm=camera_s,
+                    camera_point_source=camera_source, camera_stop_error_mm=error,
+                    check_photo_note="camera check after the final move, not used for control",
+                    final_gap_mm=gap2, total_s=time.monotonic() - started,
+                    travel_commanded_mm=sum(abs(st["commanded_mm"]) for st in steps),
+                    move_time_s=sum(st["move_s"] for st in steps))
+            self.event("Pad positioned", f"Look-then-move: measured under the camera ({gap2:.2f} mm to go), "
+                       f"one final move; check photo {'%+.2f mm' % error if error is not None else 'not measurable'}.", "success")
+        except Exception as error:
+            self.invalidate_plan()
+            publish("verification_failed", error=str(error))
+            raise
+
     def _position_with_camera(self, plan):
         options = self.config.get("positioning", {})
+        if options.get("method", "look_then_move") == "look_then_move":
+            return self._look_then_move(plan)
         window = positive(options.get("verify_window_mm", 5), "verify window")
         fine_speed = min(positive(options.get("fine_speed_mm_s", 2), "fine speed"), self.config["conveyor"]["position_speed_mm_s"])
         travelled = 0

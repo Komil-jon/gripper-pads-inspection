@@ -502,3 +502,8 @@ Continuation: import measured camera/belt calibration, register the marks on the
 - Word counts: methods 489 of 500; results 244 of 250; results and conclusions with captions 438 of 450. Word's own count, which also counts symbols such as × and ±, gives methods 493 and results with conclusions 442.
 - Correction to the 26 November figure above: the results section was then 196 words of text. Captions count only toward the 450-word total for results and conclusions. Previous version kept as `previous/FYP-preliminary-report-before-edd-27nov`.
 
+
+## 1 December 2026
+
+- Every approach was refused with "Move exceeds the configured travel or speed limit": at the new belt scale (147.16 pulses/mm) the 10.75 mm/s limit is 1581.97 pulses/s, and rounding the rate to the nearest whole pulse gave 10.7502 mm/s. Moves at the limit now use the fastest whole rate within it; the travel limit follows the gap measured in the first photo.
+- Positioning now follows the method in the report (look-then-move): photo 1 finds the pad, the belt brings its leading edge under the lens, photo 2 there measures the gap, and one gentle final move covers it. The iterative corrections near the stop line were dropped, because a photo further from the lens carries more parallax and distortion than the one it would correct; a photo after the final move is kept as a check only, so every run still has a measured stop error. The iterative mode remains selectable for comparison.

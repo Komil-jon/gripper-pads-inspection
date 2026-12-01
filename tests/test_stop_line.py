@@ -121,6 +121,7 @@ class CameraGuidedPositionTests(unittest.TestCase):
         _, config = fixtures()
         self.studio.config = with_line(config)
         self.studio.config["positioning"]["settle_time_s"] = 0
+        self.studio.config["positioning"]["method"] = "iterative"  # these tests cover the iterative mode
         self.studio.state["camera"]["connected"] = True
         self.image = Image.new("RGB", (1280,720))
         self.studio.inspect(self.image, "camera_capture")
@@ -248,6 +249,56 @@ class CameraGuidedPositionTests(unittest.TestCase):
         self.assertAlmostEqual(self.studio.state["conveyor"]["position_mm"], at_line+original["scan_move"]["distance_mm"])
         manifest = json.loads((self.studio.run_folder(self.studio.state["run_id"])/"manifest.json").read_text())
         self.assertTrue(manifest["position_already_completed"])
+
+
+class LookThenMoveTests(unittest.TestCase):
+    """The report's method: centre under the lens, measure there, one final move, check photo only."""
+
+    def setUp(self):
+        CameraGuidedPositionTests.setUp(self)
+        self.studio.config["positioning"]["method"] = "look_then_move"
+
+    def tearDown(self):
+        CameraGuidedPositionTests.tearDown(self)
+
+    belt = CameraGuidedPositionTests.belt
+
+    def run_with_camera_at(self, camera_s, belt):
+        self.studio.conveyor = belt
+        with patch.object(self.studio, "_capture_for_position", return_value=self.image), \
+             patch.object(self.studio, "_camera_point_s", return_value=(camera_s, "test")):
+            self.studio.position()
+        return self.studio.state["positioning"]
+
+    def test_centre_under_lens_then_one_gentle_final_move(self):
+        log = self.run_with_camera_at(40.0, self.belt())
+        self.assertEqual(log["status"], "at_line")
+        self.assertEqual([st["kind"] for st in log["steps"]], ["centre", "final"])
+        self.assertAlmostEqual(log["steps"][0]["commanded_mm"], 40.1, delta=0.05)   # leading edge to the lens point
+        self.assertEqual(log["steps"][1]["acceleration_mm_s2"], 4.0)               # gentle ramps on the final move
+        self.assertEqual([ph["photo"] for ph in log["photos"]], ["photo_1", "photo_2", "check_after_final"])
+        self.assertLessEqual(abs(log["camera_stop_error_mm"]), 0.5)
+
+    def test_long_belt_is_learnt_on_the_centring_move_and_applied_to_the_final_move(self):
+        log = self.run_with_camera_at(60.0, self.belt(multiplier=1.015))
+        self.assertGreater(self.studio.approach_gain, 1.0)
+        self.assertEqual(len(log["steps"]), 2)  # no correction after the final move
+        self.assertLessEqual(abs(log["camera_stop_error_mm"]), 0.5)
+
+    def test_pad_already_past_the_target_is_backed_off_then_moved_forward_once(self):
+        pipeline = self.pipeline
+
+        class Belt(FakeBelt):
+            can_reverse, distance = True, 0
+            def move(inner, spec, **kwargs):
+                result = super().move(spec, **kwargs)
+                inner.distance += -spec["distance_mm"] if spec.get("direction") == "reverse" else spec["distance_mm"] * 1.12
+                pipeline.offset_x = int(round(inner.distance / .2))
+                return result
+        log = self.run_with_camera_at(75.0, Belt())  # centring overshoots the target by 12 %
+        kinds = [st["kind"] for st in log["steps"]]
+        self.assertEqual(kinds, ["centre", "reverse", "final"])
+        self.assertEqual(log["status"], "at_line")
 
 
 class MoveLimitTests(unittest.TestCase):

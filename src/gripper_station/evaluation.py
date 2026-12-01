@@ -137,7 +137,7 @@ def csv_bytes(rows):
     keys = ['trial_id','session','specimen','mode','run_id','baseline_run_id','configuration_changed_during_trial','config_sha256','model_sha256','camera_input',
         'expected','predicted','tp','fp','fn','surface_review','condition','motion_outcome','commanded_mm','actual_mm',
         'travel_error_mm','independent_stop_error_mm','camera_stop_error_mm','camera_positioning_status',
-        'created_at','model_version','detection_score','pad_length_mm','start_gap_mm','bring_in_moves','moves','corrections','reverses','approach_mm','approach_measured_mm',
+        'created_at','positioning_method','photo2_gap_mm','model_version','detection_score','pad_length_mm','start_gap_mm','bring_in_moves','moves','corrections','reverses','approach_mm','approach_measured_mm',
         'approach_progress_error_mm','final_gap_mm','travel_commanded_mm','travel_measured_mm','move_time_s',
         'capture_s','detection_s','positioning_s','total_s','failure','notes']
     writer = csv.DictWriter(out, fieldnames=keys, extrasaction='ignore'); writer.writeheader()
@@ -153,6 +153,8 @@ def csv_bytes(rows):
                'corrections': max(0, len(steps) - 1) if steps else None,
                'reverses': sum(st.get('kind') == 'reverse' for st in steps) if position else None,
                'bring_in_moves': len(row.get('bring_in') or []),
+               'positioning_method': position.get('method', 'iterative' if position.get('steps') else None),
+               'photo2_gap_mm': position.get('measured_gap_mm'),
                'approach_mm': approach.get('commanded_mm'), 'approach_measured_mm': approach.get('measured_progress_mm'),
                'approach_progress_error_mm': approach.get('progress_error_mm'), 'final_gap_mm': position.get('final_gap_mm'),
                'travel_commanded_mm': position.get('travel_commanded_mm'), 'travel_measured_mm': position.get('travel_measured_mm'),
