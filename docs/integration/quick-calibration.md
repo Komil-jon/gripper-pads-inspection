@@ -73,7 +73,9 @@ The ruler check every 4th run remains the independent test of all three.
 1. **Photo 1** finds the pad anywhere in the view and gives a rough gap to the target (2 mm before the stop line).
 2. **Centring move**: the belt brings the pad's leading edge directly under the lens (the lens foot point from the camera pose when the camera height is set in Settings, otherwise the image centre), never closer to the target than the stop-short margin.
 3. **Photo 2**, under the lens, measures the remaining gap: least parallax and lens distortion, pad nearest the camera.
-4. **One final move** with gentle ramps (4 mm/s²) covers that gap, scaled by the belt's travel ratio learnt on the centring moves. There is no further correction: a photo nearer the line would be the less reliable one. If photo 2 shows the pad already past the target, it is backed off 3 mm beyond it and the final move comes forward.
+4. **One final move** covers that gap, scaled by the belt's travel ratio learnt on the centring moves. There is no further correction: a photo nearer the line would be the less reliable one. If photo 2 shows the pad already past the target, it is backed off 3 mm beyond it and the final move comes forward.
+Both moves run at 10 mm/s with gentle 4 mm/s² ramps (the report's values; Studio caps the positioning speed at 10 mm/s and at 80 % of the Arduino's pulse limit, whichever is lower).
+
 5. **Check photo** after the final move: its stop error is recorded with the trial and never used to move.
 
 The earlier iterative mode (photograph and correct until within tolerance) stays available with `"positioning": {"method": "iterative"}`.

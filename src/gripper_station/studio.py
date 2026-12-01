@@ -70,6 +70,8 @@ class Studio:
         self.runs.mkdir(parents=True, exist_ok=True)
         saved_config = self.output / "station.local.json"
         self.config = json.loads(Path(config or (saved_config if saved_config.is_file() else ROOT / "configs/station/fixed.example.json")).read_text())
+        from .belt_calibration import fit_speed_limits
+        fit_speed_limits(self.config["conveyor"], self.config.get("scan"))  # e.g. 10.75 -> 10 mm/s (report limit)
         self.token = secrets.token_hex(24)
         # Phone pairing token, kept in the local output folder so the phone stays paired across
         # restarts; printed at startup. Delete phone_token.txt to issue a new one.
@@ -731,7 +733,7 @@ class Studio:
             lead1 = first["geometry"]["s_max_mm"]
             centre = min(camera_s - lead1, gap1 - max(5.0, .04 * gap1)) / (self.approach_gain if gap1 > 50 else 1.0)
             if centre >= 2:
-                step = run(self.make_move(centre, speed, budget), "centre", gap1)
+                step = run(self.make_move(centre, speed, budget, gentle), "centre", gap1)
                 if self.cancel.is_set():
                     return
             second = photo("photo_2")

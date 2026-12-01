@@ -27,11 +27,12 @@ DEFAULT = {'inner': (9, 7), 'square_mm': 18.0, 'probe_pulses': 400, 'fit_mm': (1
 
 
 MAX_FIRMWARE_RATE = 2000  # pulses/s, conveyor.ino limit
+MAX_POSITION_SPEED = 10.0  # mm/s, the positioning speed in the report (Figure 4)
 
 
 def fit_speed_limits(conveyor, scan=None):
-    """Keep configured speeds within 80% of the firmware pulse-rate limit for this scale."""
-    limit = round(0.8 * MAX_FIRMWARE_RATE / conveyor['pulses_per_mm'], 2)
+    """Keep speeds within the report's 10 mm/s and 80% of the firmware pulse-rate limit for this scale."""
+    limit = min(MAX_POSITION_SPEED, math.floor(0.8 * MAX_FIRMWARE_RATE / conveyor['pulses_per_mm'] * 100) / 100)
     changed = {}
     if conveyor.get('position_speed_mm_s', 0) > limit:
         changed['position_speed_mm_s'] = conveyor['position_speed_mm_s'] = limit
