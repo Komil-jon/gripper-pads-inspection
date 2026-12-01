@@ -250,5 +250,22 @@ class CameraGuidedPositionTests(unittest.TestCase):
         self.assertTrue(manifest["position_already_completed"])
 
 
+class MoveLimitTests(unittest.TestCase):
+    def test_full_speed_never_rounds_above_the_limit(self):
+        # 26 Nov calibration: 147.1597 pulses/mm, limit 10.75 mm/s -> 1581.97 pulses/s.
+        studio = Studio(output=tempfile.mkdtemp())
+        try:
+            studio.config["conveyor"].update(pulses_per_mm=147.15973473178238, position_speed_mm_s=10.75,
+                                             acceleration_mm_s2=10, max_cycle_travel_mm=300)
+            spec = studio.make_move(227.0, 10.75)
+            self.assertLessEqual(spec["speed_mm_s"], 10.75)
+            self.assertEqual(spec["rate_pulses_s"], 1581)
+            with self.assertRaisesRegex(ValueError, "travel limit of 300"):
+                studio.make_move(320.0, 10.75)
+            self.assertAlmostEqual(studio.make_move(320.0, 10.75, max_distance=360)["distance_mm"], 320.0, places=2)
+        finally:
+            studio.close()
+
+
 if __name__ == "__main__":
     unittest.main()

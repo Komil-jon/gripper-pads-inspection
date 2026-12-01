@@ -572,11 +572,21 @@ class Studio:
         except ImportError:
             return []
 
-    def make_move(self, distance, speed):
+    def make_move(self, distance, speed, max_distance=None):
         belt = self.config["conveyor"]
-        spec = move_spec(distance, speed, belt["acceleration_mm_s2"], belt["pulses_per_mm"])
-        if spec["distance_mm"] > belt["max_cycle_travel_mm"] or spec["speed_mm_s"] > belt["position_speed_mm_s"]:
-            raise ValueError("Move exceeds the configured travel or speed limit")
+        ppm = belt["pulses_per_mm"]
+        limit = float(belt["position_speed_mm_s"])
+        # The firmware runs a whole number of pulses per second; rounding the rate to the
+        # nearest pulse could land a hair above the limit (10.75 mm/s x 147.16 = 1581.97 -> 1582
+        # pulses/s = 10.7502 mm/s). Requests at or above the limit use the fastest whole rate within it.
+        if speed >= limit:
+            speed = math.floor(limit * ppm) / ppm
+        spec = move_spec(distance, speed, belt["acceleration_mm_s2"], ppm)
+        max_distance = float(max_distance if max_distance is not None else belt["max_cycle_travel_mm"])
+        if spec["distance_mm"] > max_distance:
+            raise ValueError(f"Move of {spec['distance_mm']:.1f} mm exceeds the travel limit of {max_distance:.0f} mm")
+        if spec["speed_mm_s"] > limit + 1e-9:
+            raise ValueError(f"Move speed {spec['speed_mm_s']:.2f} mm/s exceeds the limit of {limit:.2f} mm/s")
         return spec
 
     def move(self, spec):
@@ -672,6 +682,11 @@ class Studio:
             plan = self.plan
             if not plan:
                 raise ValueError(self.state["plan_error"] or "Current pad position could not be verified")
+            # Travel budget for this pad: what the first photo measured plus room for the
+            # stop-short margin, corrections and one back-off - not a fixed number, so a pad
+            # anywhere in the view can be positioned, while a runaway is still stopped.
+            budget = max(float(self.config["conveyor"]["max_cycle_travel_mm"]),
+                         abs(plan["positioning"]["gap_to_target_mm"]) * 1.1 + 30)
             for iteration in range(int(options.get("max_corrections", 8)) + 1):
                 if self.cancel.is_set():
                     return
@@ -707,10 +722,10 @@ class Studio:
                         raise ValueError(f"Pad is {-gap:.1f} mm past the target and this firmware cannot reverse; "
                                          "upload firmware/conveyor/conveyor.ino")
                     back = -gap + float(options.get("reverse_extra_mm", 3))
-                    spec = {**self.make_move(back, fine_speed * 2 if back > 4 else fine_speed), "direction": "reverse"}
+                    spec = {**self.make_move(back, fine_speed * 2 if back > 4 else fine_speed, budget), "direction": "reverse"}
                     travelled += spec["distance_mm"]
-                    if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
-                        raise ValueError("Camera-guided approach exceeds the cycle travel limit")
+                    if travelled > budget:
+                        raise ValueError(f"Camera-guided approach exceeds this pad's travel budget ({travelled:.0f} of {budget:.0f} mm)")
                     before_s = plan["positioning"]["leading_s_mm"]
                     moved_at = time.monotonic()
                     self.move(spec)
@@ -745,10 +760,10 @@ class Studio:
                 if distance <= 0:
                     raise ValueError("Position tolerance is smaller than the belt pulse resolution")
                 speed = self.config["conveyor"]["position_speed_mm_s"] if gap > window else fine_speed
-                spec = self.make_move(distance, speed)
+                spec = self.make_move(distance, speed, budget)
                 travelled += spec["distance_mm"]
-                if travelled > self.config["conveyor"]["max_cycle_travel_mm"]:
-                    raise ValueError("Camera-guided approach exceeds the cycle travel limit")
+                if travelled > budget:
+                    raise ValueError(f"Camera-guided approach exceeds this pad's travel budget ({travelled:.0f} of {budget:.0f} mm)")
                 before_s = plan["positioning"]["leading_s_mm"]
                 moved_at = time.monotonic()
                 self.move(spec)
