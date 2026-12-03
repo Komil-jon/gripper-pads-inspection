@@ -80,5 +80,5 @@ Adopted from the preliminary report's opening sections (3 December): the maker's
 - Two sentences fixed: the phone's 35 cm is the head's camera height (the profiler sits 400 mm above the pad, within 350-450 mm), and the 30 mm ruler move was dropped as superseded by the 1 Dec ruler runs.
 - 28 references, all cited, numbered by first citation; every link resolves; all 21 DOIs registered and matching their Crossref titles.
 - No names, affiliations, links or acknowledgements; PDF author empty; figures carry no personal metadata; IEEEtran.cls unchanged.
-- The reference list uses the template's default spacing (an earlier \\bibsep tweak was removed, since the call for papers forbids spacing changes); it fits on page 6 with about 4 lines to spare.
+- The reference list uses the template's default spacing (an earlier `\bibsep` tweak was removed, since the call for papers forbids spacing changes); it fits on page 6 with about 4 lines to spare.
 - Six pages; page 6 is references only; filler test shows 4 spare lines on page 5, as margin for small font-metric differences between the Times clone used here and Overleaf's pdfLaTeX Times.
