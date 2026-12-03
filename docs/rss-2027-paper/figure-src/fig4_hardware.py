@@ -13,12 +13,12 @@ from pstyle import *
 apply()
 OUT = sys.argv[1]
 PADF = "#E8EEF4"; BELTC = "#3C4045"; FRAMEC = "#C9CED3"; HEADC = BLUE
-FH = 2.70
+FH = 2.56
 fig = plt.figure(figsize=(COL, FH))
 
 # ---------------- (a) hardware ----------------
-ha = 1.30 / FH
-ax = fig.add_axes([0.0, 1.23 / FH, 1.0, ha]); ax.set_xlim(-372, 118); ax.set_ylim(-92, 92); ax.axis("off")
+ha = 1.25 / FH
+ax = fig.add_axes([0.0, 1.17 / FH, 1.0, ha]); ax.set_xlim(-372, 118); ax.set_ylim(-92, 92); ax.axis("off")
 def arrow(a, p, q, col=INK, lw=0.7, st="-|>", ms=6, ls="-"):
     a.add_patch(FancyArrowPatch(p, q, arrowstyle=st, mutation_scale=ms, lw=lw, color=col, shrinkA=0, shrinkB=0, linestyle=ls))
 def label(a, xy, txt, at, ha_="left", col=INK, fs=6.4):
@@ -70,14 +70,14 @@ label(ax, (xr + 28, 1), "stepper\nmotor", (xr + 30, 30), "center")
 label(ax, (xl - 9, -18), "rollers", (-352, -38), "center")
 ax.plot([xr - 8, -330 + 0], [-30, -38], alpha=0)  # spacer
 label(ax, (-250, -2), "belt", (-262, -40), "center")
-tag(fig, 0.0, 2.58 / FH, "a", "Conveyor hardware (schematic)")
+tag(fig, 0.0, 2.45 / FH, "a", "Conveyor hardware (schematic)")
 
 # ---------------- (b) positioning sequence ----------------
 C, L, GAP = 184.0, 40.0, 3.0
 HALF = 350 * np.tan(np.radians(70.4 / 2))
 DET, NAD, TGT = -270.0, -C + L / 2, -GAP
 YC = 62
-hb = 1.06 / FH
+hb = 1.02 / FH
 bx = fig.add_axes([0.0, 0.0, 1.0, hb]); bx.set_xlim(-352, 66); bx.set_ylim(-25, 79); bx.axis("off")
 bx.add_patch(Rectangle((-350, -5), 412, 5, fc=BELTC, ec="none"))
 bx.add_patch(Polygon([[-C, YC], [-C - HALF, 0], [-C + HALF, 0]], fc=BLUE, alpha=0.08, ec="none"))
@@ -98,5 +98,5 @@ bx.text((DET + NAD) / 2, 15, "centre", ha="center", va="bottom", fontsize=6.2, c
 for s, t, ha_ in [(DET - L / 2, "1  photo 1:\npad detected", "center"), (NAD - L / 2, "2  photo 2: pad\ncentred under the lens", "center"),
                   (TGT - 4, "3  stop", "right"), (6, "4  scan", "left")]:
     bx.text(s, -9, t, ha=ha_, va="top", fontsize=6.4, linespacing=0.95)
-tag(fig, 0.0, 1.10 / FH, "b", "Positioning sequence (belt axis to scale)")
+tag(fig, 0.0, 1.05 / FH, "b", "Positioning sequence (belt axis to scale)")
 fig.savefig(OUT)

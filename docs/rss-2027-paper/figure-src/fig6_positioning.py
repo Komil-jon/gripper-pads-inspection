@@ -19,7 +19,7 @@ rows = list(csv.DictReader(open(REPO + "/results/station_positioning_2026-12-01/
 assert all(r["source"] == "measured (ruler)" for r in rows) and len(rows) == 20
 gap = np.array([float(r["gap_before_laser_line_mm"]) for r in rows])
 rng = np.random.default_rng(7)
-fig = plt.figure(figsize=(COL, 1.45))
+fig = plt.figure(figsize=(COL, 1.34))
 a = fig.add_axes([0.115, 0.27, 0.15, 0.63]); b = fig.add_axes([0.40, 0.27, 0.585, 0.63])
 a.scatter(rng.uniform(-0.18, 0.18, len(app)), app, s=11, color=GREY, edgecolor="white", lw=0.4, zorder=3)
 a.plot([-0.3, 0.3], [np.median(app)] * 2, color=INK, lw=0.8, zorder=4)

@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from pstyle import *
 apply()
 OUT = sys.argv[1]
-fig = plt.figure(figsize=(COL, 1.38))
+fig = plt.figure(figsize=(COL, 1.28))
 # (d) scores by material, 26 Nov session, final memory bank (batches 1-3, 256 px), reviewed faces.
 # Bands from the bank's own 55 held-out intact faces: damaged > maximum, check > 75th percentile.
 D = json.load(open(REPO + "/results/patchcore_comparison/scores_station_2026-11-26_b123.json"))
