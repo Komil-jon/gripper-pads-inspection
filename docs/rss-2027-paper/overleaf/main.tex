@@ -113,7 +113,7 @@ Here $\bar F$ is the mean capacity of intact pads of the same design and materia
 \section{System Design}
 
 \subsection{Inspection Cell and Specimens}
-A printed two-column frame straddles a belt conveyor (Fig.~\ref{fig:overview}a,~b; Fig.~\ref{fig:sequence}a). A stepper motor drives one roller through a TB6600 driver, and an Arduino Uno executes bounded, acknowledged moves that the laptop sends over USB, under a watchdog that stops the belt if the laptop falls silent; the belt has no encoder. For the results in this paper, a 12\,MP smartphone camera clamped to the frame looked straight down from 35\,cm, the working distance of the scanCONTROL 2700-100 laser profiler~\cite{microepsilon2700}; positioning used its $960\times1280$ video stream and inspection used full-resolution stills. For Stage~2, a webcam (Logitech C920) and the profiler share one printed head, which fixes the laser line 184\,mm downstream of the camera axis, so the distance is calibrated once and then positions every pad. As instruments and head weigh over 2\,kg, the head is load-tested with a dummy before the profiler is fitted.
+A printed two-column frame straddles a belt conveyor (Fig.~\ref{fig:overview}a,~b; Fig.~\ref{fig:sequence}a). A stepper motor drives one roller through a TB6600 driver, and an Arduino Uno executes bounded, acknowledged moves that the laptop sends over USB, under a watchdog that stops the belt if the laptop falls silent; the belt has no encoder. For the results in this paper, a 12\,MP smartphone camera clamped to the frame looked straight down from 35\,cm, the camera height of the shared head; positioning used its $960\times1280$ video stream and inspection used full-resolution stills. For Stage~2, a webcam (Logitech C920) and a scanCONTROL 2700-100 laser profiler~\cite{microepsilon2700}, 400\,mm above the pad within its 350--450\,mm range, share one printed head, which fixes the laser line 184\,mm downstream of the camera axis, so the distance is calibrated once and then positions every pad. As instruments and head weigh over 2\,kg, the head is load-tested with a dummy before the profiler is fitted.
 
 The specimens are 3D-printed copies of ten commercial fingertip designs~\cite{robotiq2026cad}, printed so that geometry and damage can be controlled. Commercial fingertips range from aluminium to 60A silicone~\cite{robotiqmat}, so four materials span rigid to elastomeric and matt to translucent: PLA, a rigid grey resin, a Shore 80A flexible resin and a translucent Shore 50A flexible resin. The damage so far was scratched by hand into Flexible 80A pads (Fig.~\ref{fig:specimens}b,~c); Stage~2 replaces it with a controlled procedure.
 
@@ -181,7 +181,7 @@ Renders & 0.90 / 0.38 & 0.77 / 0.77 & 0.67 & 0.73 & 0.15 \\
 Real photographs helped once they matched the conditions met at test time (Table~\ref{tab:vision}). Adding batch~1 \emph{lowered} recall on the batch-2 test set from 0.38 to 0.08, because that set introduced new backgrounds and the translucent material; adding batch~2 raised it to 1.00, and adding batch~3 raised station recall to 0.95 (21 of 22 pads; 95\% Wilson interval 0.78--0.99), with no detection on any of the six photographs without a pad. Every pad missed by any version was translucent Flexible 50A, whose edges fade against the dark belt (Fig.~\ref{fig:vision}b). This material is also where the versions differ in segmentation: with the labelled boxes given, all four outline the contact face of PLA, resin and Flexible 80A at IoU 0.89 or higher, against 0.15, 0.01, 0.77 and 0.90 on Flexible 50A (Table~\ref{tab:vision}). The three steps together take a median of 0.36\,s per 12\,MP photograph on the laptop.
 
 \subsection{Calibration Repeatability and Positioning Accuracy}
-Ten consecutive calibrations gave a belt scale of $148.18\pm0.32$ pulses/mm (0.22\%), checkerboard check errors of 0.19--0.30\,mm (RMS about 0.08\,mm) and a belt direction stable within $\pm0.05^\circ$. A 30.0\,mm commanded move measured 30.0\,mm with a ruler (0.5\,mm resolution).
+Ten consecutive calibrations gave a belt scale of $148.18\pm0.32$ pulses/mm (0.22\%), checkerboard check errors of 0.19--0.30\,mm (RMS about 0.08\,mm) and a belt direction stable within $\pm0.05^\circ$.
 
 \begin{figure}[t]
 \centering
@@ -198,7 +198,7 @@ An earlier session that day shaped the method. Its pads stopped 2.6\,mm short on
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig7_appearance.png}
-\caption{Limits of appearance-based damage detection. (a)~Fresh-session scores from the final memory bank, with its pass, check and damaged bands. (b)~AUROC of three memory banks (shades) at four input sizes, for all faces (solid) and without Flexible 50A (dotted).}
+\caption{Limits of appearance. (a)~Fresh-session scores from the final memory bank with its bands. (b)~AUROC of three memory banks (shades) by input size, all faces (solid) and without Flexible 50A (dotted).}
 \label{fig:appearance}
 \end{figure}
 
@@ -212,11 +212,11 @@ A finer image does not repair this. At about 0.09\,mm per pixel the photograph r
 
 \emph{Specimens and controlled damage.} One flat-pad design is printed in all four materials, and each material receives four damage levels (intact, hairline scratches, a single cut of controlled depth, and abrasion) from a fixture that sets tool load, path and depth, with three replicates: 48 pads, each photographed and scanned before and after damage.
 
-\emph{Scan-to-CAD metrology.} Scans are aligned to the CAD model by ICP~\cite{besl1992icp}, initialised from the camera's pose estimate and refined on intact regions; the residual along the surface normal inside the contact mask gives $g$ (Fig.~\ref{fig:loadcase}b). Regions the laser cannot see, such as specular or translucent spots, are recorded as unknown, so missing data cannot pass as intact surface.
+\emph{Scan-to-CAD metrology.} Scans are aligned to the CAD model by ICP~\cite{besl1992icp}, initialised from the camera's pose estimate and refined on intact regions; the residual along the surface normal inside the contact mask gives $g$ (Fig.~\ref{fig:loadcase}b). Regions the laser cannot see, such as specular or translucent spots, are recorded as unknown, not as intact surface.
 
 \emph{Load tests and analysis.} Each pad is fitted to a parallel-jaw gripper on a robot arm, grips a counterpart block at a fixed preload and is loaded until release or failure, normal and in shear across the dominant damage orientation, while a load cell records the force (Fig.~\ref{fig:loadcase}a). Pads are tested in random order. The models of Eq.~\eqref{eq:models} are then compared by the rules of Table~\ref{tab:hyp}; with 12 pads per material, per-material results are exploratory. Commissioning and specimens are planned for February 2027, metrology and load tests for March, and analysis for early April; images, labels, station logs and code will be released with the final paper.
 
-\emph{Expected insights.} If \hyp{2} fails, damage at these levels does not change capacity beyond the spread between intact pads, which would justify longer replacement intervals; if \hyp{1} fails, appearance carries capacity information.
+\emph{Expected insights.} If \hyp{2} fails, damage at these levels changes capacity no more than the spread between intact pads, which would justify longer replacement intervals; if \hyp{1} fails, appearance carries capacity information.
 
 \section{Limitations and Conclusions}
 The specimens are printed copies of commercial designs, and moulded pads may wear differently; the vision results come from one session with hand-made scratches on one material; and positioning used a phone camera in place of the head's webcam. Within those limits, a camera finds a pad, outlines its contact face and stops it before a scan line, three times in four within a millimetre of target, but cannot judge damage on translucent material or measure depth. Whether measured geometry predicts load capacity is for Stage~2 to answer.
