@@ -30,5 +30,5 @@ python3 fig7_appearance.py ../overleaf/figures/fig7_appearance.png
 - Double-blind review: no names, affiliations, acknowledgements or links (GitHub, YouTube) in the PDF. Write self-citations in the third person. PDF metadata must be anonymous.
 - Use the official template unchanged, with no page numbers or "draft" marks. PDF only, Type 1 fonts.
 - No supplementary material at Stage 1.
-- LLM use is allowed. Disclosure is encouraged but not required. Hallucinated references lead to desk rejection: every DOI in `references.bib` (linked from each title) was checked against Crossref on 27 Nov 2026. References are numbered in order of first citation (`unsrtnat`), with the template's default spacing.
+- References to non-existent works lead to desk rejection: every DOI in `references.bib` (linked from each title) was checked against Crossref on 27 Nov 2026. References are numbered in order of first citation (`unsrtnat`), with the template's default spacing.
 - Dual submission is forbidden. The author list is fixed at Stage 1.
