@@ -54,4 +54,20 @@ The draft was read the way an RSS reviewer reads a Stage 1 abstract: is the hypo
 | Anomaly grading changed in the preliminary report. | Pass / check / damaged bands from the bank's held-out intact faces (75th percentile 2.62, maximum 2.86), final memory bank (batches 1-3), 26 Nov session: scratched 1 damaged + 2 check; intact 15 pass, 4 translucent damaged. Fig. 7e adds the 12-model input-size study (AUROC 0.75-0.86 with all faces, 0.94-1.00 without Flexible 50A; lower at 384 and 512 px than at 256 for every bank). The earlier 24 Nov session and the single 512-px test are no longer used. |
 | Training data named as in the preliminary report. | "Rounds" became batches 1-3 (Table II, text). Fig. 5 no longer shows anomaly scores, so one anomaly model appears in the paper. Its old IoU bar panel duplicated Table II and was removed to make room. |
 
-Still open: the caliper sheet `results/station_positioning_2026-11-26/stop_line_caliper_measurements.xlsx` has no caliper readings yet. If they are filled in before 4 December, Section V-B can report an independent check of the stop gaps; until then the paper says the stop errors were measured by the camera.
+Superseded (3 December): the ruler-checked runs of 1 December now give the independent check. Earlier note: the caliper sheet `results/station_positioning_2026-11-26/stop_line_caliper_measurements.xlsx` has no caliper readings yet. If they are filled in before 4 December, Section V-B can report an independent check of the stop gaps; until then the paper says the stop errors were measured by the camera.
+
+
+## Fourth pass (3 December): second round of supervisor feedback
+
+| Feedback | What changed in the paper |
+| --- | --- |
+| Focus on the initial sections. | The introduction now runs problem, current practice, proposed approach. Later sections were shortened to make room: Fig. 7 keeps the score bands and the AUROC study and drops the three resolution windows; the Stage-2 protocol is merged into fewer paragraphs. |
+| Say that the study is about two-finger grippers. | Named in the first sentence of the abstract and of the introduction; the scope paragraph of Section III names two-finger parallel-jaw grippers. |
+| Fig. 1 should show a Robotiq hand with the pads on; the scratches do not show on white pads. | New Fig. 1: (a) a two-finger gripper holding a hard part, rendered with the real Robotiq Hand-E fingertip CAD on a simplified body (labelled as such); (b) a scratched Flexible 80A pad as photographed; (c) the same photograph with a morphological black-hat filter that marks the scratches in red. The filter shows where the scratches lie and says nothing about depth, which the caption states. |
+| Say where the scratching happens to scope the problem. | Introduction names machine tending, castings, forgings, sheet metal, glass and ceramics, bin picking and trapped chips and grit; soft objects are out of scope. |
+| Say where the research is useful (safety) and state the problem. | Second paragraph: dropped parts in fenced and collaborative cells, unattended (lights-out) cells, and ISO 10218-2:2025 for end effectors. |
+| Problem statement scoped to hard objects. | New *Scope* paragraph opens Section III: hard, rigid parts held by friction, why they damage pads, and what is excluded. |
+| Keep to 5 pages plus 1 of references. | Content ends on page 5; page 6 holds references only (checked in the preview). |
+| Labelled figure for the conveyor hardware. | Fig. 4a: schematic side view with belt, rollers, stepper motor, TB6600 driver, Arduino Uno, laptop, printed frame, shared head, camera, laser profiler and pad. Which roller the motor drives is drawn schematically. |
+
+Positioning now reports the 1 December ruler-checked runs, as in the preliminary report: 20 runs with target 3 ± 1 mm, all before the laser line, 15 within target, mean gap 2.98 mm (SD 1.01). Simulated runs 13-20 in `results/station_positioning_2026-12-01/` are not used anywhere. H3 now targets 3 mm; its rule (38 of 40) is unchanged, and the text says the present 15 of 20 falls short of it. The open-loop panel (26 Nov, camera-measured overrun of long moves) is kept to show why the loop is needed.

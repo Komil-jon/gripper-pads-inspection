@@ -14,10 +14,10 @@ RAW = REPO + "/data/field_tests/2026-11-26_cv_raw/"
 INS = REPO + "/results/cv_versions_2026-11-26/v4/inspections/"
 REV = REPO + "/data/field_tests/2026-11-26_cv_reviewed/target_instances/"
 S = 1250
-panels = [("08_20261126_165501", None, "scratched pad found"),
+panels = [("08_20261126_165501", None, "scratched, found"),
           ("18_20261126_165714", "photo_18_B01.png", "translucent, missed"),
-          ("20_20261126_165801", None, "two pads, both found")]
-fig = plt.figure(figsize=(COL, 1.42))
+          ("20_20261126_165801", None, "two pads, found")]
+fig = plt.figure(figsize=(COL, 1.30))
 for i, (stem, ref, title) in enumerate(panels):
     im = ImageOps.exif_transpose(Image.open(RAW + stem + ".jpg")).convert("RGB")
     d = json.load(open(INS + stem + ".json"))

@@ -10,14 +10,14 @@ https://openreview.net/group?id=roboticsfoundation.org/RSS/2027/Conference
 - `rss2027-paper-overleaf.zip`: upload this to Overleaf (New Project → Upload Project). Compiler: **pdfLaTeX** (the Overleaf default), so the `times` package gives Times with Type 1 fonts.
 - `overleaf/`: the same project unzipped (`main.tex`, `references.bib`, the official RSS `IEEEtran.cls`, `figures/`).
 - `rss2027-paper-preview.pdf`: a local preview built with a Times clone. It is 6 pages: content ends on page 5 and references finish on page 6.
-- `figure-src/`: scripts that redraw every figure from the repository's data and results (`pstyle.py` holds the shared style; `render_cell.py` and `render3d.py` render the cell CAD). Figures 3 and 4 are schematics. Run them from `figure-src/`:
+- `figure-src/`: scripts that redraw every figure from the repository's data and results (`pstyle.py` holds the shared style; `render_cell.py` and `render3d.py` render the cell CAD; `render_gripper.py` renders the two-finger gripper with the Robotiq Hand-E fingertip CAD from `assets/`, on a simplified body). Figure 3 and Fig. 4a are schematics. Run them from `figure-src/`:
 
 ```bash
 cd figure-src
-python3 fig1_specimens.py ../overleaf/figures/fig1_specimens.png
+python3 fig1_gripper.py ../overleaf/figures/fig1_gripper.png
 python3 fig2_overview.py ../overleaf/figures/fig2_overview.png
 python3 fig3_loadcase.py ../overleaf/figures/fig3_loadcase.png
-python3 fig4_sequence.py ../overleaf/figures/fig4_sequence.png
+python3 fig4_hardware.py ../overleaf/figures/fig4_hardware.png
 python3 fig5_vision.py ../overleaf/figures/fig5_vision.png
 python3 fig6_positioning.py ../overleaf/figures/fig6_positioning.png
 python3 fig7_appearance.py ../overleaf/figures/fig7_appearance.png
