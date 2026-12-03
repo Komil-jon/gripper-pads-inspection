@@ -45,7 +45,7 @@ The draft was read the way an RSS reviewer reads a Stage 1 abstract: is the hypo
 
 | Feedback or change | What changed in the paper |
 | --- | --- |
-| References should follow the order of appearance. | `unsrtnat` numbers them by first citation. DOIs stay as links on each title, so the list is shorter. |
+| References should follow the order of appearance. | `unsrtnat` numbers them by first citation. DOIs stay as links on each title. |
 | Show the worn pads; strengthen background and motivation. | New Fig. 1: one intact pad per material and the three hand-scratched Flexible 80A pads with a close-up, all from the cell's own camera. Cited in the opening paragraph. |
 | Explain the load case of Section III with a figure. | New Fig. 3: (a) jaws, preload $N$, counterpart block and the three load directions; (b) what $g$ records, orientation $\theta$ to the load on the contact face and depth and $t_{\min}$ against CAD in section. |
 | Include the conveyor and camera setup. | Fig. 2 now pairs the CAD with a photograph of the built conveyor and frame taken by the overhead camera. A wide photograph of the whole cell would be better still if one is taken before submission. |
@@ -80,4 +80,5 @@ Adopted from the preliminary report's opening sections (3 December): the maker's
 - Two sentences fixed: the phone's 35 cm is the head's camera height (the profiler sits 400 mm above the pad, within 350-450 mm), and the 30 mm ruler move was dropped as superseded by the 1 Dec ruler runs.
 - 28 references, all cited, numbered by first citation; every link resolves; all 21 DOIs registered and matching their Crossref titles.
 - No names, affiliations, links or acknowledgements; PDF author empty; figures carry no personal metadata; IEEEtran.cls unchanged.
+- The reference list uses the template's default spacing (an earlier \\bibsep tweak was removed, since the call for papers forbids spacing changes); it fits on page 6 with about 4 lines to spare.
 - Six pages; page 6 is references only; filler test shows 4 spare lines on page 5, as margin for small font-metric differences between the Times clone used here and Overleaf's pdfLaTeX Times.
