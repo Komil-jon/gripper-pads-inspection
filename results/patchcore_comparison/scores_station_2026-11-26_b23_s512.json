@@ -1,0 +1,212 @@
+{
+ "model": "weights/patchcore_res/b23_s512/damage.pt",
+ "datasets": [
+  "../data/real_v2_reviewed",
+  "../data/real_v3_reviewed"
+ ],
+ "fit_images": 107,
+ "memory_patches": 20000,
+ "heldout_faces": 35,
+ "damaged_limit": 3.114544630050659,
+ "check_limit": 2.7020959854125977,
+ "surfaces": [
+  {
+   "photo": "photo_01_P02",
+   "pad": "P02",
+   "material": "PLA",
+   "condition": "intact",
+   "contact_pixels": 134264,
+   "score": 1.9969717264175415,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_02_P04",
+   "pad": "P04",
+   "material": "PLA",
+   "condition": "intact",
+   "contact_pixels": 58821,
+   "score": 2.678030014038086,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_03_P08",
+   "pad": "P08",
+   "material": "PLA",
+   "condition": "intact",
+   "contact_pixels": 65779,
+   "score": 2.629214286804199,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_04_G03",
+   "pad": "G03",
+   "material": "Grey resin",
+   "condition": "intact",
+   "contact_pixels": 130530,
+   "score": 2.7807095050811768,
+   "band": "check"
+  },
+  {
+   "photo": "photo_05_G05",
+   "pad": "G05",
+   "material": "Grey resin",
+   "condition": "intact",
+   "contact_pixels": 59698,
+   "score": 2.397475481033325,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_06_G07",
+   "pad": "G07",
+   "material": "Grey resin",
+   "condition": "intact",
+   "contact_pixels": 53254,
+   "score": 2.6949596405029297,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_07_G09",
+   "pad": "G09",
+   "material": "Grey resin",
+   "condition": "intact",
+   "contact_pixels": 30237,
+   "score": 2.360785961151123,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_08_A01",
+   "pad": "A01",
+   "material": "Flexible 80A",
+   "condition": "damaged",
+   "contact_pixels": 135327,
+   "score": 2.873856544494629,
+   "band": "check"
+  },
+  {
+   "photo": "photo_09_A02",
+   "pad": "A02",
+   "material": "Flexible 80A",
+   "condition": "damaged",
+   "contact_pixels": 116680,
+   "score": 2.875154972076416,
+   "band": "check"
+  },
+  {
+   "photo": "photo_10_A03",
+   "pad": "A03",
+   "material": "Flexible 80A",
+   "condition": "damaged",
+   "contact_pixels": 116311,
+   "score": 3.0409669876098633,
+   "band": "check"
+  },
+  {
+   "photo": "photo_11_A04",
+   "pad": "A04",
+   "material": "Flexible 80A",
+   "condition": "intact",
+   "contact_pixels": 50130,
+   "score": 2.5828864574432373,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_12_A07",
+   "pad": "A07",
+   "material": "Flexible 80A",
+   "condition": "intact",
+   "contact_pixels": 62068,
+   "score": 2.6412291526794434,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_13_B02",
+   "pad": "B02",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 134250,
+   "score": 2.661895513534546,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_14_B04",
+   "pad": "B04",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 61018,
+   "score": 2.6763553619384766,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_15_B06",
+   "pad": "B06",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 59936,
+   "score": 3.080413818359375,
+   "band": "check"
+  },
+  {
+   "photo": "photo_16_B08",
+   "pad": "B08",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 52821,
+   "score": 3.063340425491333,
+   "band": "check"
+  },
+  {
+   "photo": "photo_17_B10",
+   "pad": "B10",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 35943,
+   "score": 2.7639830112457275,
+   "band": "check"
+  },
+  {
+   "photo": "photo_18_B01",
+   "pad": "B01",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 123710,
+   "score": 3.2004940509796143,
+   "band": "damaged"
+  },
+  {
+   "photo": "photo_19_P01-G02",
+   "pad": "G02",
+   "material": "Grey resin",
+   "condition": "intact",
+   "contact_pixels": 127225,
+   "score": 2.4748358726501465,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_19_P01-G02",
+   "pad": "P01",
+   "material": "PLA",
+   "condition": "intact",
+   "contact_pixels": 136371,
+   "score": 2.4600090980529785,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_20_A05-B03",
+   "pad": "A05",
+   "material": "Flexible 80A",
+   "condition": "intact",
+   "contact_pixels": 67310,
+   "score": 2.202293634414673,
+   "band": "pass"
+  },
+  {
+   "photo": "photo_20_A05-B03",
+   "pad": "B03",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "contact_pixels": 126632,
+   "score": 3.194880485534668,
+   "band": "damaged"
+  }
+ ]
+}

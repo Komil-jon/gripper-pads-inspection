@@ -1,0 +1,307 @@
+{
+ "model": "weights/patchcore_all_batches/damage.pt",
+ "memory_patches": 12201,
+ "fit_crops": 164,
+ "heldout_faces": 34,
+ "damaged_limit": 2.910261869430542,
+ "check_limit": 2.6320213675498962,
+ "rule": "damaged = max held-out undamaged score; check = 75th percentile of held-out undamaged scores",
+ "surfaces": [
+  {
+   "trial": 1,
+   "specimen": "PLA-P01-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.110063076019287,
+   "band": "pass"
+  },
+  {
+   "trial": 2,
+   "specimen": "PLA-P02-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.3639724254608154,
+   "band": "pass"
+  },
+  {
+   "trial": 3,
+   "specimen": "PLA-P03-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.4379749298095703,
+   "band": "pass"
+  },
+  {
+   "trial": 4,
+   "specimen": "PLA-P04-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.3380753993988037,
+   "band": "pass"
+  },
+  {
+   "trial": 5,
+   "specimen": "PLA-P05-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.255721092224121,
+   "band": "pass"
+  },
+  {
+   "trial": 6,
+   "specimen": "PLA-P06-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.315164566040039,
+   "band": "pass"
+  },
+  {
+   "trial": 7,
+   "specimen": "PLA-P07-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.0709228515625,
+   "band": "pass"
+  },
+  {
+   "trial": 8,
+   "specimen": "PLA-P08-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.1671812534332275,
+   "band": "pass"
+  },
+  {
+   "trial": 9,
+   "specimen": "PLA-P09-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.4960169792175293,
+   "band": "pass"
+  },
+  {
+   "trial": 10,
+   "specimen": "RESIN-P01-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 1.8296852111816406,
+   "band": "pass"
+  },
+  {
+   "trial": 11,
+   "specimen": "RESIN-P02-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.194020986557007,
+   "band": "pass"
+  },
+  {
+   "trial": 12,
+   "specimen": "RESIN-P03-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.227057695388794,
+   "band": "pass"
+  },
+  {
+   "trial": 13,
+   "specimen": "RESIN-P04-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 1.8555803298950195,
+   "band": "pass"
+  },
+  {
+   "trial": 14,
+   "specimen": "RESIN-P05-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.2241153717041016,
+   "band": "pass"
+  },
+  {
+   "trial": 15,
+   "specimen": "RESIN-P06-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.5052788257598877,
+   "band": "pass"
+  },
+  {
+   "trial": 16,
+   "specimen": "RESIN-P07-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.3399314880371094,
+   "band": "pass"
+  },
+  {
+   "trial": 17,
+   "specimen": "RESIN-P08-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.297642230987549,
+   "band": "pass"
+  },
+  {
+   "trial": 18,
+   "specimen": "RESIN-P09-A",
+   "material": "Grey resin",
+   "condition": "intact",
+   "score": 2.394204616546631,
+   "band": "pass"
+  },
+  {
+   "trial": 20,
+   "specimen": "FLEX80-P01-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "score": 2.731309413909912,
+   "band": "check"
+  },
+  {
+   "trial": 21,
+   "specimen": "FLEX80-P02-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "score": 2.848247528076172,
+   "band": "check"
+  },
+  {
+   "trial": 22,
+   "specimen": "FLEX80-P03-A",
+   "material": "Flexible 80A v2",
+   "condition": "damaged",
+   "score": 2.47821044921875,
+   "band": "pass"
+  },
+  {
+   "trial": 23,
+   "specimen": "FLEX80-P04-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "score": 2.2247109413146973,
+   "band": "pass"
+  },
+  {
+   "trial": 24,
+   "specimen": "FLEX80-P05-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "score": 2.2484633922576904,
+   "band": "pass"
+  },
+  {
+   "trial": 25,
+   "specimen": "FLEX80-P06-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "score": 1.9992164373397827,
+   "band": "pass"
+  },
+  {
+   "trial": 26,
+   "specimen": "FLEX80-P07-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "score": 2.5366673469543457,
+   "band": "pass"
+  },
+  {
+   "trial": 27,
+   "specimen": "FLEX80-P08-A",
+   "material": "Flexible 80A v2",
+   "condition": "intact",
+   "score": 2.570486545562744,
+   "band": "pass"
+  },
+  {
+   "trial": 29,
+   "specimen": "FLEX-P02-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 3.1950442790985107,
+   "band": "damaged"
+  },
+  {
+   "trial": 30,
+   "specimen": "FLEX-P03-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.7502496242523193,
+   "band": "check"
+  },
+  {
+   "trial": 31,
+   "specimen": "FLEX-P04-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.586167573928833,
+   "band": "pass"
+  },
+  {
+   "trial": 32,
+   "specimen": "FLEX-P05-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.5667788982391357,
+   "band": "pass"
+  },
+  {
+   "trial": 33,
+   "specimen": "FLEX-P06-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.720205307006836,
+   "band": "check"
+  },
+  {
+   "trial": 34,
+   "specimen": "FLEX-P07-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.6979589462280273,
+   "band": "check"
+  },
+  {
+   "trial": 35,
+   "specimen": "FLEX-P08-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 3.1786742210388184,
+   "band": "damaged"
+  },
+  {
+   "trial": 37,
+   "specimen": "FLEX-P10-A",
+   "material": "Flexible 50A",
+   "condition": "intact",
+   "score": 2.6522879600524902,
+   "band": "check"
+  },
+  {
+   "trial": 38,
+   "specimen": "PLA-P01-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.12015438079834,
+   "band": "pass"
+  },
+  {
+   "trial": 39,
+   "specimen": "PLA-P02-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.087833881378174,
+   "band": "pass"
+  },
+  {
+   "trial": 40,
+   "specimen": "PLA-P03-A",
+   "material": "PLA",
+   "condition": "intact",
+   "score": 2.241407632827759,
+   "band": "pass"
+  }
+ ]
+}
