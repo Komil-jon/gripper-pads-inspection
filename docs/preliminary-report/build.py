@@ -46,7 +46,7 @@ REFS = {
  "manual": "Micro-Epsilon. scanCONTROL 2700/2710/2750 instruction manual [data sheet/manual]. https://www.micro-epsilon.pl/download/man--scancontrol-2700--en.pdf. No DOI assigned. Accessed 5 December 2026.",
  "icp": "Besl PJ, McKay ND. A method for registration of 3-D shapes. IEEE Trans Pattern Anal Mach Intell. 1992;14(2):239–56. DOI: 10.1109/34.121791. Accessed 4 December 2026.",
  "genai_old": "Drafting earlier report versions, figures, label drafts, training and station code (2026). OpenAI ChatGPT and Codex. 3–18 November. Prompts 1–5 in Generative AI appendix.",
- "genai_new": "Rewriting and laying out the preliminary report (2026). Anthropic Claude Opus 5.5 (Claude Code). 21 November. Prompts 6–11 in Generative AI appendix.",
+ "genai_new": "Rewriting and laying out the preliminary report (2026). Anthropic Claude Opus 5.5 (Claude Code). 21–27 November. Prompts 6–13 in Generative AI appendix.",
 }
 order = []
 def cite(text):
@@ -311,7 +311,7 @@ def h2(text):
     sectPr.addprevious(el)
 
 heading_from_tpl(63, "Generative AI appendix")
-para("Generative AI was used as a coding partner, an explainer and a writing editor. Code written with AI assistance is marked in the repository {repo}. All numerical results come from saved model runs, measured calibration data and the dated logbook, not from AI output. Prompts are quoted as typed.", counted=False)
+para("Generative AI was used as a coding partner, an explainer and a writing editor {genai_old,genai_new}. Code written with AI assistance is marked in the repository {repo}. All numerical results come from saved model runs, measured calibration data and the dated logbook, not from AI output. Prompts are quoted as typed.", counted=False)
 prompts = [
  ("Generative AI prompt 1 (ChatGPT, 9 November 2026)",
   "“alright now we are working on this one, so like lets complete this following all the instructions and using my style of wriitng and like including the things we have done in this final year project and other relevant stuff. and make sure this get the highest possible mark and use anything to make it in its the best possible representation to get the best marks.”",
