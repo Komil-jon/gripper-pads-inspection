@@ -1,72 +1,95 @@
-"""Figure 4: inspection sequence, horizontal axis to scale.
-s = position along the belt in mm, laser line at s = 0. Station settings:
-camera-to-laser offset 100 mm, scan speed 5 mm/s, positioning speed 10 mm/s,
-acceleration 10 mm/s^2, edge margin 2 mm; representative pad length 40 mm."""
+"""Figure 4: inspection sequence with the shared camera and scanner head, horizontal axis to scale.
+s = leading-edge position along the belt in mm, laser line at s = 0.
+Camera centre 184 mm upstream of the laser line (hardware/inspection_head_v2), 350 mm above the belt,
+drawn with the C920's wide (about 70 deg) axis along the belt, so its view covers the laser line.
+Planned positioning: photo 1 detects the pad; the belt centres it under the camera, where photo 2
+re-measures the leading edge without parallax and near the lens centre; a move with gentle ramps
+(4 mm/s^2, to keep traction and avoid slip) takes it to the stop line 3 mm before the laser; one
+constant-speed scan move (5 mm/s) then carries it through the laser. Detection position (-270 mm)
+is a test value. Pad length 40 mm."""
 import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Polygon, FancyArrowPatch
+from matplotlib.patches import Rectangle, Polygon, FancyArrowPatch, ConnectionPatch
 from figstyle import apply, INK, MUTED, LEADER, NAVY, BLUE, RED, CM, panel_title
 apply()
 OUT = sys.argv[1]
 PAD = "#E39A4A"
-D, L, v, vp, a, m = 100.0, 40.0, 5.0, 10.0, 10.0, 2.0
-run = v * v / (2 * a); stop = -(m + run)
-X0, X1 = -150.0, 62.0
+C, H, L, v, vp, a, m = 184.0, 350.0, 40.0, 5.0, 10.0, 10.0, 3.0
+AG = 4.0                                                   # gentle positioning ramps (mm/s^2)
+VIEW = H * np.tan(np.radians(70.4 / 2))
+DET, STOP = -270.0, -m
+NAD = -C + L / 2                                           # leading edge when the pad is centred under the camera
+X0, X1 = -340.0, 80.0
 
 fig = plt.figure(figsize=(16 * CM, 15.6 * CM))
-ax = fig.add_axes([0.11, 0.555, 0.86, 0.395]); ax.set_xlim(X0, X1); ax.set_ylim(-36, 96); ax.axis("off")
-def dim(x0, x1, y, text, ty=None, ha="center", tx=None):
-    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle="<|-|>", mutation_scale=7, color=MUTED, lw=0.9, shrinkA=0, shrinkB=0))
-    ax.text((x0 + x1) / 2 if tx is None else tx, y + 2.5 if ty is None else ty, text, ha=ha, va="bottom", fontsize=10, color=INK)
-# belt
-ax.add_patch(Rectangle((X0 + 2, -6), X1 - X0 - 4, 6, fc="#3C4045", ec="none"))
-# direction of travel
-ax.add_patch(FancyArrowPatch((14, 50), (56, 50), arrowstyle="-|>", mutation_scale=12, color=NAVY, lw=1.6))
-ax.text(35, 53, "belt travel", ha="center", va="bottom", fontsize=10, color=NAVY)
-# camera and field of view
-ax.add_patch(Polygon([[-D - 6, 88], [-D + 6, 88], [-D, 80]], fc=NAVY))
-ax.add_patch(Polygon([[-D, 80], [-D - 42, 0], [-D + 42, 0]], fc=BLUE, alpha=0.09, ec=BLUE, ls=(0, (3, 2)), lw=0.8))
-ax.text(-D, 90, "camera", ha="center", va="bottom", fontsize=10)
-ax.add_patch(Rectangle((-D - L / 2, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
-# laser
-ax.add_patch(Rectangle((-9, 81), 18, 8, fc=NAVY)); ax.text(0, 90, "laser profiler", ha="center", va="bottom", fontsize=10)
+AX = [0.11, 0.555, 0.86, 0.395]
+ax = fig.add_axes(AX); ax.set_xlim(X0, X1); ax.set_ylim(-40, 96); ax.axis("off")
+ax.add_patch(Rectangle((X0, -6), X1 - X0 - 2, 6, fc="#3C4045", ec="none"))                         # belt
+ax.add_patch(FancyArrowPatch((22, 52), (72, 52), arrowstyle="-|>", mutation_scale=12, color=NAVY, lw=1.6))
+ax.text(47, 55, "belt travel", ha="center", va="bottom", fontsize=10, color=INK)
+ax.add_patch(Polygon([[-C - 7, 88], [-C + 7, 88], [-C, 80]], fc=NAVY))
+ax.add_patch(Polygon([[-C, 80], [-C - VIEW, 0], [-C + VIEW, 0]], fc=BLUE, alpha=0.09, ec=BLUE, ls=(0, (3, 2)), lw=0.8))
+ax.text(-C, 90, "camera", ha="center", va="bottom", fontsize=10)
+ax.add_patch(Rectangle((-10, 81), 20, 8, fc=NAVY)); ax.text(0, 90, "laser profiler", ha="center", va="bottom", fontsize=10)
 ax.add_patch(Polygon([[0, 81], [-4, 7], [4, 7]], fc=RED, alpha=0.16, ec="none"))
 ax.plot([0, 0], [81, -10], color=RED, lw=1.2)
-# pad waiting at the stop line, with the profiles it will receive
-ax.plot([stop, stop], [-10, 40], color=INK, lw=0.9, ls=(0, (6, 2, 1, 2)))
-ax.text(stop - 1.5, 41, "stop line", ha="right", va="bottom", fontsize=10)
-ax.add_patch(Rectangle((stop - L, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
-for s in np.arange(stop - L + 1.5, stop, 2.5): ax.plot([s, s], [7, 11], color=RED, lw=0.7)
-# dimensions
-dim(-D, 0, 70, f"offset D = {D:.0f} mm (calibrated)")
-dim(stop, 0, 20, f"{-stop:.2f} mm: run-in v²/2a\n+ 2 mm margin", ty=16.5, ha="left", tx=4)
-# step captions under the belt
-ax.text(-D, -14, "1  detect pad and\nits leading edge", ha="center", va="top", fontsize=10)
-ax.text(stop - L / 2, -14, "2  hold at stop line,\ncamera re-checks", ha="center", va="top", fontsize=10)
-ax.text(33, -14, "3  scan: one profile\nevery Δy = v/f", ha="center", va="top", fontsize=10, color=RED)
+ax.add_patch(FancyArrowPatch((-C, 70), (0, 70), arrowstyle="<|-|>", mutation_scale=7, color=MUTED, lw=0.9, shrinkA=0, shrinkB=0))
+ax.text(-C / 2, 72.5, f"{C:.0f} mm", ha="center", va="bottom", fontsize=10)
+ax.add_patch(Rectangle((DET - L, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
+ax.add_patch(Rectangle((NAD - L, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
+ax.plot([-C, -C], [7, 80], color=BLUE, lw=0.7, ls=(0, (2, 2)))
+ax.add_patch(Rectangle((STOP - L, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
+ax.plot([STOP, STOP], [-10, 40], color=INK, lw=0.9, ls=(0, (6, 2, 1, 2)))
+ax.text(STOP - 3, 41, "stop line", ha="right", va="bottom", fontsize=10, bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.8))
+ax.text(DET - L / 2, -14, "1. detect pad and\nits leading edge", ha="center", va="top", fontsize=10)
+ax.text(-C, -14, "2. re-measure directly\nunder the camera", ha="center", va="top", fontsize=10)
+ax.text(-4, -14, "3. move to the\nstop line", ha="right", va="top", fontsize=10)
+ax.text(8, -14, "4. constant-\nspeed scan", ha="left", va="top", fontsize=10)
+# magnified detail of the 3 mm gap
+D0, D1, DY0, DY1 = -9.0, 5.0, -4.0, 12.0
+ax.add_patch(Rectangle((D0, DY0), D1 - D0, DY1 - DY0, fill=False, ec=INK, lw=0.7))
+dx = fig.add_axes([0.47, 0.725, 0.20, 0.11]); dx.set_xlim(D0, D1); dx.set_ylim(DY0, DY1)
+dx.set_xticks([]); dx.set_yticks([])
+for sp in dx.spines.values(): sp.set_color(INK); sp.set_linewidth(0.7)
+dx.add_patch(Rectangle((D0, -6), D1 - D0, 6, fc="#3C4045", ec="none"))
+dx.add_patch(Rectangle((STOP - L, 0), L, 7, fc=PAD, ec=INK, lw=0.6))
+dx.axvline(STOP, color=INK, lw=0.9, ls=(0, (6, 2, 1, 2))); dx.axvline(0, color=RED, lw=1.2)
+dx.add_patch(FancyArrowPatch((STOP, 9.5), (0, 9.5), arrowstyle="<|-|>", mutation_scale=6, color=INK, lw=0.8, shrinkA=0, shrinkB=0))
+dx.text(1.0, 9.5, "3 mm", ha="left", va="center", fontsize=10)
+for (xa, ya), (xb, yb) in [((D0, DY1), (1, 1)), ((D0, DY0), (1, 0))]:
+    fig.add_artist(ConnectionPatch((xa, ya), (xb, yb), coordsA="data", axesA=ax, coordsB="axes fraction", axesB=dx, color=LEADER, lw=0.6))
+scale = (dx.get_position().width / (D1 - D0)) / (AX[2] / (X1 - X0))
+dx.text(0.5, -0.06, f"detail, ×{scale:.0f}", transform=dx.transAxes, ha="center", va="top", fontsize=10)
 panel_title(fig, 0.01, 0.968, "(a)", "Station geometry, horizontal axis to scale")
 
 # (b) commanded speed against leading-edge position
 bx = fig.add_axes([0.11, 0.075, 0.86, 0.39])
-def trap(s0, s1, vmax, acc, n=600):
+def trap(s0, s1, vmax, acc, n=800):
     s = np.linspace(s0, s1, n); d = np.minimum(s - s0, s1 - s)
     return s, np.minimum(vmax, np.sqrt(np.maximum(2 * acc * d, 0)))
+s1, sp1 = trap(DET, NAD, vp, AG)                                                 # bring the pad under the camera
+s1b, sp1b = trap(NAD, STOP, vp, AG)                                               # move to the stop line
+END = L + m + v * v / (2 * a)
+s2 = np.linspace(STOP, END, 1200)                                                 # one constant-speed scan move
+sp2 = np.minimum.reduce([np.full_like(s2, v), np.sqrt(np.maximum(2 * a * (s2 - STOP), 0)), np.sqrt(np.maximum(2 * a * (END - s2), 0))])
 bx.grid(axis="y", color="#E3E7EB", lw=0.7); bx.set_axisbelow(True)
-for s0, s1, vm in [(-D, stop, vp), (stop, L + m + run, v)]:
-    s_, sp = trap(s0, s1, vm, a)
-    bx.fill_between(s_, sp, color=NAVY, alpha=0.07, lw=0)
-    bx.plot(s_, sp, color=NAVY, lw=1.6)
+bx.axvspan(-C - VIEW, -C + VIEW, color=BLUE, alpha=0.06, lw=0)
+for s_, sp in [(s1, sp1), (s1b, sp1b), (s2, sp2)]:
+    bx.fill_between(s_, sp, color=NAVY, alpha=0.07, lw=0); bx.plot(s_, sp, color=NAVY, lw=1.6)
 bx.axvspan(-m, L + m, color=RED, alpha=0.09, lw=0)
-for xg, lab, col, ls in [(-D, "camera", MUTED, (0, (2, 2))), (stop, "stop line", INK, (0, (6, 2, 1, 2))), (0, "laser line", RED, (0, (2, 2)))]:
+for xg, col, ls in [(DET, MUTED, (0, (2, 2))), (NAD, BLUE, (0, (2, 2))), (STOP, INK, (0, (6, 2, 1, 2))), (0, RED, (0, (2, 2)))]:
     bx.axvline(xg, color=col, lw=0.8, ls=ls)
-bx.text(-D + 1.5, 11.3, "camera", ha="left", va="center", color=MUTED, fontsize=10)
-bx.text(stop - 1.5, 11.3, "stop line", ha="right", va="center", color=INK, fontsize=10)
-bx.text(L / 2 + 3, 11.3, "profiles recorded", ha="center", va="center", color=RED, fontsize=10)
-bx.text((-D + stop) / 2, 8.6, f"fast approach, {vp:.0f} mm/s", ha="center", va="center", color=INK, fontsize=10)
-bx.text(L / 2, 3.6, f"scan, {v:.0f} mm/s", ha="center", va="center", color=INK, fontsize=10)
-bx.annotate("hold", xy=(stop, 0.2), xytext=(stop - 14, 2.6), ha="center", fontsize=10, color=MUTED,
+bx.text(DET - 2, 11.3, "photo 1", ha="right", va="center", fontsize=10)
+bx.text(NAD + 2, 11.3, "photo 2", ha="left", va="center", fontsize=10)
+bx.text(STOP - 1.5, 11.3, "stop line", ha="right", va="center", fontsize=10)
+bx.text(3, 11.3, "profiles recorded", ha="left", va="center", fontsize=10)
+bx.text(-C - 47, 11.3, "camera view", ha="center", va="center", fontsize=10)
+bx.text((DET + NAD) / 2, 8.3, "centre under\ncamera", ha="center", va="center", fontsize=10)
+bx.text((NAD + STOP) / 2, 8.3, f"move to stop line, {vp:.0f} mm/s", ha="center", va="center", fontsize=10)
+bx.text(L / 2 + 9, 3.6, f"scan, {v:.0f} mm/s", ha="center", va="center", fontsize=10)
+bx.annotate("gentle ramps keep\ntraction, limiting slip", xy=(STOP - 6, 6.5), xytext=(-62, 3.2), ha="center", va="center", fontsize=10, color=INK,
             arrowprops=dict(arrowstyle="-", color=LEADER, lw=0.7, shrinkA=2, shrinkB=0))
 bx.set_xlim(X0, X1); bx.set_ylim(0, 12); bx.set_yticks([0, 2, 4, 6, 8, 10])
 bx.set_xlabel("Leading-edge position relative to the laser line, s (mm)"); bx.set_ylabel("Belt speed (mm/s)")

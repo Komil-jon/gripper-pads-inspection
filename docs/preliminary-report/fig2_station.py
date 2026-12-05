@@ -1,22 +1,29 @@
-"""Figure 2: station CAD. (a) complete station; (b) exploded camera-holder stack.
-Camera holder geometry comes from the V7 assembly reference, raised by the
-240 mm the new lower stands add. Scanner shown at its design envelope."""
+"""Figure 2: station CAD. (a) complete station with the shared camera and scanner head;
+(b) side view of the head along the belt, to scale, with camera view, laser line and key distances.
+Frame: gantry V12 assembly. Head, C920 and scanner envelope: inspection_head_v2 assembly
+(same coordinates: X across the belt, Y along belt travel, Z up, belt top Z80)."""
 import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stl import load
+from glb import load as load_glb
 from render import shade
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.collections import PolyCollection
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from mpl_toolkits.mplot3d import proj3d
 from figstyle import apply, INK, LEADER, CM, panel_title
 apply()
 S, REPO, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-W = os.path.dirname(os.path.abspath(__file__))
 frame = load(REPO + "/hardware/gantry_station_v12/03_REFERENCE/ASSEMBLY_NOT_FOR_PRINT.stl")
-cam = np.load(W + "/cam_v7.npy") + np.array([0, 0, 240.0])
-cc = cam.mean(1)
-clamp = cam[cc[:, 2] > 514]; shim = cam[(cc[:, 2] > 502) & (cc[:, 2] <= 514)]; keeper = cam[cc[:, 2] <= 486]
+G = load_glb(REPO + "/hardware/inspection_head_v2/03_REFERENCE/SHARED_HEAD_ASSEMBLY.glb")
+cat = lambda pred: np.concatenate([v for k, v in G.items() if pred(k)])
+head = cat(lambda k: k in ("SHARED_BRIDGE_BASE_AND_SHIM", "BRIDGE_UNDERSIDE_KEEPER", "INDEXED_CAMERA_HANGER",
+                           "C920_ONE_PIECE_CASSETTE", "C920_FRONT_KEEPER", "SCANNER_BROAD_SIDE_PANEL"))
+camera = cat(lambda k: k.startswith("C920_REFERENCE"))
+scanner = G["SCANNER_ENVELOPE_NOT_OEM_CAD"]
+hardware = cat(lambda k: k.startswith("HARDWARE"))
+bridge = cat(lambda k: k.startswith("EXISTING"))
 
 def box(x0, x1, y0, y1, z0, z1, nx=1, ny=1):
     out = []
@@ -30,22 +37,16 @@ def box(x0, x1, y0, y1, z0, z1, nx=1, ny=1):
     return np.array(out, float)
 
 GREY = (0.70, 0.71, 0.73); TEAL = (0.22, 0.40, 0.47); ORANGE = (0.90, 0.55, 0.22)
-NAVY = (0.12, 0.24, 0.36); BELT = (0.25, 0.25, 0.25); DARK = (0.15, 0.15, 0.17)
+SCAN = (0.30, 0.33, 0.37); BELT = (0.25, 0.25, 0.25); DARK = (0.15, 0.15, 0.17); METAL = (0.55, 0.57, 0.60)
 fc = frame.mean(1); lower = frame[fc[:, 2] < 290]; upper = frame[fc[:, 2] >= 290]
 belt = box(-82, 82, -330, 330, 55, 80, 8, 16)
-camera_body = box(-18, 18, -150, -114, 487, 513)
-scanner = box(-6.5, 66.5, 62.2, 237.8, 495, 564, 2, 4)
 
-def render(ax, parts, elev, azim, lims, ghosts=()):
+def render(ax, parts, elev, azim, lims, extra=None):
     tris = np.concatenate([p for p, _ in parts]); cols = np.concatenate([shade(p, c) for p, c in parts])
     cols = np.c_[cols, np.ones(len(cols))]
+    if extra is not None:                      # extra faces with their own RGBA, depth-sorted with the rest
+        tris = np.concatenate([tris, extra[0]]); cols = np.concatenate([cols, extra[1]])
     ax.add_collection3d(Poly3DCollection(tris, facecolors=cols, edgecolors="none"))
-    for (bx0, bx1, by0, by1, bz0, bz1), col in ghosts:
-        V = [(x, y, z) for x in (bx0, bx1) for y in (by0, by1) for z in (bz0, bz1)]
-        for i in range(8):
-            for j in range(i + 1, 8):
-                if sum(a != b for a, b in zip(V[i], V[j])) == 1:
-                    ax.plot(*zip(V[i], V[j]), color=col, lw=0.9, ls=(0, (3, 2)))
     (x0, x1), (y0, y1), (z0, z1) = lims
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_zlim(z0, z1)
     ax.set_box_aspect((x1 - x0, y1 - y0, z1 - z0)); ax.view_init(elev, azim); ax.axis("off")
@@ -61,47 +62,65 @@ def label(ax, fig, p3, text, tx, ty, ha="center"):
     va = "bottom" if ty > yf else "top"
     fig.text(tx, ty + (0.005 if va == "bottom" else -0.005), text, ha=ha, va=va, color=INK, fontsize=10)
 
-fig = plt.figure(figsize=(16 * CM, 9.4 * CM))
-ax1 = fig.add_axes([0.0, 0.0, 0.52, 0.9], projection="3d")
-render(ax1, [(belt, BELT), (lower, TEAL), (upper, GREY), (keeper, ORANGE), (shim, ORANGE), (clamp, ORANGE),
-             (camera_body, DARK)], 16, -52, ((-250, 250), (-330, 330), (0, 600)),
-       ghosts=[((-6.5, 66.5, 62.2, 237.8, 495, 564), "#0F4761")])
-from matplotlib.patches import Rectangle, Polygon as P2
-ax2 = fig.add_axes([0.53, 0.04, 0.47, 0.84]); ax2.set_aspect("equal"); ax2.axis("off")
-ax2.set_xlim(-180, 172); ax2.set_ylim(385, 575)
-def rect(x0, x1, z0, z1, fcol, ec="#3d4650", lw=0.6, **kw):
-    ax2.add_patch(Rectangle((x0, z0), x1 - x0, z1 - z0, fc=fcol, ec=ec, lw=lw, **kw))
-O = "#E68C38"; G = "#B4B6BA"; G2 = "#CDD0D4"
-rect(-24, -19, 485, 515, G2); rect(19, 24, 485, 515, G2)          # splice plates
-rect(-19, 19, 485, 503, G)                                         # beam section
-rect(-18.6, 18.6, 503, 515, O)                                     # shim
-rect(-40, 40, 515, 539, O); rect(-151, -40, 515, 525, O)           # clamp and arm
-rect(-40, 40, 477, 485, O)                                         # keeper
-for y in (-32, 32):
-    rect(y - 2.5, y + 2.5, 470, 546, "#5b6670", ec="none")         # M5 bolts
-    rect(y - 5, y + 5, 468, 472, "#5b6670", ec="none"); rect(y - 5, y + 5, 544, 548, "#5b6670", ec="none")
-rect(-148, -118, 483, 515, "#26282c", ec="none")                   # camera body
-rect(-138, -128, 476, 483, "#26282c", ec="none")                   # lens
-ax2.add_patch(P2([[-133, 476], [-163, 405], [-103, 405]], closed=True, fc="#2D6FA3", alpha=0.10, ec="#2D6FA3", ls="--", lw=0.7))
-ax2.text(-133, 398, "view to belt", ha="center", va="bottom", fontsize=10, color="#5B6670")
+fig = plt.figure(figsize=(16 * CM, 10.4 * CM))
+# (a) complete station
+LASER_Y, HW = 55.0, 82.0                                            # laser plane across the full belt width
+fan = np.array([[(0, LASER_Y, 495), (-HW, LASER_Y, 80.6), (HW, LASER_Y, 80.6)]], float)
+strip = box(-HW, HW, LASER_Y - 3.0, LASER_Y + 3.0, 80.2, 81.5, 8, 1)
+laser = (np.concatenate([fan, strip]), np.r_[[[0.78, 0.16, 0.16, 0.22]], np.tile([[0.78, 0.16, 0.16, 1.0]], (len(strip), 1))])
+ax1 = fig.add_axes([0.0, 0.0, 0.50, 0.9], projection="3d")
+render(ax1, [(belt, BELT), (lower, TEAL), (upper, GREY), (head, ORANGE), (camera, DARK), (scanner, SCAN), (hardware, METAL)],
+       16, -52, ((-250, 250), (-330, 330), (0, 600)), extra=laser)
+
+# (b) side view along the belt (viewer at +X: belt travel to the right), orthographic, to scale
+ax2 = fig.add_axes([0.53, 0.03, 0.46, 0.86]); ax2.set_aspect("equal"); ax2.axis("off")
+side = [(bridge, GREY), (head, ORANGE), (hardware, METAL), (camera, DARK), (scanner, SCAN)]
+tris = np.concatenate([p for p, _ in side]); cols = np.concatenate([shade(p, c, light=np.array([0.9, -0.3, 0.5])) for p, c in side])
+order = np.argsort(tris[:, :, 0].mean(1))          # far side (small X) first
+ax2.add_collection(PolyCollection(tris[order][:, :, 1:], facecolors=cols[order], edgecolors=cols[order], linewidths=0.15))
+
+LY, PAD = 55.0, 15.0
+ax2.add_patch(plt.Rectangle((LY - 20, 80), 40, PAD, fc="#E39A4A", ec=INK, lw=0.5))                 # pad under the laser
+# camera view along the belt (C920 vertical field of view, about 43 degrees)
+half = np.tan(np.radians(70.4 / 2))                         # C920 wide (70 deg) axis along the belt
+BX0 = -300                                                  # belt and view both cut at the panel edge
+ax2.add_patch(plt.Rectangle((BX0, 55), 235 - BX0, 25, fc="#3f4044", ec="none"))
+ax2.add_patch(plt.Polygon([[-129, 430], [-129 - half * 350, 80], [-129 + half * 350, 80]], closed=True,
+                          fc="#2D6FA3", alpha=0.10, ec="#2D6FA3", ls=(0, (3, 2)), lw=0.7))
+ax2.plot([LY, LY], [495, 80 + PAD], color="#C62828", lw=1.3)                                        # laser plane
+ax2.set_xlim(-300, 335); ax2.set_ylim(15, 630)
+def dim_h(x0, x1, y, text, ty):
+    ax2.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=0.7, mutation_scale=7, shrinkA=0, shrinkB=0))
+    ax2.text((x0 + x1) / 2, ty, text, ha="center", va="bottom", fontsize=10, color=INK)
+def dim_v(x, y0, y1, text, side="right"):
+    ax2.annotate("", xy=(x, y1), xytext=(x, y0), arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=0.7, mutation_scale=7, shrinkA=0, shrinkB=0))
+    ax2.text(x + (6 if side == "right" else -6), (y0 + y1) / 2, text, ha="left" if side == "right" else "right", va="center", fontsize=10, color=INK)
+for x, y0, y1 in [(-129, 430, 412), (LY, 495, 512)]:
+    ax2.plot([x, x], [y0, y1], color=LEADER, lw=0.6)
+dim_h(-129, LY, 260, "184 mm", 266)
+dim_v(-285, 80, 430, "350 mm")
+ax2.plot([-291, -129], [430, 430], color=LEADER, lw=0.6, ls=(0, (2, 2)))
+dim_v(245, 95, 495, "400 mm", "left")
+ax2.plot([LY + 30, 251], [495, 495], color=LEADER, lw=0.6, ls=(0, (2, 2))); ax2.plot([LY + 20, 251], [95, 95], color=LEADER, lw=0.6, ls=(0, (2, 2)))
 def lab(x, y, text, tx, ty, ha="left"):
     ax2.annotate(text, xy=(x, y), xytext=(tx, ty), ha=ha, va="center", fontsize=10, color=INK,
                  arrowprops=dict(arrowstyle="-", color=LEADER, lw=0.7, shrinkA=2, shrinkB=0))
     ax2.plot([x], [y], "o", ms=2.2, color=LEADER)
-lab(-100, 520, "camera arm", -95, 556, "center")
-lab(-148, 505, "camera", -150, 538, "center")
-lab(36, 532, "top clamp", 64, 562)
-lab(8, 509, "shim (12 mm)", 64, 537)
-lab(21.5, 500, "splice plate", 64, 512)
-lab(8, 491, "profile beam", 64, 487)
-lab(30, 481, "keeper", 64, 462)
-lab(33, 466, "M5 bolt", 64, 437)
+lab(-154, 480, "camera", -250, 480, "center")       # body of the C920, left of its printed cassette
+lab(120, 540, "laser scanner", 190, 612, "center")
+lab(-85, 512, "shared printed head", -150, 612, "center")
+lab(LY, 400, "laser line", 85, 425)
+ax2.text(LY, 48, "pad", ha="center", va="top", fontsize=10, color=INK)
+ax2.annotate("", xy=(-170, 30), xytext=(-255, 30), annotation_clip=False,
+             arrowprops=dict(arrowstyle="-|>", color="#0F4761", lw=1.2, mutation_scale=9))
+ax2.text(-160, 30, "belt travel", ha="left", va="center", fontsize=10, color=INK)
 fig.canvas.draw()
 panel_title(fig, 0.01, 0.955, "(a)", "Complete station over the conveyor")
-panel_title(fig, 0.54, 0.955, "(b)", "Section through the camera holder")
-label(ax1, fig, (0, -260, 80), "conveyor belt", 0.12, 0.08)
+panel_title(fig, 0.54, 0.955, "(b)", "Side view of the shared head")
+label(ax1, fig, (0, -260, 80), "conveyor belt", 0.12, 0.07)
 label(ax1, fig, (-150, -46, 180), "printed stand", 0.03, 0.30, "left")
-label(ax1, fig, (-60, 0, 518), "top profile", 0.03, 0.64, "left")
-label(ax1, fig, (0, -60, 539), "camera holder", 0.20, 0.86)
-label(ax1, fig, (30, 150, 564), "laser scanner\n(metal support not shown)", 0.43, 0.76)
+label(ax1, fig, (-150, 0, 515), "top profile", 0.03, 0.66, "left")
+label(ax1, fig, (0, -130, 455), "camera", 0.12, 0.83)
+label(ax1, fig, (0, 120, 568), "laser scanner", 0.36, 0.86)
+label(ax1, fig, (35, LASER_Y, 80), "laser line", 0.40, 0.20)
 fig.savefig(OUT, dpi=300, facecolor="white")

@@ -1,17 +1,22 @@
 """Shared figure style so every figure reads as one set and is clearly distinct
-from the body text: Arial at 10 pt (template minimum), dark-slate ink,
+matches the body text: Aptos at 10 pt (template minimum), black text,
 bold panel letters, thin grey leader lines."""
+import glob, os
 import matplotlib.pyplot as plt
-INK = "#1F2A33"; MUTED = "#5B6670"; LEADER = "#7A858F"
+from matplotlib import font_manager
+for _f in glob.glob("/Applications/Microsoft Word.app/Contents/Resources/DFonts/Aptos*.ttf"):
+    font_manager.fontManager.addfont(_f)
+INK = "#000000"; MUTED = "#5B6670"; LEADER = "#7A858F"
 NAVY = "#0F4761"; BLUE = "#2D6FA3"; ORANGE = "#C2671C"; RED = "#C62828"; GREY = "#6B6B6B"
 CM = 1 / 2.54
 
 def apply():
     plt.rcParams.update({
-        "font.family": "Arial", "font.size": 10, "text.color": INK,
+        "font.family": "Aptos", "font.size": 10, "text.color": INK,
         "axes.labelcolor": INK, "axes.edgecolor": MUTED, "axes.titlesize": 10, "axes.labelsize": 10,
         "xtick.color": MUTED, "ytick.color": MUTED, "xtick.labelcolor": INK, "ytick.labelcolor": INK,
         "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 10, "axes.linewidth": 0.8,
+        "mathtext.fontset": "custom", "mathtext.rm": "Aptos", "mathtext.it": "Aptos:italic", "mathtext.bf": "Aptos:bold",
         "savefig.dpi": 300, "savefig.facecolor": "white",
     })
 
